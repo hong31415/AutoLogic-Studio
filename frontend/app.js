@@ -67,8 +67,8 @@ const REPORT_LENGTH_PRESETS = Object.freeze({
 });
 const GENERATION_PROVIDER_PRESETS = Object.freeze({
   deepseek: { label: "DeepSeek", model: "deepseek-flash", baseUrl: "https://api.deepseek.com" },
-  namax_claude: { label: "Claude / API" },
-  namax_gpt: { label: "GPT / API" },
+  gateway_claude: { label: "Claude / API" },
+  gateway_gpt: { label: "GPT / API" },
   openai: { get label() { return ui("GPT / OpenAI 直连", "GPT / OpenAI Direct"); }, model: "gpt-4.1-mini", baseUrl: "https://api.openai.com/v1" },
   kimi: { label: "Kimi / Moonshot", model: "moonshot-v1-32k", baseUrl: "https://api.moonshot.cn/v1" },
   doubao: { get label() { return ui("豆包 / 火山引擎", "Doubao / Volcengine"); }, model: "doubao-seed-1-6-250615", baseUrl: "https://ark.cn-beijing.volces.com/api/v3" },
@@ -753,7 +753,7 @@ function collectProviderProfiles(container) {
       api_key: field("clear_api_key").checked ? "" : field("api_key").value.trim(),
       clear_api_key: field("clear_api_key").checked,
       model: apiEditor.modelId(profile),
-      // Fixed gateways keep their address on the server.
+      // The report gateway address stays on the server.
       base_url: field("base_url")?.value.trim()
     }];
   }));

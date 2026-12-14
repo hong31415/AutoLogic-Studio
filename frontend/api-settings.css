@@ -55,7 +55,7 @@
 [data-edit=openmeteo] .ac-mark { color:#0873a8; background:#e0f3fc; }
 [data-edit=ifind] .ac-mark { color:#a05215; background:#fff0df; }
 [data-edit=tavily] .ac-mark { color:#6755bf; background:#edeafb; }
-#apiProviderList:has([data-edit=namax_gpt]) button { padding-block:8px; }
+#apiProviderList:has([data-edit=gateway_gpt]) button { padding-block:8px; }
 .ac-mark:has(img) { background:white; border:1px solid #e3eae9; }
 .ac-mark img, #apiProviderLogo img { display:block; width:84%; height:84%; object-fit:contain; border-radius:7px; }
 .ac-mark img[src$="openai.svg"], #apiProviderLogo img[src$="openai.svg"] { width:100%; height:100%; }

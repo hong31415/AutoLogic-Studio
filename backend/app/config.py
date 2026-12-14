@@ -7,7 +7,6 @@ from pathlib import Path
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = BACKEND_ROOT.parent
-NAMAX_BASE_URL = "https://www.namax.ai/v1"
 
 
 def first_env(*names: str, default: str = "") -> str:
@@ -50,12 +49,12 @@ class Settings:
     deepseek_model: str = first_env("DEEPSEEK_MODEL", default="deepseek-flash")
     deepseek_base_url: str = os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com").strip().rstrip("/")
     generation_provider: str = os.environ.get("SUBDFA_GENERATION_PROVIDER", "deepseek").strip().lower()
-    namax_claude_api_key: str = os.environ.get("NAMAX_CLAUDE_API_KEY", "").strip()
-    namax_claude_model: str = first_env("NAMAX_CLAUDE_MODEL", default="claude-sonnet-5")
-    namax_claude_base_url: str = NAMAX_BASE_URL
-    namax_gpt_api_key: str = os.environ.get("NAMAX_GPT_API_KEY", "").strip()
-    namax_gpt_model: str = first_env("NAMAX_GPT_MODEL", default="gpt-6.2-sol")
-    namax_gpt_base_url: str = NAMAX_BASE_URL
+    # Operator-managed. Never accept this address from browser settings.
+    report_gateway_base_url: str = first_env("REPORT_GATEWAY_BASE_URL").rstrip("/")
+    gateway_claude_api_key: str = os.environ.get("GATEWAY_CLAUDE_API_KEY", "").strip()
+    gateway_claude_model: str = first_env("GATEWAY_CLAUDE_MODEL", default="claude-sonnet-5")
+    gateway_gpt_api_key: str = os.environ.get("GATEWAY_GPT_API_KEY", "").strip()
+    gateway_gpt_model: str = first_env("GATEWAY_GPT_MODEL", default="gpt-6.2-sol")
     openai_api_key: str = os.environ.get("OPENAI_API_KEY", "").strip()
     openai_model: str = os.environ.get("OPENAI_MODEL", "gpt-4.1-mini").strip()
     openai_base_url: str = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
@@ -139,8 +138,8 @@ class Settings:
     def active_generation_profile(self) -> dict[str, str]:
         profiles = {
             "deepseek": (self.deepseek_api_key, self.deepseek_model, self.deepseek_base_url),
-            "namax_claude": (self.namax_claude_api_key, self.namax_claude_model, self.namax_claude_base_url),
-            "namax_gpt": (self.namax_gpt_api_key, self.namax_gpt_model, self.namax_gpt_base_url),
+            "gateway_claude": (self.gateway_claude_api_key, self.gateway_claude_model, self.report_gateway_base_url),
+            "gateway_gpt": (self.gateway_gpt_api_key, self.gateway_gpt_model, self.report_gateway_base_url),
             "openai": (self.openai_api_key, self.openai_model, self.openai_base_url),
             "kimi": (self.kimi_api_key, self.kimi_model, self.kimi_base_url),
             "doubao": (self.doubao_api_key, self.doubao_model, self.doubao_base_url),

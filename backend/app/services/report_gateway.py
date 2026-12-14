@@ -3,21 +3,19 @@ from __future__ import annotations
 
 import json
 from http.client import HTTPException, HTTPSConnection
-from urllib.parse import urlsplit
-
-from app.config import NAMAX_BASE_URL
+from urllib.parse import SplitResult, urlsplit
 
 
 # The same catalog populates the editor and decides how to send each request.
 MODEL_GROUPS = {
-    "namax_claude": {
+    "gateway_claude": {
         "messages": [
             "claude-sonnet-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-opus-4-7",
             "claude-opus-4-8", "claude-opus-5", "claude-opus-5-5",
             "claude-fable-5", "claude-fable-5-1", "claude-fable-5-2",
         ],
     },
-    "namax_gpt": {
+    "gateway_gpt": {
         "responses": [
             "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6", "gpt-6-astra",
             "gpt-6-luna", "gpt-6-sol", "gpt-6.1-sol", "codex-auto-review",
@@ -25,6 +23,22 @@ MODEL_GROUPS = {
         "chat/completions": ["gpt-6.1-terra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.3-astra"],
     },
 }
+
+
+def gateway_target(base_url: str) -> SplitResult | None:
+    """Accept only an operator-supplied HTTPS root with no inline credentials."""
+    if not base_url or not base_url.isascii() or any(
+        not ch.isprintable() or ch.isspace() or ch in "\\?#" for ch in base_url
+    ):
+        return None
+    try:
+        target = urlsplit(base_url.rstrip("/"))
+        if (target.scheme != "https" or not target.hostname or target.username is not None
+                or target.port == 0 or target.netloc.endswith(":")):
+            return None
+    except ValueError:
+        return None
+    return target
 
 
 def endpoint_for(provider: str, model: str) -> str:
@@ -63,8 +77,11 @@ def request_text(profile: dict[str, str], system: str, prompt: str, timeout: int
     model = profile["model"]
     endpoint = endpoint_for(profile["provider"], model)
     key = profile["api_key"]
-    if not key or profile["base_url"] != NAMAX_BASE_URL:
-        raise ValueError("Check the API key and gateway.")
+    gateway = gateway_target(profile["base_url"])
+    if gateway is None:
+        raise ValueError("Set a valid HTTPS REPORT_GATEWAY_BASE_URL on the server.")
+    if not key:
+        raise ValueError("The report gateway API key is missing.")
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
     body = {"model": model}
     user = {"role": "user", "content": prompt}
@@ -79,8 +96,7 @@ def request_text(profile: dict[str, str], system: str, prompt: str, timeout: int
             body.update(messages=[{"role": "system", "content": system}, user], max_completion_tokens=12000)
 
     # Do not follow redirects or include gateway error bodies in logs or reports.
-    gateway = urlsplit(NAMAX_BASE_URL)
-    conn = HTTPSConnection(gateway.hostname, timeout=timeout)
+    conn = HTTPSConnection(gateway.hostname, port=gateway.port, timeout=timeout)
     try:
         conn.request("POST", f"{gateway.path}/{endpoint}", json.dumps(body, ensure_ascii=False).encode(), headers)
         response = conn.getresponse()
@@ -93,7 +109,8 @@ def request_text(profile: dict[str, str], system: str, prompt: str, timeout: int
         if response.status != 200:
             raise RuntimeError(f"API / {model} HTTP {response.status}")
         data = json.loads(response.read())
-        return _text(data, endpoint).replace(key, "[redacted]")
+        text = _text(data, endpoint).replace(key, "[redacted]")
+        return text.replace(gateway.geturl(), "[redacted]").replace(gateway.hostname, "[redacted]")
     except (OSError, HTTPException):
         raise RuntimeError(f"Could not connect to the API for {model}.") from None
     except (KeyError, IndexError, AttributeError, TypeError, ValueError):

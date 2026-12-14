@@ -6,7 +6,7 @@ AutoLogic Studio is a bilingual, evidence-driven research report workspace. It i
 
 This repository contains the research demo and its Python backend. It has no bundled account credentials or personal work history. The Windows portable distribution and its encrypted configuration are managed separately.
 
-For an offline walkthrough, install the dependencies below and run the website. Open **Switch writing DFA**, select **NVDA · Driver check**, then choose **Use offline example**. The demonstration uses historical snapshots. For live generation, configure your own providers in **API Settings**. The Claude and GPT API profiles use the configured third-party gateway.
+For an offline walkthrough, install the dependencies below and run the website. Open **Switch writing DFA**, select **NVDA · Driver check**, then choose **Use offline example**. The demonstration uses historical snapshots. For live generation, configure your own providers in **API Settings**. The optional **Claude / API** and **GPT / API** profiles use a third-party gateway configured by the server operator.
 
 In **My DFA**, select a node and choose **Add Section after** to create a branch. Choose **Connect from** to change the incoming link of a section you added. Saving updates the local copy only.
 
@@ -108,6 +108,12 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com
 The default report model is `deepseek-flash`. To use DeepSeek V4 Pro, select `deepseek-v4-pro` in API Settings and save.
 
 The web interface also supports saved GPT/OpenAI, Kimi, Doubao, and custom OpenAI-compatible profiles. Select the active provider there or set `SUBDFA_GENERATION_PROVIDER` in `backend/.env`.
+
+### Optional report gateway
+
+To use **Claude / API** or **GPT / API**, set `REPORT_GATEWAY_BASE_URL` to the trusted HTTPS API root in `backend/.env` or the server environment. Include the provider's path prefix, such as `/v1`, and restart the backend. The server has no default gateway. It keeps this address out of the settings response and rejects address changes from the browser.
+
+For an existing installation, reselect the profile in **API Settings** and enter its corresponding gateway key. The two profiles now use `GATEWAY_CLAUDE_API_KEY` and `GATEWAY_GPT_API_KEY`. Their provider IDs are `gateway_claude` and `gateway_gpt`. Verify that the gateway supports your model and request protocol before use. Writing instructions and evidence are sent to that service. The separate **GPT / OpenAI Direct** profile has its own configuration.
 
 ### Semantic embedding
 

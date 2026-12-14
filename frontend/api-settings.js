@@ -31,7 +31,7 @@ function createApiEditor() {
     get tavily() { return ui("可选。扩展新闻检索会消耗账户额度，可在证据接口页停用。","Optional. Expanded news searches use account credits. Disable in Evidence sources."); }
   };
   const logos = {
-    deepseek:"deepseek.ico",namax_claude:"claude.png",namax_gpt:"openai.svg",openai:"openai.svg",
+    deepseek:"deepseek.ico",gateway_claude:"claude.png",gateway_gpt:"openai.svg",openai:"openai.svg",
     kimi:"kimi.png",doubao:"doubao.png",dashscope:"dashscope.png",zhipu:"zhipu.png"
   };
   const marks = {akshare:"AK",tushare:"Tu",ifind:"iF",openmeteo:"OM",fred:"F",tavily:"T"};
@@ -84,11 +84,12 @@ function createApiEditor() {
     const options=Object.entries(profile.model_groups).map(([path,models])=>
       `<optgroup label="${escapeHtml(labels[path] || path)}">${models.map(model=>modelOption(model,profile.model)).join("")}</optgroup>`).join("");
     return `<label><span>${ui("模型名称","Model name")}</span><select data-provider-field="model">${options}</select></label>
-      <div class="ac-route" aria-live="polite"><strong></strong></div>`;
+      <div class="ac-route" aria-live="polite"><strong></strong></div>
+      ${profile.gateway_ready ? "" : `<p role="status">${ui("请先在后端配置 REPORT_GATEWAY_BASE_URL 并重启服务。","Set REPORT_GATEWAY_BASE_URL on the server and restart it before using this profile.")}</p>`}`;
   }
 
   function modelFields(key,id,preset,profile) {
-    const hasKey = Boolean(profile.configured);
+    const hasKey = Boolean(profile.configured || profile.masked);
     const mask = profile.masked || "••••";
     const hint = hasKey ? ui(`已保存 ${mask}，留空保留原密钥`,`Saved ${mask} · leave blank to keep`) : ui("输入 API Key","Enter API key");
     return `<section data-provider-kind="${key}" data-provider-id="${id}" hidden>
@@ -104,7 +105,7 @@ function createApiEditor() {
   function populate(generation,embedding,data) {
     for (const [key,settings] of Object.entries({generation,embedding})) {
       const group=groups[key];
-      const defs=Object.entries(group.presets).filter(([id])=>!id.startsWith("namax_") || settings.providers?.[id]?.model_groups);
+      const defs=Object.entries(group.presets).filter(([id])=>!id.startsWith("gateway_") || settings.providers?.[id]?.model_groups);
       const active=Object.hasOwn(group.presets,settings.active_provider)?settings.active_provider:defs[0][0];
       saved[key]=defaults[key]=active;
       group.container.innerHTML=defs.map(([id,preset])=>modelFields(key,id,preset,

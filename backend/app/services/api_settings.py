@@ -7,8 +7,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from app.config import BACKEND_ROOT, NAMAX_BASE_URL, Settings
-from app.services.namax import MODEL_GROUPS, endpoint_for
+from app.config import BACKEND_ROOT, Settings
+from app.services.report_gateway import MODEL_GROUPS, endpoint_for, gateway_target
 
 
 ENV_PATH = BACKEND_ROOT / ".env"
@@ -19,15 +19,15 @@ GENERATION_PROVIDERS: dict[str, dict[str, Any]] = {
         "env": ("DEEPSEEK_API_KEY", "DEEPSEEK_MODEL", "DEEPSEEK_BASE_URL"),
         "attrs": ("deepseek_api_key", "deepseek_model", "deepseek_base_url"),
     },
-    "namax_claude": {
+    "gateway_claude": {
         "label": "Claude / API",
-        "env": ("NAMAX_CLAUDE_API_KEY", "NAMAX_CLAUDE_MODEL", "NAMAX_CLAUDE_BASE_URL"),
-        "attrs": ("namax_claude_api_key", "namax_claude_model", "namax_claude_base_url"),
+        "env": ("GATEWAY_CLAUDE_API_KEY", "GATEWAY_CLAUDE_MODEL"),
+        "attrs": ("gateway_claude_api_key", "gateway_claude_model"),
     },
-    "namax_gpt": {
+    "gateway_gpt": {
         "label": "GPT / API",
-        "env": ("NAMAX_GPT_API_KEY", "NAMAX_GPT_MODEL", "NAMAX_GPT_BASE_URL"),
-        "attrs": ("namax_gpt_api_key", "namax_gpt_model", "namax_gpt_base_url"),
+        "env": ("GATEWAY_GPT_API_KEY", "GATEWAY_GPT_MODEL"),
+        "attrs": ("gateway_gpt_api_key", "gateway_gpt_model"),
     },
     "openai": {
         "label": "GPT / OpenAI",
@@ -132,11 +132,21 @@ def masked_secret(value: str) -> str:
     return f"••••{suffix}"
 
 
-def _profile_public(settings: Settings, definition: dict[str, Any]) -> dict[str, Any]:
-    api_attr, model_attr, base_attr = definition["attrs"]
+def _profile_public(settings: Settings, definition: dict[str, Any], provider: str) -> dict[str, Any]:
+    api_attr, model_attr = definition["attrs"][:2]
     api_key = str(getattr(settings, api_attr, "") or "")
     model = str(getattr(settings, model_attr, "") or "")
-    base_url = str(getattr(settings, base_attr, "") or "")
+    if provider in MODEL_GROUPS:
+        ready = gateway_target(settings.report_gateway_base_url) is not None
+        return {
+            "label": definition["label"],
+            "configured": ready and bool(api_key),
+            "gateway_ready": ready,
+            "masked": "••••" if api_key else "",
+            "model": model,
+            "model_groups": MODEL_GROUPS[provider],
+        }
+    base_url = str(getattr(settings, definition["attrs"][2], "") or "")
     if api_attr == "dashscope_embedding_api_key" and not api_key:
         api_key = settings.embedding_api_key
         model = settings.embedding_model or model
@@ -152,13 +162,11 @@ def _profile_public(settings: Settings, definition: dict[str, Any]) -> dict[str,
 
 def public_api_settings(settings: Settings) -> dict[str, Any]:
     generation_profiles = {
-        provider: _profile_public(settings, definition)
+        provider: _profile_public(settings, definition, provider)
         for provider, definition in GENERATION_PROVIDERS.items()
     }
-    for provider, groups in MODEL_GROUPS.items():
-        generation_profiles[provider]["model_groups"] = groups
     embedding_profiles = {
-        provider: _profile_public(settings, definition)
+        provider: _profile_public(settings, definition, provider)
         for provider, definition in EMBEDDING_PROVIDERS.items()
     }
     generation_active = (
@@ -261,13 +269,12 @@ def _normalize_profiles(
     for provider, definition in definitions.items():
         section = supplied_profiles.get(provider)
         section = section if isinstance(section, dict) else {}
-        key_env, model_env, base_env = definition["env"]
-        key_attr, model_attr, base_attr = definition["attrs"]
+        key_env, model_env = definition["env"][:2]
+        key_attr, model_attr = definition["attrs"][:2]
         current_key = str(getattr(settings, key_attr, "") or "")
         if kind == "embedding" and provider == "dashscope" and not current_key:
             current_key = settings.embedding_api_key
         current_model = str(getattr(settings, model_attr, "") or "")
-        current_base = str(getattr(settings, base_attr, "") or "")
         label = str(definition["label"])
         updates[key_env] = _secret_update(
             section, "api_key", "clear_api_key", current_key, f"{label} API Key"
@@ -275,13 +282,15 @@ def _normalize_profiles(
         updates[model_env] = _clean_text(
             section.get("model") or current_model, name=f"{label} model", maximum=160
         )
-        updates[base_env] = _validated_url(
-            section.get("base_url") or current_base, name=f"{label} base URL"
-        )
         if kind == "generation" and provider in MODEL_GROUPS:
-            if updates[base_env] != NAMAX_BASE_URL:
-                raise ValueError("This API requires its fixed HTTPS gateway.")
+            if section.get("base_url"):
+                raise ValueError("The report gateway can only be configured on the server.")
             endpoint_for(provider, updates[model_env])
+            continue
+        base_env, base_attr = definition["env"][2], definition["attrs"][2]
+        updates[base_env] = _validated_url(
+            section.get("base_url") or getattr(settings, base_attr, ""), name=f"{label} base URL"
+        )
     return updates
 
 

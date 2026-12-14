@@ -7,7 +7,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from app.config import Settings
-from app.services import namax
+from app.services import report_gateway
 from app.services.writing_library import report_profile
 from app.services.evidence_validation import check_prose, number_issue
 from app.services.evidence_input import catalog_for, encode, read_and_write, focus_fields, review_sources, section_sources
@@ -199,8 +199,8 @@ def _write(profile, settings, payload, system, temperature):
 
 
 def _report_text(profile: dict[str, str], system: str, prompt: str, timeout: int, temperature: float) -> str:
-    if profile["provider"] in namax.MODEL_GROUPS:
-        return namax.request_text(profile, system, prompt, timeout)
+    if profile["provider"] in report_gateway.MODEL_GROUPS:
+        return report_gateway.request_text(profile, system, prompt, timeout)
 
     body = {
         "model": profile["model"],
