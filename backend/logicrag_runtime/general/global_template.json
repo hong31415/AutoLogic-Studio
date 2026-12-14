@@ -1,0 +1,271 @@
+{
+  "template_id": "general_bootstrap_logicrag_template",
+  "language": "zh",
+  "template_description": "通用研究报告",
+  "structure_pattern": {
+    "reasoning_logic": "按照历史报告栏目顺序组织：事实/数据 -> 分析 -> 判断/风险。",
+    "node_types": [
+      "root",
+      "child",
+      "leaf"
+    ],
+    "transitions": [
+      {
+        "source": "1",
+        "target": "1.1",
+        "frequency": 2,
+        "support_documents": 2
+      },
+      {
+        "source": "1.1",
+        "target": "1.2",
+        "frequency": 2,
+        "support_documents": 2
+      },
+      {
+        "source": "1.2",
+        "target": "1.3",
+        "frequency": 2,
+        "support_documents": 2
+      },
+      {
+        "source": "1.3",
+        "target": "1.4",
+        "frequency": 2,
+        "support_documents": 2
+      },
+      {
+        "source": "1.4",
+        "target": "1.5",
+        "frequency": 2,
+        "support_documents": 2
+      }
+    ]
+  },
+  "node_template": {
+    "nodes": [
+      {
+        "node_id": "1",
+        "node_type": "root",
+        "template_description": "通用研究报告结构",
+        "level": 0,
+        "parent": null,
+        "children": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4",
+          "1.5"
+        ],
+        "content_guideline": "组织 General Research 报告的整体写作逻辑。",
+        "required_materials": [],
+        "length": 0,
+        "support": [
+          {
+            "document_id": "schema_row_0",
+            "source_node_id": "1"
+          },
+          {
+            "document_id": "schema_row_1",
+            "source_node_id": "1"
+          }
+        ],
+        "match_similarity": 1.0
+      },
+      {
+        "node_id": "1.1",
+        "node_type": "leaf",
+        "template_description": "背景回顾",
+        "level": 1,
+        "parent": "1",
+        "children": [],
+        "content_guideline": "围绕“背景回顾”生成 General Research 报告段落。可使用的状态别名和材料要求包括：背景回顾, background, context, facts, metrics, conclusion, risk。",
+        "required_materials": [
+          "背景回顾",
+          "background",
+          "context",
+          "facts",
+          "metrics",
+          "conclusion",
+          "risk"
+        ],
+        "length": 80,
+        "support": [
+          {
+            "document_id": "schema_row_0",
+            "source_node_id": "1.1"
+          },
+          {
+            "document_id": "schema_row_1",
+            "source_node_id": "1.1"
+          }
+        ],
+        "match_similarity": 1.0
+      },
+      {
+        "node_id": "1.2",
+        "node_type": "leaf",
+        "template_description": "关键事实",
+        "level": 1,
+        "parent": "1",
+        "children": [],
+        "content_guideline": "围绕“关键事实”生成 General Research 报告段落。可使用的状态别名和材料要求包括：关键事实, facts, evidence, background, metrics, conclusion, risk。",
+        "required_materials": [
+          "关键事实",
+          "facts",
+          "evidence",
+          "background",
+          "metrics",
+          "conclusion",
+          "risk"
+        ],
+        "length": 80,
+        "support": [
+          {
+            "document_id": "schema_row_0",
+            "source_node_id": "1.2"
+          },
+          {
+            "document_id": "schema_row_1",
+            "source_node_id": "1.2"
+          }
+        ],
+        "match_similarity": 1.0
+      },
+      {
+        "node_id": "1.3",
+        "node_type": "leaf",
+        "template_description": "指标分析",
+        "level": 1,
+        "parent": "1",
+        "children": [],
+        "content_guideline": "围绕“指标分析”生成 General Research 报告段落。可使用的状态别名和材料要求包括：指标分析, metrics, indicator, background, facts, conclusion, risk。",
+        "required_materials": [
+          "指标分析",
+          "metrics",
+          "indicator",
+          "background",
+          "facts",
+          "conclusion",
+          "risk"
+        ],
+        "length": 80,
+        "support": [
+          {
+            "document_id": "schema_row_0",
+            "source_node_id": "1.3"
+          },
+          {
+            "document_id": "schema_row_1",
+            "source_node_id": "1.3"
+          }
+        ],
+        "match_similarity": 1.0
+      },
+      {
+        "node_id": "1.4",
+        "node_type": "leaf",
+        "template_description": "结论判断",
+        "level": 1,
+        "parent": "1",
+        "children": [],
+        "content_guideline": "围绕“结论判断”生成 General Research 报告段落。可使用的状态别名和材料要求包括：结论判断, conclusion, outlook, background, facts, metrics, risk。",
+        "required_materials": [
+          "结论判断",
+          "conclusion",
+          "outlook",
+          "background",
+          "facts",
+          "metrics",
+          "risk"
+        ],
+        "length": 80,
+        "support": [
+          {
+            "document_id": "schema_row_0",
+            "source_node_id": "1.4"
+          },
+          {
+            "document_id": "schema_row_1",
+            "source_node_id": "1.4"
+          }
+        ],
+        "match_similarity": 1.0
+      },
+      {
+        "node_id": "1.5",
+        "node_type": "leaf",
+        "template_description": "风险提示",
+        "level": 1,
+        "parent": "1",
+        "children": [],
+        "content_guideline": "围绕“风险提示”生成 General Research 报告段落。可使用的状态别名和材料要求包括：风险提示, risk warning, downside risk, 不及预期, background, facts, metrics, conclusion, risk。",
+        "required_materials": [
+          "风险提示",
+          "risk warning",
+          "downside risk",
+          "不及预期",
+          "background",
+          "facts",
+          "metrics",
+          "conclusion",
+          "risk"
+        ],
+        "length": 80,
+        "support": [
+          {
+            "document_id": "schema_row_0",
+            "source_node_id": "1.5"
+          },
+          {
+            "document_id": "schema_row_1",
+            "source_node_id": "1.5"
+          }
+        ],
+        "match_similarity": 1.0
+      }
+    ]
+  },
+  "material_requirements_summary": [
+    "背景回顾",
+    "background",
+    "context",
+    "facts",
+    "metrics",
+    "conclusion",
+    "risk",
+    "关键事实",
+    "evidence",
+    "指标分析",
+    "indicator",
+    "结论判断",
+    "outlook",
+    "风险提示",
+    "risk warning",
+    "downside risk",
+    "不及预期"
+  ],
+  "usage_instruction": {
+    "step1": "Use the global state set and transitions as the reusable writing logic.",
+    "step2": "Match a user query to relevant states with the state embedding index.",
+    "step3": "Retrieve data according to each state's required_materials.",
+    "step4": "Generate text state by state along the transition order."
+  },
+  "logicrag_metadata": {
+    "theta": 1.0,
+    "source_documents": [
+      "schema_row_0",
+      "schema_row_1"
+    ],
+    "source_state_counts": {
+      "schema_row_0": 6,
+      "schema_row_1": 6
+    },
+    "global_state_count": 6,
+    "matching_rule": "A state is retained if it is semantically matched in both input reports with cosine similarity >= theta.",
+    "artifact_mode": "bootstrap",
+    "bootstrap_reason": "No historical corpus is available for the general domain; using the generic compatibility DFA.",
+    "source_csv": "",
+    "note": "This cache uses LogicRAG document_learner builders but skips LLM state extraction because source learning was unavailable."
+  }
+}

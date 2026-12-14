@@ -1,0 +1,261 @@
+"""Read a user-supplied evidence feed without exposing local network services."""
+
+from __future__ import annotations
+
+import csv
+import http.client
+import ipaddress
+import io
+import json
+import math
+import os
+import re
+import socket
+import ssl
+from datetime import date
+from threading import BoundedSemaphore
+from time import monotonic
+from urllib.error import HTTPError
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+
+PUBLIC_HOSTS = {
+    "api.open-meteo.com", "archive-api.open-meteo.com", "historical-forecast-api.open-meteo.com",
+    "www.ncei.noaa.gov", "api.weather.gov", "api.fda.gov", "dailymed.nlm.nih.gov",
+    "clinicaltrials.gov", "api.worldbank.org", "www.alphavantage.co", "api.twelvedata.com",
+}
+MAX_BYTES = 1024 * 1024
+CONCURRENT_FETCHES = BoundedSemaphore(4)
+
+
+class _PinnedHTTPSConnection(http.client.HTTPSConnection):
+    def __init__(self, host: str, address: str):
+        self.address = address
+        self.tls = ssl.create_default_context()
+        super().__init__(host, timeout=8, context=self.tls)
+
+    def connect(self) -> None:
+        raw = socket.create_connection((self.address, 443), timeout=self.timeout)
+        try:
+            self.sock = self.tls.wrap_socket(raw, server_hostname=self.host)
+        except Exception:
+            raw.close()
+            raise
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _read_limited(reply) -> bytes:
+    body = bytearray()
+    deadline = monotonic() + 10
+    while len(body) <= MAX_BYTES:
+        if monotonic() > deadline:
+            raise TimeoutError("Evidence response deadline exceeded")
+        chunk = reply.read1(min(65536, MAX_BYTES + 1 - len(body)))
+        if not chunk:
+            break
+        body.extend(chunk)
+    if len(body) > MAX_BYTES:
+        raise ValueError("接口数据超过 1 MB，请缩小日期范围或在接口 URL 中限制返回条数。")
+    return bytes(body)
+
+
+def _fetch(url: str, key: str, auth: str, key_param: str) -> tuple[bytes, str]:
+    if len(url) > 2500 or re.search(r"[\x00-\x20\x7f\\]", url):
+        raise ValueError("接口 URL 过长或包含非法字符。")
+    parsed = urlsplit(url)
+    host = parsed.hostname or ""
+    if parsed.scheme != "https" or parsed.netloc.lower() not in {host, f"{host}:443"} or parsed.fragment:
+        raise ValueError("请填写公开 HTTPS 接口，使用默认端口且不在地址中嵌入登录信息。")
+    additional = {entry.strip().lower() for entry in os.environ.get("SUBDFA_EVIDENCE_ALLOWED_HOSTS", "").split(",") if entry.strip()}
+    if host not in PUBLIC_HOSTS | additional:
+        raise ValueError("该接口域名未获授权。请在后端配置 SUBDFA_EVIDENCE_ALLOWED_HOSTS 后重启。")
+    if len(key) > 1000 or re.search(r"[^!-~]", key) or auth not in {"bearer", "x-api-key", "query"}:
+        raise ValueError("API Key 或认证方式无效。")
+    if auth == "query" and not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", key_param):
+        raise ValueError("请填写接口文档指定的密钥参数名，例如 apikey。")
+    headers = {"Accept": "application/json, text/csv", "User-Agent": "AutoLogicStudio/1.0 evidence"}
+    if key and auth != "query":
+        headers["Authorization" if auth == "bearer" else "X-API-Key"] = f"Bearer {key}" if auth == "bearer" else key
+    query = parsed.query
+    if key and auth == "query":
+        query = "&".join(filter(None, (query, urlencode({key_param: key}))))
+    if not CONCURRENT_FETCHES.acquire(blocking=False):
+        raise ValueError("补充接口请求较多，请稍后重试。")
+    try:
+        if host in PUBLIC_HOSTS:
+            # Verified TLS to an exact built-in host can use the machine's normal
+            # internet proxy. Credentials cannot follow a redirect.
+            request = Request(urlunsplit(parsed._replace(query=query)), headers=headers)
+            with build_opener(_NoRedirect()).open(request, timeout=8) as reply:
+                return _read_limited(reply), host
+        addresses = list(dict.fromkeys(row[4][0] for row in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)))
+        if not addresses or any(not ipaddress.ip_address(ip).is_global or ipaddress.ip_address(ip).is_multicast for ip in addresses):
+            raise ValueError("接口域名须解析到公网地址。")
+        connection = _PinnedHTTPSConnection(host, next((ip for ip in addresses if ":" not in ip), addresses[0]))
+        try:
+            target = parsed.path or "/"
+            if query:
+                target += "?" + query
+            connection.request("GET", target, headers=headers)
+            with connection.getresponse() as reply:
+                if not 200 <= reply.status < 300:
+                    raise ValueError(f"接口返回 HTTP {reply.status}，请核对地址、权限或额度。")
+                return _read_limited(reply), host
+        finally:
+            connection.close()
+    except HTTPError as exc:
+        exc.close()
+        raise ValueError(f"接口返回 HTTP {exc.code}，请核对地址、权限或额度。") from None
+    except (OSError, http.client.HTTPException):
+        raise ValueError("接口连接或读取失败，请检查网络和接口可用性。") from None
+    finally:
+        CONCURRENT_FETCHES.release()
+
+
+def _rows(data: bytes, path: str) -> list[dict]:
+    content = data.decode("utf-8-sig")
+    if content.lstrip().startswith(("[", "{")):
+        value = json.loads(content)
+        for part in path.split(".") if path else []:
+            value = value.get(part) if isinstance(value, dict) else None
+        if isinstance(value, dict):
+            columns = {name: column for name, column in value.items() if isinstance(column, list)}
+            sizes = {len(column) for column in columns.values()}
+            if columns and len(sizes) == 1 and all(all(not isinstance(item, (dict, list)) for item in column) for column in columns.values()):
+                value = [dict(zip(columns, items)) for items in zip(*columns.values())]
+        if not isinstance(value, list) or not all(isinstance(row, dict) for row in value):
+            raise ValueError("没有找到记录数组，请填写正确的 JSON 记录路径，例如 results 或 daily。")
+        return value
+    if path or "," not in content.split("\n", 1)[0] or content.lstrip().startswith("<"):
+        raise ValueError("接口须返回 UTF-8 JSON 或带表头的 CSV。")
+    return list(csv.DictReader(io.StringIO(content)))
+
+
+def _field_value(row: dict, field: str):
+    if field in row:
+        return row[field]
+    value = row
+    for part in field.split("."):
+        value = value.get(part) if isinstance(value, dict) else None
+    return value
+
+
+def fetch_external_snapshot(config: dict, start_date: str, end_date: str, today: str) -> dict:
+    url = str(config.get("url") or "").strip()
+    url = url.replace("{start_date}", start_date or end_date).replace("{end_date}", end_date)
+    path = str(config.get("records_path") or "").strip()
+    date_field = str(config.get("date_field") or "").strip()
+    fields = list(dict.fromkeys(field.strip() for field in str(config.get("fields") or "").split(",") if field.strip()))
+    kind = str(config.get("kind") or "reference")
+    if kind not in {"reference", "observed", "forecast", "gold_price"}:
+        raise ValueError("请选择支持的证据类型。")
+    kind_label = str(config.get("kind_label") or "").strip()
+    if len(kind_label) > 40 or re.search(r"[\x00-\x1f\x7f]", kind_label):
+        raise ValueError("自定义证据类型名称须为 40 字以内的单行文字。")
+    if len(path) > 150 or len(fields) > 15 or any(len(name) > 80 for name in [*fields, date_field]):
+        raise ValueError("字段设置过长，最多填写 15 个字段。")
+    if kind != "reference" and not date_field:
+        raise ValueError("时序证据须填写日期字段，例如 date 或 time。")
+    price_field = str(config.get("price_field") or "").strip()
+    instrument = str(config.get("instrument") or "").strip()[:100]
+    if kind == "gold_price" and (not price_field or len(price_field) > 80 or not instrument):
+        raise ValueError("黄金行情需填写价格字段以及标的、市场和单位。")
+    key = str(config.get("api_key") or "")
+    auth = str(config.get("auth") or "bearer")
+    key_param = str(config.get("key_param") or "").strip()
+    data, host = _fetch(url, key, auth, key_param)
+    sensitive = {value for name, value in parse_qsl(urlsplit(url).query) if value and (
+        name == key_param or name.lower() in {"apikey", "api_key", "token", "access_token", "key", "password"}
+    )}
+    if key:
+        sensitive.add(key)
+    try:
+        rows = _rows(data, path)
+    except (UnicodeError, csv.Error, json.JSONDecodeError):
+        raise ValueError("无法解析接口响应，请确认返回格式为 UTF-8 JSON 或 CSV。") from None
+    records = []
+    for row in rows:
+        source_date = str(_field_value(row, date_field) or "")[:10] if date_field else ""
+        if date_field:
+            try:
+                source_date = date.fromisoformat(source_date).isoformat()
+            except ValueError:
+                continue
+            if source_date < start_date or source_date > end_date or (kind != "forecast" and source_date > today):
+                continue
+        selected = fields or list(row)[:15]
+        record = {}
+        for field in selected:
+            value = _field_value(row, field)
+            if isinstance(value, list) and value and isinstance(value[0], str):
+                value = value[0]
+            if isinstance(value, (str, int, float, bool)):
+                name = field[:80]
+                if any(secret in name or secret in str(value) for secret in sensitive):
+                    continue
+                if isinstance(value, float) and not math.isfinite(value):
+                    continue
+                record[name] = value
+        if kind == "gold_price":
+            try:
+                price = float(_field_value(row, price_field))
+                if not 0 < price < float("inf"):
+                    continue
+            except (TypeError, ValueError):
+                continue
+            record["close"] = price
+        if record:
+            if source_date:
+                record["date"] = source_date
+            records.append(record)
+    if date_field:
+        records.sort(key=lambda row: row["date"])
+    # Model and history get only the selected data, not credentials or URL query strings.
+    return {
+        "provider": "自定义接口",
+        "endpoint": host,
+        "instrument": instrument if instrument and not any(secret in instrument for secret in sensitive) else host,
+        "records": records,
+        "evidence_kind": kind,
+        "evidence_label": kind_label if not any(secret in kind_label for secret in sensitive) else "",
+    }
+
+
+def supplement_evidence(base: dict, config: dict, start: str, end: str, today: str, order: list[str], nodes: dict) -> dict:
+    if not config.get("url"):
+        return base
+    try:
+        snapshot = fetch_external_snapshot(config, start, end, today)
+        error = "" if snapshot["records"] else "接口返回了响应，但未找到符合日期或字段设置的记录。"
+    except ValueError as exc:
+        snapshot, error = {}, str(exc)
+    name = "自定义接口"
+    by_node = base.setdefault("bindings_by_node", {})
+    found = 0
+    if not error:
+        for node_id in order:
+            if node_id not in nodes:
+                continue
+            by_node.setdefault(node_id, []).insert(0, {
+                **snapshot, "node_id": node_id, "state_label": nodes[node_id].get("label", ""),
+                "required_material": ", ".join(nodes[node_id].get("materials", [])),
+                "date": end, "start_date": start, "end_date": end,
+                "status": "found", "error": "", "raw_text": f"自定义接口返回 {len(snapshot['records'])} 条记录。",
+            })
+            found += 1
+        base["providers_used"] = list(dict.fromkeys([*base.get("providers_used", []), name]))
+        base["used"] = bool(found)
+        base["status"] = "found" if base.get("status") != "partial" else "partial"
+    base.setdefault("providers", {})[name] = {"status": "error" if error else "found", "calls": 1, "found": int(bool(found)), "errors": [error] if error else []}
+    base["supplement_error"] = error
+    if error and not base["summary"]["found"]:
+        base["status"], base["error"] = "error", error
+    base["enabled"] = base["requested"] = True
+    base["summary"]["found"] += found
+    base["summary"]["total"] += found
+    return base

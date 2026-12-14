@@ -1,0 +1,16 @@
+{
+  "artifact_mode": "bootstrap",
+  "domain_key": "general",
+  "csv": "",
+  "fallback_reason": "No historical corpus is available for the general domain; using the generic compatibility DFA.",
+  "embedding_backend": "local-hash",
+  "embedding_model": "local-char-ngram-hash",
+  "outputs": {
+    "document_a_state_sequence": "document_a_state_sequence.json",
+    "document_b_state_sequence": "document_b_state_sequence.json",
+    "global_template": "global_template.json",
+    "state_index": "state_index.json",
+    "manifest": "run_manifest.json"
+  },
+  "embedding_rebuilt_reason": "Cached state_index embedding backend is api, expected local-hash."
+}

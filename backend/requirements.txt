@@ -1,0 +1,11 @@
+akshare==1.18.81
+pandas>=2.0
+PyMySQL>=1.1
+tushare==1.4.29
+pypdf>=5.0
+duckdb>=1.2
+requests>=2.31
+beautifulsoup4>=4.12
+openpyxl>=3.1
+tzdata>=2024.1
+xlrd>=2.0.1

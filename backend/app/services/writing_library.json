@@ -1,0 +1,2891 @@
+{
+  "graphs": [
+    {
+      "id": "library:equity",
+      "name": "个股研究",
+      "baseDomain": "general",
+      "category": "领域",
+      "origin": "library",
+      "description": "从股价表现进入公司经营和财报，结合行业事件与估值条件判断风险。适合研究英伟达等单一公司。",
+      "example": "分析 2026-11-13 至 2026-12-11 英伟达 NVDA 的股价表现、基本面、业务变化和重大新闻，说明估值风险。",
+      "method": "人工设计的个股研究框架，没有样本频率。",
+      "nodes": [
+        {
+          "id": "S0",
+          "label": "个股研究入口",
+          "type": "root",
+          "level": 0,
+          "parent": null,
+          "children": [
+            "S1"
+          ],
+          "guideline": "从股价表现进入公司经营和财报，结合行业事件与估值条件判断风险。适合研究英伟达等单一公司。",
+          "materials": [],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S1",
+          "label": "行情回顾",
+          "type": "leaf",
+          "level": 1,
+          "parent": "S0",
+          "children": [
+            "S2"
+          ],
+          "guideline": "比较区间价格、成交量和波动，注明交易日期与币种。",
+          "materials": [
+            "比较区间价格、成交量和波动，注明交易日期与币种。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S2",
+          "label": "经营与业务驱动",
+          "type": "leaf",
+          "level": 2,
+          "parent": "S0",
+          "children": [
+            "S3"
+          ],
+          "guideline": "根据公司披露和新闻梳理产品需求、业务驱动和竞争格局。",
+          "materials": [
+            "根据公司披露和新闻梳理产品需求、业务驱动和竞争格局。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S3",
+          "label": "财报与盈利质量",
+          "type": "leaf",
+          "level": 3,
+          "parent": "S0",
+          "children": [
+            "S4"
+          ],
+          "guideline": "区分财报披露日和所属财季，核对营收、净利润和可比口径。",
+          "materials": [
+            "区分财报披露日和所属财季，核对营收、净利润和可比口径。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S4",
+          "label": "事件与催化因素",
+          "type": "leaf",
+          "level": 4,
+          "parent": "S0",
+          "children": [
+            "S5"
+          ],
+          "guideline": "按时间核实重大新闻和公司公告，区分相关性与因果关系。",
+          "materials": [
+            "按时间核实重大新闻和公司公告，区分相关性与因果关系。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S5",
+          "label": "估值与利率敏感性",
+          "type": "leaf",
+          "level": 5,
+          "parent": "S0",
+          "children": [
+            "S6"
+          ],
+          "guideline": "分析利率与股价关系。缺少每股盈利等输入时不得给出估值倍数或目标价。",
+          "materials": [
+            "分析利率与股价关系。缺少每股盈利等输入时不得给出估值倍数或目标价。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S6",
+          "label": "风险与跟踪指标",
+          "type": "leaf",
+          "level": 6,
+          "parent": "S0",
+          "children": [],
+          "guideline": "列出可能使判断失效的条件和下一次需要关注的披露。",
+          "materials": [
+            "列出可能使判断失效的条件和下一次需要关注的披露。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        }
+      ],
+      "edges": [
+        {
+          "id": "T1",
+          "source": "S0",
+          "target": "S1",
+          "priority": 1,
+          "predicate": "TRUE",
+          "condition_label": "转入行情回顾",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        },
+        {
+          "id": "T2",
+          "source": "S1",
+          "target": "S2",
+          "priority": 2,
+          "predicate": "TRUE",
+          "condition_label": "转入经营与业务驱动",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        },
+        {
+          "id": "T3",
+          "source": "S2",
+          "target": "S3",
+          "priority": 3,
+          "predicate": "TRUE",
+          "condition_label": "转入财报与盈利质量",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        },
+        {
+          "id": "T4",
+          "source": "S3",
+          "target": "S4",
+          "priority": 4,
+          "predicate": "TRUE",
+          "condition_label": "转入事件与催化因素",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        },
+        {
+          "id": "T5",
+          "source": "S4",
+          "target": "S5",
+          "priority": 5,
+          "predicate": "TRUE",
+          "condition_label": "转入估值与利率敏感性",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        },
+        {
+          "id": "T6",
+          "source": "S5",
+          "target": "S6",
+          "priority": 6,
+          "predicate": "TRUE",
+          "condition_label": "转入风险与跟踪指标",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        }
+      ],
+      "samples": []
+    },
+    {
+      "id": "library:transmission",
+      "name": "宏观因素与个股",
+      "baseDomain": "macro",
+      "category": "领域",
+      "origin": "library",
+      "description": "围绕利率、通胀和政策如何传导到股价展开。适合研究宏观变量与 NVDA 的联动。",
+      "example": "对照 2026-11-13 至 2026-12-11 美国 CPI、十年期美债收益率和英伟达 NVDA 股价，分析利率变化可能通过哪些渠道影响估值。",
+      "method": "为宏观视角的公司研究人工设计，保留原有宏观 DFA。",
+      "nodes": [
+        {
+          "id": "S0",
+          "label": "宏观因素与个股入口",
+          "type": "root",
+          "level": 0,
+          "parent": null,
+          "children": [
+            "S1"
+          ],
+          "guideline": "围绕利率、通胀和政策如何传导到股价展开。适合研究宏观变量与 NVDA 的联动。",
+          "materials": [],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S1",
+          "label": "宏观环境",
+          "type": "leaf",
+          "level": 1,
+          "parent": "S0",
+          "children": [
+            "S2"
+          ],
+          "guideline": "核对宏观统计的所属月份与实际公布日。",
+          "materials": [
+            "核对宏观统计的所属月份与实际公布日。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S2",
+          "label": "通胀与利率",
+          "type": "leaf",
+          "level": 2,
+          "parent": "S0",
+          "children": [
+            "S3"
+          ],
+          "guideline": "比较 CPI、就业和美债收益率，区分基点和百分比。",
+          "materials": [
+            "比较 CPI、就业和美债收益率，区分基点和百分比。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S3",
+          "label": "政策事件",
+          "type": "leaf",
+          "level": 3,
+          "parent": "S0",
+          "children": [
+            "S4"
+          ],
+          "guideline": "核对政策发布时点和新闻来源，区分政策预期与正式决定。",
+          "materials": [
+            "核对政策发布时点和新闻来源，区分政策预期与正式决定。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S4",
+          "label": "个股行情对照",
+          "type": "leaf",
+          "level": 4,
+          "parent": "S0",
+          "children": [
+            "S5"
+          ],
+          "guideline": "用个股价格与宏观利率对齐交易日期，区分同步变化与先后关系。",
+          "materials": [
+            "用个股价格与宏观利率对齐交易日期，区分同步变化与先后关系。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S5",
+          "label": "传导机制与风险",
+          "type": "leaf",
+          "level": 5,
+          "parent": "S0",
+          "children": [
+            "S6"
+          ],
+          "guideline": "分析利率如何影响折现与需求，列出公司消息等替代解释。",
+          "materials": [
+            "分析利率如何影响折现与需求，列出公司消息等替代解释。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S6",
+          "label": "结论与观察条件",
+          "type": "leaf",
+          "level": 6,
+          "parent": "S0",
+          "children": [],
+          "guideline": "总结证据支持的判断，给出可复核的条件。",
+          "materials": [
+            "总结证据支持的判断，给出可复核的条件。"
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        }
+      ],
+      "edges": [
+        {
+          "id": "T1",
+          "source": "S0",
+          "target": "S1",
+          "priority": 1,
+          "predicate": "TRUE",
+          "condition_label": "转入宏观环境",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        },
+        {
+          "id": "T2",
+          "source": "S1",
+          "target": "S2",
+          "priority": 2,
+          "predicate": "TRUE",
+          "condition_label": "转入通胀与利率",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        },
+        {
+          "id": "T3",
+          "source": "S2",
+          "target": "S3",
+          "priority": 3,
+          "predicate": "TRUE",
+          "condition_label": "转入政策事件",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        },
+        {
+          "id": "T4",
+          "source": "S3",
+          "target": "S4",
+          "priority": 4,
+          "predicate": "TRUE",
+          "condition_label": "转入个股行情对照",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        },
+        {
+          "id": "T5",
+          "source": "S4",
+          "target": "S5",
+          "priority": 5,
+          "predicate": "TRUE",
+          "condition_label": "转入传导机制与风险",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        },
+        {
+          "id": "T6",
+          "source": "S5",
+          "target": "S6",
+          "priority": 6,
+          "predicate": "TRUE",
+          "condition_label": "转入结论与观察条件",
+          "support_documents": 0,
+          "frequency": 1,
+          "origin": "editorial"
+        }
+      ],
+      "samples": []
+    },
+    {
+      "id": "library:nvda",
+      "name": "NVDA · 波动归因核查",
+      "baseDomain": "general",
+      "category": "领域",
+      "origin": "library",
+      "description": "对照纳斯达克综合指数，按 NVDA 区间涨跌选择分析方向，再核查利率、油价和公司披露。演示可选离线快照。",
+      "example": "Compare NVDA with the Nasdaq Composite from 2026-11-13 to 2026-12-11. Did rising US 10-year Treasury yields or higher WTI crude prices coincide with the move? Check company news and SEC filings. Separate observations from possible causes.",
+      "method": "为演示人工设置两条互斥规则。NVDA 区间收益率为负时检查下跌，否则检查上行。未取得该指标时停止。",
+      "nodes": [
+        {
+          "id": "S0",
+          "label": "NVDA review",
+          "type": "root",
+          "level": 0,
+          "parent": null,
+          "children": [
+            "S1"
+          ],
+          "guideline": "对照纳斯达克综合指数，按 NVDA 区间涨跌选择分析方向，再核查利率、油价和公司披露。演示可选离线快照。",
+          "materials": [],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S1",
+          "label": "Stock vs. benchmark",
+          "type": "leaf",
+          "level": 1,
+          "parent": "S0",
+          "children": [
+            "S2",
+            "S3"
+          ],
+          "guideline": "Compare NVDA and Nasdaq Composite close-to-close returns on matched dates. Express the difference in percentage points.",
+          "materials": [
+            "Compare NVDA and Nasdaq Composite close-to-close returns on matched dates. Express the difference in percentage points."
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S2",
+          "label": "Downside review",
+          "type": "leaf",
+          "level": 2,
+          "parent": "S0",
+          "children": [
+            "S4"
+          ],
+          "guideline": "Use NVDA price records to identify the largest daily decline within the period. Name the two closes.",
+          "materials": [
+            "Use NVDA price records to identify the largest daily decline within the period. Name the two closes."
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S3",
+          "label": "Upside review",
+          "type": "leaf",
+          "level": 3,
+          "parent": "S0",
+          "children": [
+            "S4"
+          ],
+          "guideline": "Check the largest daily gain within the period and distinguish it from the period return.",
+          "materials": [
+            "Check the largest daily gain within the period and distinguish it from the period return."
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S4",
+          "label": "Treasury yields",
+          "type": "leaf",
+          "level": 4,
+          "parent": "S0",
+          "children": [
+            "S5"
+          ],
+          "guideline": "Compare the first and last available US 10-year yields within the window. Do not substitute the previous day's change or a policy rate.",
+          "materials": [
+            "Compare the first and last available US 10-year yields within the window. Do not substitute the previous day's change or a policy rate."
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S5",
+          "label": "Oil prices",
+          "type": "leaf",
+          "level": 5,
+          "parent": "S0",
+          "children": [
+            "S6"
+          ],
+          "guideline": "Compare WTI futures closes over the same window. Do not infer supply disruption or conflict from a price change.",
+          "materials": [
+            "Compare WTI futures closes over the same window. Do not infer supply disruption or conflict from a price change."
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S6",
+          "label": "Company disclosures",
+          "type": "leaf",
+          "level": 6,
+          "parent": "S0",
+          "children": [
+            "S7"
+          ],
+          "guideline": "Check SEC filing dates and forms separately from news. A form code alone cannot establish a personnel change.",
+          "materials": [
+            "Check SEC filing dates and forms separately from news. A form code alone cannot establish a personnel change."
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        },
+        {
+          "id": "S7",
+          "label": "Assessment",
+          "type": "leaf",
+          "level": 7,
+          "parent": "S0",
+          "children": [],
+          "guideline": "Test the proposed explanations against the direction of yields and oil. Discuss co-movement without attributing causality.",
+          "materials": [
+            "Test the proposed explanations against the direction of yields and oil. Discuss co-movement without attributing causality."
+          ],
+          "support_documents": 0,
+          "frequency": 0
+        }
+      ],
+      "edges": [
+        {
+          "id": "NV01",
+          "source": "S0",
+          "target": "S1",
+          "condition_label": "Continue",
+          "predicate": "TRUE",
+          "priority": 1,
+          "frequency": 1,
+          "support_documents": 0,
+          "origin": "editorial"
+        },
+        {
+          "id": "NV12",
+          "source": "S1",
+          "target": "S2",
+          "condition_label": "NVDA.pct_change < 0%",
+          "predicate": "NVDA.pct_change < 0%",
+          "priority": 2,
+          "frequency": 1,
+          "support_documents": 0,
+          "origin": "editorial"
+        },
+        {
+          "id": "NV13",
+          "source": "S1",
+          "target": "S3",
+          "condition_label": "NVDA.pct_change >= 0%",
+          "predicate": "NVDA.pct_change >= 0%",
+          "priority": 3,
+          "frequency": 1,
+          "support_documents": 0,
+          "origin": "editorial"
+        },
+        {
+          "id": "NV24",
+          "source": "S2",
+          "target": "S4",
+          "condition_label": "Continue",
+          "predicate": "TRUE",
+          "priority": 4,
+          "frequency": 1,
+          "support_documents": 0,
+          "origin": "editorial"
+        },
+        {
+          "id": "NV34",
+          "source": "S3",
+          "target": "S4",
+          "condition_label": "Continue",
+          "predicate": "TRUE",
+          "priority": 4,
+          "frequency": 1,
+          "support_documents": 0,
+          "origin": "editorial"
+        },
+        {
+          "id": "NV45",
+          "source": "S4",
+          "target": "S5",
+          "condition_label": "Continue",
+          "predicate": "TRUE",
+          "priority": 5,
+          "frequency": 1,
+          "support_documents": 0,
+          "origin": "editorial"
+        },
+        {
+          "id": "NV56",
+          "source": "S5",
+          "target": "S6",
+          "condition_label": "Continue",
+          "predicate": "TRUE",
+          "priority": 6,
+          "frequency": 1,
+          "support_documents": 0,
+          "origin": "editorial"
+        },
+        {
+          "id": "NV67",
+          "source": "S6",
+          "target": "S7",
+          "condition_label": "Continue",
+          "predicate": "TRUE",
+          "priority": 7,
+          "frequency": 1,
+          "support_documents": 0,
+          "origin": "editorial"
+        }
+      ],
+      "samples": [],
+      "nameEn": "NVDA · Driver check",
+      "descriptionEn": "Compare NVDA with the Nasdaq Composite. Follow the return branch, then check yields, oil and company filings.",
+      "methodEn": "Analyst-defined rules. A missing NVDA return stops the run."
+    },
+    {
+      "id": "library:medical",
+      "name": "医疗 · 疾病综述",
+      "baseDomain": "general",
+      "category": "领域",
+      "origin": "library",
+      "description": "面向健康科普和疾病研究。内置 WHO 中文资料覆盖高血压、糖尿病、哮喘和慢阻肺。不能用于个人诊断或开具处方。",
+      "example": "依据 WHO 资料撰写高血压综述，说明疾病负担、风险因素、症状和日常管理。",
+      "method": "提取原文标题，按写作目的合并同义章节。",
+      "nodes": [
+        {
+          "id": "S0",
+          "label": "医疗 · 疾病综述入口",
+          "type": "root",
+          "level": 0,
+          "parent": null,
+          "children": [
+            "S1"
+          ],
+          "guideline": "面向健康科普和疾病研究。内置 WHO 中文资料覆盖高血压、糖尿病、哮喘和慢阻肺。不能用于个人诊断或开具处方。",
+          "materials": [],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S1",
+          "label": "疾病负担",
+          "type": "leaf",
+          "level": 1,
+          "parent": "S0",
+          "children": [
+            "S2"
+          ],
+          "guideline": "用有年份和人群口径的资料说明疾病负担。",
+          "materials": [
+            "用有年份和人群口径的资料说明疾病负担。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S2",
+          "label": "疾病概述",
+          "type": "leaf",
+          "level": 2,
+          "parent": "S0",
+          "children": [
+            "S5",
+            "S4",
+            "S3"
+          ],
+          "guideline": "解释疾病定义和基本机制，不推断个人诊断。",
+          "materials": [
+            "解释疾病定义和基本机制，不推断个人诊断。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S3",
+          "label": "人群影响",
+          "type": "leaf",
+          "level": 3,
+          "parent": "S0",
+          "children": [
+            "S5"
+          ],
+          "guideline": "解释疾病对日常生活或服务可及性的影响。",
+          "materials": [
+            "解释疾病对日常生活或服务可及性的影响。"
+          ],
+          "support_documents": 1,
+          "frequency": 0.25
+        },
+        {
+          "id": "S4",
+          "label": "风险因素",
+          "type": "leaf",
+          "level": 4,
+          "parent": "S0",
+          "children": [
+            "S7",
+            "S5"
+          ],
+          "guideline": "区分风险关联和直接病因。",
+          "materials": [
+            "区分风险关联和直接病因。"
+          ],
+          "support_documents": 3,
+          "frequency": 0.75
+        },
+        {
+          "id": "S5",
+          "label": "常见表现",
+          "type": "leaf",
+          "level": 5,
+          "parent": "S0",
+          "children": [
+            "S4",
+            "S7",
+            "S6"
+          ],
+          "guideline": "概括典型表现，说明仅凭症状判断的局限。",
+          "materials": [
+            "概括典型表现，说明仅凭症状判断的局限。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S6",
+          "label": "疾病分型",
+          "type": "leaf",
+          "level": 6,
+          "parent": "S0",
+          "children": [
+            "S8"
+          ],
+          "guideline": "说明主要分型及差异。",
+          "materials": [
+            "说明主要分型及差异。"
+          ],
+          "support_documents": 1,
+          "frequency": 0.25
+        },
+        {
+          "id": "S7",
+          "label": "诊疗原则",
+          "type": "leaf",
+          "level": 7,
+          "parent": "S0",
+          "children": [
+            "S8",
+            "S10"
+          ],
+          "guideline": "仅讨论公共卫生资料中的一般管理原则，不给出个体处方或剂量。",
+          "materials": [
+            "仅讨论公共卫生资料中的一般管理原则，不给出个体处方或剂量。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S8",
+          "label": "预防与自我管理",
+          "type": "leaf",
+          "level": 8,
+          "parent": "S0",
+          "children": [
+            "S10",
+            "S9",
+            "S7"
+          ],
+          "guideline": "说明可调整因素与长期管理方式。",
+          "materials": [
+            "说明可调整因素与长期管理方式。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S9",
+          "label": "并发症",
+          "type": "leaf",
+          "level": 9,
+          "parent": "S0",
+          "children": [
+            "S10"
+          ],
+          "guideline": "说明疾病控制不佳可能影响哪些器官。",
+          "materials": [
+            "说明疾病控制不佳可能影响哪些器官。"
+          ],
+          "support_documents": 1,
+          "frequency": 0.25
+        },
+        {
+          "id": "S10",
+          "label": "公共卫生措施",
+          "type": "leaf",
+          "level": 10,
+          "parent": "S0",
+          "children": [],
+          "guideline": "概括公共卫生机构的行动和适用对象。",
+          "materials": [
+            "概括公共卫生机构的行动和适用对象。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        }
+      ],
+      "edges": [
+        {
+          "id": "T1",
+          "source": "S0",
+          "target": "S1",
+          "priority": 1,
+          "predicate": "TRUE",
+          "condition_label": "转入疾病负担",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T2",
+          "source": "S1",
+          "target": "S2",
+          "priority": 2,
+          "predicate": "TRUE",
+          "condition_label": "转入疾病概述",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T3",
+          "source": "S7",
+          "target": "S8",
+          "priority": 3,
+          "predicate": "TRUE",
+          "condition_label": "转入预防与自我管理",
+          "support_documents": 3,
+          "frequency": 0.75,
+          "origin": "sample"
+        },
+        {
+          "id": "T4",
+          "source": "S2",
+          "target": "S5",
+          "priority": 4,
+          "predicate": "TRUE",
+          "condition_label": "转入常见表现",
+          "support_documents": 2,
+          "frequency": 0.5,
+          "origin": "sample"
+        },
+        {
+          "id": "T5",
+          "source": "S5",
+          "target": "S4",
+          "priority": 5,
+          "predicate": "TRUE",
+          "condition_label": "转入风险因素",
+          "support_documents": 2,
+          "frequency": 0.5,
+          "origin": "sample"
+        },
+        {
+          "id": "T6",
+          "source": "S4",
+          "target": "S7",
+          "priority": 6,
+          "predicate": "TRUE",
+          "condition_label": "转入诊疗原则",
+          "support_documents": 2,
+          "frequency": 0.5,
+          "origin": "sample"
+        },
+        {
+          "id": "T7",
+          "source": "S8",
+          "target": "S10",
+          "priority": 7,
+          "predicate": "TRUE",
+          "condition_label": "转入公共卫生措施",
+          "support_documents": 2,
+          "frequency": 0.5,
+          "origin": "sample"
+        },
+        {
+          "id": "T8",
+          "source": "S2",
+          "target": "S4",
+          "priority": 8,
+          "predicate": "TRUE",
+          "condition_label": "转入风险因素",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T9",
+          "source": "S4",
+          "target": "S5",
+          "priority": 9,
+          "predicate": "TRUE",
+          "condition_label": "转入常见表现",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T10",
+          "source": "S5",
+          "target": "S7",
+          "priority": 10,
+          "predicate": "TRUE",
+          "condition_label": "转入诊疗原则",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T11",
+          "source": "S8",
+          "target": "S9",
+          "priority": 11,
+          "predicate": "TRUE",
+          "condition_label": "转入并发症",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T12",
+          "source": "S9",
+          "target": "S10",
+          "priority": 12,
+          "predicate": "TRUE",
+          "condition_label": "转入公共卫生措施",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T13",
+          "source": "S5",
+          "target": "S6",
+          "priority": 13,
+          "predicate": "TRUE",
+          "condition_label": "转入疾病分型",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T14",
+          "source": "S6",
+          "target": "S8",
+          "priority": 14,
+          "predicate": "TRUE",
+          "condition_label": "转入预防与自我管理",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T15",
+          "source": "S8",
+          "target": "S7",
+          "priority": 15,
+          "predicate": "TRUE",
+          "condition_label": "转入诊疗原则",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T16",
+          "source": "S7",
+          "target": "S10",
+          "priority": 16,
+          "predicate": "TRUE",
+          "condition_label": "转入公共卫生措施",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T17",
+          "source": "S2",
+          "target": "S3",
+          "priority": 17,
+          "predicate": "TRUE",
+          "condition_label": "转入人群影响",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T18",
+          "source": "S3",
+          "target": "S5",
+          "priority": 18,
+          "predicate": "TRUE",
+          "condition_label": "转入常见表现",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        }
+      ],
+      "samples": [
+        {
+          "key": "whohypertension",
+          "title": "高血压",
+          "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+          "path": [
+            "疾病负担",
+            "疾病概述",
+            "风险因素",
+            "常见表现",
+            "诊疗原则",
+            "预防与自我管理",
+            "并发症",
+            "公共卫生措施"
+          ],
+          "anchors": [
+            "重要事实",
+            "概述",
+            "风险因素",
+            "症状",
+            "治疗",
+            "预防",
+            "不控制高血压可能会带来的并发症",
+            "世卫组织的反应"
+          ]
+        },
+        {
+          "key": "whodiabetes",
+          "title": "糖尿病",
+          "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+          "path": [
+            "疾病负担",
+            "疾病概述",
+            "常见表现",
+            "疾病分型",
+            "预防与自我管理",
+            "诊疗原则",
+            "公共卫生措施"
+          ],
+          "anchors": [
+            "重要事实",
+            "概述",
+            "症状",
+            "1型糖尿病",
+            "预防",
+            "诊断和治疗",
+            "世卫组织的应对"
+          ]
+        },
+        {
+          "key": "whoasthma",
+          "title": "哮喘",
+          "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
+          "path": [
+            "疾病负担",
+            "疾病概述",
+            "人群影响",
+            "常见表现",
+            "风险因素",
+            "诊疗原则",
+            "预防与自我管理",
+            "公共卫生措施"
+          ],
+          "anchors": [
+            "重要事实",
+            "概述",
+            "影响",
+            "症状",
+            "病因",
+            "治疗",
+            "自我保健",
+            "世卫组织的应对"
+          ]
+        },
+        {
+          "key": "whochronic-obstructive-pulmonary-disease-(copd)",
+          "title": "慢性阻塞性肺病",
+          "url": "https://www.who.int/zh/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+          "path": [
+            "疾病负担",
+            "疾病概述",
+            "常见表现",
+            "风险因素",
+            "诊疗原则",
+            "预防与自我管理",
+            "公共卫生措施"
+          ],
+          "anchors": [
+            "重要事实",
+            "概述",
+            "症状",
+            "起因",
+            "治疗",
+            "与慢性阻塞性肺病共处",
+            "世卫组织的反应"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library:legal",
+      "name": "法律 · 版权判例分析",
+      "baseDomain": "general",
+      "category": "领域",
+      "origin": "library",
+      "description": "分析美国最高法院版权判例，区分裁判理由和其他意见。内置四案，可用双方名称或案号检索。不可直接套用中国法。",
+      "example": "分析美国最高法院 Google v. Oracle 案中 Java API 的合理使用争议，比较多数意见与反对意见。",
+      "method": "识别判例摘要、Held、法院意见及单独意见，人工校对各段法律功能。",
+      "nodes": [
+        {
+          "id": "S0",
+          "label": "法律 · 版权判例分析入口",
+          "type": "root",
+          "level": 0,
+          "parent": null,
+          "children": [
+            "S1"
+          ],
+          "guideline": "分析美国最高法院版权判例，区分裁判理由和其他意见。内置四案，可用双方名称或案号检索。不可直接套用中国法。",
+          "materials": [],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S1",
+          "label": "案情与程序",
+          "type": "leaf",
+          "level": 1,
+          "parent": "S0",
+          "children": [
+            "S2"
+          ],
+          "guideline": "注明法域、案号和程序背景，区分当事人主张与法院认定。",
+          "materials": [
+            "注明法域、案号和程序背景，区分当事人主张与法院认定。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S2",
+          "label": "裁判要旨",
+          "type": "leaf",
+          "level": 2,
+          "parent": "S0",
+          "children": [
+            "S3"
+          ],
+          "guideline": "说明裁判结论的适用范围，区分案情摘要和判决原文。",
+          "materials": [
+            "说明裁判结论的适用范围，区分案情摘要和判决原文。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S3",
+          "label": "适用规则",
+          "type": "leaf",
+          "level": 3,
+          "parent": "S0",
+          "children": [
+            "S4"
+          ],
+          "guideline": "说明法院采用的版权法规则及适用条件。",
+          "materials": [
+            "说明法院采用的版权法规则及适用条件。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S4",
+          "label": "争点与论证",
+          "type": "leaf",
+          "level": 4,
+          "parent": "S0",
+          "children": [
+            "S6",
+            "S5"
+          ],
+          "guideline": "将关键事实与规则逐项对应，解释多数意见的理由。",
+          "materials": [
+            "将关键事实与规则逐项对应，解释多数意见的理由。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S5",
+          "label": "协同意见",
+          "type": "leaf",
+          "level": 5,
+          "parent": "S0",
+          "children": [
+            "S6"
+          ],
+          "guideline": "单列赞同结论但另行阐述理由的意见。",
+          "materials": [
+            "单列赞同结论但另行阐述理由的意见。"
+          ],
+          "support_documents": 1,
+          "frequency": 0.25
+        },
+        {
+          "id": "S6",
+          "label": "反对意见",
+          "type": "leaf",
+          "level": 6,
+          "parent": "S0",
+          "children": [],
+          "guideline": "解释分歧点，不把反对意见写成法院裁判。",
+          "materials": [
+            "解释分歧点，不把反对意见写成法院裁判。"
+          ],
+          "support_documents": 3,
+          "frequency": 0.75
+        }
+      ],
+      "edges": [
+        {
+          "id": "T1",
+          "source": "S0",
+          "target": "S1",
+          "priority": 1,
+          "predicate": "TRUE",
+          "condition_label": "转入案情与程序",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T2",
+          "source": "S1",
+          "target": "S2",
+          "priority": 2,
+          "predicate": "TRUE",
+          "condition_label": "转入裁判要旨",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T3",
+          "source": "S2",
+          "target": "S3",
+          "priority": 3,
+          "predicate": "TRUE",
+          "condition_label": "转入适用规则",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T4",
+          "source": "S3",
+          "target": "S4",
+          "priority": 4,
+          "predicate": "TRUE",
+          "condition_label": "转入争点与论证",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T5",
+          "source": "S4",
+          "target": "S6",
+          "priority": 5,
+          "predicate": "TRUE",
+          "condition_label": "转入反对意见",
+          "support_documents": 2,
+          "frequency": 0.5,
+          "origin": "sample"
+        },
+        {
+          "id": "T6",
+          "source": "S4",
+          "target": "S5",
+          "priority": 6,
+          "predicate": "TRUE",
+          "condition_label": "转入协同意见",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T7",
+          "source": "S5",
+          "target": "S6",
+          "priority": 7,
+          "predicate": "TRUE",
+          "condition_label": "转入反对意见",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        }
+      ],
+      "samples": [
+        {
+          "key": "law18-956",
+          "title": "GOOGLE LLC v. ORACLE AMERICA, INC.",
+          "url": "https://www.law.cornell.edu/supremecourt/text/18-956",
+          "path": [
+            "案情与程序",
+            "裁判要旨",
+            "适用规则",
+            "争点与论证",
+            "反对意见"
+          ],
+          "anchors": [
+            "Syllabus · Facts",
+            "Syllabus · Held",
+            "Syllabus · (a)",
+            "Opinion",
+            "Dissent"
+          ]
+        },
+        {
+          "key": "case_usa",
+          "title": "ANDY WARHOL FOUNDATION FOR VISUAL ARTS, INC. v. GOLDSMITH",
+          "url": "https://www.law.cornell.edu/supremecourt/text/21-869",
+          "path": [
+            "案情与程序",
+            "裁判要旨",
+            "适用规则",
+            "争点与论证",
+            "协同意见",
+            "反对意见"
+          ],
+          "anchors": [
+            "Syllabus · Facts",
+            "Syllabus · Held",
+            "Syllabus · (a)",
+            "Opinion",
+            "Concurrence",
+            "Dissent"
+          ]
+        },
+        {
+          "key": "law17-571",
+          "title": "FOURTH ESTATE PUB. BENEFIT CORP. v. WALL-STREET.COM, LLC",
+          "url": "https://www.law.cornell.edu/supremecourt/text/17-571",
+          "path": [
+            "案情与程序",
+            "裁判要旨",
+            "适用规则",
+            "争点与论证"
+          ],
+          "anchors": [
+            "Syllabus · Facts",
+            "Syllabus · Held",
+            "Syllabus · (a)",
+            "Opinion"
+          ]
+        },
+        {
+          "key": "law18-1150",
+          "title": "GEORGIA v. PUBLIC.RESOURCE.ORG, INC.",
+          "url": "https://www.law.cornell.edu/supremecourt/text/18-1150",
+          "path": [
+            "案情与程序",
+            "裁判要旨",
+            "适用规则",
+            "争点与论证",
+            "反对意见"
+          ],
+          "anchors": [
+            "Syllabus · Facts",
+            "Syllabus · Held",
+            "Syllabus · (a)",
+            "Opinion",
+            "Dissent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library:weather",
+      "name": "天气 · 区域气候回顾",
+      "baseDomain": "general",
+      "category": "领域",
+      "origin": "library",
+      "description": "按气候月报组织历史数据。接入皖北五市 ERA5，按资料覆盖范围选取章节。历史再分析不能用作未来预报。",
+      "example": "请回顾 2023-11-01 至 2024-03-31 安徽皖北五市的气温、降水、降雪与显著天气过程。",
+      "method": "提取原文标题，按写作目的合并同义章节。",
+      "nodes": [
+        {
+          "id": "S0",
+          "label": "天气 · 区域气候回顾入口",
+          "type": "root",
+          "level": 0,
+          "parent": null,
+          "children": [
+            "S1"
+          ],
+          "guideline": "按气候月报组织历史数据。接入皖北五市 ERA5，按资料覆盖范围选取章节。历史再分析不能用作未来预报。",
+          "materials": [],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S1",
+          "label": "区域与时段概览",
+          "type": "leaf",
+          "level": 1,
+          "parent": "S0",
+          "children": [
+            "S2"
+          ],
+          "guideline": "说明城市范围、统计时间和资料性质。",
+          "materials": [
+            "说明城市范围、统计时间和资料性质。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S2",
+          "label": "气温变化",
+          "type": "leaf",
+          "level": 2,
+          "parent": "S0",
+          "children": [
+            "S3"
+          ],
+          "guideline": "按城市和月份比较平均气温，注明摄氏度。",
+          "materials": [
+            "按城市和月份比较平均气温，注明摄氏度。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S3",
+          "label": "降水与降雪",
+          "type": "leaf",
+          "level": 3,
+          "parent": "S0",
+          "children": [
+            "S5",
+            "S4"
+          ],
+          "guideline": "对照累计降水毫米数和降雪厘米数。",
+          "materials": [
+            "对照累计降水毫米数和降雪厘米数。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S4",
+          "label": "灾害损失",
+          "type": "leaf",
+          "level": 4,
+          "parent": "S0",
+          "children": [
+            "S5"
+          ],
+          "guideline": "需要独立的灾害损失统计。",
+          "materials": [
+            "需要独立的灾害损失统计。"
+          ],
+          "support_documents": 2,
+          "frequency": 0.5
+        },
+        {
+          "id": "S5",
+          "label": "显著天气过程",
+          "type": "leaf",
+          "level": 5,
+          "parent": "S0",
+          "children": [
+            "S6"
+          ],
+          "guideline": "比较单日降水峰值与对应日期。",
+          "materials": [
+            "比较单日降水峰值与对应日期。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S6",
+          "label": "干旱状况",
+          "type": "leaf",
+          "level": 6,
+          "parent": "S0",
+          "children": [
+            "S7"
+          ],
+          "guideline": "仅使用独立的干旱监测结果。",
+          "materials": [
+            "仅使用独立的干旱监测结果。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S7",
+          "label": "后期展望",
+          "type": "leaf",
+          "level": 7,
+          "parent": "S0",
+          "children": [],
+          "guideline": "只采用有明确发布日期和预报时效的预报资料。",
+          "materials": [
+            "只采用有明确发布日期和预报时效的预报资料。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        }
+      ],
+      "edges": [
+        {
+          "id": "T1",
+          "source": "S0",
+          "target": "S1",
+          "priority": 1,
+          "predicate": "TRUE",
+          "condition_label": "转入区域与时段概览",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T2",
+          "source": "S1",
+          "target": "S2",
+          "priority": 2,
+          "predicate": "TRUE",
+          "condition_label": "转入气温变化",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T3",
+          "source": "S2",
+          "target": "S3",
+          "priority": 3,
+          "predicate": "TRUE",
+          "condition_label": "转入降水与降雪",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T4",
+          "source": "S5",
+          "target": "S6",
+          "priority": 4,
+          "predicate": "TRUE",
+          "condition_label": "转入干旱状况",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T5",
+          "source": "S6",
+          "target": "S7",
+          "priority": 5,
+          "predicate": "TRUE",
+          "condition_label": "转入后期展望",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T6",
+          "source": "S3",
+          "target": "S5",
+          "priority": 6,
+          "predicate": "TRUE",
+          "condition_label": "转入显著天气过程",
+          "support_documents": 2,
+          "frequency": 0.5,
+          "origin": "sample"
+        },
+        {
+          "id": "T7",
+          "source": "S3",
+          "target": "S4",
+          "priority": 7,
+          "predicate": "TRUE",
+          "condition_label": "转入灾害损失",
+          "support_documents": 2,
+          "frequency": 0.5,
+          "origin": "sample"
+        },
+        {
+          "id": "T8",
+          "source": "S4",
+          "target": "S5",
+          "priority": 8,
+          "predicate": "TRUE",
+          "condition_label": "转入显著天气过程",
+          "support_documents": 2,
+          "frequency": 0.5,
+          "origin": "sample"
+        }
+      ],
+      "samples": [
+        {
+          "key": "noaa1",
+          "title": "Assessing the U.S. Climate in January 2024",
+          "url": "https://www.ncei.noaa.gov/news/national-climate-202401",
+          "path": [
+            "区域与时段概览",
+            "气温变化",
+            "降水与降雪",
+            "显著天气过程",
+            "干旱状况",
+            "后期展望"
+          ],
+          "anchors": [
+            "Key Points",
+            "Temperature",
+            "Precipitation",
+            "Other Notable Events",
+            "Drought",
+            "Monthly Outlook"
+          ]
+        },
+        {
+          "key": "noaa3",
+          "title": "Assessing the U.S. Climate in March 2024",
+          "url": "https://www.ncei.noaa.gov/news/national-climate-202403",
+          "path": [
+            "区域与时段概览",
+            "气温变化",
+            "降水与降雪",
+            "灾害损失",
+            "显著天气过程",
+            "干旱状况",
+            "后期展望"
+          ],
+          "anchors": [
+            "Key Points",
+            "Temperature",
+            "Precipitation",
+            "Billion-Dollar Disasters",
+            "Other Notable Events",
+            "Drought",
+            "Monthly Outlook"
+          ]
+        },
+        {
+          "key": "noaa6",
+          "title": "Assessing the U.S. Climate in June 2024",
+          "url": "https://www.ncei.noaa.gov/news/national-climate-202406",
+          "path": [
+            "区域与时段概览",
+            "气温变化",
+            "降水与降雪",
+            "灾害损失",
+            "显著天气过程",
+            "干旱状况",
+            "后期展望"
+          ],
+          "anchors": [
+            "Key Points",
+            "Temperature",
+            "Precipitation",
+            "Billion-Dollar Disasters",
+            "Other Notable Events",
+            "Drought",
+            "Monthly Outlook"
+          ]
+        },
+        {
+          "key": "noaa10",
+          "title": "Assessing the U.S. Climate in October 2024",
+          "url": "https://www.ncei.noaa.gov/news/national-climate-202410",
+          "path": [
+            "区域与时段概览",
+            "气温变化",
+            "降水与降雪",
+            "显著天气过程",
+            "干旱状况",
+            "后期展望"
+          ],
+          "anchors": [
+            "Key Points",
+            "Temperature",
+            "Precipitation",
+            "Other Notable Events",
+            "Drought",
+            "Monthly Outlook"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library:ecb",
+      "name": "欧洲央行 · 经济公报",
+      "baseDomain": "macro",
+      "category": "机构",
+      "origin": "library",
+      "description": "从经济活动和物价进入风险评估，再看金融条件和政策决定。归纳自欧洲央行 2025 年四期经济公报的综述部分。",
+      "example": "分析 2026-11-13 至 2026-12-11 美国宏观经济，比较就业、CPI、利率与货币政策风险。",
+      "method": "提取原文标题，按写作目的合并同义章节。",
+      "nodes": [
+        {
+          "id": "S0",
+          "label": "欧洲央行 · 经济公报入口",
+          "type": "root",
+          "level": 0,
+          "parent": null,
+          "children": [
+            "S1"
+          ],
+          "guideline": "从经济活动和物价进入风险评估，再看金融条件和政策决定。归纳自欧洲央行 2025 年四期经济公报的综述部分。",
+          "materials": [],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S1",
+          "label": "形势概览",
+          "type": "leaf",
+          "level": 1,
+          "parent": "S0",
+          "children": [
+            "S2"
+          ],
+          "guideline": "概述宏观环境和评估时点。",
+          "materials": [
+            "概述宏观环境和评估时点。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S2",
+          "label": "经济活动",
+          "type": "leaf",
+          "level": 2,
+          "parent": "S0",
+          "children": [
+            "S3"
+          ],
+          "guideline": "依据宏观增长与就业指标讨论需求变化。",
+          "materials": [
+            "依据宏观增长与就业指标讨论需求变化。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S3",
+          "label": "通胀走势",
+          "type": "leaf",
+          "level": 3,
+          "parent": "S0",
+          "children": [
+            "S4"
+          ],
+          "guideline": "区分总体 CPI 与核心指标，标明月份。",
+          "materials": [
+            "区分总体 CPI 与核心指标，标明月份。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S4",
+          "label": "风险评估",
+          "type": "leaf",
+          "level": 4,
+          "parent": "S0",
+          "children": [
+            "S5"
+          ],
+          "guideline": "讨论增长与通胀分别面临的风险。",
+          "materials": [
+            "讨论增长与通胀分别面临的风险。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S5",
+          "label": "金融与货币条件",
+          "type": "leaf",
+          "level": 5,
+          "parent": "S0",
+          "children": [
+            "S6"
+          ],
+          "guideline": "根据利率和信贷数据梳理融资条件。",
+          "materials": [
+            "根据利率和信贷数据梳理融资条件。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S6",
+          "label": "货币政策决定",
+          "type": "leaf",
+          "level": 6,
+          "parent": "S0",
+          "children": [
+            "S7"
+          ],
+          "guideline": "区分已发布的政策和市场预期。",
+          "materials": [
+            "区分已发布的政策和市场预期。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S7",
+          "label": "综合结论",
+          "type": "leaf",
+          "level": 7,
+          "parent": "S0",
+          "children": [],
+          "guideline": "综合宏观数据和风险条件，不代表任何机构发言。",
+          "materials": [
+            "综合宏观数据和风险条件，不代表任何机构发言。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        }
+      ],
+      "edges": [
+        {
+          "id": "T1",
+          "source": "S0",
+          "target": "S1",
+          "priority": 1,
+          "predicate": "TRUE",
+          "condition_label": "转入形势概览",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T2",
+          "source": "S1",
+          "target": "S2",
+          "priority": 2,
+          "predicate": "TRUE",
+          "condition_label": "转入经济活动",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T3",
+          "source": "S2",
+          "target": "S3",
+          "priority": 3,
+          "predicate": "TRUE",
+          "condition_label": "转入通胀走势",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T4",
+          "source": "S3",
+          "target": "S4",
+          "priority": 4,
+          "predicate": "TRUE",
+          "condition_label": "转入风险评估",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T5",
+          "source": "S4",
+          "target": "S5",
+          "priority": 5,
+          "predicate": "TRUE",
+          "condition_label": "转入金融与货币条件",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T6",
+          "source": "S5",
+          "target": "S6",
+          "priority": 6,
+          "predicate": "TRUE",
+          "condition_label": "转入货币政策决定",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T7",
+          "source": "S6",
+          "target": "S7",
+          "priority": 7,
+          "predicate": "TRUE",
+          "condition_label": "转入综合结论",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        }
+      ],
+      "samples": [
+        {
+          "key": "ecb2",
+          "title": "Economic Bulletin Issue 2, 2025",
+          "url": "https://www.ecb.europa.eu/press/economic-bulletin/html/eb202502.en.html",
+          "path": [
+            "形势概览",
+            "经济活动",
+            "通胀走势",
+            "风险评估",
+            "金融与货币条件",
+            "货币政策决定",
+            "综合结论"
+          ],
+          "anchors": [
+            "Overview",
+            "Economic activity",
+            "Inflation",
+            "Risk assessment",
+            "Financial and monetary conditions",
+            "Monetary policy decisions",
+            "Conclusion"
+          ]
+        },
+        {
+          "key": "ecb4",
+          "title": "Economic Bulletin Issue 4, 2025",
+          "url": "https://www.ecb.europa.eu/press/economic-bulletin/html/eb202504.en.html",
+          "path": [
+            "形势概览",
+            "经济活动",
+            "通胀走势",
+            "风险评估",
+            "金融与货币条件",
+            "货币政策决定",
+            "综合结论"
+          ],
+          "anchors": [
+            "Overview",
+            "Economic activity",
+            "Inflation",
+            "Risk assessment",
+            "Financial and monetary conditions",
+            "Monetary policy decisions",
+            "Conclusion"
+          ]
+        },
+        {
+          "key": "ecb6",
+          "title": "Economic Bulletin Issue 6, 2025",
+          "url": "https://www.ecb.europa.eu/press/economic-bulletin/html/eb202506.en.html",
+          "path": [
+            "形势概览",
+            "经济活动",
+            "通胀走势",
+            "风险评估",
+            "金融与货币条件",
+            "货币政策决定",
+            "综合结论"
+          ],
+          "anchors": [
+            "Overview",
+            "Economic activity",
+            "Inflation",
+            "Risk assessment",
+            "Financial and monetary conditions",
+            "Monetary policy decisions",
+            "Conclusion"
+          ]
+        },
+        {
+          "key": "ecb8",
+          "title": "Economic Bulletin Issue 8, 2025",
+          "url": "https://www.ecb.europa.eu/press/economic-bulletin/html/eb202508.en.html",
+          "path": [
+            "形势概览",
+            "经济活动",
+            "通胀走势",
+            "风险评估",
+            "金融与货币条件",
+            "货币政策决定",
+            "综合结论"
+          ],
+          "anchors": [
+            "Overview",
+            "Economic activity",
+            "Inflation",
+            "Risk assessment",
+            "Financial and monetary conditions",
+            "Monetary policy decisions",
+            "Conclusion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library:nvidia",
+      "name": "NVIDIA · 季度业绩公告",
+      "baseDomain": "general",
+      "category": "机构",
+      "origin": "library",
+      "description": "先列业绩，再谈指引与业务进展，最后交代财务口径。归纳自英伟达 2025 财年第四季度至 2026 财年第三季度公告。",
+      "example": "回顾 2025-11-01 至 2025-11-30 英伟达 NVDA 发布的季度财报与业务进展，区分实际业绩和公司指引。",
+      "method": "提取原文标题，按写作目的合并同义章节。",
+      "nodes": [
+        {
+          "id": "S0",
+          "label": "NVIDIA · 季度业绩公告入口",
+          "type": "root",
+          "level": 0,
+          "parent": null,
+          "children": [
+            "S1"
+          ],
+          "guideline": "先列业绩，再谈指引与业务进展，最后交代财务口径。归纳自英伟达 2025 财年第四季度至 2026 财年第三季度公告。",
+          "materials": [],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S1",
+          "label": "季度业绩摘要",
+          "type": "leaf",
+          "level": 1,
+          "parent": "S0",
+          "children": [
+            "S2"
+          ],
+          "guideline": "按所属财季说明财报营收和净利润。",
+          "materials": [
+            "按所属财季说明财报营收和净利润。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S2",
+          "label": "财务指标对照",
+          "type": "leaf",
+          "level": 2,
+          "parent": "S0",
+          "children": [
+            "S3"
+          ],
+          "guideline": "按公司披露区分 GAAP 与非 GAAP，不跨口径比较。",
+          "materials": [
+            "按公司披露区分 GAAP 与非 GAAP，不跨口径比较。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S3",
+          "label": "业绩指引",
+          "type": "leaf",
+          "level": 3,
+          "parent": "S0",
+          "children": [
+            "S4"
+          ],
+          "guideline": "只用公司公告中的前瞻信息，注明对应财季。",
+          "materials": [
+            "只用公司公告中的前瞻信息，注明对应财季。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S4",
+          "label": "业务进展",
+          "type": "leaf",
+          "level": 4,
+          "parent": "S0",
+          "children": [
+            "S5"
+          ],
+          "guideline": "依据新闻和公告说明产品及合作变化。",
+          "materials": [
+            "依据新闻和公告说明产品及合作变化。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S5",
+          "label": "数据中心业务",
+          "type": "leaf",
+          "level": 5,
+          "parent": "S0",
+          "children": [
+            "S6"
+          ],
+          "guideline": "核对财报中数据中心业务的表现。",
+          "materials": [
+            "核对财报中数据中心业务的表现。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S6",
+          "label": "游戏与专业可视化",
+          "type": "leaf",
+          "level": 6,
+          "parent": "S0",
+          "children": [
+            "S7"
+          ],
+          "guideline": "分别说明相关业务的公司披露，不用总营收代替分部数字。",
+          "materials": [
+            "分别说明相关业务的公司披露，不用总营收代替分部数字。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S7",
+          "label": "汽车与机器人",
+          "type": "leaf",
+          "level": 7,
+          "parent": "S0",
+          "children": [
+            "S8"
+          ],
+          "guideline": "核对公司披露的汽车和机器人业务进展。",
+          "materials": [
+            "核对公司披露的汽车和机器人业务进展。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S8",
+          "label": "财务口径说明",
+          "type": "leaf",
+          "level": 8,
+          "parent": "S0",
+          "children": [],
+          "guideline": "说明财报数据调整与可比性。",
+          "materials": [
+            "说明财报数据调整与可比性。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        }
+      ],
+      "edges": [
+        {
+          "id": "T1",
+          "source": "S0",
+          "target": "S1",
+          "priority": 1,
+          "predicate": "TRUE",
+          "condition_label": "转入季度业绩摘要",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T2",
+          "source": "S1",
+          "target": "S2",
+          "priority": 2,
+          "predicate": "TRUE",
+          "condition_label": "转入财务指标对照",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T3",
+          "source": "S2",
+          "target": "S3",
+          "priority": 3,
+          "predicate": "TRUE",
+          "condition_label": "转入业绩指引",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T4",
+          "source": "S3",
+          "target": "S4",
+          "priority": 4,
+          "predicate": "TRUE",
+          "condition_label": "转入业务进展",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T5",
+          "source": "S4",
+          "target": "S5",
+          "priority": 5,
+          "predicate": "TRUE",
+          "condition_label": "转入数据中心业务",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T6",
+          "source": "S5",
+          "target": "S6",
+          "priority": 6,
+          "predicate": "TRUE",
+          "condition_label": "转入游戏与专业可视化",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T7",
+          "source": "S6",
+          "target": "S7",
+          "priority": 7,
+          "predicate": "TRUE",
+          "condition_label": "转入汽车与机器人",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T8",
+          "source": "S7",
+          "target": "S8",
+          "priority": 8,
+          "predicate": "TRUE",
+          "condition_label": "转入财务口径说明",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        }
+      ],
+      "samples": [
+        {
+          "key": "nvda1",
+          "title": "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2025",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025",
+          "path": [
+            "季度业绩摘要",
+            "财务指标对照",
+            "业绩指引",
+            "业务进展",
+            "数据中心业务",
+            "游戏与专业可视化",
+            "汽车与机器人",
+            "财务口径说明"
+          ],
+          "anchors": [
+            "Q4 Fiscal 2025 Summary",
+            "GAAP",
+            "Outlook",
+            "Highlights",
+            "Data Center",
+            "Gaming and AI PC",
+            "Automotive and Robotics",
+            "Non-GAAP Measures"
+          ]
+        },
+        {
+          "key": "nvda2",
+          "title": "NVIDIA Announces Financial Results for First Quarter Fiscal 2026",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026",
+          "path": [
+            "季度业绩摘要",
+            "财务指标对照",
+            "业绩指引",
+            "业务进展",
+            "数据中心业务",
+            "游戏与专业可视化",
+            "汽车与机器人",
+            "财务口径说明"
+          ],
+          "anchors": [
+            "Q1 Fiscal 2026 Summary",
+            "GAAP",
+            "Outlook",
+            "Highlights",
+            "Data Center",
+            "Gaming and AI PC",
+            "Automotive and Robotics",
+            "Non-GAAP Measures"
+          ]
+        },
+        {
+          "key": "nvda3",
+          "title": "NVIDIA Announces Financial Results for Second Quarter Fiscal 2026",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026",
+          "path": [
+            "季度业绩摘要",
+            "财务指标对照",
+            "业绩指引",
+            "业务进展",
+            "数据中心业务",
+            "游戏与专业可视化",
+            "汽车与机器人",
+            "财务口径说明"
+          ],
+          "anchors": [
+            "Q2 Fiscal 2026 Summary",
+            "GAAP",
+            "Outlook",
+            "Highlights",
+            "Data Center",
+            "Gaming and AI PC",
+            "Automotive and Robotics",
+            "Non-GAAP Measures"
+          ]
+        },
+        {
+          "key": "nvda4",
+          "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2026",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026",
+          "path": [
+            "季度业绩摘要",
+            "财务指标对照",
+            "业绩指引",
+            "业务进展",
+            "数据中心业务",
+            "游戏与专业可视化",
+            "汽车与机器人",
+            "财务口径说明"
+          ],
+          "anchors": [
+            "Q3 Fiscal 2026 Summary",
+            "GAAP",
+            "Outlook",
+            "Highlights",
+            "Data Center",
+            "Gaming and AI PC",
+            "Automotive and Robotics",
+            "Non-GAAP Measures"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library:powell",
+      "name": "鲍威尔 · 政策讲话",
+      "baseDomain": "macro",
+      "category": "作者",
+      "origin": "library",
+      "description": "从政策目标出发，权衡就业与通胀，再讨论政策条件。样本限于 2022—2025 年四次杰克逊霍尔讲话，只借鉴论证顺序。",
+      "example": "根据 2026-11-13 至 2026-12-11 美国非农就业、CPI 和利率数据，分析美联储如何权衡就业与通胀风险。",
+      "method": "定位讲话正文并人工标注论证功能，按自然段顺序统计相邻转移。段号从讲话正文首段起算。",
+      "nodes": [
+        {
+          "id": "S0",
+          "label": "鲍威尔 · 政策讲话入口",
+          "type": "root",
+          "level": 0,
+          "parent": null,
+          "children": [
+            "S1"
+          ],
+          "guideline": "从政策目标出发，权衡就业与通胀，再讨论政策条件。样本限于 2022—2025 年四次杰克逊霍尔讲话，只借鉴论证顺序。",
+          "materials": [],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S1",
+          "label": "政策目标与问题",
+          "type": "leaf",
+          "level": 1,
+          "parent": "S0",
+          "children": [
+            "S2"
+          ],
+          "guideline": "从宏观就业和价格稳定目标切入，不冒用作者身份。",
+          "materials": [
+            "从宏观就业和价格稳定目标切入，不冒用作者身份。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S2",
+          "label": "经济现状",
+          "type": "leaf",
+          "level": 2,
+          "parent": "S0",
+          "children": [
+            "S3",
+            "S6",
+            "S4"
+          ],
+          "guideline": "用已公布的宏观数据说明当前经济活动。",
+          "materials": [
+            "用已公布的宏观数据说明当前经济活动。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        },
+        {
+          "id": "S3",
+          "label": "劳动力市场",
+          "type": "leaf",
+          "level": 3,
+          "parent": "S0",
+          "children": [
+            "S5",
+            "S6",
+            "S4"
+          ],
+          "guideline": "结合非农就业与失业率讨论供需状况。",
+          "materials": [
+            "结合非农就业与失业率讨论供需状况。"
+          ],
+          "support_documents": 3,
+          "frequency": 0.75
+        },
+        {
+          "id": "S4",
+          "label": "通胀机制",
+          "type": "leaf",
+          "level": 4,
+          "parent": "S0",
+          "children": [
+            "S3",
+            "S8",
+            "S5"
+          ],
+          "guideline": "比较 CPI 和核心通胀，分析价格压力来源。",
+          "materials": [
+            "比较 CPI 和核心通胀，分析价格压力来源。"
+          ],
+          "support_documents": 3,
+          "frequency": 0.75
+        },
+        {
+          "id": "S5",
+          "label": "风险权衡",
+          "type": "leaf",
+          "level": 5,
+          "parent": "S0",
+          "children": [
+            "S8",
+            "S6"
+          ],
+          "guideline": "分析操作过早与过晚的双向风险。",
+          "materials": [
+            "分析操作过早与过晚的双向风险。"
+          ],
+          "support_documents": 2,
+          "frequency": 0.5
+        },
+        {
+          "id": "S6",
+          "label": "政策取向",
+          "type": "leaf",
+          "level": 6,
+          "parent": "S0",
+          "children": [
+            "S7",
+            "S4"
+          ],
+          "guideline": "区分正式政策决定和基于数据的情景分析。",
+          "materials": [
+            "区分正式政策决定和基于数据的情景分析。"
+          ],
+          "support_documents": 3,
+          "frequency": 0.75
+        },
+        {
+          "id": "S7",
+          "label": "历史经验与框架",
+          "type": "leaf",
+          "level": 7,
+          "parent": "S0",
+          "children": [
+            "S8"
+          ],
+          "guideline": "仅在宏观证据支持时讨论历史参照和政策框架。",
+          "materials": [
+            "仅在宏观证据支持时讨论历史参照和政策框架。"
+          ],
+          "support_documents": 2,
+          "frequency": 0.5
+        },
+        {
+          "id": "S8",
+          "label": "总结与观察重点",
+          "type": "leaf",
+          "level": 8,
+          "parent": "S0",
+          "children": [],
+          "guideline": "说明判断成立的条件与下一步需要观察的宏观数据。",
+          "materials": [
+            "说明判断成立的条件与下一步需要观察的宏观数据。"
+          ],
+          "support_documents": 4,
+          "frequency": 1.0
+        }
+      ],
+      "edges": [
+        {
+          "id": "T1",
+          "source": "S0",
+          "target": "S1",
+          "priority": 1,
+          "predicate": "TRUE",
+          "condition_label": "转入政策目标与问题",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T2",
+          "source": "S1",
+          "target": "S2",
+          "priority": 2,
+          "predicate": "TRUE",
+          "condition_label": "转入经济现状",
+          "support_documents": 4,
+          "frequency": 1.0,
+          "origin": "sample"
+        },
+        {
+          "id": "T3",
+          "source": "S6",
+          "target": "S7",
+          "priority": 3,
+          "predicate": "TRUE",
+          "condition_label": "转入历史经验与框架",
+          "support_documents": 2,
+          "frequency": 0.5,
+          "origin": "sample"
+        },
+        {
+          "id": "T4",
+          "source": "S7",
+          "target": "S8",
+          "priority": 4,
+          "predicate": "TRUE",
+          "condition_label": "转入总结与观察重点",
+          "support_documents": 2,
+          "frequency": 0.5,
+          "origin": "sample"
+        },
+        {
+          "id": "T5",
+          "source": "S2",
+          "target": "S3",
+          "priority": 5,
+          "predicate": "TRUE",
+          "condition_label": "转入劳动力市场",
+          "support_documents": 2,
+          "frequency": 0.5,
+          "origin": "sample"
+        },
+        {
+          "id": "T6",
+          "source": "S2",
+          "target": "S6",
+          "priority": 6,
+          "predicate": "TRUE",
+          "condition_label": "转入政策取向",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T7",
+          "source": "S2",
+          "target": "S4",
+          "priority": 7,
+          "predicate": "TRUE",
+          "condition_label": "转入通胀机制",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T8",
+          "source": "S4",
+          "target": "S3",
+          "priority": 8,
+          "predicate": "TRUE",
+          "condition_label": "转入劳动力市场",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T9",
+          "source": "S3",
+          "target": "S5",
+          "priority": 9,
+          "predicate": "TRUE",
+          "condition_label": "转入风险权衡",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T10",
+          "source": "S5",
+          "target": "S8",
+          "priority": 10,
+          "predicate": "TRUE",
+          "condition_label": "转入总结与观察重点",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T11",
+          "source": "S3",
+          "target": "S6",
+          "priority": 11,
+          "predicate": "TRUE",
+          "condition_label": "转入政策取向",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T12",
+          "source": "S6",
+          "target": "S4",
+          "priority": 12,
+          "predicate": "TRUE",
+          "condition_label": "转入通胀机制",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T13",
+          "source": "S4",
+          "target": "S8",
+          "priority": 13,
+          "predicate": "TRUE",
+          "condition_label": "转入总结与观察重点",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T14",
+          "source": "S3",
+          "target": "S4",
+          "priority": 14,
+          "predicate": "TRUE",
+          "condition_label": "转入通胀机制",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T15",
+          "source": "S4",
+          "target": "S5",
+          "priority": 15,
+          "predicate": "TRUE",
+          "condition_label": "转入风险权衡",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        },
+        {
+          "id": "T16",
+          "source": "S5",
+          "target": "S6",
+          "priority": 16,
+          "predicate": "TRUE",
+          "condition_label": "转入政策取向",
+          "support_documents": 1,
+          "frequency": 0.25,
+          "origin": "sample"
+        }
+      ],
+      "samples": [
+        {
+          "key": "powell2022",
+          "title": "2022 · Speech by Chair Powell on monetary policy and price stability",
+          "url": "https://www.federalreserve.gov/newsevents/speech/powell20220826a.htm",
+          "path": [
+            "政策目标与问题",
+            "经济现状",
+            "政策取向",
+            "历史经验与框架",
+            "总结与观察重点"
+          ],
+          "anchors": [
+            "¶ 3 · The Federal Open Market Committee's (FOM…",
+            "¶ 5 · The U.S. economy is clearly slowing from…",
+            "¶ 6 · We are moving our policy stance purposef…",
+            "¶ 9 · Our monetary policy deliberations and de…",
+            "¶ 16 · These lessons are guiding us as we use o…"
+          ]
+        },
+        {
+          "key": "powell2023",
+          "title": "2023 · Speech by Chair Powell on the economic outlook",
+          "url": "https://www.federalreserve.gov/newsevents/speech/powell20230825a.htm",
+          "path": [
+            "政策目标与问题",
+            "经济现状",
+            "通胀机制",
+            "劳动力市场",
+            "风险权衡",
+            "总结与观察重点"
+          ],
+          "anchors": [
+            "¶ 1 · Good morning. At last year's Jackson Hol…",
+            "¶ 3 · The Decline in Inflation So Far The ongo…",
+            "¶ 6 · To understand the factors that will like…",
+            "¶ 15 · The labor market The rebalancing of the …",
+            "¶ 18 · Uncertainty and Risk Management along th…",
+            "¶ 22 · Conclusion As is often the case, we are …"
+          ]
+        },
+        {
+          "key": "powell2024",
+          "title": "2024 · Speech by Chair Powell on the economic outlook",
+          "url": "https://www.federalreserve.gov/newsevents/speech/powell20240823a.htm",
+          "path": [
+            "政策目标与问题",
+            "经济现状",
+            "劳动力市场",
+            "政策取向",
+            "通胀机制",
+            "总结与观察重点"
+          ],
+          "anchors": [
+            "¶ 2 · Today, I will begin by addressing the cu…",
+            "¶ 3 · Near-Term Outlook for Policy Let's begin…",
+            "¶ 6 · Turning to employment, in the years just…",
+            "¶ 9 · The time has come for policy to adjust. …",
+            "¶ 11 · The Rise and Fall of Inflation Let's now…",
+            "¶ 31 · Conclusion Let me wrap up by emphasizing…"
+          ]
+        },
+        {
+          "key": "powell2025",
+          "title": "2025 · Speech by Chair Powell on the economic outlook and framework review",
+          "url": "https://www.federalreserve.gov/newsevents/speech/powell20250822a.htm",
+          "path": [
+            "政策目标与问题",
+            "经济现状",
+            "劳动力市场",
+            "通胀机制",
+            "风险权衡",
+            "政策取向",
+            "历史经验与框架",
+            "总结与观察重点"
+          ],
+          "anchors": [
+            "¶ 2 · In my remarks today, I will first addres…",
+            "¶ 3 · Current Economic Conditions and Near-Ter…",
+            "¶ 6 · The labor market is a case in point. The…",
+            "¶ 9 · Turning to inflation, higher tariffs hav…",
+            "¶ 14 · Putting the pieces together, what are th…",
+            "¶ 15 · Monetary policy is not on a preset cours…",
+            "¶ 16 · Evolution of Monetary Policy Framework T…",
+            "¶ 33 · Conclusion In closing, I want to thank P…"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": {
+    "whohypertension": {
+      "date": "2025-09-25",
+      "pattern": "高血压|hypertension",
+      "notes": {
+        "疾病负担": "2024年，全世界估计有14亿30-79岁成年人患有高血压，占该年龄段总人口的33%。",
+        "疾病概述": "高血压是指血管压力过高（140/90 mmHg或更高）。",
+        "风险因素": "可改变的风险因素包括不健康饮食（盐摄入量过多、食用富含饱和脂肪和反式脂肪的食品、水果和蔬菜摄入量低）、缺乏身体活动、吸烟、饮酒以及超重或肥胖。",
+        "常见表现": "很多高血压患者没有明显症状。判断血压是否偏高需要实际测量，不能以是否头痛作为依据。",
+        "诊疗原则": "饮食和活动方式的改变有助于控制血压，但部分人仍需要药物治疗。具体治疗方案取决于个人健康状况。",
+        "预防与自我管理": "减少钠摄入、保持规律活动和控制体重是长期管理的组成部分。",
+        "并发症": "高血压的并发症可能会对心脏造成严重损害。",
+        "公共卫生措施": "世界卫生组织（世卫组织）支持各国减少作为一个公共卫生问题的高血压。"
+      }
+    },
+    "whodiabetes": {
+      "date": "2026-11-11",
+      "pattern": "糖尿病|diabetes",
+      "notes": {
+        "疾病负担": "糖尿病患者人数从1990年的2亿上升至2022年的8.3亿。",
+        "疾病概述": "胰岛素分泌不足或身体不能有效利用胰岛素，都会影响血糖调节。长期高血糖会损伤多个器官。",
+        "常见表现": "糖尿病的症状可能会突然发生。",
+        "疾病分型": "1 型糖尿病主要表现为胰岛素分泌不足，2 型与机体不能有效利用胰岛素有关。妊娠期间也可能出现血糖异常。",
+        "预防与自我管理": "调整生活方式是预防或延缓2型糖尿病发作的最佳方式。",
+        "诊疗原则": "可以通过相对价廉的血糖测试进行早期诊断。",
+        "公共卫生措施": "世卫组织的目标是鼓励和支持采取有效措施，以监测、预防和控制糖尿病及其并发症，尤其是在低收入和中等收入国家。"
+      }
+    },
+    "whoasthma": {
+      "date": "2026-04-28",
+      "pattern": "哮喘|asthma",
+      "notes": {
+        "疾病负担": "哮喘是一种影响儿童和成人的主要非传染性疾病，是最常见的儿童慢性病。",
+        "疾病概述": "哮喘是一种慢性肺病，影响所有年龄段的人。",
+        "人群影响": "哮喘往往诊断不足，治疗也不足，特别是在低收入和中等收入国家。",
+        "常见表现": "哮喘症状可能因人而异。",
+        "风险因素": "有很多因素可能会加剧哮喘风险，但通常很难找到单一的直接病因。",
+        "诊疗原则": "哮喘无法治愈，但有几种治疗方法。",
+        "预防与自我管理": "哮喘患者及其家人需要接受教育，以便更多地了解他们的哮喘问题。",
+        "公共卫生措施": "哮喘已被列入《世卫组织预防和控制非传染性疾病全球行动计划》和《联合国2030年可持续发展议程》。"
+      }
+    },
+    "whochronic-obstructive-pulmonary-disease-(copd)": {
+      "date": "2026-06-10",
+      "pattern": "慢阻肺|慢性阻塞性肺病|COPD",
+      "notes": {
+        "疾病负担": "慢性阻塞性肺病是全球第三大死因，2023年造成400万人死亡，约占全球死亡总数的6%。",
+        "疾病概述": "慢性阻塞性肺病是一种常见的肺部疾病，会导致气流受限和呼吸问题。",
+        "常见表现": "慢性阻塞性肺病最常见的症状是呼吸困难，慢性咳嗽（有时伴有痰）和感到疲倦。",
+        "风险因素": "若干过程可以导致气道变窄并导致慢性阻塞性肺病。",
+        "诊疗原则": "慢性阻塞性肺病是无法治愈的，但可以通过不吸烟，避免空气污染和接种疫苗来改善症状。",
+        "预防与自我管理": "改变生活方式可以帮助改善慢性阻塞性肺病的症状。",
+        "公共卫生措施": "慢性阻塞性肺病已被列入世卫组织《预防和控制非传染性疾病全球行动计划》和联合国《2030年可持续发展议程》。"
+      }
+    },
+    "law18-956": {
+      "date": "2021-04-05",
+      "pattern": "18[-–]956|(?:Google|谷歌).{0,32}(?:Oracle|甲骨文)|(?:Oracle|甲骨文).{0,32}(?:Google|谷歌)",
+      "notes": {
+        "案情与程序": "美国最高法院第 18-956 号案涉及 Google 在 Android 中使用部分 Java SE API 声明代码。联邦巡回上诉法院推翻了陪审团关于合理使用的裁决。",
+        "裁判要旨": "最高法院在假设相关代码受到版权保护的前提下认定本案使用构成合理使用，未就 API 能否一概获得版权保护作出结论。",
+        "适用规则": "美国版权法第 107 条列出使用目的和性质、作品性质、使用部分的数量与实质性以及对潜在市场的影响。法院结合软件接口的功能审查这些因素。",
+        "争点与论证": "多数意见考虑到声明代码与程序员已有技能的关系，以及让程序员在新的移动平台运用这些技能所需的复制范围。裁判针对本案的具体使用方式。",
+        "反对意见": "托马斯大法官提出反对意见，阿利托大法官加入。他们尤其关注复制对既有许可市场的影响，并质疑多数意见对声明代码性质的处理。"
+      }
+    },
+    "case_usa": {
+      "date": "2023-05-18",
+      "pattern": "21[-–]869|Warhol|沃霍尔|沃荷|Goldsmith",
+      "notes": {
+        "案情与程序": "美国最高法院第 21-869 号案涉及基金会向杂志出版商许可使用以 Goldsmith 的 Prince 摄影作品为基础创作的 Orange Prince。",
+        "裁判要旨": "法院认定，就本次商业许可而言，合理使用的第一项因素不利于基金会。这一裁判没有评价系列作品的所有可能用途。",
+        "适用规则": "美国版权法第 107 条第一项因素考察具体使用的目的与性质，包括使用是否具有商业性质。",
+        "争点与论证": "多数意见认为这次许可与原摄影作品用于杂志人物配图的目的相近。新作表达上的区别不足以单独决定该项因素。",
+        "协同意见": "戈萨奇大法官的协同意见关注被诉的具体使用，指出其他使用场景可能需要另作分析。",
+        "反对意见": "卡根大法官的反对意见认为，多数意见没有充分重视沃霍尔对原照片的创造性改变。"
+      }
+    },
+    "law17-571": {
+      "date": "2019-03-04",
+      "pattern": "17[-–]571|Fourth Estate|第四产业",
+      "notes": {
+        "案情与程序": "美国最高法院第 17-571 号案中，新闻机构提交作品登记申请后，在版权局作出决定前即提起了侵权诉讼。",
+        "裁判要旨": "法院认为通常须等待版权局对登记申请作出处理，仅递交申请不足以满足本案的起诉条件。",
+        "适用规则": "美国版权法第 411 条第 a 款规定了相关作品的登记要求，并规定登记遭拒等情况下的程序安排。",
+        "争点与论证": "法院结合条文中申请、登记和拒绝登记的区别解释起诉时点。完成登记后，在法定范围内仍可追究登记前发生的侵权。"
+      }
+    },
+    "law18-1150": {
+      "date": "2020-04-27",
+      "pattern": "18[-–]1150|Public\\.?Resource|佐治亚州法典",
+      "notes": {
+        "案情与程序": "美国最高法院第 18-1150 号案涉及佐治亚州官方法典注释的版权归属。公益机构公开了包含注释的法典，引发诉讼。",
+        "裁判要旨": "法院认定涉案官方法典注释不具备版权保护资格。",
+        "适用规则": "政府法令原则关注创作主体及其职责，立法者在履行立法职责时创作的作品不受版权保护。",
+        "争点与论证": "多数意见认为负责编制注释的委员会属于立法机关的延伸。即使注释本身不具有法律约束力，也不能仅据此确定其可受保护。",
+        "反对意见": "反对意见对政府法令原则适用的范围及注释是否属于立法职责提出不同看法。"
+      }
+    },
+    "nvda4": {
+      "date": "2025-11-19",
+      "pattern": "NVDA|NVIDIA|英伟达",
+      "notes": {
+        "季度业绩摘要": "英伟达于 2025 年 11 月 19 日公布截至 2025 年 10 月 26 日的 2026 财年第三季度业绩。季度营收约 570 亿美元，环比增长 22%，同比增长 62%。",
+        "财务指标对照": "本季 GAAP 毛利率为 73.4%，上季为 72.4%。按非 GAAP 口径，本季毛利率为 73.6%，上季为 72.7%。",
+        "业绩指引": "公司当时预计下一财季营收约为 650 亿美元，允许上下浮动 2%。该数字是当期展望，不能视为已实现收入。",
+        "业务进展": "公司在公告中披露与多家云计算企业开展基础设施合作，并披露与 Intel 合作开发数据中心和个人电脑产品的计划。",
+        "数据中心业务": "数据中心季度营收为 512 亿美元，环比增长 25%，同比增长 66%。",
+        "游戏与专业可视化": "游戏业务营收为 43 亿美元，环比下降 1%。专业可视化业务营收为 7.60 亿美元，环比增长 26%。",
+        "汽车与机器人": "汽车业务营收为 5.92 亿美元，环比增长 1%，同比增长 32%。这一口径不能直接代表机器人业务的独立收入。",
+        "财务口径说明": "公司同时披露 GAAP 和调整后财务指标，后者用于补充说明，比较不同期间应使用相同口径。"
+      }
+    }
+  }
+}
