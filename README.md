@@ -23,7 +23,6 @@ In **My DFA**, select a node and choose **Add Section after** to create a branch
 - Compact, standard, and detailed report-length presets
 - In-app API configuration for report models, embeddings, and market data
 - AkShare, Tushare, optional iFinD, and optional MySQL integrations
-- Open-Meteo ERA5 historical weather for representative cities in northern Anhui
 - Markdown report download and version-preserving report revision
 
 ## Repository layout
@@ -131,10 +130,6 @@ TUSHARE_TOKEN=
 ```
 
 iFinD is optional and requires an official SDK installation and your own licensed account. See `vendor/README.md`.
-
-### Historical weather
-
-Select **Open-Meteo ERA5** as the evidence source in Runtime Settings. Keep the report domain and DFA settings unchanged to test an out-of-domain query, for example northern Anhui weather from 2023-11-01 through 2024-03-31. The adapter retrieves daily ERA5 data for Bozhou, Fuyang, Huaibei, Suzhou (Anhui), and Bengbu, summarizes each month, and exposes source URLs in the evidence inspector. It does not add a weather domain, modify the DFA, change state matching, or replace the generation prompt. Auto still selects the existing market providers. This is gridded reanalysis near city centres, not official station observations or a future forecast. Open-Meteo's free access is intended for non-commercial use; check its current terms before commercial deployment.
 
 ### Database
 
