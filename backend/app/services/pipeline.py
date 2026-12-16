@@ -14,6 +14,7 @@ from typing import Any
 
 from app.config import settings
 from app.services import dfa_decisions
+from app.services import equity_macro
 from app.services.evidence_trace import index_sources, link_verbatim
 from app.services.evidence_match import plans as plan_sources
 from app.services.report_length import report_length_config, normalize_report_length
@@ -1356,6 +1357,8 @@ def english_internal_text(value: Any) -> Any:
         return value
     output = value
     phrases = {
+        "\u7528\u6237\u610f\u56fe": "User Intent", "\u9700\u6c42\u8303\u56f4": "Scope",
+        "\u65f6\u95f4\u8303\u56f4": "Time Window", "\u9608\u503c\u914d\u7f6e": "Thresholds",
         "\u9700\u6c42\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Demand conditions strengthen or increase; transition to ",
         "\u9700\u6c42\u53d8\u5316\u8d70\u5f31/\u51cf\u5c11，\u8f6c\u5165": "Demand conditions weaken or decline; transition to ",
         "\u4f9b\u7ed9\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Supply conditions strengthen or increase; transition to ",
@@ -2564,15 +2567,24 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
                     item["match_reason"] = "template-prior"
     elif ctx:
         intents = evidence_hub.intent_scores(ctx,query) if not custom_dfa else {}
+        if not custom_dfa:
+            template = equity_macro.prepare(template, ctx)
         subtree = run_query_stage(query,tau,output_dir,options,template=template,intents=intents)
     else:
         subtree = run_query_stage(query,tau,output_dir,options)
     frontend_template = localize_frontend_template(template_to_frontend(template,induction_summary),options.language)
+    if ctx and ctx.get("equity_route"):
+        equity_macro.specialize(frontend_template, ctx)
+        equity_macro.refresh_internal(frontend_template, build_internal_dfa, localize_frontend_template,
+                                      options.language)
     frontend_node_by_id = {node["id"]: node for node in frontend_template["nodes"]}
 
     metadata = subtree.get("query_processing_metadata", {})
     ranked = ranked_to_frontend(metadata.get("top_ranked_preview", []))
     matched = ranked_to_frontend(metadata.get("matched_states", []))
+    if ctx and ctx.get("equity_route"):
+        for row in ranked + matched:
+            row["label"] = frontend_node_by_id[row["id"]]["label"]
     routing = dfa_decisions.route_info(metadata,frontend_template,domain_key,custom_dfa,ctx,query,options)
     selected_node_ids = (metadata.get("selected_node_ids") or subtree_node_ids(subtree)) if matched else []
     selected_edge_ids = metadata.get("selected_edge_ids") or raw_subtree_edge_ids(template, subtree)
@@ -2792,6 +2804,11 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
     }
     index_sources(materials, evidence_steps)
     preferred = plan_sources(materials,frontend_template,evidence_steps,ctx,query)
+    if ctx and ctx.get("equity_route"):
+        for mid, material in materials.items():
+            node = frontend_node_by_id[mid]
+            if node.get("equity_role"):
+                material["writing_focus"] = node["guideline"]
     # Preserve the full retrieval catalog for revisions, while drafting from assigned sources only.
     writing_materials = {mid: ({**m, "evidence_bindings":preferred[mid]} if mid in preferred else m)
                          for mid,m in materials.items()}

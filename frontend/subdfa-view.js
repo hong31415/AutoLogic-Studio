@@ -227,6 +227,12 @@ const subDfaView = (() => {
       ambiguous:t("\u6807\u7684\u4e0d\u552f\u4e00","Ambiguous"),conflict:t("\u6765\u6e90\u51b2\u7a81","Conflicting"),unsupported:t("\u65e0\u6cd5\u8ba1\u7b97","Unsupported"),
       default:t("\u76f4\u63a5\u8f6c\u79fb","Direct"),structural:t("\u7ed3\u6784\u6761\u4ef6","Structural")};
     const value=exists(check.value)?[check.subject,check.value,check.unit].join(" "):"";
+    if (check.absolute && exists(check.value)) {
+      const refs=(check.evidence_ids||[]).join(", ");
+      const comparison="|"+check.value+"%| "+(Math.abs(check.value)>=check.threshold?"≥":"<")+" "+check.threshold+"%";
+      return [labels[check.status],check.subject,comparison,refs,check.start+" → "+check.end,
+        t("\u4e2a\u80a1\u5206\u6790\u89c4\u5219","Equity rule")].filter(Boolean).join(" · ");
+    }
     const others=(check.subjects || check.values || []).join(" / ");
     return [value||others,labels[check.status],check.would_repeat?t("\u56de\u8fb9","Back edge"):""].filter(Boolean).join(" · ");
   }

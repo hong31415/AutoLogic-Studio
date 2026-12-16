@@ -94,6 +94,9 @@ def prepare_graph(template,ctx,node_ids,edge_ids,order,custom):
     nodes = {n["id"]:n for n in template["nodes"]}
     active_ids = list(node_ids)
     selected = [e for e in template["edges"] if e["id"] in edge_ids]
+    if ctx.get("equity_route") and not custom:
+        from app.services.equity_macro import candidates
+        active_ids, selected = candidates(template, ctx, active_ids, selected)
     # Numeric user guards may reject the selected path or lead to an explicit alternative.
     if custom:
         active_ids,selected = decisions.expand(template,node_ids,edge_ids)
@@ -112,6 +115,9 @@ def prepare_graph(template,ctx,node_ids,edge_ids,order,custom):
             role = "price"
         n["evidence_role"] = role
         n["writing_focus"] = FOCUS.get(role,"")
+        if n.get("equity_role"):
+            n["evidence_role"] = n["equity_role"]
+            n["writing_focus"] = n["guideline"]
         if custom and n.get("guideline"):
             n["writing_focus"] = n["guideline"]+" "+n["writing_focus"]
     executable = [nodes[i] for i in order if i in nodes and nodes[i]["type"]!="root"]
@@ -140,6 +146,7 @@ def prepare_graph(template,ctx,node_ids,edge_ids,order,custom):
             break
     preferences = {
         "fund":[HOLDINGS], "review":[QUOTE], "price":[QUOTE], "supply":[SUPPLY],
+        "events":[FILING, NEWS], "external":[NEWS, QUOTE],
         "background":[MACRO,QUOTE], "macro":[MACRO], "facts":[FILING,NEWS,HOLDINGS],
         "news":[FILING,NEWS,AGRI], "risk":[NEWS,MACRO,QUOTE], "conclusion":[QUOTE,MACRO,FILING,NEWS,AGRI], "none":[],
         "farm_supply":[AGRI],"farm_demand":[AGRI]
@@ -158,6 +165,8 @@ def prepare_graph(template,ctx,node_ids,edge_ids,order,custom):
         if not choices and allowed and role not in ("farm_supply","farm_demand"):
             choices = [allowed[0]]
         n["feeds"] = choices if role in ("conclusion","news","facts") or custom else choices[:1]
+        if n.get("equity_feeds"):
+            n["feeds"] = [k for k in n["equity_feeds"] if k in allowed] or n["feeds"]
     # Add each requested feed to the best compatible selected state even if the DFA has no dedicated chapter.
     for kind in allowed:
         if any(kind in n["feeds"] for n in executable) or conditional and kind==MACRO:
@@ -285,7 +294,7 @@ def replay_path(graph,ctx,fetch,notify,custom,supplement=None):
             missing_core.remove(QUOTE)
         if ctx["comparison"] and QUOTE in kinds and any(x["code"]=="missing_quote" for x in gaps):
             missing_core.append(QUOTE)
-        if not custom and any(e.get("condition_mode")=="measurement" for e in outgoing):
+        if not custom and any(e.get("condition_mode")=="measurement" and not e.get("equity_guard") for e in outgoing):
             if MACRO not in kinds:
                 cards.extend(fetch.get(MACRO))
                 kinds.append(MACRO)

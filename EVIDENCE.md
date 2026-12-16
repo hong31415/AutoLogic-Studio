@@ -4,17 +4,22 @@
 
 ## Follow the NVIDIA example
 
-Open [NVIDIA vs. Nasdaq](https://hong31415.github.io/AutoLogic-Studio/?example=nvda) to see the exact request from the recording. The user chose the Macro template. Its headings are inherited from macroeconomic reports, which explains why the stock report contains sections such as Real Estate and External Demand.
+Open [NVIDIA vs. Nasdaq](https://hong31415.github.io/AutoLogic-Studio/?example=nvda) to see the exact request from the recording. The original recording used a structural path. The public rerun applies the built-in Macro template to a single equity. The property state is excluded before matching, so it cannot return as a connector. Historical templates, custom DFAs and past runs are unchanged.
 
-1. In **Evidence links**, select a section, inspect a record and follow its source link. Check the instrument, currency, date and unit. A record can support several sections but counts only once in the total.
-2. In **Sub-DFA**, select an edge to inspect a transition. Compare the selected route with other possible routes. Open External Demand to explore its internal steps.
-3. In **Report**, select a heading to jump to that section. Compare the November 23 price and volume discussion in Prices and Inflation with the risk assessment at the end.
+1. Open **Evidence links** and compare the stock and benchmark over matching sessions. A record can support several sections but counts only once.
+2. In **Sub-DFA**, open **External Demand**. Both successors are checked against E4, the WTI futures series (CL=F). Its first and last closes are $96.46 and $77.20. The signed return rounds to −19.97%. The comparison uses its magnitude.
+3. At the default **5%** threshold, the absolute return passes the expansion test. The route includes **Prices and Inflation**, then **Risk Factors**. Choose [Try 25% cutoff](https://hong31415.github.io/AutoLogic-Studio/?example=nvda&cutoff=25) to examine the complementary route. The price section drops out and the report has five sections. Each trace contains both checks, the value and source IDs.
+4. In **Report**, follow sentence references to the underlying records. The text is an edited reading example that uses the sections selected by each run. The browser does not generate fresh narrative.
+
+### Rule and scope
+
+The single-equity Macro adapter uses WTI when requested, otherwise Brent if requested, otherwise the equity itself. It compares the absolute first-to-last percentage move, rounded to two decimals, against a positive cutoff. Equality includes the price section. The example uses a hand-set 5% attention threshold, not a statistical test, inflation estimate or causal claim. A missing, ambiguous or conflicting measurement stops this decision. Structural edges remain structural. The backend completes routing before batch drafting and does not evaluate every free-text template condition against generated prose.
+
+Set the backend environment variable `AUTOLOGIC_EQUITY_MOVE_PCT` to change the cutoff for new requests. From the repository root, run `python scripts/build_equity_demo.py` to rebuild both browser snapshots using only the public seed and a temporary cache. It requires the backend dependencies. The exported catalog uses an explicit field list.
 
 ### Recording and public snapshot
 
-The [recording at 01:13](https://www.youtube.com/watch?v=7jqls7QMEUM&t=73s) shows 409 unique candidate items, an entry state and seven report sections. It took 117.98 seconds, including 109.70 seconds for model calls. The presenter used GPT-6.3 Astra for this demonstration. These timings describe that recording only.
-
-The public page presents the seven sections transcribed from the screen at 01:46–02:00. Its evidence browser and transition details come from a separate offline execution of the same request with the public seed data. The browser lists 143 distinct items, including four time series and 139 news items. Some news coverage from the recording is unavailable, including a separate match for the congressional hearing. Treat the text as a recorded example. The public reconstruction does not verify every claim in it.
+The [original recording](https://www.youtube.com/watch?v=7jqls7QMEUM&t=73s) shows 409 candidate items and seven sections, including a mismatched property heading. Its External Demand transition was selected structurally. The 117.98 seconds total and 109.70 seconds of model calls belong to that older run only. The updated public reruns contain 143 items (four time series and 139 news items). One hearing-specific search has no separate match. News headlines require independent verification.
 
 The request covers November 1 through December 11, 2026. November 1 was a Sunday. The first close in the chart is November 2. The original report also compares a shorter core series starting November 11. The public build parses both month names and uses the entire requested interval for its main search. The two chart lines show cumulative percentage changes from each asset's own first close. They exclude dividends.
 

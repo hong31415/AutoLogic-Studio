@@ -400,8 +400,8 @@
     if (!loadedExamples.has(name)) {
       const load = new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = "./" + name + ".js?v=public1";
-        script.onload = () => resolve(video ? window.nvdaReplay : window.hubSnapshots);
+        script.src = "./" + name + ".js?v=equity3";
+        script.onload = () => resolve(video ? window.nvdaReplays : window.hubSnapshots);
         script.onerror = () => {
           loadedExamples.delete(name);
           reject(new Error("Could not load this example. Check your connection and try again."));
@@ -420,9 +420,9 @@
       if (example && !payload.custom_dfa) {
         const video = example[0] === "nvda";
         const data = await loadExample(video);
-        const analysis = JSON.parse(JSON.stringify(video ? data : data[example[2]]));
+        const analysis = JSON.parse(JSON.stringify(video ? data[studioExamples.cutoff()] : data[example[2]]));
         const result = { analysis, report_sections: analysis.report_sections, report_status: analysis.report_status,
-          ai_used:false, model:video ? "Video transcript" : "Public snapshot", status:analysis.report_status };
+          ai_used:false, model:video ? "Public rerun" : "Public snapshot", status:analysis.report_status };
         if (path==="/reports/generate") {
           result.id = result.run_id = `browser-run-${Date.now()}`;
           await dbPut("runs",result);

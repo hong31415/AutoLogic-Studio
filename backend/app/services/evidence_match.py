@@ -165,6 +165,8 @@ def story_groups(cards, data):
 
 
 def profile(node):
+    if node.get("equity_role"):
+        return node["equity_role"]
     label=node.get("label","")
     return next((role for role,pattern in ROLE_RULES if re.search(pattern,label,re.I)),node.get("evidence_role") or "review")
 

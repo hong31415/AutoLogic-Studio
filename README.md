@@ -2,7 +2,7 @@
 
 [**Explore the interactive demo**](https://hong31415.github.io/AutoLogic-Studio/) &nbsp; · &nbsp; [**Watch the two-minute video**](https://www.youtube.com/watch?v=7jqls7QMEUM) &nbsp; · &nbsp; [Local installation](#quick-start-on-windows) &nbsp; · &nbsp; [MIT License](LICENSE)
 
-AutoLogic Studio learns how writers organize professional reports. A writing DFA represents recurring sections and the conditions for moving between them. For a new request, the system selects a path, gathers evidence for each section and drafts a report that readers can inspect.
+AutoLogic Studio learns how writers organize professional reports. A writing DFA represents recurring sections and the conditions for moving between them. The query narrows the candidate graph. At configured forks, retrieved measurements select the next state. Other transitions follow the chosen structure. The model drafts the resulting sections after routing.
 
 ## Open a report in one click
 
@@ -10,7 +10,7 @@ Each link opens the original question and its saved result. Select **Evidence li
 
 | Open example | What to inspect |
 | --- | --- |
-| [**NVIDIA vs. Nasdaq · video example →**](https://hong31415.github.io/AutoLogic-Studio/?example=nvda) | Follow a Macro DFA through eight states and read the seven sections shown in the video. |
+| [**NVIDIA vs. Nasdaq · video example →**](https://hong31415.github.io/AutoLogic-Studio/?example=nvda) | Follow the revised Macro route through seven states and six sections. Compare the [25% cutoff](https://hong31415.github.io/AutoLogic-Studio/?example=nvda&cutoff=25). |
 | [ETF holdings →](https://hong31415.github.io/AutoLogic-Studio/?example=etf) | Match a fund's NVIDIA weight to its disclosure date. |
 | [US employment and inflation →](https://hong31415.github.io/AutoLogic-Studio/?example=jobs) | Compare nonfarm payrolls, ADP and CPI release dates. |
 | [Oil and shipping →](https://hong31415.github.io/AutoLogic-Studio/?example=oil) | Compare Brent and WTI with news about the Strait of Hormuz. |
@@ -26,7 +26,9 @@ The report compares the first trading close on November 2 with December 11. NVID
 
 [Watch the request and results](https://www.youtube.com/watch?v=7jqls7QMEUM&t=73s) or [jump to the report](https://www.youtube.com/watch?v=7jqls7QMEUM&t=106s). The recording shows **409 unique evidence items**, **8 states** and **7 sections**. A candidate item can appear in multiple sections. Its presence alone does not establish a citation or a causal link.
 
-The browser example pairs the video transcript with **143 public evidence items** rebuilt from the included dataset. It does not call a live model or reproduce every record from the recording. See the [evidence guide](EVIDENCE.md) for coverage, dates and limitations.
+**Update to the recorded example.** The earlier video shows a structural transition and an inherited property heading. The current [public rerun](https://hong31415.github.io/AutoLogic-Studio/?example=nvda) uses 143 distinct seed items. For single-stock queries, the built-in Macro template omits the property state before matching. The remaining states use equity-specific instructions.
+
+**Try the decision.** Open Sub-DFA and select External Demand. The two saved backend runs use the same prices and different thresholds. WTI fell 19.97% over the observation window. At 5%, the absolute change opens Prices and Inflation. Choose **Try 25% cutoff** to go directly to Risk Factors. The cutoff is an explicit application rule. It is not learned from historical reports. Pages displays the saved decisions and an edited, source-linked example without calling a live model. See the [evidence guide](EVIDENCE.md) for reproduction steps.
 
 ## Running this source release
 

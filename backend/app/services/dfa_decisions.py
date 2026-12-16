@@ -24,6 +24,8 @@ MESSAGES = {
 
 def expression(edge):
     """An exact numeric comparison takes precedence over a generic edge label."""
+    if edge.get("equity_guard"):
+        return edge["equity_guard"]
     raw = [str(edge.get(k) or "").strip() for k in ("condition_label","predicate")]
     tests = [s for s in raw if NUMERIC.search(s) and not s.startswith("query.intent")]
     if not tests:
@@ -139,6 +141,21 @@ def weekly_window(start, end):
         return False
 
 
+def usable_period(card, spec):
+    """The price guard uses only a single named series inside the requested window."""
+    if card.get("evidence_kind") != "MARKET_QUOTE" or card.get("endpoint") != spec["ticker"]:
+        return False
+    first, last = card.get("start_date"), card.get("end_date")
+    if not isinstance(first, str) or not isinstance(last, str) or not spec["start"] <= first < last <= spec["end"]:
+        return False
+    # A truncated series must not stand in for the full requested interval.
+    try:
+        return (date.fromisoformat(first) - date.fromisoformat(spec["start"])).days <= 7 and (
+            date.fromisoformat(spec["end"]) - date.fromisoformat(last)).days <= 7
+    except ValueError:
+        return False
+
+
 def check(edge,cards):
     spec = expression(edge)
     base = dict(edge_id=edge["id"],target=edge["target"],label=edge.get("condition_label") or edge.get("label",""))
@@ -149,6 +166,8 @@ def check(edge,cards):
     base.update(spec)
     values={}
     for card in cards:
+        if spec.get("absolute") and not usable_period(card, spec):
+            continue
         if spec["weekly"] and not weekly_window(card.get("start_date"), card.get("end_date")):
             continue
         for symbol, value in metric_observations(card, spec["metric"]):
@@ -163,7 +182,8 @@ def check(edge,cards):
     if len(observations)>1:
         return dict(base,status="conflict",subject=symbol,values=sorted(observations))
     value=next(iter(observations))
-    passed=OPS[spec["op"]](value,spec["threshold"])
+    tested = abs(value) if spec.get("absolute") else value
+    passed=OPS[spec["op"]](tested,spec["threshold"])
     return dict(base,status="true" if passed else "false",subject=symbol,value=value)
 
 

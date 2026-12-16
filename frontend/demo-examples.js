@@ -23,14 +23,20 @@ const studioExamples = (() => {
     return '<span class="case-chart"><span class="case-legend"><b>NVDA '+lines[0].at(-1).toFixed(2)+'%</b><b>Nasdaq '+lines[1].at(-1).toFixed(2)+'%</b></span>'+
       '<svg viewBox="0 0 256 84" role="img" aria-label="Cumulative change in closing prices from November 2 through December 11"><path d="M5 10H250M5 42H250M5 74H250" stroke="#ffffff30" stroke-dasharray="4 4"/>'+path(lines[1],"#f6cc85")+path(lines[0],"#71e5c8")+'</svg><span><small>Nov 2</small><small>Dec 11</small></span></span>';
   };
+  let threshold = 5;
   function update(example) {
     const nav = document.getElementById("sampleBack");
     nav.hidden = !example;
+    const equity = example?.[0] === "nvda";
+    if (equity && state.analysis?.replay?.threshold) threshold = state.analysis.replay.threshold;
+    const compare = document.getElementById("compareEquity");
+    compare.hidden = !equity;
+    compare.textContent = threshold === 5 ? "Try 25% cutoff" : "Restore 5% cutoff";
     url(example?.[0]);
     const mode = document.getElementById("sampleMode");
     mode.textContent = example ? "Saved example" : "Interactive demo";
     document.getElementById("sampleNote").textContent = example?.[0] === "nvda"
-      ? "Video transcript with 143 public evidence items. The recorded run used 409."
+      ? "Public rerun · 143 items · WTI −19.97% · " + threshold + "% cutoff. Original video used 409 items."
       : example ? "Historical snapshot. Open a tab to inspect evidence, transitions or text."
       : "Open a saved result in one click. Live generation requires the Python backend.";
   }
@@ -38,17 +44,23 @@ const studioExamples = (() => {
     const link = new URL(location.href);
     if (id) link.searchParams.set("example",id);
     else link.searchParams.delete("example");
+    if (id === "nvda" && threshold === 25) link.searchParams.set("cutoff","25");
+    else link.searchParams.delete("cutoff");
     if (link.href !== location.href) history.replaceState(null,"",link);
   }
-  async function open(id) {
+  async function open(id, cutoff = 5, inspect = false) {
     const selected=examples.find(x=>x[0]===id);
     if(!selected || state.busy) return;
     if (els.query.value.trim() && !confirm("Replace your draft with this example?")) return;
     resetWorkspace();
+    threshold = cutoff;
     els.query.blur();
     update(selected);
     await generateReport(selected[2],true);
-    els.conversation.scrollTop=0;
+    if (inspect && state.analysis?.replay) {
+      resultViews.show("path",true,true);
+      els.stageRail.scrollIntoView({block:"start",behavior:"instant"});
+    } else els.conversation.scrollTop=0;
   }
   function reset() {
     update(null);
@@ -63,8 +75,8 @@ const studioExamples = (() => {
     const gallery=document.createElement("div");
     gallery.id="exampleGallery";
     gallery.innerHTML='<div class="case-intro"><h2>Explore a report</h2><span>Choose an example to see the question, evidence and full output.</span></div>'+
-      '<button class="case-lead" type="button" data-replay="nvda"><span class="case-lead-copy"><small>Featured in the video &nbsp; / &nbsp; Macro DFA</small>'+
-      '<strong>NVIDIA vs. Nasdaq</strong><span>Nov 1 – Dec 11, 2026 &nbsp; · &nbsp; 8 states &nbsp; · &nbsp; 7 sections</span><b>Open the report &nbsp; →</b></span>'+chart()+'</button>'+
+      '<button class="case-lead" type="button" data-replay="nvda"><span class="case-lead-copy"><small>Video request &nbsp; / &nbsp; Updated Macro DFA</small>'+
+      '<strong>NVIDIA vs. Nasdaq</strong><span>Nov 1 – Dec 11, 2026 &nbsp; · &nbsp; 7 states &nbsp; · &nbsp; 6 sections</span><b>Open the report &nbsp; →</b></span>'+chart()+'</button>'+
       '<div class="case-grid">'+examples.slice(1).map(([key,title,,detail,d])=>
       '<button type="button" data-replay="'+key+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg><span><strong>'+title+'</strong><small>'+detail+'</small></span><b aria-hidden="true">→</b></button>').join("")+'</div>';
     gallery.addEventListener("click", event=>{
@@ -78,9 +90,11 @@ const studioExamples = (() => {
       els.query.blur();
       gallery.querySelector("button").focus({preventScroll:true});
     };
-    const id=new URLSearchParams(location.search).get("example");
-    if(examples.some(x=>x[0]===id)) open(id);
+    const params = new URLSearchParams(location.search);
+    const id=params.get("example");
+    document.getElementById("compareEquity").onclick=()=>open("nvda",threshold===5?25:5,true);
+    if(examples.some(x=>x[0]===id)) open(id,params.get("cutoff")==="25"?25:5, id==="nvda" && params.has("cutoff"));
     else update(null);
   }
-  return {init,match,update,reset};
+  return {init,match,update,reset,cutoff:()=>threshold};
 })();

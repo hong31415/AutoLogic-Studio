@@ -88,3 +88,15 @@
 @media(max-width:740px) {
   .public-demo .workspace:has(.empty-state:not(.hidden)) .composer-options {display:none;}
 }
+
+.public-demo #compareEquity {
+  background:#126656; border:1px solid #126656; color:white; border-radius:20px;
+  padding:7px 13px; font-size:12px; font-weight:650; cursor:pointer; white-space:nowrap;
+}
+.public-demo #compareEquity:hover {background:#0a483d;}
+.public-demo #compareEquity[hidden] {display:none;}
+@media(max-width:900px) {
+  .public-demo .pages-demo-banner nav {flex-wrap:wrap; justify-content:center; gap:5px;}
+  .public-demo .pages-demo-banner:has(#compareEquity:not([hidden])) {flex-direction:column; gap:5px; padding:7px;}
+  .public-demo .pages-demo-banner:has(#compareEquity:not([hidden])) > div {text-align:center;}
+}

@@ -26,6 +26,8 @@ def index_sources(materials, steps):
             # Replay the same metric evaluator, including date and weekly constraints.
             matches = []
             for card in cards:
+                if test.get("absolute") and not dfa_decisions.usable_period(card, test):
+                    continue
                 if test.get("weekly"):
                     start, end = card.get("start_date"), card.get("end_date")
                     if not dfa_decisions.weekly_window(start, end):
