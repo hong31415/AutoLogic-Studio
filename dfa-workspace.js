@@ -49,12 +49,12 @@ function createMyDfaText(get, domains) {
     const labels = domains[dfa.baseDomain];
     if (Array.isArray(labels) && !dfa.origin) {
       for (const prefix of labels) {
-        if ([prefix+" · 我的 DFA",prefix+" · My DFA",prefix+" · 我的写作图"].includes(value)) {
-          return ui(labels[0],labels[1])+" · "+ui("我的 DFA","My DFA");
+        if ([prefix+" · \u6211\u7684 DFA",prefix+" · My DFA",prefix+" · \u6211\u7684\u5199\u4f5c\u56fe"].includes(value)) {
+          return ui(labels[0],labels[1])+" · "+ui("\u6211\u7684 DFA","My DFA");
         }
       }
     }
-    if (IS_ENGLISH && dfa.origin === "uploaded-template-copy" && value.endsWith(" · 编辑副本")) {
+    if (IS_ENGLISH && dfa.origin === "uploaded-template-copy" && value.endsWith(" · \u7f16\u8f91\u526f\u672c")) {
       const source = reference(dfa);
       const prefix = value.slice(0, value.lastIndexOf(" · "));
       return (prefix === source?.title ? source.titleEn || prefix : prefix)+" · Editable Copy";
@@ -73,8 +73,8 @@ function createMyDfaText(get, domains) {
           ? "Choose the first section based on the request and the available evidence."
           : match.translated.guideline || guideline;
       }
-      if (label === "新段落") label = "New Section";
-      if (guideline === "描述该段落的写作目标、证据要求和输出边界。") {
+      if (label === "\u65b0\u6bb5\u843d") label = "New Section";
+      if (guideline === "\u63cf\u8ff0\u8be5\u6bb5\u843d\u7684\u5199\u4f5c\u76ee\u6807、\u8bc1\u636e\u8981\u6c42\u548c\u8f93\u51fa\u8fb9\u754c。") {
         guideline = "Describe the section’s purpose, the evidence it needs and the limits of its conclusions.";
       }
       return {...node, label, guideline, materials:(node.materials || []).map(item => match?.materials.get(item) || item)};
@@ -83,9 +83,9 @@ function createMyDfaText(get, domains) {
       const match = defaults?.edges.get(edge.id);
       let condition = edge.condition_label;
       if (match && condition === match.original.condition_label) condition = match.translated.condition_label;
-      if (condition === "用户意图要求该段落") condition = "The request calls for this section";
-      if (condition === "稳定直接转移") condition = "Direct transition";
-      if (condition === "稳定转移") condition = "Stable transition";
+      if (condition === "\u7528\u6237\u610f\u56fe\u8981\u6c42\u8be5\u6bb5\u843d") condition = "The request calls for this section";
+      if (condition === "\u7a33\u5b9a\u76f4\u63a5\u8f6c\u79fb") condition = "Direct transition";
+      if (condition === "\u7a33\u5b9a\u8f6c\u79fb") condition = "Stable transition";
       return {...edge, condition_label:condition};
     });
     return {...dfa, nodes, edges};
@@ -125,7 +125,7 @@ function connectSection(draft, node, source) {
     sectionLink: true,
     source: source.id,
     priority: Math.min(9999, 1 + Math.max(0, ...outgoing.map(e => Number(e.priority) || 1))),
-    condition_label: entry ? "用户意图要求该段落" : "稳定直接转移",
+    condition_label: entry ? "\u7528\u6237\u610f\u56fe\u8981\u6c42\u8be5\u6bb5\u843d" : "\u7a33\u5b9a\u76f4\u63a5\u8f6c\u79fb",
     predicate: entry ? `query.intent == '${node.id}'` : "TRUE"
   });
   if (!link) draft.edges.push(edge);
@@ -136,8 +136,8 @@ function appendMyDfaSection(draft, sourceId) {
   if (!source) return null;
   const next = Math.max(0, ...draft.nodes.map(node => Number(/^S(\d+)$/.exec(node.id)?.[1] || 0))) + 1;
   const node = {
-    id: `S${next}`, label: "新段落", type: "leaf", level: draft.nodes.length, children: [],
-    guideline: "描述该段落的写作目标、证据要求和输出边界。",
+    id: `S${next}`, label: "\u65b0\u6bb5\u843d", type: "leaf", level: draft.nodes.length, children: [],
+    guideline: "\u63cf\u8ff0\u8be5\u6bb5\u843d\u7684\u5199\u4f5c\u76ee\u6807、\u8bc1\u636e\u8981\u6c42\u548c\u8f93\u51fa\u8fb9\u754c。",
     materials: [], support_documents: 0, frequency: null
   };
   draft.nodes.push(node);
@@ -197,13 +197,13 @@ function createDfaBoard(svg, onSelect, onEdge) {
   const dialog = board.closest("dialog");
   const controls = document.createElement("div");
   controls.className = "dfa-board-controls";
-  controls.innerHTML = `<strong>${ui("写作结构图","Writing DFA")}</strong>
-    <button data-zoom="out" type="button" aria-label="${ui("缩小","Zoom out")}">−</button>
+  controls.innerHTML = `<strong>${ui("\u5199\u4f5c\u7ed3\u6784\u56fe","Writing DFA")}</strong>
+    <button data-zoom="out" type="button" aria-label="${ui("\u7f29\u5c0f","Zoom out")}">−</button>
     <output></output>
-    <button data-zoom="in" type="button" aria-label="${ui("放大","Zoom in")}">+</button>
-    <button data-fit type="button">${ui("适应窗口","Fit")}</button>
+    <button data-zoom="in" type="button" aria-label="${ui("\u653e\u5927","Zoom in")}">+</button>
+    <button data-fit type="button">${ui("\u9002\u5e94\u7a97\u53e3","Fit")}</button>
     <button type="button" class="lang-compact" data-language-toggle></button>
-    <button data-expand type="button" aria-pressed="false">${ui("放大画布","Expand graph")}</button>`;
+    <button data-expand type="button" aria-pressed="false">${ui("\u653e\u5927\u753b\u5e03","Expand graph")}</button>`;
   const help = document.createElement("div");
   help.className = "dfa-board-help";
   if (onSelect) help.setAttribute("data-i18n-skip", "");
@@ -218,7 +218,7 @@ function createDfaBoard(svg, onSelect, onEdge) {
     expanded = value;
     board.classList.toggle("is-expanded", value);
     expand.setAttribute("aria-pressed", String(value));
-    expand.textContent = value ? ui("返回工作区","Back to workspace") : ui("放大画布","Expand graph");
+    expand.textContent = value ? ui("\u8fd4\u56de\u5de5\u4f5c\u533a","Back to workspace") : ui("\u653e\u5927\u753b\u5e03","Expand graph");
     if (value) {
       for (let el=board; el!==dialog; el=el.parentElement) {
         for (const peer of el.parentElement.children) {
@@ -293,7 +293,7 @@ function createDfaBoard(svg, onSelect, onEdge) {
       +(graph.edges||[]).map((edge,i)=>{
         if(!layout.routes[i]) return "";
         const active=selected===edge.source || selected===edge.target;
-        const title=`${edge.source} → ${edge.target} · ${edge.condition_label || edge.label || ui("直接转移","Direct")}`;
+        const title=`${edge.source} → ${edge.target} · ${edge.condition_label || edge.label || ui("\u76f4\u63a5\u8f6c\u79fb","Direct")}`;
         return `<g data-link="${i}"><title>${esc(title)}</title>
           <path class="dfa-connector${active?" active":""}" d="${layout.routes[i]}" marker-end="url(#${marker}${+active})"/>
           <path class="dfa-hit-area" d="${layout.routes[i]}"/></g>`;
@@ -303,7 +303,7 @@ function createDfaBoard(svg, onSelect, onEdge) {
         const title=String(node.label||node.id), words=lines(title);
         const root=node.type==="root";
         const count = node.materials?.length || 0;
-        const meta=root ? ui("入口状态","Entry") : ui(`${count} 项材料规则`,`${count} ${count===1?"requirement":"requirements"}`);
+        const meta=root ? ui("\u5165\u53e3\u72b6\u6001","Entry") : ui(`${count} \u9879\u6750\u6599\u89c4\u5219`,`${count} ${count===1?"requirement":"requirements"}`);
         return `<g transform="translate(${p.x-cardW/2} ${p.y-cardH/2})" class="${onSelect?"my-dfa-node":"upload-preview-node"}${root?" root":""}${selected===node.id?" active":""}"
           data-card="${i}" ${onSelect?`role="button" tabindex="0" aria-pressed="${selected===node.id}" aria-label="${esc(node.id+" "+title)}"`:""}>
           <title>${esc(node.id+" · "+title)}</title><rect width="${cardW}" height="${cardH}" rx="10"/>
@@ -322,8 +322,8 @@ function createDfaBoard(svg, onSelect, onEdge) {
   function showHint(el) {
     const link=el?.closest("[data-link],[data-card]");
     help.textContent=link?.querySelector("title")?.textContent ||
-      (onSelect?ui("选中节点后点击「添加段落」，从该节点接出新分支。点击连线查看转移条件。","Select a node, then click Add Section to branch from it. Select a link to inspect its condition."):
-       ui("将鼠标移到状态或连线上查看完整内容。","Hover over a state or link for details."));
+      (onSelect?ui("\u9009\u4e2d\u8282\u70b9\u540e\u70b9\u51fb「\u6dfb\u52a0\u6bb5\u843d」，\u4ece\u8be5\u8282\u70b9\u63a5\u51fa\u65b0\u5206\u652f。\u70b9\u51fb\u8fde\u7ebf\u67e5\u770b\u8f6c\u79fb\u6761\u4ef6。","Select a node, then click Add Section to branch from it. Select a link to inspect its condition."):
+       ui("\u5c06\u9f20\u6807\u79fb\u5230\u72b6\u6001\u6216\u8fde\u7ebf\u4e0a\u67e5\u770b\u5b8c\u6574\u5185\u5bb9。","Hover over a state or link for details."));
   }
   function schedule(){
     cancelAnimationFrame(pending);

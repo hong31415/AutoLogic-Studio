@@ -18,14 +18,14 @@ const resultViews = (() => {
     el.hidden=!phase;
     if (!phase) {el.replaceChildren();return;}
     const count=catalog?.cards.length || 0;
-    const names={retrieving:ui("检索中","Retrieving"),bound:ui("取得候选资料","Candidates retrieved"),
-      transition:ui("转移判定","Transition"),writing:ui("组织正文","Drafting")};
+    const names={retrieving:ui("\u68c0\u7d22\u4e2d","Retrieving"),bound:ui("\u53d6\u5f97\u5019\u9009\u8d44\u6599","Candidates retrieved"),
+      transition:ui("\u8f6c\u79fb\u5224\u5b9a","Transition"),writing:ui("\u7ec4\u7ec7\u6b63\u6587","Drafting")};
     const branch=data.to_state ? `${data.from_state} → ${data.to_state}` : data.from_state;
     const info=phase==="transition"?[branch,data.reason].filter(Boolean).join(" · "):
-      phase==="writing"?ui(`${catalog?.bound || 0} 个段落已绑定`,`${catalog?.bound || 0} sections linked`):
+      phase==="writing"?ui(`${catalog?.bound || 0} \u4e2a\u6bb5\u843d\u5df2\u7ed1\u5b9a`,`${catalog?.bound || 0} sections linked`):
       [data.state_id,data.state_label].filter(Boolean).join(" · ");
     el.innerHTML=`<b>${names[phase]}</b><span data-i18n-skip>${escapeHtml(info)}</span>
-      <button type="button" data-et-live>${ui(`已检索 ${count} 条`,`${count} retrieved`)} ↗</button>`;
+      <button type="button" data-et-live>${ui(`\u5df2\u68c0\u7d22 ${count} \u6761`,`${count} retrieved`)} ↗</button>`;
   }
 
   function expand(on) {
@@ -59,8 +59,8 @@ const resultViews = (() => {
     els.evidenceGapNotice.hidden = true;
     els.evidenceGapNotice.replaceChildren();
     byId("priorSources").replaceChildren();
-    placeholder(byId("evidenceBrowser"), ui("等待检索证据","Waiting for evidence"),
-      ui("检索完成的资料会按段落出现在这里。","Retrieved sources will appear here, grouped by section."));
+    placeholder(byId("evidenceBrowser"), ui("\u7b49\u5f85\u68c0\u7d22\u8bc1\u636e","Waiting for evidence"),
+      ui("\u68c0\u7d22\u5b8c\u6210\u7684\u8d44\u6599\u4f1a\u6309\u6bb5\u843d\u51fa\u73b0\u5728\u8fd9\u91cc。","Retrieved sources will appear here, grouped by section."));
     tabs.forEach(button=>button.querySelector("small").textContent="");
     tabs[0].classList.remove("has-gaps");
     tabs[0].title="";
@@ -113,24 +113,24 @@ const resultViews = (() => {
     const gaps=catalog.gaps.filter(g=>g.sectionIndex==null);
     tabs[0].querySelector("small").textContent=String(catalog.cards.length);
     tabs[0].classList.toggle("has-gaps", catalog.gaps.length>0);
-    tabs[0].title=catalog.gaps.length ? ui("有待补充的证据","Some evidence is missing") : "";
+    tabs[0].title=catalog.gaps.length ? ui("\u6709\u5f85\u8865\u5145\u7684\u8bc1\u636e","Some evidence is missing") : "";
     els.evidenceGapNotice.hidden=!gaps.length;
     els.evidenceGapNotice.innerHTML=gaps.length?`
-      <strong>${ui("待补充证据","Evidence gaps")} · ${gaps.length}</strong>
+      <strong>${ui("\u5f85\u8865\u5145\u8bc1\u636e","Evidence gaps")} · ${gaps.length}</strong>
       <ul>${gaps.map(g=>`<li><b>${escapeHtml(g.label)}</b> ${escapeHtml(g.detail)}</li>`).join("")}</ul>
-      ${IS_GITHUB_PAGES?"":`<button type="button" class="trace-chip" data-open-evidence>${ui("选择或补充证据接口","Select or add sources")}</button>`}`:"";
+      ${IS_GITHUB_PAGES?"":`<button type="button" class="trace-chip" data-open-evidence>${ui("\u9009\u62e9\u6216\u8865\u5145\u8bc1\u636e\u63a5\u53e3","Select or add sources")}</button>`}`:"";
     if (active==="evidence") renderLibrary();
   }
 
   function waiting() {
-    els.primaryKicker.textContent=ui("撰写中","In progress");
-    els.primaryTitle.textContent=ui("报告正文","Report");
+    els.primaryKicker.textContent=ui("\u64b0\u5199\u4e2d","In progress");
+    els.primaryTitle.textContent=ui("\u62a5\u544a\u6b63\u6587","Report");
     els.copyReport.hidden=els.downloadReport.hidden=true;
-    els.reportProgress.textContent=ui("等待生成","Waiting");
+    els.reportProgress.textContent=ui("\u7b49\u5f85\u751f\u6210","Waiting");
     els.reportMeta.replaceChildren();
     els.reportPreview.className="report-preview";
-    placeholder(els.reportPreview,ui("正文生成后将在这里显示","Your report will appear here"),
-      ui("可以先查看证据或子 DFA，切换页面不会中断任务。","You can inspect the evidence or the Sub-DFA while you wait."));
+    placeholder(els.reportPreview,ui("\u6b63\u6587\u751f\u6210\u540e\u5c06\u5728\u8fd9\u91cc\u663e\u793a","Your report will appear here"),
+      ui("\u53ef\u4ee5\u5148\u67e5\u770b\u8bc1\u636e\u6216\u5b50 DFA，\u5207\u6362\u9875\u9762\u4e0d\u4f1a\u4e2d\u65ad\u4efb\u52a1。","You can inspect the evidence or the Sub-DFA while you wait."));
   }
 
   function previewGraph(template) {
@@ -157,17 +157,17 @@ const resultViews = (() => {
     const help=route?.stop && ["no_match","unreachable","empty_route","unsupported_transition","out_of_scope","weather_scope"].includes(route.stop.code);
     notice.hidden=!final || !(route?.stop || route?.issues?.length);
     const issue=route?.issues?.[0];
-    notice.textContent=(route?.stop?ui("查看处理建议","Review guidance"):
-      issue?.code==="uncovered"?ui("查看未选分支","Review alternative branches"):
-      ui(issue?.label || "匹配说明","Matching details"))+" ↗";
+    notice.textContent=(route?.stop?ui("\u67e5\u770b\u5904\u7406\u5efa\u8bae","Review guidance"):
+      issue?.code==="uncovered"?ui("\u67e5\u770b\u672a\u9009\u5206\u652f","Review alternative branches"):
+      ui(issue?.label || "\u5339\u914d\u8bf4\u660e","Matching details"))+" ↗";
     if (final && state.reportReady && !pinned) show(help?"path":state.analysis.report_status==="blocked"?"evidence":"body");
   }
 
   function labels() {
-    byId("reportOutline").setAttribute("aria-label",ui("章节目录","Report sections"));
-    const names=[ui("证据绑定","Evidence links"),ui("子 DFA","Sub-DFA"),ui("报告正文","Report")];
-    const units=[ui("条证据","items"),ui("个状态","states"),ui("个章节","sections")];
-    els.stageRail.setAttribute("aria-label",ui("报告工作区","Report workspace"));
+    byId("reportOutline").setAttribute("aria-label",ui("\u7ae0\u8282\u76ee\u5f55","Report sections"));
+    const names=[ui("\u8bc1\u636e\u7ed1\u5b9a","Evidence links"),ui("\u5b50 DFA","Sub-DFA"),ui("\u62a5\u544a\u6b63\u6587","Report")];
+    const units=[ui("\u6761\u8bc1\u636e","items"),ui("\u4e2a\u72b6\u6001","states"),ui("\u4e2a\u7ae0\u8282","sections")];
+    els.stageRail.setAttribute("aria-label",ui("\u62a5\u544a\u5de5\u4f5c\u533a","Report workspace"));
     tabs.forEach((button,i)=>{
       button.querySelector("span").textContent=names[i];
       button.querySelector("small").title=units[i];
@@ -258,10 +258,10 @@ const resultViews = (() => {
   function failed(message) {
     progress(null);
     subDfaView.failed();
-    if(!catalog) placeholder(byId("evidenceBrowser"),ui("未能取得证据","Retrieval failed"),message);
+    if(!catalog) placeholder(byId("evidenceBrowser"),ui("\u672a\u80fd\u53d6\u5f97\u8bc1\u636e","Retrieval failed"),message);
     if(!pinned) show("body");
-    label("primaryKicker",ui("任务失败","Failed"));
-    label("reportProgress",ui("未生成","Unavailable"));
+    label("primaryKicker",ui("\u4efb\u52a1\u5931\u8d25","Failed"));
+    label("reportProgress",ui("\u672a\u751f\u6210","Unavailable"));
   }
 
   return {bind,reset,waiting,live,sync,show,previewGraph,failed,localize,progress,collapse};

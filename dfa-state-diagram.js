@@ -94,21 +94,21 @@
     const nodeById = new Map(nodes.map((node) => [node.id, node]));
     const validLinks = links.filter(({ source, target }) => nodeById.has(source) && nodeById.has(target));
     const id = (element) => element.dataset.diagramNode;
-    const condition = (link) => link.condition_label || link.condition || link.label || link.predicate || ui("暂无条件描述", "No condition description");
+    const condition = (link) => link.condition_label || link.condition || link.label || link.predicate || ui("\u6682\u65e0\u6761\u4ef6\u63cf\u8ff0", "No condition description");
 
     container.innerHTML = `
-      <div class="dfa-diagram-toolbar"><span>${ui("沿箭头查看流向，点选状态或连线查看条件。", "Follow the arrows and select a state or line to inspect it.")}</span>
-        <div role="group" aria-label="${ui("图形缩放", "Diagram zoom")}">
-          <button type="button" data-diagram-action="out" aria-label="${ui("缩小", "Zoom out")}">−</button><output></output>
-          <button type="button" data-diagram-action="in" aria-label="${ui("放大", "Zoom in")}">+</button>
-          <button type="button" data-diagram-action="width">${ui("适应宽度", "Fit width")}</button>
-          <button type="button" data-diagram-action="all">${ui("适应全图", "Fit all")}</button>
+      <div class="dfa-diagram-toolbar"><span>${ui("\u6cbf\u7bad\u5934\u67e5\u770b\u6d41\u5411，\u70b9\u9009\u72b6\u6001\u6216\u8fde\u7ebf\u67e5\u770b\u6761\u4ef6。", "Follow the arrows and select a state or line to inspect it.")}</span>
+        <div role="group" aria-label="${ui("\u56fe\u5f62\u7f29\u653e", "Diagram zoom")}">
+          <button type="button" data-diagram-action="out" aria-label="${ui("\u7f29\u5c0f", "Zoom out")}">−</button><output></output>
+          <button type="button" data-diagram-action="in" aria-label="${ui("\u653e\u5927", "Zoom in")}">+</button>
+          <button type="button" data-diagram-action="width">${ui("\u9002\u5e94\u5bbd\u5ea6", "Fit width")}</button>
+          <button type="button" data-diagram-action="all">${ui("\u9002\u5e94\u5168\u56fe", "Fit all")}</button>
         </div>
       </div>
-      <div class="dfa-diagram-viewport" tabindex="0" aria-label="${ui("可滚动的状态转移图", "Scrollable state transition diagram")}">
-        <div class="dfa-diagram-scene"><svg role="group" aria-label="${ui("状态及其转移", "States and their transitions")}"></svg></div>
+      <div class="dfa-diagram-viewport" tabindex="0" aria-label="${ui("\u53ef\u6eda\u52a8\u7684\u72b6\u6001\u8f6c\u79fb\u56fe", "Scrollable state transition diagram")}">
+        <div class="dfa-diagram-scene"><svg role="group" aria-label="${ui("\u72b6\u6001\u53ca\u5176\u8f6c\u79fb", "States and their transitions")}"></svg></div>
       </div>
-      <section class="dfa-diagram-inspector" aria-label="${ui("当前图中选中项", "Current diagram selection")}"></section>`;
+      <section class="dfa-diagram-inspector" aria-label="${ui("\u5f53\u524d\u56fe\u4e2d\u9009\u4e2d\u9879", "Current diagram selection")}"></section>`;
     const canvas = container.querySelector(".dfa-diagram-viewport");
     const svg = container.querySelector("svg");
     const dock = container.querySelector(".dfa-diagram-inspector");
@@ -193,14 +193,14 @@
       const node = nodeById.get(selectedState);
       const link = validLinks[selectedEdge];
       const heading = (key) => `${escape(key)} ${escape(nodeById.get(key)?.label)}`;
-      const sourceCount = (count) => count == null ? "" : `<small>${ui("历史支持", "Source documents")} ${Number(count).toLocaleString()}</small>`;
+      const sourceCount = (count) => count == null ? "" : `<small>${ui("\u5386\u53f2\u652f\u6301", "Source documents")} ${Number(count).toLocaleString()}</small>`;
       if (link) {
         dock.innerHTML = `<header><strong>${heading(link.source)} → ${heading(link.target)}</strong>${sourceCount(link.support_documents)}</header>
           <p>${escape(condition(link))}${link.predicate && link.predicate !== condition(link) ? ` <code>${escape(link.predicate)}</code>` : ""}</p>`;
       } else if (node) {
         const related = validLinks.map((item, index) => ({ item, index })).filter(({ item }) => [item.source, item.target].includes(node.id));
         dock.innerHTML = `<header><strong>${heading(node.id)}</strong>${sourceCount(node.support_documents)}
-          ${onStateOpen ? `<button type="button" data-diagram-action="open">${ui("打开该状态", "Open this state")} →</button>` : ""}</header>
+          ${onStateOpen ? `<button type="button" data-diagram-action="open">${ui("\u6253\u5f00\u8be5\u72b6\u6001", "Open this state")} →</button>` : ""}</header>
           ${node.detail ? `<p>${escape(node.detail)}</p>` : ""}
           ${related.length ? `<div class="dfa-diagram-related">${related.map(({ item, index }) => `<button type="button" data-diagram-edge="${index}">${escape(item.source)} → ${escape(item.target)}</button>`).join("")}</div>` : ""}`;
       }

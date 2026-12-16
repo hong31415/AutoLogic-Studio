@@ -1,163 +1,48 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <meta name="robots" content="noindex, nofollow, noarchive" />
-    <meta name="referrer" content="no-referrer" />
-    <title>AutoLogic Studio — Extended Video Tour</title>
-    <style>
-      :root {
-        color-scheme: light;
-        font-family: Inter, "Segoe UI", Arial, sans-serif;
-        color: #17201f;
-        background: #f3f5f3;
-      }
-
-      * { box-sizing: border-box; }
-
-      body {
-        min-width: 320px;
-        min-height: 100vh;
-        margin: 0;
-        background:
-          radial-gradient(circle at 12% 0%, rgba(8, 125, 116, .09), transparent 30rem),
-          #f3f5f3;
-      }
-
-      main {
-        width: min(1440px, calc(100% - 40px));
-        margin: 0 auto;
-        padding: 30px 0 42px;
-      }
-
-      header {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 24px;
-        margin-bottom: 18px;
-      }
-
-      .eyebrow {
-        margin: 0 0 7px;
-        color: #087d74;
-        font-size: .78rem;
-        font-weight: 800;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        margin: 0;
-        font-family: "Times New Roman", Times, serif;
-        font-size: clamp(1.8rem, 3vw, 2.8rem);
-        line-height: 1.05;
-      }
-
-      .meta {
-        margin: 8px 0 0;
-        color: #63706d;
-        font-size: .96rem;
-      }
-
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 9px;
-      }
-
-      a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 40px;
-        padding: 0 15px;
-        color: #155c56;
-        border: 1px solid #aec9c5;
-        border-radius: 8px;
-        background: #fff;
-        font-size: .9rem;
-        font-weight: 700;
-        text-decoration: none;
-      }
-
-      a:hover,
-      a:focus-visible {
-        color: #fff;
-        border-color: #087d74;
-        background: #087d74;
-        outline: none;
-      }
-
-      .player-shell {
-        overflow: hidden;
-        border: 1px solid #cfd8d5;
-        border-radius: 14px;
-        background: #0d1111;
-        box-shadow: 0 20px 54px rgba(24, 32, 31, .14);
-      }
-
-      video {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        background: #0d1111;
-      }
-
-      .note {
-        margin: 14px 2px 0;
-        color: #63706d;
-        font-size: .86rem;
-        line-height: 1.55;
-      }
-
-      @media (max-width: 760px) {
-        main {
-          width: min(100% - 24px, 1440px);
-          padding-top: 20px;
-        }
-
-        header {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-
-        nav { justify-content: flex-start; }
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <header>
-        <div>
-          <p class="eyebrow">Extended video tour</p>
-          <h1>AutoLogic Studio Demo</h1>
-          <p class="meta">4 min 56 sec · 2560 × 1440 · English narration and subtitles</p>
-        </div>
-        <nav aria-label="Demo resources">
-          <a href="./">Open Interactive Demo</a>
-          <a href="https://github.com/hong31415/AutoLogic-Studio" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </nav>
-      </header>
-
-      <section class="player-shell" aria-label="AutoLogic Studio demonstration video">
-        <video
-          controls
-          playsinline
-          preload="metadata"
-          poster="./assets/video/autologic-demo-poster.jpg"
-        >
-          <source src="./assets/video/autologic-demo.mp4" type="video/mp4" />
-          Your browser cannot play this video. You can
-          <a href="./assets/video/autologic-demo.mp4">open the MP4 file directly</a>.
-        </video>
-      </section>
-
-      <p class="note">
-        This optional walkthrough shows an earlier version of the interface. Open the interactive demo to explore the current release.
-      </p>
-    </main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoLogic Studio · COLING 2027 System Demo</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f8f6;color:#143632;font:16px/1.55 "Segoe UI",sans-serif}
+    main{width:min(950px,92%);margin:6vh auto}
+    header,nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    header{margin-bottom:22px}
+    h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.04em;line-height:1.15;margin:6px 0}
+    small{font-weight:650;color:#166650;letter-spacing:.13em}
+    a{color:#0e6452;font-weight:600}
+    a:hover{filter:brightness(1.12)}
+    nav a{padding:9px 14px;border:1px solid #add1c6;border-radius:8px;text-decoration:none}
+    .player{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(25px,6vw,62px);background:linear-gradient(110deg,#0a3832,#14644f);border-radius:18px;text-decoration:none;color:white;gap:18px}
+    .player strong{font-size:clamp(27px,4vw,44px);line-height:1.13;letter-spacing:-1.2px;max-width:630px}
+    .player span{color:#d8eee7;font-weight:400}
+    .player b{padding:10px 18px;background:#edfff8;border-radius:10px;color:#153d36}
+    section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:20px}
+    section a{background:white;border:1px solid #d5e5de;border-radius:12px;padding:16px;text-decoration:none}
+    time{display:block;font-weight:500;font-variant-numeric:tabular-nums;color:#607a70;font-size:14px}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><small>COLING 2027 · SYSTEM DEMO</small><h1>AutoLogic Studio</h1></div>
+      <nav><a href="./?example=nvda">Open the NVIDIA example →</a><a href="./">All examples</a></nav>
+    </header>
+    <a class="player" href="https://www.youtube.com/watch?v=7jqls7QMEUM">
+      <span>02:00 &nbsp; / &nbsp; English</span>
+      <strong>From historical reports to an NVIDIA market analysis</strong>
+      <span>Follow a Macro writing DFA from the initial request to seven report sections.</span>
+      <b>▶ &nbsp; Watch on YouTube ↗</b>
+    </a>
+    <section aria-label="Video chapters">
+      <a href="https://www.youtube.com/watch?v=7jqls7QMEUM&amp;t=22s"><time>00:22</time>Build a writing DFA</a>
+      <a href="https://www.youtube.com/watch?v=7jqls7QMEUM&amp;t=62s"><time>01:02</time>Choose Macro</a>
+      <a href="https://www.youtube.com/watch?v=7jqls7QMEUM&amp;t=73s"><time>01:13</time>Inspect the evidence</a>
+      <a href="https://www.youtube.com/watch?v=7jqls7QMEUM&amp;t=106s"><time>01:46</time>Read the report</a>
+    </section>
+    <p>See the <a href="https://github.com/hong31415/AutoLogic-Studio/blob/main/EVIDENCE.md">evidence guide</a> for differences between the recording and the public data.</p>
+  </main>
+</body>
 </html>

@@ -8,16 +8,16 @@ const subDfaReading = (() => {
   const scoreText=v=>v===null?"—":v.toFixed(3);
   const signed=v=>(v>0?"+":"")+v;
   const metricLabel=key=>({
-    pct_change:t("区间涨跌幅","Period return"), period_delta_bps:t("收益率变动","Yield change"),
-    inventory_wow_pct:t("仓单周环比","Weekly inventory change")
-  })[key] || key || t("所需指标","required metric");
+    pct_change:t("\u533a\u95f4\u6da8\u8dcc\u5e45","Period return"), period_delta_bps:t("\u6536\u76ca\u7387\u53d8\u52a8","Yield change"),
+    inventory_wow_pct:t("\u4ed3\u5355\u5468\u73af\u6bd4","Weekly inventory change")
+  })[key] || key || t("\u6240\u9700\u6307\u6807","required metric");
   function origin(m,fallback) {
     if(!m) return "";
-    if(fallback) return t("兜底入选","Top-K fallback");
-    if(m.match_reason==="explicit-label") return t("指定章节","Explicit label");
-    if(m.match_reason==="template-prior") return t("结构加权","Structure prior");
-    if(m.match_reason==="evidence-intent") return t("意图加权","Intent boost");
-    return m.match_reason==="semantic"?t("语义匹配","Semantic"):t("已匹配","Matched");
+    if(fallback) return t("\u515c\u5e95\u5165\u9009","Top-K fallback");
+    if(m.match_reason==="explicit-label") return t("\u6307\u5b9a\u7ae0\u8282","Explicit label");
+    if(m.match_reason==="template-prior") return t("\u7ed3\u6784\u52a0\u6743","Structure prior");
+    if(m.match_reason==="evidence-intent") return t("\u610f\u56fe\u52a0\u6743","Intent boost");
+    return m.match_reason==="semantic"?t("\u8bed\u4e49\u5339\u914d","Semantic"):t("\u5df2\u5339\u914d","Matched");
   }
   function branchTest(n,e) {
     const c=n.step?.decision?.checks?.find(row=>String(row.edge_id)===e.id);
@@ -28,29 +28,29 @@ const subDfaReading = (() => {
     const metric=metricLabel(c.metric);
     const measured=value===null?"":[subject,signed(value)+unit].filter(Boolean).join(" ");
     const status={
-      true:t("成立","Pass"),false:t("不成立","Fail"),missing:t("缺少指标","Missing input"),
-      unsupported:t("无法计算","Unsupported"),ambiguous:t("标的不唯一","Multiple symbols"),
-      conflict:t("数值冲突","Conflicting data"),structural:t("按结构","Structural"),
-      default:t("直接转移","Direct")
+      true:t("\u6210\u7acb","Pass"),false:t("\u4e0d\u6210\u7acb","Fail"),missing:t("\u7f3a\u5c11\u6307\u6807","Missing input"),
+      unsupported:t("\u65e0\u6cd5\u8ba1\u7b97","Unsupported"),ambiguous:t("\u6807\u7684\u4e0d\u552f\u4e00","Multiple symbols"),
+      conflict:t("\u6570\u503c\u51b2\u7a81","Conflicting data"),structural:t("\u6309\u7ed3\u6784","Structural"),
+      default:t("\u76f4\u63a5\u8f6c\u79fb","Direct")
     }[c.status];
     const test=({">=":"≥","<=":"≤","==":"="})[c.op]||c.op;
-    const label=c.weekly && c.metric==="pct_change"?t("周涨幅","Weekly return"):metric;
+    const label=c.weekly && c.metric==="pct_change"?t("\u5468\u6da8\u5e45","Weekly return"):metric;
     const rule=test && number(c.threshold)!==null?label+" "+test+" "+c.threshold+unit:"";
     return {c,measured,subject,metric,status,rule};
   }
   function note(n,e) {
     const test=branchTest(n,e);
     const p=number(e.priority);
-    const order=p!==null?t("优先级 "+p,"Priority "+p):"";
-    if(test?.c.would_repeat) return t("返回已访问状态","Would repeat a state");
+    const order=p!==null?t("\u4f18\u5148\u7ea7 "+p,"Priority "+p):"";
+    if(test?.c.would_repeat) return t("\u8fd4\u56de\u5df2\u8bbf\u95ee\u72b6\u6001","Would repeat a state");
     if(test && !["structural","default"].includes(test.c.status)) {
       return [test.status,test.measured || test.subject,order].filter(Boolean).join(" · ");
     }
     if(test?.c.status==="default" && n.step.decision.mode!=="structural") {
-      return e.selected?t("默认分支已启用","Default taken"):t("默认分支未启用","Default not used");
+      return e.selected?t("\u9ed8\u8ba4\u5206\u652f\u5df2\u542f\u7528","Default taken"):t("\u9ed8\u8ba4\u5206\u652f\u672a\u542f\u7528","Default not used");
     }
-    if(number(e.support_documents)>0) return t("历史支持 "+count(e.support_documents)+" 篇",count(e.support_documents)+" supporting docs");
-    return e.selected?t("按结构选用","By structure"):e.candidate?t("候选未选","Not selected"):t("模板定义","Template only");
+    if(number(e.support_documents)>0) return t("\u5386\u53f2\u652f\u6301 "+count(e.support_documents)+" \u7bc7",count(e.support_documents)+" supporting docs");
+    return e.selected?t("\u6309\u7ed3\u6784\u9009\u7528","By structure"):e.candidate?t("\u5019\u9009\u672a\u9009","Not selected"):t("\u6a21\u677f\u5b9a\u4e49","Template only");
   }
 
   function evidenceLink(n,e) {
@@ -65,53 +65,53 @@ const subDfaReading = (() => {
     if(cards.length!==1) return "";
     const hit=cards[0];
     return `<button type="button" class="sr-trace" data-bind-open="${n.row.i}" data-bind-ref="${esc(hit.ref)}">
-      <b>${t("核对数值","Check value")} · ${esc(hit.ref)}</b>
+      <b>${t("\u6838\u5bf9\u6570\u503c","Check value")} · ${esc(hit.ref)}</b>
       <span>${esc(hit.provider)}　${esc(test.measured)}</span> ↗</button>`;
   }
   function describe(graph,n,e,rule) {
-    if(graph.pending) return t("当前只显示候选结构，转移判定仍在进行。","Provisional structure. Evaluation is still in progress.");
+    if(graph.pending) return t("\u5f53\u524d\u53ea\u663e\u793a\u5019\u9009\u7ed3\u6784，\u8f6c\u79fb\u5224\u5b9a\u4ecd\u5728\u8fdb\u884c。","Provisional structure. Evaluation is still in progress.");
     const d=n.step?.decision;
     const actual=n.out[0];
     const test=e && branchTest(n,e);
     const next=actual?.name;
-    if(test?.c.would_repeat) return t("这条边返回已访问的状态，本次跳过。","This edge would revisit a state and was skipped.");
+    if(test?.c.would_repeat) return t("\u8fd9\u6761\u8fb9\u8fd4\u56de\u5df2\u8bbf\u95ee\u7684\u72b6\u6001，\u672c\u6b21\u8df3\u8fc7。","This edge would revisit a state and was skipped.");
     if(test) {
       const {c,metric,measured,subject}=test;
-      if(c.status==="missing") return t("缺少"+subject+metric+"，这条分支暂时无法判断。","No "+metric+" for this branch. The test is unresolved.");
-      if(c.status==="conflict") return t(subject+" 的"+metric+"存在冲突，需核对数据来源。",subject+" has conflicting values. Check the sources.");
-      if(c.status==="ambiguous") return t("同时查到 "+(c.subjects||[]).join(" 和 ")+" 的数据，请在条件中指定标的。","Specify one instrument from "+(c.subjects||[]).join(", ")+".");
-      if(c.status==="unsupported") return t("无法计算这条规则，请使用受支持的单个比较式。","This rule requires a supported single comparison.");
-      if(c.status==="false") return t(measured+" 不满足「"+test.rule+"」。",measured+" fails the test "+test.rule+".");
+      if(c.status==="missing") return t("\u7f3a\u5c11"+subject+metric+"，\u8fd9\u6761\u5206\u652f\u6682\u65f6\u65e0\u6cd5\u5224\u65ad。","No "+metric+" for this branch. The test is unresolved.");
+      if(c.status==="conflict") return t(subject+" \u7684"+metric+"\u5b58\u5728\u51b2\u7a81，\u9700\u6838\u5bf9\u6570\u636e\u6765\u6e90。",subject+" has conflicting values. Check the sources.");
+      if(c.status==="ambiguous") return t("\u540c\u65f6\u67e5\u5230 "+(c.subjects||[]).join(" \u548c ")+" \u7684\u6570\u636e，\u8bf7\u5728\u6761\u4ef6\u4e2d\u6307\u5b9a\u6807\u7684。","Specify one instrument from "+(c.subjects||[]).join(", ")+".");
+      if(c.status==="unsupported") return t("\u65e0\u6cd5\u8ba1\u7b97\u8fd9\u6761\u89c4\u5219，\u8bf7\u4f7f\u7528\u53d7\u652f\u6301\u7684\u5355\u4e2a\u6bd4\u8f83\u5f0f。","This rule requires a supported single comparison.");
+      if(c.status==="false") return t(measured+" \u4e0d\u6ee1\u8db3「"+test.rule+"」。",measured+" fails the test "+test.rule+".");
       if(c.status==="true") {
         if(d.mode==="overlap" && actual) {
           const passed=d.checks.filter(row=>row.status==="true");
           const same=passed.every(v=>v.subject===c.subject && v.metric===c.metric && v.value===c.value);
-          const zh=same?measured+" 同时满足 "+passed.length+" 条条件":passed.length+" 条条件分别成立";
+          const zh=same?measured+" \u540c\u65f6\u6ee1\u8db3 "+passed.length+" \u6761\u6761\u4ef6":passed.length+" \u6761\u6761\u4ef6\u5206\u522b\u6210\u7acb";
           const en=same?measured+" passes "+passed.length+" tests":passed.length+" tests passed";
-          return t(zh+"，按优先级和转移编号选用「"+next+"」。",en+". Priority and edge ID select "+next+".");
+          return t(zh+"，\u6309\u4f18\u5148\u7ea7\u548c\u8f6c\u79fb\u7f16\u53f7\u9009\u7528「"+next+"」。",en+". Priority and edge ID select "+next+".");
         }
-        return t(measured+" 满足「"+test.rule+"」"+(e.selected?"，进入「"+e.name+"」。":"，但本次未选用。"),
+        return t(measured+" \u6ee1\u8db3「"+test.rule+"」"+(e.selected?"，\u8fdb\u5165「"+e.name+"」。":"，\u4f46\u672c\u6b21\u672a\u9009\u7528。"),
           measured+" passes "+test.rule+(e.selected?". Next is "+e.name+".":", but was not taken."));
       }
-      if(c.status==="default" && d.mode==="default" && e.selected) return t("各项数值条件均不成立，因此进入默认分支。","All measured tests failed, so the default applies.");
+      if(c.status==="default" && d.mode==="default" && e.selected) return t("\u5404\u9879\u6570\u503c\u6761\u4ef6\u5747\u4e0d\u6210\u7acb，\u56e0\u6b64\u8fdb\u5165\u9ed8\u8ba4\u5206\u652f。","All measured tests failed, so the default applies.");
     }
-    if(n.stop) return n.step.stop_reason?.label || t("此处停止，未发生后续转移。","Stopped here. No next state was taken.");
-    if(!e) return n.end?t("本次子图在此结束。","Last state in this subgraph."):
-      t("本次没有保存后续转移。","No subsequent transition recorded.");
-    if(!e.selected) return e.candidate?t("这条转移进入了候选范围，本次没有选用。","This alternative was considered but not selected."):
-      t("原模板定义了这个后继，本次没有将它纳入候选。","This successor is defined only in the original template.");
-    if(n.step?.reason && rule(e).recorded) return t("判定依据为 "+n.step.reason+"，进入「"+next+"」。","Recorded "+n.step.reason+". Next is "+next+".");
+    if(n.stop) return n.step.stop_reason?.label || t("\u6b64\u5904\u505c\u6b62，\u672a\u53d1\u751f\u540e\u7eed\u8f6c\u79fb。","Stopped here. No next state was taken.");
+    if(!e) return n.end?t("\u672c\u6b21\u5b50\u56fe\u5728\u6b64\u7ed3\u675f。","Last state in this subgraph."):
+      t("\u672c\u6b21\u6ca1\u6709\u4fdd\u5b58\u540e\u7eed\u8f6c\u79fb。","No subsequent transition recorded.");
+    if(!e.selected) return e.candidate?t("\u8fd9\u6761\u8f6c\u79fb\u8fdb\u5165\u4e86\u5019\u9009\u8303\u56f4，\u672c\u6b21\u6ca1\u6709\u9009\u7528。","This alternative was considered but not selected."):
+      t("\u539f\u6a21\u677f\u5b9a\u4e49\u4e86\u8fd9\u4e2a\u540e\u7ee7，\u672c\u6b21\u6ca1\u6709\u5c06\u5b83\u7eb3\u5165\u5019\u9009。","This successor is defined only in the original template.");
+    if(n.step?.reason && rule(e).recorded) return t("\u5224\u5b9a\u4f9d\u636e\u4e3a "+n.step.reason+"，\u8fdb\u5165「"+next+"」。","Recorded "+n.step.reason+". Next is "+next+".");
     const docs=number(e.support_documents);
-    if(n.branch && docs>0) return t("历史样本中有 "+count(docs)+" 篇采用这条转移。历史条件只说明写作结构。",
+    if(n.branch && docs>0) return t("\u5386\u53f2\u6837\u672c\u4e2d\u6709 "+count(docs)+" \u7bc7\u91c7\u7528\u8fd9\u6761\u8f6c\u79fb。\u5386\u53f2\u6761\u4ef6\u53ea\u8bf4\u660e\u5199\u4f5c\u7ed3\u6784。",
       count(docs)+" documents support this transition. Historical labels describe structure only.");
-    if(n.branch) return t("共有 "+n.choices.length+" 个后继，本次按结构选择「"+next+"」。",n.choices.length+" successors. The chosen continuation is "+next+".");
-    if(rule(e).conditional) return t("按模板条件连接两个章节，未记录单独的实测结果。","These sections are linked by a template rule without a separate measurement.");
+    if(n.branch) return t("\u5171\u6709 "+n.choices.length+" \u4e2a\u540e\u7ee7，\u672c\u6b21\u6309\u7ed3\u6784\u9009\u62e9「"+next+"」。",n.choices.length+" successors. The chosen continuation is "+next+".");
+    if(rule(e).conditional) return t("\u6309\u6a21\u677f\u6761\u4ef6\u8fde\u63a5\u4e24\u4e2a\u7ae0\u8282，\u672a\u8bb0\u5f55\u5355\u72ec\u7684\u5b9e\u6d4b\u7ed3\u679c。","These sections are linked by a template rule without a separate measurement.");
     if(n.row?.cards.length) {
       const types=n.inputs.join(" / ");
-      return t("「"+n.label+"」匹配到 "+n.row.cards.length+" 份候选材料（"+types+"），随后按章节顺序转入「"+next+"」。",
+      return t("「"+n.label+"」\u5339\u914d\u5230 "+n.row.cards.length+" \u4efd\u5019\u9009\u6750\u6599（"+types+"），\u968f\u540e\u6309\u7ae0\u8282\u987a\u5e8f\u8f6c\u5165「"+next+"」。",
         n.row.cards.length+" candidate items for "+n.label+" ("+types+"). The next section is "+next+".");
     }
-    return t("当前状态只有一个后继，按结构进入「"+next+"」。","One successor is defined. Continue to "+next+".");
+    return t("\u5f53\u524d\u72b6\u6001\u53ea\u6709\u4e00\u4e2a\u540e\u7ee7，\u6309\u7ed3\u6784\u8fdb\u5165「"+next+"」。","One successor is defined. Continue to "+next+".");
   }
 
   function focusBar(graph,n,e,rule,inner) {
@@ -122,19 +122,19 @@ const subDfaReading = (() => {
     const label=inner?.active.label || n.label;
     const stop=n.stop && !inner;
     const checking=!inner && e && !e.selected && !graph.pending;
-    const badge=inner?t("内部定义","Definition"):graph.pending?t("候选","Pending"):stop?t("已中止","Stopped"):
-      checking?t("查看备选","Inspecting"):n.end?t("终点","End"):e?.selected?t("本次选用","Selected"):t("当前状态","State");
-    const explain=inner?(inner.edge?.condition || inner.active.detail || t("此处展示模板定义。","Template definition.")):describe(graph,n,e,rule);
+    const badge=inner?t("\u5185\u90e8\u5b9a\u4e49","Definition"):graph.pending?t("\u5019\u9009","Pending"):stop?t("\u5df2\u4e2d\u6b62","Stopped"):
+      checking?t("\u67e5\u770b\u5907\u9009","Inspecting"):n.end?t("\u7ec8\u70b9","End"):e?.selected?t("\u672c\u6b21\u9009\u7528","Selected"):t("\u5f53\u524d\u72b6\u6001","State");
+    const explain=inner?(inner.edge?.condition || inner.active.detail || t("\u6b64\u5904\u5c55\u793a\u6a21\u677f\u5b9a\u4e49。","Template definition.")):describe(graph,n,e,rule);
     return `<div class="sr-summary">
       <div class="sr-statement" aria-live="polite">
         <div><b class="${stop?"sr-halt":checking||inner||graph.pending?"sr-other":""}">${badge}</b>
           <strong>${esc(label)}${target?" → "+esc(target):""}</strong></div>
         <p>${esc(explain)}</p></div>
       <div class="sr-nav">
-        <label><span>${t("定位状态","Find state")}</span>
-          <select aria-label="${t("定位状态","Find state")}" data-sr-select>${list}</select></label>
-        ${!inner && branches.length && !graph.pending?`<button type="button" data-sd="fork">${branches.length===1?t("定位分支","Go to fork"):t("下一分支","Next fork")} ↗</button>`:""}
-        <button type="button" data-sd="inspect">${t("查看详情","Details")} ↓</button>
+        <label><span>${t("\u5b9a\u4f4d\u72b6\u6001","Find state")}</span>
+          <select aria-label="${t("\u5b9a\u4f4d\u72b6\u6001","Find state")}" data-sr-select>${list}</select></label>
+        ${!inner && branches.length && !graph.pending?`<button type="button" data-sd="fork">${branches.length===1?t("\u5b9a\u4f4d\u5206\u652f","Go to fork"):t("\u4e0b\u4e00\u5206\u652f","Next fork")} ↗</button>`:""}
+        <button type="button" data-sd="inspect">${t("\u67e5\u770b\u8be6\u60c5","Details")} ↓</button>
       </div></div>`;
   }
   function scoreList(graph) {
@@ -154,16 +154,16 @@ const subDfaReading = (() => {
         const parent=nodes.get(edge.source);
         return branchTest(parent,edge)?.c.status==="true";
       });
-      const outcome=blocked.has(id)?t("不可达","Unreachable"):on?
-        hit?t("已进入子图","In graph"):guarded?t("条件转入","By condition"):t("结构引入","By structure"):
-        hit?t("匹配未进入","Matched only"):t("未入选","Not matched");
-      const reason=hit||m.match_reason?origin(m,hit && a.routing?.match_mode==="fallback"):t("候选","Candidate");
+      const outcome=blocked.has(id)?t("\u4e0d\u53ef\u8fbe","Unreachable"):on?
+        hit?t("\u5df2\u8fdb\u5165\u5b50\u56fe","In graph"):guarded?t("\u6761\u4ef6\u8f6c\u5165","By condition"):t("\u7ed3\u6784\u5f15\u5165","By structure"):
+        hit?t("\u5339\u914d\u672a\u8fdb\u5165","Matched only"):t("\u672a\u5165\u9009","Not matched");
+      const reason=hit||m.match_reason?origin(m,hit && a.routing?.match_mode==="fallback"):t("\u5019\u9009","Candidate");
       const tag=on?"button":"div";
       const compare=tau!==null?`<i class="sr-tau" style="left:${pct(tau)}%"></i>`:"";
       const negative=val<0;
       return `<${tag} class="sr-row ${hit?"sr-hit":""} ${on?"sr-in":""}" ${on?'type="button" data-sr-locate="'+esc(id)+'"':""}>
         <span class="sr-state"><small>${esc(id)}</small>${esc(m.label||nodes.get(id)?.label||id)}</span>
-        <span class="sr-cause">${reason}${lows?`<small>${t("原始相似度 ","Similarity ")}${scoreText(number(m.similarity))}</small>`:""}</span>
+        <span class="sr-cause">${reason}${lows?`<small>${t("\u539f\u59cb\u76f8\u4f3c\u5ea6 ","Similarity ")}${scoreText(number(m.similarity))}</small>`:""}</span>
         <span class="sr-amount"><span class="sr-track" aria-hidden="true">
         ${low?'<i class="sr-origin"></i>':""}
         ${val===null?"":`<i class="sr-fill" style="left:${pct(negative?val:0)}%;width:${Math.abs(pct(val)-pct(0))}%"></i>`}
@@ -174,13 +174,13 @@ const subDfaReading = (() => {
     const hasLinks=rows.some(([id])=>nodes.has(id));
     const indirect=rows.some(([id])=>!chosen.has(id) && nodes.has(id));
     return `<div class="sr-ranking">
-      <div class="sr-top"><h4>${t("状态匹配对照","State matches")}</h4><span>${t("命中 "+chosen.size+" 个，其中 "+hits+" 个进入子图",chosen.size+" matched, "+hits+" in graph")}</span>
-      ${tau===null?"":`<b>${t("匹配阈值","Threshold")} τ = ${scoreText(tau)}</b>`}</div>
-      <div class="sr-columns"><span>${t("候选状态","State")}</span><span>${t("匹配依据","Basis")}</span><span>${t("匹配分","Match score")}</span><span>${t("结果","Result")}</span></div>
+      <div class="sr-top"><h4>${t("\u72b6\u6001\u5339\u914d\u5bf9\u7167","State matches")}</h4><span>${t("\u547d\u4e2d "+chosen.size+" \u4e2a，\u5176\u4e2d "+hits+" \u4e2a\u8fdb\u5165\u5b50\u56fe",chosen.size+" matched, "+hits+" in graph")}</span>
+      ${tau===null?"":`<b>${t("\u5339\u914d\u9608\u503c","Threshold")} τ = ${scoreText(tau)}</b>`}</div>
+      <div class="sr-columns"><span>${t("\u5019\u9009\u72b6\u6001","State")}</span><span>${t("\u5339\u914d\u4f9d\u636e","Basis")}</span><span>${t("\u5339\u914d\u5206","Match score")}</span><span>${t("\u7ed3\u679c","Result")}</span></div>
       <div class="sr-list">${entries.join("")}</div>
-      <p>${t("仅列出本次保存的候选与命中状态。分数体现匹配程度，不代表概率。","Saved candidates and matches. Scores indicate relevance, not probability. ")}
-      ${indirect?t("未直接命中的状态也可通过条件或结构转移进入子图。","Transitions can include states below the threshold. "):""}
-      ${hasLinks?t("点击带箭头的行可在图中定位。","Select an arrow row to locate the state."):t("没有状态可供定位。","No matched state to locate.")}</p></div>`;
+      <p>${t("\u4ec5\u5217\u51fa\u672c\u6b21\u4fdd\u5b58\u7684\u5019\u9009\u4e0e\u547d\u4e2d\u72b6\u6001。\u5206\u6570\u4f53\u73b0\u5339\u914d\u7a0b\u5ea6，\u4e0d\u4ee3\u8868\u6982\u7387。","Saved candidates and matches. Scores indicate relevance, not probability. ")}
+      ${indirect?t("\u672a\u76f4\u63a5\u547d\u4e2d\u7684\u72b6\u6001\u4e5f\u53ef\u901a\u8fc7\u6761\u4ef6\u6216\u7ed3\u6784\u8f6c\u79fb\u8fdb\u5165\u5b50\u56fe。","Transitions can include states below the threshold. "):""}
+      ${hasLinks?t("\u70b9\u51fb\u5e26\u7bad\u5934\u7684\u884c\u53ef\u5728\u56fe\u4e2d\u5b9a\u4f4d。","Select an arrow row to locate the state."):t("\u6ca1\u6709\u72b6\u6001\u53ef\u4f9b\u5b9a\u4f4d。","No matched state to locate.")}</p></div>`;
   }
 
   function decisionList(n,edge,rule,kind,graph,verdict) {
@@ -189,13 +189,13 @@ const subDfaReading = (() => {
     const showBars=!checked && !graph.pending && n.choices.length>1 && support.every(x=>x!==null) && support.some(x=>x>0);
     const maximum=showBars?Math.max(...support):1;
     return `<div class="sr-alts ${checked?"sd-checks":""}">
-      ${showBars?`<small>${t("条形长度比较历史支持文档数","Bars compare historical document counts")}</small>`:""}
+      ${showBars?`<small>${t("\u6761\u5f62\u957f\u5ea6\u6bd4\u8f83\u5386\u53f2\u652f\u6301\u6587\u6863\u6570","Bars compare historical document counts")}</small>`:""}
       ${n.choices.map((e,i)=>{
         const test=branchTest(n,e);
         const explain=test && !["structural","default"].includes(test.c.status)?verdict(test.c):
           checked && test?.c.status==="default"?note(n,e):"";
-        const priority=checked && number(e.priority)!==null?t("优先级 ","Priority ")+e.priority:"";
-        const countText=showBars?t(count(support[i])+" 篇",count(support[i])+" docs"):"";
+        const priority=checked && number(e.priority)!==null?t("\u4f18\u5148\u7ea7 ","Priority ")+e.priority:"";
+        const countText=showBars?t(count(support[i])+" \u7bc7",count(support[i])+" docs"):"";
         return `<button type="button" class="sd-choice" data-edge="${esc(e.id)}" aria-pressed="${edge===e}">
           <span class="sr-choice-head"><b class="${e.selected&&!graph.pending?"on":""}">${kind(e)}</b><strong>${esc(e.name)}</strong><small>${esc(priority||countText)}</small></span>
           <span class="sr-rule">${esc(rule(e).title)}</span>
@@ -220,8 +220,8 @@ const subDfaReading = (() => {
     const required=(n.def?.materials||[]).filter(x=>typeof x==="string");
     return `<div class="sr-state-detail">
       ${heading?`<div class="sr-origin-note"><strong>${esc(n.label)}</strong><span>${heading}</span></div>`:""}
-      ${list.length?`<div class="sr-sources">${list.join("")}</div>`:n.row?`<p>${t("当前状态没有绑定的证据。","No linked evidence for this state.")}</p>`:""}
-      ${required.length?`<details><summary>${t("模板材料要求","Template requirements")} · ${required.length}</summary><ul>${required.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></details>`:""}
+      ${list.length?`<div class="sr-sources">${list.join("")}</div>`:n.row?`<p>${t("\u5f53\u524d\u72b6\u6001\u6ca1\u6709\u7ed1\u5b9a\u7684\u8bc1\u636e。","No linked evidence for this state.")}</p>`:""}
+      ${required.length?`<details><summary>${t("\u6a21\u677f\u6750\u6599\u8981\u6c42","Template requirements")} · ${required.length}</summary><ul>${required.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></details>`:""}
     </div>`;
   }
   return {focusBar,scoreList,decisionList,stateDetail,note,score,evidenceLink,branchTest};
