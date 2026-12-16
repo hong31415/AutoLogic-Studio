@@ -16,7 +16,7 @@ const subDfaInspector = (() => {
   function outerEdge(graph,n,s) {
     // Only an unambiguous, direction-specific predicate can link the two layers.
     if(s.stage!=="condition" || !s.detail) return;
-    const incoming=/^\u8fdb\u5165\u6761\u4ef6/.test(s.label), outgoing=/^\u79bb\u5f00\u6761\u4ef6/.test(s.label);
+    const incoming=/^Entry Condition/i.test(s.label) || /^\u8fdb\u5165\u6761\u4ef6/.test(s.label), outgoing=/^Exit Condition/i.test(s.label) || /^\u79bb\u5f00\u6761\u4ef6/.test(s.label);
     if(!incoming && !outgoing) return;
     const matches=[...graph.edges.values()].filter(e=>e.predicate===s.detail &&
       (incoming?e.target===n.id:e.source===n.id) && graph.nodes.has(e.source));
@@ -129,7 +129,11 @@ const subDfaInspector = (() => {
         const fixed={entry:"Entry",evidence:"Merge & check",validation:"Citation review",generation:"Draft",output:"Output"};
         const material=n.stage==="material" && /\(([^()]+)\)$/.exec(n.detail)?.[1];
         if(n.stage==="condition" && n.detail && n.detail!=="historical condition") {
-          name=(/^\u8fdb\u5165\u6761\u4ef6/.test(n.label)?"In · ":"Out · ")+n.detail+(n.outer?" → "+n.outer.target:"");
+          const incoming=/^Entry Condition/i.test(n.label) || /^\u8fdb\u5165\u6761\u4ef6/.test(n.label);
+          const guard=n.outer?.equity_guard;
+          const condition=guard?("|"+({"CL=F":"WTI","BZ=F":"Brent"}[guard.ticker]||guard.ticker)+"| "+(guard.op===">="?"≥":guard.op)+" "+guard.threshold+"%"):n.detail;
+          name=(incoming?"In · ":"Out · ")+condition;
+          if (n.outer && !n.outer.equity_guard) name+=incoming?" ← "+n.outer.source:" → "+n.outer.target;
         } else name=fixed[n.stage] || material || (n.stage==="event"?n.detail:name);
       }
       if(big && n.stage==="evidence") name=t("\u6c47\u5408\u4e0e\u6821\u9a8c","Merge & check");

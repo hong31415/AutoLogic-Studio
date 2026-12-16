@@ -400,7 +400,7 @@
     if (!loadedExamples.has(name)) {
       const load = new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = "./" + name + ".js?v=equity3";
+        script.src = "./" + name + ".js?v=equity4";
         script.onload = () => resolve(video ? window.nvdaReplays : window.hubSnapshots);
         script.onerror = () => {
           loadedExamples.delete(name);
