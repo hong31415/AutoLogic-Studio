@@ -225,4 +225,10 @@ See `SECURITY.md` for the full policy.
 
 ## License
 
-No open-source license has been selected yet. Add a license only after the repository owner chooses the intended terms.
+The original AutoLogic Studio source code and documentation in this repository
+are available under the [MIT License](LICENSE).
+
+Third-party libraries, [provider icons](frontend/assets/providers/README.md),
+datasets, and external services remain subject to their respective licenses
+and terms of use. The [FinLDP-Bench dataset](https://github.com/JacobQAQ/FinLDP-Bench)
+is distributed separately.
