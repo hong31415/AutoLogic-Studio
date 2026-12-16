@@ -108,13 +108,15 @@ def refresh_internal(template, build, localize, language):
         if edge.get("source_predicate"):
             edge["historical_edge"] = {k: edge.pop(k, None) for k in ("support_documents", "frequency")}
             edge["top_normalized_events"] = []
-        edges.append(dict(edge, condition={"predicate": edge.get("predicate"),
-                                           "top_normalized_events": edge.get("top_normalized_events", [])}))
+        # Historical event examples are not runtime events in this specialized graph.
+        edges.append(dict(edge, condition={"predicate": edge.get("predicate")}))
     induction = dict(template["induction"], top_sequences=[])
     template["induction"] = induction
     for node in template["nodes"]:
+        names = {QUOTE: "Market prices", NEWS: "Policy news", FILING: "Filings", MACRO: "Macro data"}
+        required = [names.get(k, k) for k in node["materials"]] if language == "en" else node["materials"]
         raw = dict(node, node_id=node["id"], node_type=node["type"],
-                   template_description=node["label"], required_materials=node["materials"])
+                   template_description=node["label"], required_materials=required)
         internal = build(raw, edges, induction)
         localize({"nodes": [{"label": node["label"], "internal_dfa": internal}]}, language)
         node["internal_dfa"] = internal
