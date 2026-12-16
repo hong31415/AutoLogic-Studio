@@ -1,5 +1,13 @@
 # AutoLogic Studio · Evidence-Grounded Writing DFA Platform
 
+**[Try the interactive demo](https://hong31415.github.io/AutoLogic-Studio/)** · [Extended video tour (4:56)](https://hong31415.github.io/AutoLogic-Studio/video.html) · [Local setup](#quick-start-on-windows) · [MIT License](LICENSE)
+
+Click **Enter AutoLogic Studio**, choose **NVDA holdings** under **Market snapshots**, and press **Enter**. Switch between **Evidence links**, **Sub-DFA**, and **Report** to see which records support each section and how the sections fit together.
+
+The browser demo uses bundled historical snapshots and needs no API key. The ETF holdings example is separate from the paper’s macroeconomic case study. Live retrieval and model generation require the Python backend.
+
+[在线体验](https://hong31415.github.io/AutoLogic-Studio/) · 进入系统后，在「全球市场快照」中选择「英伟达持仓」，按回车查看每一节用到的证据、写作路径和报告正文。
+
 AutoLogic Studio is a bilingual, evidence-driven research report workspace. It induces a reusable Global Writing DFA from historical reports, constructs a Query-Specific Sub-DFA for each request, binds market evidence to its states, exposes the complete execution trace, and generates or revises structured reports in Chinese or English.
 
 ## Running this source release
