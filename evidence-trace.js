@@ -167,6 +167,13 @@ const evidenceTrace = (() => {
       remaining-=node.length;
     }
   }
+  function observation(test) {
+    const unit=test.unit || "";
+    const signed=test.value+unit;
+    const value=test.absolute?"|"+signed+"|":signed;
+    const symbol=test.absolute?({"CL=F":"WTI","BZ=F":"Brent"})[test.subject] || test.subject:test.subject;
+    return [symbol,value,test.op===">="?"≥":test.op,test.threshold+unit].join(" ");
+  }
   function reportBanner(trace) {
     const {m,version,cited,checked,rows}=trace;
     if(!m.cards.length || !rows.length) return "";
@@ -192,7 +199,7 @@ const evidenceTrace = (() => {
     const src=route?.row.id;
     const test=route?.test;
     const stop=route?.row.step?.selected_condition==="STOP";
-    const actual=test ? `${test.subject} ${test.value}${test.unit || ""} ${test.op} ${test.threshold}${test.unit || ""}` : "";
+    const actual=test ? observation(test) : "";
     const condition=actual ? actual+" → "+next :
       stop ? t("\u8f6c\u79fb\u4e2d\u6b62","Stopped") : next ? (route.row.step?.decision?.mode==="default"?t("\u9ed8\u8ba4\u5206\u652f","Default"):t("\u6309\u7ed3\u6784","By structure"))+" → "+next :
       route?.row.step?.selected_condition==="END" ? t("\u672c\u6bb5\u4e3a\u7ec8\u70b9","End of path") : t("\u67e5\u770b\u5b50 DFA","Inspect Sub-DFA");
@@ -243,7 +250,7 @@ const evidenceTrace = (() => {
         `<button type="button" data-et-text="${r.i}" data-version="${trace.version}"><b>${esc(r.id)} · ${t("\u6587\u672c\u5339\u914d，\u672a\u8bb0\u5f55\u539f\u59cb\u5f15\u7528","Text match, no original citation")} ↗</b><span data-i18n-skip>${esc(hit.quote)}</span></button>`);
       if(item.checked.includes(card)) entries.push(
         `<button type="button" data-et-node="${esc(r.id)}" class="et-rule"><b>${t("\u8f6c\u79fb\u5224\u5b9a","Branch")} · ${esc(r.id)} → ${esc(r.step.next_state_id)}</b>
-        <span>${esc(item.test.subject)} ${esc(item.test.value)}${esc(item.test.unit)} ${esc(item.test.op)} ${esc(item.test.threshold)}${esc(item.test.unit)} ↗</span></button>`);
+        <span>${esc(observation(item.test))} ↗</span></button>`);
       for(const q of item.quotes.filter(v=>v.cards.includes(card))) {
         const selected=row && q.i===quoteIndex;
         const extra=r.cards.includes(card)?"":t(" · \u8de8\u6bb5\u5f15\u7528"," · Cross-section");
@@ -269,7 +276,7 @@ const evidenceTrace = (() => {
       ${[t("\u5199\u4f5c\u72b6\u6001","State"),...(trace.m.ranked?[t("\u4f18\u5148\u6750\u6599","Priority"),t("\u6838\u5fc3 / \u8f85\u52a9 / \u80cc\u666f","Core / Support / Context")]:[t("\u6bb5\u843d\u53ef\u7528","Available")]),t("\u6b63\u6587\u5f15\u7528","Cited"),...(trace.hasMatches?[t("\u6587\u672c\u5339\u914d","Matches")]:[]),t("\u8f6c\u79fb\u4f9d\u636e","Transition"),t("\u4e0b\u4e00\u72b6\u6001","Next"),t("\u5904\u7406\u7528\u65f6","Elapsed")].map(s=>`<th>${s}</th>`).join("")}
       </tr></thead><tbody>${stages.map(({row,cited,matched,tracked,checked,test,core,support,background})=>{
         const s=row.step, stop=s.selected_condition==="STOP";
-        const reason=test ? `${test.subject} ${test.value}${test.unit||""} ${test.op} ${test.threshold}${test.unit||""}`:
+        const reason=test ? observation(test):
           stop ? t("\u8bc1\u636e\u6216\u6761\u4ef6\u4e0d\u8db3","Unresolved") : s.decision?.mode==="default"?t("\u9ed8\u8ba4\u5206\u652f","Default"):
           s.next_state_id ? t("\u7ed3\u6784\u8f6c\u79fb","Structural"):s.selected_condition==="END"?t("\u7ec8\u70b9","End"):t("\u5f85\u5224\u5b9a","Pending");
         return `<tr><td><button type="button" data-bind-open="${row.i}">${esc(row.id)} · ${esc(row.name)} ↗</button></td>

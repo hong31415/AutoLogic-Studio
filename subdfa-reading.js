@@ -25,7 +25,7 @@ const subDfaReading = (() => {
     const value=number(c.value);
     const unit=c.unit==="bp"?" bp":c.unit||"";
     const subject=c.subject || c.ticker || "";
-    const metric=metricLabel(c.metric);
+    const metric=c.absolute?t("\u533a\u95f4\u6da8\u8dcc\u5e45\u7edd\u5bf9\u503c","Absolute period return"):metricLabel(c.metric);
     const measured=value===null?"":[subject,signed(value)+unit].filter(Boolean).join(" ");
     const status={
       true:t("\u6210\u7acb","Pass"),false:t("\u4e0d\u6210\u7acb","Fail"),missing:t("\u7f3a\u5c11\u6307\u6807","Missing input"),
@@ -77,6 +77,13 @@ const subDfaReading = (() => {
     if(test?.c.would_repeat) return t("\u8fd9\u6761\u8fb9\u8fd4\u56de\u5df2\u8bbf\u95ee\u7684\u72b6\u6001，\u672c\u6b21\u8df3\u8fc7。","This edge would revisit a state and was skipped.");
     if(test) {
       const {c,metric,measured,subject}=test;
+      if(c.absolute && ["true","false"].includes(c.status)) {
+        const name=({"CL=F":"WTI","BZ=F":"Brent"})[subject] || subject;
+        const refs=(c.evidence_ids || []).join(", ");
+        const relation=Math.abs(c.value)>=c.threshold?"≥":"<";
+        const span=name+" "+c.value+"% · |"+c.value+"%| "+relation+" "+c.threshold+"%";
+        return [span,refs,e.selected?t("\u8fdb\u5165 ","Next · ")+e.name:t("\u672a\u9009\u62e9","Not selected")].filter(Boolean).join(" · ");
+      }
       if(c.status==="missing") return t("\u7f3a\u5c11"+subject+metric+"，\u8fd9\u6761\u5206\u652f\u6682\u65f6\u65e0\u6cd5\u5224\u65ad。","No "+metric+" for this branch. The test is unresolved.");
       if(c.status==="conflict") return t(subject+" \u7684"+metric+"\u5b58\u5728\u51b2\u7a81，\u9700\u6838\u5bf9\u6570\u636e\u6765\u6e90。",subject+" has conflicting values. Check the sources.");
       if(c.status==="ambiguous") return t("\u540c\u65f6\u67e5\u5230 "+(c.subjects||[]).join(" \u548c ")+" \u7684\u6570\u636e，\u8bf7\u5728\u6761\u4ef6\u4e2d\u6307\u5b9a\u6807\u7684。","Specify one instrument from "+(c.subjects||[]).join(", ")+".");

@@ -1786,7 +1786,7 @@ function renderCompletedRun() {
   if (IS_GITHUB_PAGES) {
     const sample = studioExamples.match(state.activeQuery || "");
     studioExamples.update(sample);
-    if (a.replay) els.runBadge.textContent = "Video transcript";
+    if (a.replay) els.runBadge.textContent = "Public rerun";
   }
 }
 
@@ -1959,8 +1959,8 @@ function renderReport() {
 
   if (analysis.replay) {
     els.primaryTitle.textContent = "NVIDIA vs. Nasdaq";
-    els.reportProgress.textContent = "Video transcript";
-    els.primaryKicker.textContent = "Macro DFA · Recorded report";
+    els.reportProgress.textContent = "Public rerun";
+    els.primaryKicker.textContent = "Macro DFA · Edited example";
   }
   const links = bindingView.model(analysis);
   if (analysis.report_status === "blocked") {
@@ -1992,7 +1992,7 @@ function renderReport() {
   </aside>` : "";
   const trace=evidenceTrace.build(links);
   const replayNote = analysis.replay
-    ? '<aside class="record-note"><b>From the <a href="https://www.youtube.com/watch?v=7jqls7QMEUM&amp;t=106s" target="_blank" rel="noopener noreferrer">recorded report</a></b> · GPT-6.3 Astra · 117.98 s total · 109.70 s for model calls. The seven sections below were transcribed from the video. The public evidence set was rebuilt separately for Nov 1 – Dec 11. Section 2 also discusses the original Nov 11 – Dec 11 series. News claims require independent verification.</aside>'
+    ? '<aside class="record-note"><b>Updated example</b> · Edited text with public sources. The saved run tested a ' + Number(analysis.replay.threshold) + '% cutoff against the absolute WTI return. Use Sub-DFA to inspect both outcomes. The <a href="https://www.youtube.com/watch?v=7jqls7QMEUM&amp;t=94s" target="_blank" rel="noopener noreferrer">original video</a> shows an earlier structural route.</aside>'
     : "";
   els.reportPreview.innerHTML = replayNote + modelNotice + evidenceTrace.reportBanner(trace) +
     sections.map((section, index) => reportSectionHtml(section, index, "v1", links,trace)).join("");
@@ -2552,8 +2552,8 @@ function finishRun() {
     els.apiStatus.classList.remove("error");
   }
   if (IS_GITHUB_PAGES && state.analysis.replay) {
-    els.apiStatus.textContent = "Recorded example";
-    els.runBadge.textContent = "Video transcript";
+    els.apiStatus.textContent = "Public rerun";
+    els.runBadge.textContent = "Public rerun";
   }
   updateHistoryRun({
     status: blocked ? "blocked" : partial ? "partial" : "complete",
