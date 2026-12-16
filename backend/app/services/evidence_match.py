@@ -11,42 +11,42 @@ from app.services.hub_feeds import NEWS, QUOTE, MACRO, FILING, HOLDINGS, AGRI, S
 
 # Bilingual concepts use actual source text. Query terms and RSS search topics are not evidence.
 TERMS = {
-    "production": r"工业|制造|产能|制造业|供应链|产量|代工|晶圆|manufactur|production|factory|factories|capacity|supply.chain|foundr[yie]|wafer|fabrication",
-    "chips": r"芯片|半导体|算力|加速器|显卡|芯片组|\bgpus?\b|semiconduct|\bchips?\b|accelerators?|blackwell|rubin",
-    "infrastructure": r"数据中心|机房|园区|基建|基础设施|data[ -]?cent(?:er|re)s?|infrastructure|computing facilities",
-    "property": r"地产|住房|楼市|房贷|建设|房产|建筑|real estate|housing|mortgage|construction|property|land lease|rents?\b",
-    "demand": r"内需|消费|需求|采购|投资支出|资本开支|资本支出|订单|demand|consumption|orders?|purchases?|capex|capital (?:expenditures?|spending)|procurement|spending|retail sales",
-    "cloud": r"云计算|云厂商|云服务|cloud|hyperscaler|amazon|microsoft|meta\b|alphabet|google|openai",
-    "trade": r"外需|进出口|出口|进口|外贸|关税|制裁|禁运|转运|走私|对华|海外销售|export|import(?:s|ed|ing)?\b|trade (?:deal|war|talks|policy|restrictions)|tariff|sanction|embargo|smuggl|diversion|transship|overseas sales",
-    "policy": r"政策|监管|听证|两党|共和党|民主党|国会|法案|法规|白宫|congress|lawmakers?|hearing|regulat|legislat|bipartisan|republican|democrat|white house|senators?|government|policy|policies|restrictions?",
-    "leadership": r"高管|人事|管理层|董事会|罢免|复职|辞职|免职|撤职|停职|executive|ceo|board of directors|reinstat|oust|resign|suspension|suspend|leadership|governance|step(?:s|ped)? down|fired|firing",
-    "stress": r"风险|异常|动荡|违规|调查|诉讼|延迟|危机|冲击|波动|risk|volatilit|warning|threat|probe|investigat|crisis|lawsuit|shock|delay|fraud|violation|disrupt|compliance|uncertain|scandal|accus",
-    "rates": r"利率|议息|收益率|加息|降息|国债|美债|货币政策|美联储|treasury (?:yield|bond|note|rate)|treasuries|yield|interest rates?|rate cuts?|rate hikes?|central bank|\bfed\b|monetary|\bfomc\b|dgs10",
-    "economy": r"宏观|通胀|经济数据|就业|失业|非农|生产者价格|物价|经济增长|macro|inflation|payroll|employment|jobless|\bcpi\b|\bppi\b|\bpmi\b|\bgdp\b|economic growth",
-    "oil": r"油价|原油|石油|布伦特|欧佩克|\bwti\b|\boil\b|crude|brent|opec",
-    "geopolitics": r"地缘|战争|冲突|海峡|封锁|战事|geopolit|conflict|strait|hormuz|blockade|\bwar\b|ceasefire",
-    "market": r"股价|行情|成交量|涨跌|市值|下跌|上涨|暴跌|大跌|反弹|量价|走势|股指|shares?|stocks?|stock market|sell.off|trading volume|price action|plung|surge|rall(?:y|ies)|benchmark|total returns?|stock returns?",
-    "earnings": r"业绩|财报|盈利|利润|营收|收入|销售额|披露|季报|年报|earnings|financial results|revenues?|profit|margins?|guidance|filings?|quarterly results",
-    "valuation": r"估值|市盈率|折现|valuation|multiple|discount rate|price target",
-    "agriculture": r"农产品|种植|农作物|玉米|大豆|棉花|收成|农业|corn|soybean|cotton|usda|wasde|harvest|acreage",
-    "metals": r"有色|铜|铝|黄金|贵金属|金价|metal|alumini?um|gold|copper|silver",
-    "fund": r"基金|成分股|持仓|etfs?\b|funds?\b|holdings?",
+    "production": '\u5de5\u4e1a|\u5236\u9020|\u4ea7\u80fd|\u5236\u9020\u4e1a|\u4f9b\u5e94\u94fe|\u4ea7\u91cf|\u4ee3\u5de5|\u6676\u5706|manufactur|production|factory|factories|capacity|supply.chain|foundr[yie]|wafer|fabrication',
+    "chips": '\u82af\u7247|\u534a\u5bfc\u4f53|\u7b97\u529b|\u52a0\u901f\u5668|\u663e\u5361|\u82af\u7247\u7ec4|\\bgpus?\\b|semiconduct|\\bchips?\\b|accelerators?|blackwell|rubin',
+    "infrastructure": '\u6570\u636e\u4e2d\u5fc3|\u673a\u623f|\u56ed\u533a|\u57fa\u5efa|\u57fa\u7840\u8bbe\u65bd|data[ -]?cent(?:er|re)s?|infrastructure|computing facilities',
+    "property": '\u5730\u4ea7|\u4f4f\u623f|\u697c\u5e02|\u623f\u8d37|\u5efa\u8bbe|\u623f\u4ea7|\u5efa\u7b51|real estate|housing|mortgage|construction|property|land lease|rents?\\b',
+    "demand": '\u5185\u9700|\u6d88\u8d39|\u9700\u6c42|\u91c7\u8d2d|\u6295\u8d44\u652f\u51fa|\u8d44\u672c\u5f00\u652f|\u8d44\u672c\u652f\u51fa|\u8ba2\u5355|demand|consumption|orders?|purchases?|capex|capital (?:expenditures?|spending)|procurement|spending|retail sales',
+    "cloud": '\u4e91\u8ba1\u7b97|\u4e91\u5382\u5546|\u4e91\u670d\u52a1|cloud|hyperscaler|amazon|microsoft|meta\\b|alphabet|google|openai',
+    "trade": '\u5916\u9700|\u8fdb\u51fa\u53e3|\u51fa\u53e3|\u8fdb\u53e3|\u5916\u8d38|\u5173\u7a0e|\u5236\u88c1|\u7981\u8fd0|\u8f6c\u8fd0|\u8d70\u79c1|\u5bf9\u534e|\u6d77\u5916\u9500\u552e|export|import(?:s|ed|ing)?\\b|trade (?:deal|war|talks|policy|restrictions)|tariff|sanction|embargo|smuggl|diversion|transship|overseas sales',
+    "policy": '\u653f\u7b56|\u76d1\u7ba1|\u542c\u8bc1|\u4e24\u515a|\u5171\u548c\u515a|\u6c11\u4e3b\u515a|\u56fd\u4f1a|\u6cd5\u6848|\u6cd5\u89c4|\u767d\u5bab|congress|lawmakers?|hearing|regulat|legislat|bipartisan|republican|democrat|white house|senators?|government|policy|policies|restrictions?',
+    "leadership": '\u9ad8\u7ba1|\u4eba\u4e8b|\u7ba1\u7406\u5c42|\u8463\u4e8b\u4f1a|\u7f62\u514d|\u590d\u804c|\u8f9e\u804c|\u514d\u804c|\u64a4\u804c|\u505c\u804c|executive|ceo|board of directors|reinstat|oust|resign|suspension|suspend|leadership|governance|step(?:s|ped)? down|fired|firing',
+    "stress": '\u98ce\u9669|\u5f02\u5e38|\u52a8\u8361|\u8fdd\u89c4|\u8c03\u67e5|\u8bc9\u8bbc|\u5ef6\u8fdf|\u5371\u673a|\u51b2\u51fb|\u6ce2\u52a8|risk|volatilit|warning|threat|probe|investigat|crisis|lawsuit|shock|delay|fraud|violation|disrupt|compliance|uncertain|scandal|accus',
+    "rates": '\u5229\u7387|\u8bae\u606f|\u6536\u76ca\u7387|\u52a0\u606f|\u964d\u606f|\u56fd\u503a|\u7f8e\u503a|\u8d27\u5e01\u653f\u7b56|\u7f8e\u8054\u50a8|treasury (?:yield|bond|note|rate)|treasuries|yield|interest rates?|rate cuts?|rate hikes?|central bank|\\bfed\\b|monetary|\\bfomc\\b|dgs10',
+    "economy": '\u5b8f\u89c2|\u901a\u80c0|\u7ecf\u6d4e\u6570\u636e|\u5c31\u4e1a|\u5931\u4e1a|\u975e\u519c|\u751f\u4ea7\u8005\u4ef7\u683c|\u7269\u4ef7|\u7ecf\u6d4e\u589e\u957f|macro|inflation|payroll|employment|jobless|\\bcpi\\b|\\bppi\\b|\\bpmi\\b|\\bgdp\\b|economic growth',
+    "oil": '\u6cb9\u4ef7|\u539f\u6cb9|\u77f3\u6cb9|\u5e03\u4f26\u7279|\u6b27\u4f69\u514b|\\bwti\\b|\\boil\\b|crude|brent|opec',
+    "geopolitics": '\u5730\u7f18|\u6218\u4e89|\u51b2\u7a81|\u6d77\u5ce1|\u5c01\u9501|\u6218\u4e8b|geopolit|conflict|strait|hormuz|blockade|\\bwar\\b|ceasefire',
+    "market": '\u80a1\u4ef7|\u884c\u60c5|\u6210\u4ea4\u91cf|\u6da8\u8dcc|\u5e02\u503c|\u4e0b\u8dcc|\u4e0a\u6da8|\u66b4\u8dcc|\u5927\u8dcc|\u53cd\u5f39|\u91cf\u4ef7|\u8d70\u52bf|\u80a1\u6307|shares?|stocks?|stock market|sell.off|trading volume|price action|plung|surge|rall(?:y|ies)|benchmark|total returns?|stock returns?',
+    "earnings": '\u4e1a\u7ee9|\u8d22\u62a5|\u76c8\u5229|\u5229\u6da6|\u8425\u6536|\u6536\u5165|\u9500\u552e\u989d|\u62ab\u9732|\u5b63\u62a5|\u5e74\u62a5|earnings|financial results|revenues?|profit|margins?|guidance|filings?|quarterly results',
+    "valuation": '\u4f30\u503c|\u5e02\u76c8\u7387|\u6298\u73b0|valuation|multiple|discount rate|price target',
+    "agriculture": '\u519c\u4ea7\u54c1|\u79cd\u690d|\u519c\u4f5c\u7269|\u7389\u7c73|\u5927\u8c46|\u68c9\u82b1|\u6536\u6210|\u519c\u4e1a|corn|soybean|cotton|usda|wasde|harvest|acreage',
+    "metals": '\u6709\u8272|\u94dc|\u94dd|\u9ec4\u91d1|\u8d35\u91d1\u5c5e|\u91d1\u4ef7|metal|alumini?um|gold|copper|silver',
+    "fund": '\u57fa\u91d1|\u6210\u5206\u80a1|\u6301\u4ed3|etfs?\\b|funds?\\b|holdings?',
 }
 PATTERNS = {key: re.compile(r"(?<![a-z])(?:"+pattern+r")", re.I) for key, pattern in TERMS.items()}
 ROLE_RULES = [
-    ("industry",r"^工业|工业生产|制造业|^industry|^industrial|manufacturing"),
-    ("property",r"地产|房产|房市|楼市|real estate|^property|housing"),
-    ("external",r"外需|进出口|出口限制|外贸|external demand|foreign demand|international trade"),
-    ("domestic",r"内需|国内需求|国内消费|domestic demand|domestic consumption"),
-    ("oil",r"oil prices?|原油价格|油价"),
-    ("rates",r"^treasury yields?|^国债收益率|^十年期美债"),
-    ("valuation",r"估值|valuation"),
-    ("earnings",r"财报|盈利质量|季度业绩|earnings|financial results"),
-    ("business",r"业务驱动|经营与业务|经营表现|business drivers|business performance"),
-    ("policy",r"政策事件|监管动态|policy events"),
-    ("events",r"催化|重大事件|重大新闻|catalysts?|major events"),
-    ("filings",r"company disclosures|公司披露|监管申报"),
-    ("benchmark",r"benchmark|对照|downside review|upside review"),
+    ("industry",'^\u5de5\u4e1a|\u5de5\u4e1a\u751f\u4ea7|\u5236\u9020\u4e1a|^industry|^industrial|manufacturing'),
+    ("property",'\u5730\u4ea7|\u623f\u4ea7|\u623f\u5e02|\u697c\u5e02|real estate|^property|housing'),
+    ("external",'\u5916\u9700|\u8fdb\u51fa\u53e3|\u51fa\u53e3\u9650\u5236|\u5916\u8d38|external demand|foreign demand|international trade'),
+    ("domestic",'\u5185\u9700|\u56fd\u5185\u9700\u6c42|\u56fd\u5185\u6d88\u8d39|domestic demand|domestic consumption'),
+    ("oil",'oil prices?|\u539f\u6cb9\u4ef7\u683c|\u6cb9\u4ef7'),
+    ("rates",'^treasury yields?|^\u56fd\u503a\u6536\u76ca\u7387|^\u5341\u5e74\u671f\u7f8e\u503a'),
+    ("valuation",'\u4f30\u503c|valuation'),
+    ("earnings",'\u8d22\u62a5|\u76c8\u5229\u8d28\u91cf|\u5b63\u5ea6\u4e1a\u7ee9|earnings|financial results'),
+    ("business",'\u4e1a\u52a1\u9a71\u52a8|\u7ecf\u8425\u4e0e\u4e1a\u52a1|\u7ecf\u8425\u8868\u73b0|business drivers|business performance'),
+    ("policy",'\u653f\u7b56\u4e8b\u4ef6|\u76d1\u7ba1\u52a8\u6001|policy events'),
+    ("events",'\u50ac\u5316|\u91cd\u5927\u4e8b\u4ef6|\u91cd\u5927\u65b0\u95fb|catalysts?|major events'),
+    ("filings",'company disclosures|\u516c\u53f8\u62ab\u9732|\u76d1\u7ba1\u7533\u62a5'),
+    ("benchmark",'benchmark|\u5bf9\u7167|downside review|upside review'),
 ]
 # First set: direct subjects. Second: context that can explain the transmission channel.
 SCOPE = {
@@ -146,7 +146,7 @@ def story_groups(cards, data):
         for key in keys: seen[key]=cid
         tokens=words(title)
         # Different directions and conflicting numeric details stay separate.
-        polarity=tuple(re.findall(r"\d+(?:\.\d+)?|\b(?:no|not|denies|denied|false|never|reinstated|removed|fired|resigned|returns|up|down|rises|falls)\b|否认|辟谣|复职|免职|辞职|上涨|下跌",norms))
+        polarity=tuple(re.findall('\\d+(?:\\.\\d+)?|\\b(?:no|not|denies|denied|false|never|reinstated|removed|fired|resigned|returns|up|down|rises|falls)\\b|\u5426\u8ba4|\u8f9f\u8c23|\u590d\u804c|\u514d\u804c|\u8f9e\u804c|\u4e0a\u6da8|\u4e0b\u8dcc',norms))
         try: day=date.fromisoformat(stamp).toordinal()
         except (TypeError,ValueError): day=None
         best,match=0,None
@@ -222,8 +222,8 @@ def plans(materials,template,steps,ctx,query,*,historical=False):
         main,second=set(main.split()),set(second.split())
         description=" ".join(str(x or "") for x in (node.get("label"), node.get("guideline"), *(node.get("materials") or [])))
         explicit=concepts(node.get("label",""))
-        extra=(concepts(description)-main-second) if role not in SCOPE or (node.get("guideline") and "历史样例" not in description and "Historical" not in description) else set()
-        key_terms=words(node.get("label","")+" "+str(node.get("guideline") or "").split("历史样例")[0])
+        extra=(concepts(description)-main-second) if role not in SCOPE or (node.get("guideline") and "\u5386\u53f2\u6837\u4f8b" not in description and "Historical" not in description) else set()
+        key_terms=words(node.get("label","")+" "+str(node.get("guideline") or "").split("\u5386\u53f2\u6837\u4f8b")[0])
         local={c["catalog_id"] for c in binding_rows(material) if c.get("catalog_id")}
         step=steps_by_id.get(mid,{})
         tested={cid for check in step.get("decision",{}).get("checks",[]) for cid in check.get("evidence_ids",[]) if cid in cards}
@@ -257,12 +257,12 @@ def plans(materials,template,steps,ctx,query,*,historical=False):
                 if role=="domestic" and not hits: continue
                 if role=="macro" and not (hits or "oil" in tags): continue
                 if role=="external" and not hits and "policy" not in tags: continue
-                if role=="property" and not ("property" in hits or re.search(r"数据中心|data[ -]?cent(?:er|re)|physical infrastructure",title,re.I)): continue
+                if role=="property" and not ("property" in hits or re.search('\u6570\u636e\u4e2d\u5fc3|data[ -]?cent(?:er|re)|physical infrastructure',title,re.I)): continue
                 if hits:
                     tier="core" if role not in ("filings","benchmark","earnings","rates","price","macro","oil","review","conclusion") else "support"
                     if role=="property" and "property" not in hits: tier="support"
-                    if role=="domestic" and ("demand" not in hits or not re.search(r"domestic|内需|国内|美国(?:消费|需求|订单|零售)|(?:U\.S\.|US|American) (?:consumer|demand|orders|spending|retail)|retail sales",title,re.I)): tier="support"
-                    if role=="industry" and ("production" not in hits or not re.search(r"manufactur|foundr|factory|production|产能|制造|代工|晶圆|产量",title,re.I)): tier="support"
+                    if role=="domestic" and ("demand" not in hits or not re.search('domestic|\u5185\u9700|\u56fd\u5185|\u7f8e\u56fd(?:\u6d88\u8d39|\u9700\u6c42|\u8ba2\u5355|\u96f6\u552e)|(?:U\\.S\\.|US|American) (?:consumer|demand|orders|spending|retail)|retail sales',title,re.I)): tier="support"
+                    if role=="industry" and ("production" not in hits or not re.search('manufactur|foundr|factory|production|\u4ea7\u80fd|\u5236\u9020|\u4ee3\u5de5|\u6676\u5706|\u4ea7\u91cf',title,re.I)): tier="support"
                 elif related and (tags & query_tags or tokens & stock or lexical):
                     tier="background"
                 elif len(lexical)>=2 and lexical_score>=.12:

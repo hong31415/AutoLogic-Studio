@@ -37,7 +37,7 @@ def step(sample, label, anchor):
         sample["anchors"].append(anchor)
 
 
-def add_graph(key, name, category, description, example, skills, samples, *, base="general", method="提取原文标题，按写作目的合并同义章节。"):
+def add_graph(key, name, category, description, example, skills, samples, *, base="general", method="\u63d0\u53d6\u539f\u6587\u6807\u9898，\u6309\u5199\u4f5c\u76ee\u7684\u5408\u5e76\u540c\u4e49\u7ae0\u8282。"):
     """Frequencies count distinct supporting documents, not occurrences within a document."""
     rules = dict(line.strip().split("|", 1) for line in skills.strip().splitlines())
     paths = [s["path"] for s in samples] or [list(rules)]
@@ -46,15 +46,15 @@ def add_graph(key, name, category, description, example, skills, samples, *, bas
     transitions = Counter()
     for path in paths:
         support.update(path)
-        transitions.update(zip(["入口", *path], path))
+        transitions.update(zip(["\u5165\u53e3", *path], path))
     total = len(samples)
-    ids = {label: f"S{i}" for i, label in enumerate(["入口", *rules])}
+    ids = {label: f"S{i}" for i, label in enumerate(["\u5165\u53e3", *rules])}
     nodes = []
     for label, node_id in ids.items():
-        entry = label == "入口"
+        entry = label == "\u5165\u53e3"
         count = total if entry else support[label] if total else 0
         guide = rules.get(label, description)
-        nodes.append(dict(id=node_id, label=name+"入口" if entry else label, type="root" if entry else "leaf",
+        nodes.append(dict(id=node_id, label=name+"\u5165\u53e3" if entry else label, type="root" if entry else "leaf",
                           level=0 if entry else int(node_id[1:]), parent=None if entry else "S0",
                           children=[], guideline=guide,
                           materials=[] if entry else [guide], support_documents=count,
@@ -62,7 +62,7 @@ def add_graph(key, name, category, description, example, skills, samples, *, bas
     edges = []
     for i, ((a,b), count) in enumerate(transitions.most_common(), 1):
         edges.append(dict(id=f"T{i}", source=ids[a], target=ids[b], priority=i, predicate="TRUE",
-                          condition_label=f"转入{b}", support_documents=count if total else 0,
+                          condition_label=f"\u8f6c\u5165{b}", support_documents=count if total else 0,
                           frequency=count/total if total else 1, origin="sample" if total else "editorial"))
     for node in nodes:
         node["children"] = [edge["target"] for edge in edges if edge["source"] == node["id"]]
@@ -85,28 +85,28 @@ def headings(keys, mapping):
     return samples
 
 
-add_graph("equity", "个股研究", "领域", "从股价表现进入公司经营和财报，结合行业事件与估值条件判断风险。适合研究英伟达等单一公司。",
-          "分析 2026-11-13 至 2026-12-11 英伟达 NVDA 的股价表现、基本面、业务变化和重大新闻，说明估值风险。", """
-行情回顾|比较区间价格、成交量和波动，注明交易日期与币种。
-经营与业务驱动|根据公司披露和新闻梳理产品需求、业务驱动和竞争格局。
-财报与盈利质量|区分财报披露日和所属财季，核对营收、净利润和可比口径。
-事件与催化因素|按时间核实重大新闻和公司公告，区分相关性与因果关系。
-估值与利率敏感性|分析利率与股价关系。缺少每股盈利等输入时不得给出估值倍数或目标价。
-风险与跟踪指标|列出可能使判断失效的条件和下一次需要关注的披露。
-""", [], method="人工设计的个股研究框架，没有样本频率。")
+add_graph("equity", "\u4e2a\u80a1\u7814\u7a76", "\u9886\u57df", "\u4ece\u80a1\u4ef7\u8868\u73b0\u8fdb\u5165\u516c\u53f8\u7ecf\u8425\u548c\u8d22\u62a5，\u7ed3\u5408\u884c\u4e1a\u4e8b\u4ef6\u4e0e\u4f30\u503c\u6761\u4ef6\u5224\u65ad\u98ce\u9669。\u9002\u5408\u7814\u7a76\u82f1\u4f1f\u8fbe\u7b49\u5355\u4e00\u516c\u53f8。",
+          "\u5206\u6790 2026-11-13 \u81f3 2026-12-11 \u82f1\u4f1f\u8fbe NVDA \u7684\u80a1\u4ef7\u8868\u73b0、\u57fa\u672c\u9762、\u4e1a\u52a1\u53d8\u5316\u548c\u91cd\u5927\u65b0\u95fb，\u8bf4\u660e\u4f30\u503c\u98ce\u9669。", """
+\u884c\u60c5\u56de\u987e|\u6bd4\u8f83\u533a\u95f4\u4ef7\u683c、\u6210\u4ea4\u91cf\u548c\u6ce2\u52a8，\u6ce8\u660e\u4ea4\u6613\u65e5\u671f\u4e0e\u5e01\u79cd。
+\u7ecf\u8425\u4e0e\u4e1a\u52a1\u9a71\u52a8|\u6839\u636e\u516c\u53f8\u62ab\u9732\u548c\u65b0\u95fb\u68b3\u7406\u4ea7\u54c1\u9700\u6c42、\u4e1a\u52a1\u9a71\u52a8\u548c\u7ade\u4e89\u683c\u5c40。
+\u8d22\u62a5\u4e0e\u76c8\u5229\u8d28\u91cf|\u533a\u5206\u8d22\u62a5\u62ab\u9732\u65e5\u548c\u6240\u5c5e\u8d22\u5b63，\u6838\u5bf9\u8425\u6536、\u51c0\u5229\u6da6\u548c\u53ef\u6bd4\u53e3\u5f84。
+\u4e8b\u4ef6\u4e0e\u50ac\u5316\u56e0\u7d20|\u6309\u65f6\u95f4\u6838\u5b9e\u91cd\u5927\u65b0\u95fb\u548c\u516c\u53f8\u516c\u544a，\u533a\u5206\u76f8\u5173\u6027\u4e0e\u56e0\u679c\u5173\u7cfb。
+\u4f30\u503c\u4e0e\u5229\u7387\u654f\u611f\u6027|\u5206\u6790\u5229\u7387\u4e0e\u80a1\u4ef7\u5173\u7cfb。\u7f3a\u5c11\u6bcf\u80a1\u76c8\u5229\u7b49\u8f93\u5165\u65f6\u4e0d\u5f97\u7ed9\u51fa\u4f30\u503c\u500d\u6570\u6216\u76ee\u6807\u4ef7。
+\u98ce\u9669\u4e0e\u8ddf\u8e2a\u6307\u6807|\u5217\u51fa\u53ef\u80fd\u4f7f\u5224\u65ad\u5931\u6548\u7684\u6761\u4ef6\u548c\u4e0b\u4e00\u6b21\u9700\u8981\u5173\u6ce8\u7684\u62ab\u9732。
+""", [], method="\u4eba\u5de5\u8bbe\u8ba1\u7684\u4e2a\u80a1\u7814\u7a76\u6846\u67b6，\u6ca1\u6709\u6837\u672c\u9891\u7387。")
 
-add_graph("transmission", "宏观因素与个股", "领域", "围绕利率、通胀和政策如何传导到股价展开。适合研究宏观变量与 NVDA 的联动。",
-          "对照 2026-11-13 至 2026-12-11 美国 CPI、十年期美债收益率和英伟达 NVDA 股价，分析利率变化可能通过哪些渠道影响估值。", """
-宏观环境|核对宏观统计的所属月份与实际公布日。
-通胀与利率|比较 CPI、就业和美债收益率，区分基点和百分比。
-政策事件|核对政策发布时点和新闻来源，区分政策预期与正式决定。
-个股行情对照|用个股价格与宏观利率对齐交易日期，区分同步变化与先后关系。
-传导机制与风险|分析利率如何影响折现与需求，列出公司消息等替代解释。
-结论与观察条件|总结证据支持的判断，给出可复核的条件。
-""", [], base="macro", method="为宏观视角的公司研究人工设计，保留原有宏观 DFA。")
+add_graph("transmission", "\u5b8f\u89c2\u56e0\u7d20\u4e0e\u4e2a\u80a1", "\u9886\u57df", "\u56f4\u7ed5\u5229\u7387、\u901a\u80c0\u548c\u653f\u7b56\u5982\u4f55\u4f20\u5bfc\u5230\u80a1\u4ef7\u5c55\u5f00。\u9002\u5408\u7814\u7a76\u5b8f\u89c2\u53d8\u91cf\u4e0e NVDA \u7684\u8054\u52a8。",
+          "\u5bf9\u7167 2026-11-13 \u81f3 2026-12-11 \u7f8e\u56fd CPI、\u5341\u5e74\u671f\u7f8e\u503a\u6536\u76ca\u7387\u548c\u82f1\u4f1f\u8fbe NVDA \u80a1\u4ef7，\u5206\u6790\u5229\u7387\u53d8\u5316\u53ef\u80fd\u901a\u8fc7\u54ea\u4e9b\u6e20\u9053\u5f71\u54cd\u4f30\u503c。", """
+\u5b8f\u89c2\u73af\u5883|\u6838\u5bf9\u5b8f\u89c2\u7edf\u8ba1\u7684\u6240\u5c5e\u6708\u4efd\u4e0e\u5b9e\u9645\u516c\u5e03\u65e5。
+\u901a\u80c0\u4e0e\u5229\u7387|\u6bd4\u8f83 CPI、\u5c31\u4e1a\u548c\u7f8e\u503a\u6536\u76ca\u7387，\u533a\u5206\u57fa\u70b9\u548c\u767e\u5206\u6bd4。
+\u653f\u7b56\u4e8b\u4ef6|\u6838\u5bf9\u653f\u7b56\u53d1\u5e03\u65f6\u70b9\u548c\u65b0\u95fb\u6765\u6e90，\u533a\u5206\u653f\u7b56\u9884\u671f\u4e0e\u6b63\u5f0f\u51b3\u5b9a。
+\u4e2a\u80a1\u884c\u60c5\u5bf9\u7167|\u7528\u4e2a\u80a1\u4ef7\u683c\u4e0e\u5b8f\u89c2\u5229\u7387\u5bf9\u9f50\u4ea4\u6613\u65e5\u671f，\u533a\u5206\u540c\u6b65\u53d8\u5316\u4e0e\u5148\u540e\u5173\u7cfb。
+\u4f20\u5bfc\u673a\u5236\u4e0e\u98ce\u9669|\u5206\u6790\u5229\u7387\u5982\u4f55\u5f71\u54cd\u6298\u73b0\u4e0e\u9700\u6c42，\u5217\u51fa\u516c\u53f8\u6d88\u606f\u7b49\u66ff\u4ee3\u89e3\u91ca。
+\u7ed3\u8bba\u4e0e\u89c2\u5bdf\u6761\u4ef6|\u603b\u7ed3\u8bc1\u636e\u652f\u6301\u7684\u5224\u65ad，\u7ed9\u51fa\u53ef\u590d\u6838\u7684\u6761\u4ef6。
+""", [], base="macro", method="\u4e3a\u5b8f\u89c2\u89c6\u89d2\u7684\u516c\u53f8\u7814\u7a76\u4eba\u5de5\u8bbe\u8ba1，\u4fdd\u7559\u539f\u6709\u5b8f\u89c2 DFA。")
 
 # An explicitly authored, executable decision rule for the paper walkthrough.
-add_graph("nvda", "NVDA · 波动归因核查", "领域", "对照纳斯达克综合指数，按 NVDA 区间涨跌选择分析方向，再核查利率、油价和公司披露。演示可选离线快照。",
+add_graph("nvda", "NVDA · \u6ce2\u52a8\u5f52\u56e0\u6838\u67e5", "\u9886\u57df", "\u5bf9\u7167\u7eb3\u65af\u8fbe\u514b\u7efc\u5408\u6307\u6570，\u6309 NVDA \u533a\u95f4\u6da8\u8dcc\u9009\u62e9\u5206\u6790\u65b9\u5411，\u518d\u6838\u67e5\u5229\u7387、\u6cb9\u4ef7\u548c\u516c\u53f8\u62ab\u9732。\u6f14\u793a\u53ef\u9009\u79bb\u7ebf\u5feb\u7167。",
           "Compare NVDA with the Nasdaq Composite from 2026-11-13 to 2026-12-11. Did rising US 10-year Treasury yields or higher WTI crude prices coincide with the move? Check company news and SEC filings. Separate observations from possible causes.", """
 Stock vs. benchmark|Compare NVDA and Nasdaq Composite close-to-close returns on matched dates. Express the difference in percentage points.
 Downside review|Use NVDA price records to identify the largest daily decline within the period. Name the two closes.
@@ -115,7 +115,7 @@ Treasury yields|Compare the first and last available US 10-year yields within th
 Oil prices|Compare WTI futures closes over the same window. Do not infer supply disruption or conflict from a price change.
 Company disclosures|Check SEC filing dates and forms separately from news. A form code alone cannot establish a personnel change.
 Assessment|Test the proposed explanations against the direction of yields and oil. Discuss co-movement without attributing causality.
-""", [],method="为演示人工设置两条互斥规则。NVDA 区间收益率为负时检查下跌，否则检查上行。未取得该指标时停止。")
+""", [],method="\u4e3a\u6f14\u793a\u4eba\u5de5\u8bbe\u7f6e\u4e24\u6761\u4e92\u65a5\u89c4\u5219。NVDA \u533a\u95f4\u6536\u76ca\u7387\u4e3a\u8d1f\u65f6\u68c0\u67e5\u4e0b\u8dcc，\u5426\u5219\u68c0\u67e5\u4e0a\u884c。\u672a\u53d6\u5f97\u8be5\u6307\u6807\u65f6\u505c\u6b62。")
 case = graphs[-1]
 case.update(nameEn="NVDA · Driver check", descriptionEn="Compare NVDA with the Nasdaq Composite. Follow the return branch, then check yields, oil and company filings.",
             methodEn="Analyst-defined rules. A missing NVDA return stops the run.")
@@ -129,21 +129,21 @@ for node in case["nodes"]:
     node["children"] = [edge["target"] for edge in case["edges"] if edge["source"]==node["id"]]
 
 who = headings(["whohypertension","whodiabetes","whoasthma","whochronic-obstructive-pulmonary-disease-(copd)"], {
-    "重要事实":"疾病负担", "概述":"疾病概述", "影响":"人群影响", "症状":"常见表现",
-    "风险因素|病因|起因":"风险因素", "1型糖尿病":"疾病分型", "预防|自我保健|与慢性阻塞性肺病共处":"预防与自我管理",
-    "(诊断和)?治疗":"诊疗原则", ".*并发症":"并发症", "世卫组织的(应对|反应)":"公共卫生措施"})
-add_graph("medical", "医疗 · 疾病综述", "领域", "面向健康科普和疾病研究。内置 WHO 中文资料覆盖高血压、糖尿病、哮喘和慢阻肺。不能用于个人诊断或开具处方。",
-          "依据 WHO 资料撰写高血压综述，说明疾病负担、风险因素、症状和日常管理。", """
-疾病负担|用有年份和人群口径的资料说明疾病负担。
-疾病概述|解释疾病定义和基本机制，不推断个人诊断。
-人群影响|解释疾病对日常生活或服务可及性的影响。
-风险因素|区分风险关联和直接病因。
-常见表现|概括典型表现，说明仅凭症状判断的局限。
-疾病分型|说明主要分型及差异。
-诊疗原则|仅讨论公共卫生资料中的一般管理原则，不给出个体处方或剂量。
-预防与自我管理|说明可调整因素与长期管理方式。
-并发症|说明疾病控制不佳可能影响哪些器官。
-公共卫生措施|概括公共卫生机构的行动和适用对象。
+    "\u91cd\u8981\u4e8b\u5b9e":"\u75be\u75c5\u8d1f\u62c5", "\u6982\u8ff0":"\u75be\u75c5\u6982\u8ff0", "\u5f71\u54cd":"\u4eba\u7fa4\u5f71\u54cd", "\u75c7\u72b6":"\u5e38\u89c1\u8868\u73b0",
+    "\u98ce\u9669\u56e0\u7d20|\u75c5\u56e0|\u8d77\u56e0":"\u98ce\u9669\u56e0\u7d20", "1\u578b\u7cd6\u5c3f\u75c5":"\u75be\u75c5\u5206\u578b", "\u9884\u9632|\u81ea\u6211\u4fdd\u5065|\u4e0e\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5\u5171\u5904":"\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406",
+    "(\u8bca\u65ad\u548c)?\u6cbb\u7597":"\u8bca\u7597\u539f\u5219", ".*\u5e76\u53d1\u75c7":"\u5e76\u53d1\u75c7", "\u4e16\u536b\u7ec4\u7ec7\u7684(\u5e94\u5bf9|\u53cd\u5e94)":"\u516c\u5171\u536b\u751f\u63aa\u65bd"})
+add_graph("medical", "\u533b\u7597 · \u75be\u75c5\u7efc\u8ff0", "\u9886\u57df", "\u9762\u5411\u5065\u5eb7\u79d1\u666e\u548c\u75be\u75c5\u7814\u7a76。\u5185\u7f6e WHO \u4e2d\u6587\u8d44\u6599\u8986\u76d6\u9ad8\u8840\u538b、\u7cd6\u5c3f\u75c5、\u54ee\u5598\u548c\u6162\u963b\u80ba。\u4e0d\u80fd\u7528\u4e8e\u4e2a\u4eba\u8bca\u65ad\u6216\u5f00\u5177\u5904\u65b9。",
+          "\u4f9d\u636e WHO \u8d44\u6599\u64b0\u5199\u9ad8\u8840\u538b\u7efc\u8ff0，\u8bf4\u660e\u75be\u75c5\u8d1f\u62c5、\u98ce\u9669\u56e0\u7d20、\u75c7\u72b6\u548c\u65e5\u5e38\u7ba1\u7406。", """
+\u75be\u75c5\u8d1f\u62c5|\u7528\u6709\u5e74\u4efd\u548c\u4eba\u7fa4\u53e3\u5f84\u7684\u8d44\u6599\u8bf4\u660e\u75be\u75c5\u8d1f\u62c5。
+\u75be\u75c5\u6982\u8ff0|\u89e3\u91ca\u75be\u75c5\u5b9a\u4e49\u548c\u57fa\u672c\u673a\u5236，\u4e0d\u63a8\u65ad\u4e2a\u4eba\u8bca\u65ad。
+\u4eba\u7fa4\u5f71\u54cd|\u89e3\u91ca\u75be\u75c5\u5bf9\u65e5\u5e38\u751f\u6d3b\u6216\u670d\u52a1\u53ef\u53ca\u6027\u7684\u5f71\u54cd。
+\u98ce\u9669\u56e0\u7d20|\u533a\u5206\u98ce\u9669\u5173\u8054\u548c\u76f4\u63a5\u75c5\u56e0。
+\u5e38\u89c1\u8868\u73b0|\u6982\u62ec\u5178\u578b\u8868\u73b0，\u8bf4\u660e\u4ec5\u51ed\u75c7\u72b6\u5224\u65ad\u7684\u5c40\u9650。
+\u75be\u75c5\u5206\u578b|\u8bf4\u660e\u4e3b\u8981\u5206\u578b\u53ca\u5dee\u5f02。
+\u8bca\u7597\u539f\u5219|\u4ec5\u8ba8\u8bba\u516c\u5171\u536b\u751f\u8d44\u6599\u4e2d\u7684\u4e00\u822c\u7ba1\u7406\u539f\u5219，\u4e0d\u7ed9\u51fa\u4e2a\u4f53\u5904\u65b9\u6216\u5242\u91cf。
+\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406|\u8bf4\u660e\u53ef\u8c03\u6574\u56e0\u7d20\u4e0e\u957f\u671f\u7ba1\u7406\u65b9\u5f0f。
+\u5e76\u53d1\u75c7|\u8bf4\u660e\u75be\u75c5\u63a7\u5236\u4e0d\u4f73\u53ef\u80fd\u5f71\u54cd\u54ea\u4e9b\u5668\u5b98。
+\u516c\u5171\u536b\u751f\u63aa\u65bd|\u6982\u62ec\u516c\u5171\u536b\u751f\u673a\u6784\u7684\u884c\u52a8\u548c\u9002\u7528\u5bf9\u8c61。
 """, who)
 
 law = []
@@ -152,70 +152,70 @@ for key in ["law18-956","case_usa","law17-571","law18-1150"]:
     syllabus = doc.select(".syllabus p")
     ix = next(i for i,p in enumerate(syllabus) if p.get_text(strip=True).startswith("Held"))
     assert ix > 5 and doc.select_one(".opinion") and len(syllabus) > ix+1
-    for label, anchor in [("案情与程序","Syllabus · Facts"),("裁判要旨","Syllabus · Held"),
-                          ("适用规则","Syllabus · (a)"),("争点与论证","Opinion")]:
+    for label, anchor in [("\u6848\u60c5\u4e0e\u7a0b\u5e8f","Syllabus · Facts"),("\u88c1\u5224\u8981\u65e8","Syllabus · Held"),
+                          ("\u9002\u7528\u89c4\u5219","Syllabus · (a)"),("\u4e89\u70b9\u4e0e\u8bba\u8bc1","Opinion")]:
         step(s,label,anchor)
-    for selector, label in [(".concurrence","协同意见"),(".dissent","反对意见")]:
+    for selector, label in [(".concurrence","\u534f\u540c\u610f\u89c1"),(".dissent","\u53cd\u5bf9\u610f\u89c1")]:
         if doc.select_one(selector):
             step(s,label,selector[1:].title())
     law.append(s)
-add_graph("legal", "法律 · 版权判例分析", "领域", "分析美国最高法院版权判例，区分裁判理由和其他意见。内置四案，可用双方名称或案号检索。不可直接套用中国法。",
-          "分析美国最高法院 Google v. Oracle 案中 Java API 的合理使用争议，比较多数意见与反对意见。", """
-案情与程序|注明法域、案号和程序背景，区分当事人主张与法院认定。
-裁判要旨|说明裁判结论的适用范围，区分案情摘要和判决原文。
-适用规则|说明法院采用的版权法规则及适用条件。
-争点与论证|将关键事实与规则逐项对应，解释多数意见的理由。
-协同意见|单列赞同结论但另行阐述理由的意见。
-反对意见|解释分歧点，不把反对意见写成法院裁判。
-""", law, method="识别判例摘要、Held、法院意见及单独意见，人工校对各段法律功能。")
+add_graph("legal", "\u6cd5\u5f8b · \u7248\u6743\u5224\u4f8b\u5206\u6790", "\u9886\u57df", "\u5206\u6790\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662\u7248\u6743\u5224\u4f8b，\u533a\u5206\u88c1\u5224\u7406\u7531\u548c\u5176\u4ed6\u610f\u89c1。\u5185\u7f6e\u56db\u6848，\u53ef\u7528\u53cc\u65b9\u540d\u79f0\u6216\u6848\u53f7\u68c0\u7d22。\u4e0d\u53ef\u76f4\u63a5\u5957\u7528\u4e2d\u56fd\u6cd5。",
+          "\u5206\u6790\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662 Google v. Oracle \u6848\u4e2d Java API \u7684\u5408\u7406\u4f7f\u7528\u4e89\u8bae，\u6bd4\u8f83\u591a\u6570\u610f\u89c1\u4e0e\u53cd\u5bf9\u610f\u89c1。", """
+\u6848\u60c5\u4e0e\u7a0b\u5e8f|\u6ce8\u660e\u6cd5\u57df、\u6848\u53f7\u548c\u7a0b\u5e8f\u80cc\u666f，\u533a\u5206\u5f53\u4e8b\u4eba\u4e3b\u5f20\u4e0e\u6cd5\u9662\u8ba4\u5b9a。
+\u88c1\u5224\u8981\u65e8|\u8bf4\u660e\u88c1\u5224\u7ed3\u8bba\u7684\u9002\u7528\u8303\u56f4，\u533a\u5206\u6848\u60c5\u6458\u8981\u548c\u5224\u51b3\u539f\u6587。
+\u9002\u7528\u89c4\u5219|\u8bf4\u660e\u6cd5\u9662\u91c7\u7528\u7684\u7248\u6743\u6cd5\u89c4\u5219\u53ca\u9002\u7528\u6761\u4ef6。
+\u4e89\u70b9\u4e0e\u8bba\u8bc1|\u5c06\u5173\u952e\u4e8b\u5b9e\u4e0e\u89c4\u5219\u9010\u9879\u5bf9\u5e94，\u89e3\u91ca\u591a\u6570\u610f\u89c1\u7684\u7406\u7531。
+\u534f\u540c\u610f\u89c1|\u5355\u5217\u8d5e\u540c\u7ed3\u8bba\u4f46\u53e6\u884c\u9610\u8ff0\u7406\u7531\u7684\u610f\u89c1。
+\u53cd\u5bf9\u610f\u89c1|\u89e3\u91ca\u5206\u6b67\u70b9，\u4e0d\u628a\u53cd\u5bf9\u610f\u89c1\u5199\u6210\u6cd5\u9662\u88c1\u5224。
+""", law, method="\u8bc6\u522b\u5224\u4f8b\u6458\u8981、Held、\u6cd5\u9662\u610f\u89c1\u53ca\u5355\u72ec\u610f\u89c1，\u4eba\u5de5\u6821\u5bf9\u5404\u6bb5\u6cd5\u5f8b\u529f\u80fd。")
 
-add_graph("weather", "天气 · 区域气候回顾", "领域", "按气候月报组织历史数据。接入皖北五市 ERA5，按资料覆盖范围选取章节。历史再分析不能用作未来预报。",
-          "请回顾 2023-11-01 至 2024-03-31 安徽皖北五市的气温、降水、降雪与显著天气过程。", """
-区域与时段概览|说明城市范围、统计时间和资料性质。
-气温变化|按城市和月份比较平均气温，注明摄氏度。
-降水与降雪|对照累计降水毫米数和降雪厘米数。
-灾害损失|需要独立的灾害损失统计。
-显著天气过程|比较单日降水峰值与对应日期。
-干旱状况|仅使用独立的干旱监测结果。
-后期展望|只采用有明确发布日期和预报时效的预报资料。
-""", headings(["noaa1","noaa3","noaa6","noaa10"], {"Key Points":"区域与时段概览","Temperature":"气温变化",
-    "Precipitation":"降水与降雪","Billion-Dollar Disasters":"灾害损失","Other Notable Events":"显著天气过程",
-    "Drought":"干旱状况","Monthly Outlook":"后期展望"}))
+add_graph("weather", "\u5929\u6c14 · \u533a\u57df\u6c14\u5019\u56de\u987e", "\u9886\u57df", "\u6309\u6c14\u5019\u6708\u62a5\u7ec4\u7ec7\u5386\u53f2\u6570\u636e。\u63a5\u5165\u7696\u5317\u4e94\u5e02 ERA5，\u6309\u8d44\u6599\u8986\u76d6\u8303\u56f4\u9009\u53d6\u7ae0\u8282。\u5386\u53f2\u518d\u5206\u6790\u4e0d\u80fd\u7528\u4f5c\u672a\u6765\u9884\u62a5。",
+          "\u8bf7\u56de\u987e 2023-11-01 \u81f3 2024-03-31 \u5b89\u5fbd\u7696\u5317\u4e94\u5e02\u7684\u6c14\u6e29、\u964d\u6c34、\u964d\u96ea\u4e0e\u663e\u8457\u5929\u6c14\u8fc7\u7a0b。", """
+\u533a\u57df\u4e0e\u65f6\u6bb5\u6982\u89c8|\u8bf4\u660e\u57ce\u5e02\u8303\u56f4、\u7edf\u8ba1\u65f6\u95f4\u548c\u8d44\u6599\u6027\u8d28。
+\u6c14\u6e29\u53d8\u5316|\u6309\u57ce\u5e02\u548c\u6708\u4efd\u6bd4\u8f83\u5e73\u5747\u6c14\u6e29，\u6ce8\u660e\u6444\u6c0f\u5ea6。
+\u964d\u6c34\u4e0e\u964d\u96ea|\u5bf9\u7167\u7d2f\u8ba1\u964d\u6c34\u6beb\u7c73\u6570\u548c\u964d\u96ea\u5398\u7c73\u6570。
+\u707e\u5bb3\u635f\u5931|\u9700\u8981\u72ec\u7acb\u7684\u707e\u5bb3\u635f\u5931\u7edf\u8ba1。
+\u663e\u8457\u5929\u6c14\u8fc7\u7a0b|\u6bd4\u8f83\u5355\u65e5\u964d\u6c34\u5cf0\u503c\u4e0e\u5bf9\u5e94\u65e5\u671f。
+\u5e72\u65f1\u72b6\u51b5|\u4ec5\u4f7f\u7528\u72ec\u7acb\u7684\u5e72\u65f1\u76d1\u6d4b\u7ed3\u679c。
+\u540e\u671f\u5c55\u671b|\u53ea\u91c7\u7528\u6709\u660e\u786e\u53d1\u5e03\u65e5\u671f\u548c\u9884\u62a5\u65f6\u6548\u7684\u9884\u62a5\u8d44\u6599。
+""", headings(["noaa1","noaa3","noaa6","noaa10"], {"Key Points":"\u533a\u57df\u4e0e\u65f6\u6bb5\u6982\u89c8","Temperature":"\u6c14\u6e29\u53d8\u5316",
+    "Precipitation":"\u964d\u6c34\u4e0e\u964d\u96ea","Billion-Dollar Disasters":"\u707e\u5bb3\u635f\u5931","Other Notable Events":"\u663e\u8457\u5929\u6c14\u8fc7\u7a0b",
+    "Drought":"\u5e72\u65f1\u72b6\u51b5","Monthly Outlook":"\u540e\u671f\u5c55\u671b"}))
 
-add_graph("ecb", "欧洲央行 · 经济公报", "机构", "从经济活动和物价进入风险评估，再看金融条件和政策决定。归纳自欧洲央行 2025 年四期经济公报的综述部分。",
-          "分析 2026-11-13 至 2026-12-11 美国宏观经济，比较就业、CPI、利率与货币政策风险。", """
-形势概览|概述宏观环境和评估时点。
-经济活动|依据宏观增长与就业指标讨论需求变化。
-通胀走势|区分总体 CPI 与核心指标，标明月份。
-风险评估|讨论增长与通胀分别面临的风险。
-金融与货币条件|根据利率和信贷数据梳理融资条件。
-货币政策决定|区分已发布的政策和市场预期。
-综合结论|综合宏观数据和风险条件，不代表任何机构发言。
-""", headings(["ecb2","ecb4","ecb6","ecb8"], {"Overview":"形势概览","Economic activity":"经济活动",
-    "Inflation":"通胀走势","Risk assessment":"风险评估","Financial and monetary conditions":"金融与货币条件",
-    "Monetary policy decisions":"货币政策决定","Conclusion":"综合结论"}),base="macro")
+add_graph("ecb", "\u6b27\u6d32\u592e\u884c · \u7ecf\u6d4e\u516c\u62a5", "\u673a\u6784", "\u4ece\u7ecf\u6d4e\u6d3b\u52a8\u548c\u7269\u4ef7\u8fdb\u5165\u98ce\u9669\u8bc4\u4f30，\u518d\u770b\u91d1\u878d\u6761\u4ef6\u548c\u653f\u7b56\u51b3\u5b9a。\u5f52\u7eb3\u81ea\u6b27\u6d32\u592e\u884c 2025 \u5e74\u56db\u671f\u7ecf\u6d4e\u516c\u62a5\u7684\u7efc\u8ff0\u90e8\u5206。",
+          "\u5206\u6790 2026-11-13 \u81f3 2026-12-11 \u7f8e\u56fd\u5b8f\u89c2\u7ecf\u6d4e，\u6bd4\u8f83\u5c31\u4e1a、CPI、\u5229\u7387\u4e0e\u8d27\u5e01\u653f\u7b56\u98ce\u9669。", """
+\u5f62\u52bf\u6982\u89c8|\u6982\u8ff0\u5b8f\u89c2\u73af\u5883\u548c\u8bc4\u4f30\u65f6\u70b9。
+\u7ecf\u6d4e\u6d3b\u52a8|\u4f9d\u636e\u5b8f\u89c2\u589e\u957f\u4e0e\u5c31\u4e1a\u6307\u6807\u8ba8\u8bba\u9700\u6c42\u53d8\u5316。
+\u901a\u80c0\u8d70\u52bf|\u533a\u5206\u603b\u4f53 CPI \u4e0e\u6838\u5fc3\u6307\u6807，\u6807\u660e\u6708\u4efd。
+\u98ce\u9669\u8bc4\u4f30|\u8ba8\u8bba\u589e\u957f\u4e0e\u901a\u80c0\u5206\u522b\u9762\u4e34\u7684\u98ce\u9669。
+\u91d1\u878d\u4e0e\u8d27\u5e01\u6761\u4ef6|\u6839\u636e\u5229\u7387\u548c\u4fe1\u8d37\u6570\u636e\u68b3\u7406\u878d\u8d44\u6761\u4ef6。
+\u8d27\u5e01\u653f\u7b56\u51b3\u5b9a|\u533a\u5206\u5df2\u53d1\u5e03\u7684\u653f\u7b56\u548c\u5e02\u573a\u9884\u671f。
+\u7efc\u5408\u7ed3\u8bba|\u7efc\u5408\u5b8f\u89c2\u6570\u636e\u548c\u98ce\u9669\u6761\u4ef6，\u4e0d\u4ee3\u8868\u4efb\u4f55\u673a\u6784\u53d1\u8a00。
+""", headings(["ecb2","ecb4","ecb6","ecb8"], {"Overview":"\u5f62\u52bf\u6982\u89c8","Economic activity":"\u7ecf\u6d4e\u6d3b\u52a8",
+    "Inflation":"\u901a\u80c0\u8d70\u52bf","Risk assessment":"\u98ce\u9669\u8bc4\u4f30","Financial and monetary conditions":"\u91d1\u878d\u4e0e\u8d27\u5e01\u6761\u4ef6",
+    "Monetary policy decisions":"\u8d27\u5e01\u653f\u7b56\u51b3\u5b9a","Conclusion":"\u7efc\u5408\u7ed3\u8bba"}),base="macro")
 
-add_graph("nvidia", "NVIDIA · 季度业绩公告", "机构", "先列业绩，再谈指引与业务进展，最后交代财务口径。归纳自英伟达 2025 财年第四季度至 2026 财年第三季度公告。",
-          "回顾 2025-11-01 至 2025-11-30 英伟达 NVDA 发布的季度财报与业务进展，区分实际业绩和公司指引。", """
-季度业绩摘要|按所属财季说明财报营收和净利润。
-财务指标对照|按公司披露区分 GAAP 与非 GAAP，不跨口径比较。
-业绩指引|只用公司公告中的前瞻信息，注明对应财季。
-业务进展|依据新闻和公告说明产品及合作变化。
-数据中心业务|核对财报中数据中心业务的表现。
-游戏与专业可视化|分别说明相关业务的公司披露，不用总营收代替分部数字。
-汽车与机器人|核对公司披露的汽车和机器人业务进展。
-财务口径说明|说明财报数据调整与可比性。
-""", headings(["nvda1","nvda2","nvda3","nvda4"], {"Q. Fiscal .* Summary":"季度业绩摘要","GAAP":"财务指标对照",
-    "Outlook":"业绩指引","Highlights":"业务进展","Data Center":"数据中心业务","Gaming and AI PC":"游戏与专业可视化",
-    "Automotive and Robotics":"汽车与机器人","Non-GAAP (Financial )?Measures":"财务口径说明"}))
+add_graph("nvidia", "NVIDIA · \u5b63\u5ea6\u4e1a\u7ee9\u516c\u544a", "\u673a\u6784", "\u5148\u5217\u4e1a\u7ee9，\u518d\u8c08\u6307\u5f15\u4e0e\u4e1a\u52a1\u8fdb\u5c55，\u6700\u540e\u4ea4\u4ee3\u8d22\u52a1\u53e3\u5f84。\u5f52\u7eb3\u81ea\u82f1\u4f1f\u8fbe 2025 \u8d22\u5e74\u7b2c\u56db\u5b63\u5ea6\u81f3 2026 \u8d22\u5e74\u7b2c\u4e09\u5b63\u5ea6\u516c\u544a。",
+          "\u56de\u987e 2025-11-01 \u81f3 2025-11-30 \u82f1\u4f1f\u8fbe NVDA \u53d1\u5e03\u7684\u5b63\u5ea6\u8d22\u62a5\u4e0e\u4e1a\u52a1\u8fdb\u5c55，\u533a\u5206\u5b9e\u9645\u4e1a\u7ee9\u548c\u516c\u53f8\u6307\u5f15。", """
+\u5b63\u5ea6\u4e1a\u7ee9\u6458\u8981|\u6309\u6240\u5c5e\u8d22\u5b63\u8bf4\u660e\u8d22\u62a5\u8425\u6536\u548c\u51c0\u5229\u6da6。
+\u8d22\u52a1\u6307\u6807\u5bf9\u7167|\u6309\u516c\u53f8\u62ab\u9732\u533a\u5206 GAAP \u4e0e\u975e GAAP，\u4e0d\u8de8\u53e3\u5f84\u6bd4\u8f83。
+\u4e1a\u7ee9\u6307\u5f15|\u53ea\u7528\u516c\u53f8\u516c\u544a\u4e2d\u7684\u524d\u77bb\u4fe1\u606f，\u6ce8\u660e\u5bf9\u5e94\u8d22\u5b63。
+\u4e1a\u52a1\u8fdb\u5c55|\u4f9d\u636e\u65b0\u95fb\u548c\u516c\u544a\u8bf4\u660e\u4ea7\u54c1\u53ca\u5408\u4f5c\u53d8\u5316。
+\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1|\u6838\u5bf9\u8d22\u62a5\u4e2d\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1\u7684\u8868\u73b0。
+\u6e38\u620f\u4e0e\u4e13\u4e1a\u53ef\u89c6\u5316|\u5206\u522b\u8bf4\u660e\u76f8\u5173\u4e1a\u52a1\u7684\u516c\u53f8\u62ab\u9732，\u4e0d\u7528\u603b\u8425\u6536\u4ee3\u66ff\u5206\u90e8\u6570\u5b57。
+\u6c7d\u8f66\u4e0e\u673a\u5668\u4eba|\u6838\u5bf9\u516c\u53f8\u62ab\u9732\u7684\u6c7d\u8f66\u548c\u673a\u5668\u4eba\u4e1a\u52a1\u8fdb\u5c55。
+\u8d22\u52a1\u53e3\u5f84\u8bf4\u660e|\u8bf4\u660e\u8d22\u62a5\u6570\u636e\u8c03\u6574\u4e0e\u53ef\u6bd4\u6027。
+""", headings(["nvda1","nvda2","nvda3","nvda4"], {"Q. Fiscal .* Summary":"\u5b63\u5ea6\u4e1a\u7ee9\u6458\u8981","GAAP":"\u8d22\u52a1\u6307\u6807\u5bf9\u7167",
+    "Outlook":"\u4e1a\u7ee9\u6307\u5f15","Highlights":"\u4e1a\u52a1\u8fdb\u5c55","Data Center":"\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1","Gaming and AI PC":"\u6e38\u620f\u4e0e\u4e13\u4e1a\u53ef\u89c6\u5316",
+    "Automotive and Robotics":"\u6c7d\u8f66\u4e0e\u673a\u5668\u4eba","Non-GAAP (Financial )?Measures":"\u8d22\u52a1\u53e3\u5f84\u8bf4\u660e"}))
 
 # Human-coded rhetorical anchors, indexed in #article .col-sm-8 > p, excluding navigation and notes.
 speeches = []
 for year, indices in {
-    2022:{5:"政策目标与问题",7:"经济现状",8:"政策取向",11:"历史经验与框架",18:"总结与观察重点"},
-    2023:{3:"政策目标与问题",5:"经济现状",8:"通胀机制",17:"劳动力市场",20:"风险权衡",24:"总结与观察重点"},
-    2024:{4:"政策目标与问题",5:"经济现状",8:"劳动力市场",11:"政策取向",13:"通胀机制",33:"总结与观察重点"},
-    2025:{4:"政策目标与问题",5:"经济现状",8:"劳动力市场",11:"通胀机制",16:"风险权衡",17:"政策取向",18:"历史经验与框架",35:"总结与观察重点"}
+    2022:{5:"\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898",7:"\u7ecf\u6d4e\u73b0\u72b6",8:"\u653f\u7b56\u53d6\u5411",11:"\u5386\u53f2\u7ecf\u9a8c\u4e0e\u6846\u67b6",18:"\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9"},
+    2023:{3:"\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898",5:"\u7ecf\u6d4e\u73b0\u72b6",8:"\u901a\u80c0\u673a\u5236",17:"\u52b3\u52a8\u529b\u5e02\u573a",20:"\u98ce\u9669\u6743\u8861",24:"\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9"},
+    2024:{4:"\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898",5:"\u7ecf\u6d4e\u73b0\u72b6",8:"\u52b3\u52a8\u529b\u5e02\u573a",11:"\u653f\u7b56\u53d6\u5411",13:"\u901a\u80c0\u673a\u5236",33:"\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9"},
+    2025:{4:"\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898",5:"\u7ecf\u6d4e\u73b0\u72b6",8:"\u52b3\u52a8\u529b\u5e02\u573a",11:"\u901a\u80c0\u673a\u5236",16:"\u98ce\u9669\u6743\u8861",17:"\u653f\u7b56\u53d6\u5411",18:"\u5386\u53f2\u7ecf\u9a8c\u4e0e\u6846\u67b6",35:"\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9"}
 }.items():
     doc,s = page(f"powell{year}")
     ps = doc.select("#article .col-sm-8 > p")
@@ -224,17 +224,17 @@ for year, indices in {
     for i,label in indices.items():
         step(s,label, f"¶ {i-2} · "+" ".join(ps[i].get_text(" ",strip=True).split())[:40]+"…")
     speeches.append(s)
-add_graph("powell", "鲍威尔 · 政策讲话", "作者", "从政策目标出发，权衡就业与通胀，再讨论政策条件。样本限于 2022—2025 年四次杰克逊霍尔讲话，只借鉴论证顺序。",
-          "根据 2026-11-13 至 2026-12-11 美国非农就业、CPI 和利率数据，分析美联储如何权衡就业与通胀风险。", """
-政策目标与问题|从宏观就业和价格稳定目标切入，不冒用作者身份。
-经济现状|用已公布的宏观数据说明当前经济活动。
-劳动力市场|结合非农就业与失业率讨论供需状况。
-通胀机制|比较 CPI 和核心通胀，分析价格压力来源。
-风险权衡|分析操作过早与过晚的双向风险。
-政策取向|区分正式政策决定和基于数据的情景分析。
-历史经验与框架|仅在宏观证据支持时讨论历史参照和政策框架。
-总结与观察重点|说明判断成立的条件与下一步需要观察的宏观数据。
-""", speeches,base="macro",method="定位讲话正文并人工标注论证功能，按自然段顺序统计相邻转移。段号从讲话正文首段起算。")
+add_graph("powell", "\u9c8d\u5a01\u5c14 · \u653f\u7b56\u8bb2\u8bdd", "\u4f5c\u8005", "\u4ece\u653f\u7b56\u76ee\u6807\u51fa\u53d1，\u6743\u8861\u5c31\u4e1a\u4e0e\u901a\u80c0，\u518d\u8ba8\u8bba\u653f\u7b56\u6761\u4ef6。\u6837\u672c\u9650\u4e8e 2022—2025 \u5e74\u56db\u6b21\u6770\u514b\u900a\u970d\u5c14\u8bb2\u8bdd，\u53ea\u501f\u9274\u8bba\u8bc1\u987a\u5e8f。",
+          "\u6839\u636e 2026-11-13 \u81f3 2026-12-11 \u7f8e\u56fd\u975e\u519c\u5c31\u4e1a、CPI \u548c\u5229\u7387\u6570\u636e，\u5206\u6790\u7f8e\u8054\u50a8\u5982\u4f55\u6743\u8861\u5c31\u4e1a\u4e0e\u901a\u80c0\u98ce\u9669。", """
+\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898|\u4ece\u5b8f\u89c2\u5c31\u4e1a\u548c\u4ef7\u683c\u7a33\u5b9a\u76ee\u6807\u5207\u5165，\u4e0d\u5192\u7528\u4f5c\u8005\u8eab\u4efd。
+\u7ecf\u6d4e\u73b0\u72b6|\u7528\u5df2\u516c\u5e03\u7684\u5b8f\u89c2\u6570\u636e\u8bf4\u660e\u5f53\u524d\u7ecf\u6d4e\u6d3b\u52a8。
+\u52b3\u52a8\u529b\u5e02\u573a|\u7ed3\u5408\u975e\u519c\u5c31\u4e1a\u4e0e\u5931\u4e1a\u7387\u8ba8\u8bba\u4f9b\u9700\u72b6\u51b5。
+\u901a\u80c0\u673a\u5236|\u6bd4\u8f83 CPI \u548c\u6838\u5fc3\u901a\u80c0，\u5206\u6790\u4ef7\u683c\u538b\u529b\u6765\u6e90。
+\u98ce\u9669\u6743\u8861|\u5206\u6790\u64cd\u4f5c\u8fc7\u65e9\u4e0e\u8fc7\u665a\u7684\u53cc\u5411\u98ce\u9669。
+\u653f\u7b56\u53d6\u5411|\u533a\u5206\u6b63\u5f0f\u653f\u7b56\u51b3\u5b9a\u548c\u57fa\u4e8e\u6570\u636e\u7684\u60c5\u666f\u5206\u6790。
+\u5386\u53f2\u7ecf\u9a8c\u4e0e\u6846\u67b6|\u4ec5\u5728\u5b8f\u89c2\u8bc1\u636e\u652f\u6301\u65f6\u8ba8\u8bba\u5386\u53f2\u53c2\u7167\u548c\u653f\u7b56\u6846\u67b6。
+\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9|\u8bf4\u660e\u5224\u65ad\u6210\u7acb\u7684\u6761\u4ef6\u4e0e\u4e0b\u4e00\u6b65\u9700\u8981\u89c2\u5bdf\u7684\u5b8f\u89c2\u6570\u636e。
+""", speeches,base="macro",method="\u5b9a\u4f4d\u8bb2\u8bdd\u6b63\u6587\u5e76\u4eba\u5de5\u6807\u6ce8\u8bba\u8bc1\u529f\u80fd，\u6309\u81ea\u7136\u6bb5\u987a\u5e8f\u7edf\u8ba1\u76f8\u90bb\u8f6c\u79fb。\u6bb5\u53f7\u4ece\u8bb2\u8bdd\u6b63\u6587\u9996\u6bb5\u8d77\u7b97。")
 
 # Reference summaries are bound only to a specifically named topic, never to a whole field.
 def reference(s, date, pattern, notes):
@@ -243,9 +243,9 @@ def reference(s, date, pattern, notes):
     references[s["key"]] = dict(date=date,pattern=pattern,notes=dict(zip(s["path"],values)))
 
 
-for s, pattern in zip(who, ["高血压|hypertension","糖尿病|diabetes","哮喘|asthma","慢阻肺|慢性阻塞性肺病|COPD"]):
+for s, pattern in zip(who, ["\u9ad8\u8840\u538b|hypertension","\u7cd6\u5c3f\u75c5|diabetes","\u54ee\u5598|asthma","\u6162\u963b\u80ba|\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5|COPD"]):
     doc = BeautifulSoup((folder/(s["key"]+".html")).read_bytes(), "html.parser")
-    date = datetime.strptime(doc.select_one(".date,.dateTime").get_text(strip=True).split("日")[0], "%Y年%m月%d").date()
+    date = datetime.strptime(doc.select_one(".date,.dateTime").get_text(strip=True).split("\u65e5")[0], "%Y\u5e74%m\u6708%d").date()
     notes = []
     for anchor in s["anchors"]:
         h = next(e for e in doc.select("h2,h3") if e.get_text(strip=True)==anchor)
@@ -256,57 +256,57 @@ for s, pattern in zip(who, ["高血压|hypertension","糖尿病|diabetes","哮�
         notes.append(claim)
     reference(s,date.isoformat(),pattern,"\n".join(notes))
 
-reference(law[0],"2021-04-05",r"18[-–]956|(?:Google|谷歌).{0,32}(?:Oracle|甲骨文)|(?:Oracle|甲骨文).{0,32}(?:Google|谷歌)", """
-美国最高法院第 18-956 号案涉及 Google 在 Android 中使用部分 Java SE API 声明代码。联邦巡回上诉法院推翻了陪审团关于合理使用的裁决。
-最高法院在假设相关代码受到版权保护的前提下认定本案使用构成合理使用，未就 API 能否一概获得版权保护作出结论。
-美国版权法第 107 条列出使用目的和性质、作品性质、使用部分的数量与实质性以及对潜在市场的影响。法院结合软件接口的功能审查这些因素。
-多数意见考虑到声明代码与程序员已有技能的关系，以及让程序员在新的移动平台运用这些技能所需的复制范围。裁判针对本案的具体使用方式。
-托马斯大法官提出反对意见，阿利托大法官加入。他们尤其关注复制对既有许可市场的影响，并质疑多数意见对声明代码性质的处理。
+reference(law[0],"2021-04-05",'18[-–]956|(?:Google|\u8c37\u6b4c).{0,32}(?:Oracle|\u7532\u9aa8\u6587)|(?:Oracle|\u7532\u9aa8\u6587).{0,32}(?:Google|\u8c37\u6b4c)', """
+\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662\u7b2c 18-956 \u53f7\u6848\u6d89\u53ca Google \u5728 Android \u4e2d\u4f7f\u7528\u90e8\u5206 Java SE API \u58f0\u660e\u4ee3\u7801。\u8054\u90a6\u5de1\u56de\u4e0a\u8bc9\u6cd5\u9662\u63a8\u7ffb\u4e86\u966a\u5ba1\u56e2\u5173\u4e8e\u5408\u7406\u4f7f\u7528\u7684\u88c1\u51b3。
+\u6700\u9ad8\u6cd5\u9662\u5728\u5047\u8bbe\u76f8\u5173\u4ee3\u7801\u53d7\u5230\u7248\u6743\u4fdd\u62a4\u7684\u524d\u63d0\u4e0b\u8ba4\u5b9a\u672c\u6848\u4f7f\u7528\u6784\u6210\u5408\u7406\u4f7f\u7528，\u672a\u5c31 API \u80fd\u5426\u4e00\u6982\u83b7\u5f97\u7248\u6743\u4fdd\u62a4\u4f5c\u51fa\u7ed3\u8bba。
+\u7f8e\u56fd\u7248\u6743\u6cd5\u7b2c 107 \u6761\u5217\u51fa\u4f7f\u7528\u76ee\u7684\u548c\u6027\u8d28、\u4f5c\u54c1\u6027\u8d28、\u4f7f\u7528\u90e8\u5206\u7684\u6570\u91cf\u4e0e\u5b9e\u8d28\u6027\u4ee5\u53ca\u5bf9\u6f5c\u5728\u5e02\u573a\u7684\u5f71\u54cd。\u6cd5\u9662\u7ed3\u5408\u8f6f\u4ef6\u63a5\u53e3\u7684\u529f\u80fd\u5ba1\u67e5\u8fd9\u4e9b\u56e0\u7d20。
+\u591a\u6570\u610f\u89c1\u8003\u8651\u5230\u58f0\u660e\u4ee3\u7801\u4e0e\u7a0b\u5e8f\u5458\u5df2\u6709\u6280\u80fd\u7684\u5173\u7cfb，\u4ee5\u53ca\u8ba9\u7a0b\u5e8f\u5458\u5728\u65b0\u7684\u79fb\u52a8\u5e73\u53f0\u8fd0\u7528\u8fd9\u4e9b\u6280\u80fd\u6240\u9700\u7684\u590d\u5236\u8303\u56f4。\u88c1\u5224\u9488\u5bf9\u672c\u6848\u7684\u5177\u4f53\u4f7f\u7528\u65b9\u5f0f。
+\u6258\u9a6c\u65af\u5927\u6cd5\u5b98\u63d0\u51fa\u53cd\u5bf9\u610f\u89c1，\u963f\u5229\u6258\u5927\u6cd5\u5b98\u52a0\u5165。\u4ed6\u4eec\u5c24\u5176\u5173\u6ce8\u590d\u5236\u5bf9\u65e2\u6709\u8bb8\u53ef\u5e02\u573a\u7684\u5f71\u54cd，\u5e76\u8d28\u7591\u591a\u6570\u610f\u89c1\u5bf9\u58f0\u660e\u4ee3\u7801\u6027\u8d28\u7684\u5904\u7406。
 """)
-reference(law[1],"2023-05-18",r"21[-–]869|Warhol|沃霍尔|沃荷|Goldsmith", """
-美国最高法院第 21-869 号案涉及基金会向杂志出版商许可使用以 Goldsmith 的 Prince 摄影作品为基础创作的 Orange Prince。
-法院认定，就本次商业许可而言，合理使用的第一项因素不利于基金会。这一裁判没有评价系列作品的所有可能用途。
-美国版权法第 107 条第一项因素考察具体使用的目的与性质，包括使用是否具有商业性质。
-多数意见认为这次许可与原摄影作品用于杂志人物配图的目的相近。新作表达上的区别不足以单独决定该项因素。
-戈萨奇大法官的协同意见关注被诉的具体使用，指出其他使用场景可能需要另作分析。
-卡根大法官的反对意见认为，多数意见没有充分重视沃霍尔对原照片的创造性改变。
+reference(law[1],"2023-05-18",'21[-–]869|Warhol|\u6c83\u970d\u5c14|\u6c83\u8377|Goldsmith', """
+\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662\u7b2c 21-869 \u53f7\u6848\u6d89\u53ca\u57fa\u91d1\u4f1a\u5411\u6742\u5fd7\u51fa\u7248\u5546\u8bb8\u53ef\u4f7f\u7528\u4ee5 Goldsmith \u7684 Prince \u6444\u5f71\u4f5c\u54c1\u4e3a\u57fa\u7840\u521b\u4f5c\u7684 Orange Prince。
+\u6cd5\u9662\u8ba4\u5b9a，\u5c31\u672c\u6b21\u5546\u4e1a\u8bb8\u53ef\u800c\u8a00，\u5408\u7406\u4f7f\u7528\u7684\u7b2c\u4e00\u9879\u56e0\u7d20\u4e0d\u5229\u4e8e\u57fa\u91d1\u4f1a。\u8fd9\u4e00\u88c1\u5224\u6ca1\u6709\u8bc4\u4ef7\u7cfb\u5217\u4f5c\u54c1\u7684\u6240\u6709\u53ef\u80fd\u7528\u9014。
+\u7f8e\u56fd\u7248\u6743\u6cd5\u7b2c 107 \u6761\u7b2c\u4e00\u9879\u56e0\u7d20\u8003\u5bdf\u5177\u4f53\u4f7f\u7528\u7684\u76ee\u7684\u4e0e\u6027\u8d28，\u5305\u62ec\u4f7f\u7528\u662f\u5426\u5177\u6709\u5546\u4e1a\u6027\u8d28。
+\u591a\u6570\u610f\u89c1\u8ba4\u4e3a\u8fd9\u6b21\u8bb8\u53ef\u4e0e\u539f\u6444\u5f71\u4f5c\u54c1\u7528\u4e8e\u6742\u5fd7\u4eba\u7269\u914d\u56fe\u7684\u76ee\u7684\u76f8\u8fd1。\u65b0\u4f5c\u8868\u8fbe\u4e0a\u7684\u533a\u522b\u4e0d\u8db3\u4ee5\u5355\u72ec\u51b3\u5b9a\u8be5\u9879\u56e0\u7d20。
+\u6208\u8428\u5947\u5927\u6cd5\u5b98\u7684\u534f\u540c\u610f\u89c1\u5173\u6ce8\u88ab\u8bc9\u7684\u5177\u4f53\u4f7f\u7528，\u6307\u51fa\u5176\u4ed6\u4f7f\u7528\u573a\u666f\u53ef\u80fd\u9700\u8981\u53e6\u4f5c\u5206\u6790。
+\u5361\u6839\u5927\u6cd5\u5b98\u7684\u53cd\u5bf9\u610f\u89c1\u8ba4\u4e3a，\u591a\u6570\u610f\u89c1\u6ca1\u6709\u5145\u5206\u91cd\u89c6\u6c83\u970d\u5c14\u5bf9\u539f\u7167\u7247\u7684\u521b\u9020\u6027\u6539\u53d8。
 """)
-reference(law[2],"2019-03-04",r"17[-–]571|Fourth Estate|第四产业", """
-美国最高法院第 17-571 号案中，新闻机构提交作品登记申请后，在版权局作出决定前即提起了侵权诉讼。
-法院认为通常须等待版权局对登记申请作出处理，仅递交申请不足以满足本案的起诉条件。
-美国版权法第 411 条第 a 款规定了相关作品的登记要求，并规定登记遭拒等情况下的程序安排。
-法院结合条文中申请、登记和拒绝登记的区别解释起诉时点。完成登记后，在法定范围内仍可追究登记前发生的侵权。
+reference(law[2],"2019-03-04",'17[-–]571|Fourth Estate|\u7b2c\u56db\u4ea7\u4e1a', """
+\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662\u7b2c 17-571 \u53f7\u6848\u4e2d，\u65b0\u95fb\u673a\u6784\u63d0\u4ea4\u4f5c\u54c1\u767b\u8bb0\u7533\u8bf7\u540e，\u5728\u7248\u6743\u5c40\u4f5c\u51fa\u51b3\u5b9a\u524d\u5373\u63d0\u8d77\u4e86\u4fb5\u6743\u8bc9\u8bbc。
+\u6cd5\u9662\u8ba4\u4e3a\u901a\u5e38\u987b\u7b49\u5f85\u7248\u6743\u5c40\u5bf9\u767b\u8bb0\u7533\u8bf7\u4f5c\u51fa\u5904\u7406，\u4ec5\u9012\u4ea4\u7533\u8bf7\u4e0d\u8db3\u4ee5\u6ee1\u8db3\u672c\u6848\u7684\u8d77\u8bc9\u6761\u4ef6。
+\u7f8e\u56fd\u7248\u6743\u6cd5\u7b2c 411 \u6761\u7b2c a \u6b3e\u89c4\u5b9a\u4e86\u76f8\u5173\u4f5c\u54c1\u7684\u767b\u8bb0\u8981\u6c42，\u5e76\u89c4\u5b9a\u767b\u8bb0\u906d\u62d2\u7b49\u60c5\u51b5\u4e0b\u7684\u7a0b\u5e8f\u5b89\u6392。
+\u6cd5\u9662\u7ed3\u5408\u6761\u6587\u4e2d\u7533\u8bf7、\u767b\u8bb0\u548c\u62d2\u7edd\u767b\u8bb0\u7684\u533a\u522b\u89e3\u91ca\u8d77\u8bc9\u65f6\u70b9。\u5b8c\u6210\u767b\u8bb0\u540e，\u5728\u6cd5\u5b9a\u8303\u56f4\u5185\u4ecd\u53ef\u8ffd\u7a76\u767b\u8bb0\u524d\u53d1\u751f\u7684\u4fb5\u6743。
 """)
-reference(law[3],"2020-04-27",r"18[-–]1150|Public\.?Resource|佐治亚州法典", """
-美国最高法院第 18-1150 号案涉及佐治亚州官方法典注释的版权归属。公益机构公开了包含注释的法典，引发诉讼。
-法院认定涉案官方法典注释不具备版权保护资格。
-政府法令原则关注创作主体及其职责，立法者在履行立法职责时创作的作品不受版权保护。
-多数意见认为负责编制注释的委员会属于立法机关的延伸。即使注释本身不具有法律约束力，也不能仅据此确定其可受保护。
-反对意见对政府法令原则适用的范围及注释是否属于立法职责提出不同看法。
+reference(law[3],"2020-04-27",'18[-–]1150|Public\\.?Resource|\u4f50\u6cbb\u4e9a\u5dde\u6cd5\u5178', """
+\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662\u7b2c 18-1150 \u53f7\u6848\u6d89\u53ca\u4f50\u6cbb\u4e9a\u5dde\u5b98\u65b9\u6cd5\u5178\u6ce8\u91ca\u7684\u7248\u6743\u5f52\u5c5e。\u516c\u76ca\u673a\u6784\u516c\u5f00\u4e86\u5305\u542b\u6ce8\u91ca\u7684\u6cd5\u5178，\u5f15\u53d1\u8bc9\u8bbc。
+\u6cd5\u9662\u8ba4\u5b9a\u6d89\u6848\u5b98\u65b9\u6cd5\u5178\u6ce8\u91ca\u4e0d\u5177\u5907\u7248\u6743\u4fdd\u62a4\u8d44\u683c。
+\u653f\u5e9c\u6cd5\u4ee4\u539f\u5219\u5173\u6ce8\u521b\u4f5c\u4e3b\u4f53\u53ca\u5176\u804c\u8d23，\u7acb\u6cd5\u8005\u5728\u5c65\u884c\u7acb\u6cd5\u804c\u8d23\u65f6\u521b\u4f5c\u7684\u4f5c\u54c1\u4e0d\u53d7\u7248\u6743\u4fdd\u62a4。
+\u591a\u6570\u610f\u89c1\u8ba4\u4e3a\u8d1f\u8d23\u7f16\u5236\u6ce8\u91ca\u7684\u59d4\u5458\u4f1a\u5c5e\u4e8e\u7acb\u6cd5\u673a\u5173\u7684\u5ef6\u4f38。\u5373\u4f7f\u6ce8\u91ca\u672c\u8eab\u4e0d\u5177\u6709\u6cd5\u5f8b\u7ea6\u675f\u529b，\u4e5f\u4e0d\u80fd\u4ec5\u636e\u6b64\u786e\u5b9a\u5176\u53ef\u53d7\u4fdd\u62a4。
+\u53cd\u5bf9\u610f\u89c1\u5bf9\u653f\u5e9c\u6cd5\u4ee4\u539f\u5219\u9002\u7528\u7684\u8303\u56f4\u53ca\u6ce8\u91ca\u662f\u5426\u5c5e\u4e8e\u7acb\u6cd5\u804c\u8d23\u63d0\u51fa\u4e0d\u540c\u770b\u6cd5。
 """)
 
 # Edited summaries of explicitly dated source passages. No implied current observations.
 references["whohypertension"]["notes"].update({
-    "常见表现":"很多高血压患者没有明显症状。判断血压是否偏高需要实际测量，不能以是否头痛作为依据。",
-    "诊疗原则":"饮食和活动方式的改变有助于控制血压，但部分人仍需要药物治疗。具体治疗方案取决于个人健康状况。",
-    "预防与自我管理":"减少钠摄入、保持规律活动和控制体重是长期管理的组成部分。"
+    "\u5e38\u89c1\u8868\u73b0":"\u5f88\u591a\u9ad8\u8840\u538b\u60a3\u8005\u6ca1\u6709\u660e\u663e\u75c7\u72b6。\u5224\u65ad\u8840\u538b\u662f\u5426\u504f\u9ad8\u9700\u8981\u5b9e\u9645\u6d4b\u91cf，\u4e0d\u80fd\u4ee5\u662f\u5426\u5934\u75db\u4f5c\u4e3a\u4f9d\u636e。",
+    "\u8bca\u7597\u539f\u5219":"\u996e\u98df\u548c\u6d3b\u52a8\u65b9\u5f0f\u7684\u6539\u53d8\u6709\u52a9\u4e8e\u63a7\u5236\u8840\u538b，\u4f46\u90e8\u5206\u4eba\u4ecd\u9700\u8981\u836f\u7269\u6cbb\u7597。\u5177\u4f53\u6cbb\u7597\u65b9\u6848\u53d6\u51b3\u4e8e\u4e2a\u4eba\u5065\u5eb7\u72b6\u51b5。",
+    "\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406":"\u51cf\u5c11\u94a0\u6444\u5165、\u4fdd\u6301\u89c4\u5f8b\u6d3b\u52a8\u548c\u63a7\u5236\u4f53\u91cd\u662f\u957f\u671f\u7ba1\u7406\u7684\u7ec4\u6210\u90e8\u5206。"
 })
 references["whodiabetes"]["notes"].update({
-    "疾病概述":"胰岛素分泌不足或身体不能有效利用胰岛素，都会影响血糖调节。长期高血糖会损伤多个器官。",
-    "疾病分型":"1 型糖尿病主要表现为胰岛素分泌不足，2 型与机体不能有效利用胰岛素有关。妊娠期间也可能出现血糖异常。"
+    "\u75be\u75c5\u6982\u8ff0":"\u80f0\u5c9b\u7d20\u5206\u6ccc\u4e0d\u8db3\u6216\u8eab\u4f53\u4e0d\u80fd\u6709\u6548\u5229\u7528\u80f0\u5c9b\u7d20，\u90fd\u4f1a\u5f71\u54cd\u8840\u7cd6\u8c03\u8282。\u957f\u671f\u9ad8\u8840\u7cd6\u4f1a\u635f\u4f24\u591a\u4e2a\u5668\u5b98。",
+    "\u75be\u75c5\u5206\u578b":"1 \u578b\u7cd6\u5c3f\u75c5\u4e3b\u8981\u8868\u73b0\u4e3a\u80f0\u5c9b\u7d20\u5206\u6ccc\u4e0d\u8db3，2 \u578b\u4e0e\u673a\u4f53\u4e0d\u80fd\u6709\u6548\u5229\u7528\u80f0\u5c9b\u7d20\u6709\u5173。\u598a\u5a20\u671f\u95f4\u4e5f\u53ef\u80fd\u51fa\u73b0\u8840\u7cd6\u5f02\u5e38。"
 })
 nvda_release = next(g["samples"][-1] for g in graphs if g["id"]=="library:nvidia")
-reference(nvda_release,"2025-11-19","NVDA|NVIDIA|英伟达","""
-英伟达于 2025 年 11 月 19 日公布截至 2025 年 10 月 26 日的 2026 财年第三季度业绩。季度营收约 570 亿美元，环比增长 22%，同比增长 62%。
-本季 GAAP 毛利率为 73.4%，上季为 72.4%。按非 GAAP 口径，本季毛利率为 73.6%，上季为 72.7%。
-公司当时预计下一财季营收约为 650 亿美元，允许上下浮动 2%。该数字是当期展望，不能视为已实现收入。
-公司在公告中披露与多家云计算企业开展基础设施合作，并披露与 Intel 合作开发数据中心和个人电脑产品的计划。
-数据中心季度营收为 512 亿美元，环比增长 25%，同比增长 66%。
-游戏业务营收为 43 亿美元，环比下降 1%。专业可视化业务营收为 7.60 亿美元，环比增长 26%。
-汽车业务营收为 5.92 亿美元，环比增长 1%，同比增长 32%。这一口径不能直接代表机器人业务的独立收入。
-公司同时披露 GAAP 和调整后财务指标，后者用于补充说明，比较不同期间应使用相同口径。
+reference(nvda_release,"2025-11-19","NVDA|NVIDIA|\u82f1\u4f1f\u8fbe","""
+\u82f1\u4f1f\u8fbe\u4e8e 2025 \u5e74 11 \u6708 19 \u65e5\u516c\u5e03\u622a\u81f3 2025 \u5e74 10 \u6708 26 \u65e5\u7684 2026 \u8d22\u5e74\u7b2c\u4e09\u5b63\u5ea6\u4e1a\u7ee9。\u5b63\u5ea6\u8425\u6536\u7ea6 570 \u4ebf\u7f8e\u5143，\u73af\u6bd4\u589e\u957f 22%，\u540c\u6bd4\u589e\u957f 62%。
+\u672c\u5b63 GAAP \u6bdb\u5229\u7387\u4e3a 73.4%，\u4e0a\u5b63\u4e3a 72.4%。\u6309\u975e GAAP \u53e3\u5f84，\u672c\u5b63\u6bdb\u5229\u7387\u4e3a 73.6%，\u4e0a\u5b63\u4e3a 72.7%。
+\u516c\u53f8\u5f53\u65f6\u9884\u8ba1\u4e0b\u4e00\u8d22\u5b63\u8425\u6536\u7ea6\u4e3a 650 \u4ebf\u7f8e\u5143，\u5141\u8bb8\u4e0a\u4e0b\u6d6e\u52a8 2%。\u8be5\u6570\u5b57\u662f\u5f53\u671f\u5c55\u671b，\u4e0d\u80fd\u89c6\u4e3a\u5df2\u5b9e\u73b0\u6536\u5165。
+\u516c\u53f8\u5728\u516c\u544a\u4e2d\u62ab\u9732\u4e0e\u591a\u5bb6\u4e91\u8ba1\u7b97\u4f01\u4e1a\u5f00\u5c55\u57fa\u7840\u8bbe\u65bd\u5408\u4f5c，\u5e76\u62ab\u9732\u4e0e Intel \u5408\u4f5c\u5f00\u53d1\u6570\u636e\u4e2d\u5fc3\u548c\u4e2a\u4eba\u7535\u8111\u4ea7\u54c1\u7684\u8ba1\u5212。
+\u6570\u636e\u4e2d\u5fc3\u5b63\u5ea6\u8425\u6536\u4e3a 512 \u4ebf\u7f8e\u5143，\u73af\u6bd4\u589e\u957f 25%，\u540c\u6bd4\u589e\u957f 66%。
+\u6e38\u620f\u4e1a\u52a1\u8425\u6536\u4e3a 43 \u4ebf\u7f8e\u5143，\u73af\u6bd4\u4e0b\u964d 1%。\u4e13\u4e1a\u53ef\u89c6\u5316\u4e1a\u52a1\u8425\u6536\u4e3a 7.60 \u4ebf\u7f8e\u5143，\u73af\u6bd4\u589e\u957f 26%。
+\u6c7d\u8f66\u4e1a\u52a1\u8425\u6536\u4e3a 5.92 \u4ebf\u7f8e\u5143，\u73af\u6bd4\u589e\u957f 1%，\u540c\u6bd4\u589e\u957f 32%。\u8fd9\u4e00\u53e3\u5f84\u4e0d\u80fd\u76f4\u63a5\u4ee3\u8868\u673a\u5668\u4eba\u4e1a\u52a1\u7684\u72ec\u7acb\u6536\u5165。
+\u516c\u53f8\u540c\u65f6\u62ab\u9732 GAAP \u548c\u8c03\u6574\u540e\u8d22\u52a1\u6307\u6807，\u540e\u8005\u7528\u4e8e\u8865\u5145\u8bf4\u660e，\u6bd4\u8f83\u4e0d\u540c\u671f\u95f4\u5e94\u4f7f\u7528\u76f8\u540c\u53e3\u5f84。
 """)
 
 output = ROOT / "backend/app/services/writing_library.json"
 output.write_text(json.dumps(dict(graphs=graphs, references=references), ensure_ascii=False, indent=2)+"\n",encoding="utf8")
-(folder/"归纳样本清单.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf8")
+(folder/"\u5f52\u7eb3\u6837\u672c\u6e05\u5355.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf8")

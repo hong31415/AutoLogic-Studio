@@ -72,36 +72,36 @@ DOMAIN_SPECS: dict[str, dict[str, Any]] = {
     "precious_metals": {
         "dataset": "Precious_Metals",
         "domain": "Precious Metals",
-        "title": "贵金属/有色金属",
-        "match": r"precious|gold|silver|copper|aluminum|aluminium|metal|黄金|白银|贵金属|有色|铜|铝|工业金属|金属",
-        "aliases": ["gold", "precious metals", "copper", "aluminum", "COMEX", "SHFE", "美元", "利率"],
+        "title": "\u8d35\u91d1\u5c5e/\u6709\u8272\u91d1\u5c5e",
+        "match": 'precious|gold|silver|copper|aluminum|aluminium|metal|\u9ec4\u91d1|\u767d\u94f6|\u8d35\u91d1\u5c5e|\u6709\u8272|\u94dc|\u94dd|\u5de5\u4e1a\u91d1\u5c5e|\u91d1\u5c5e',
+        "aliases": ["gold", "precious metals", "copper", "aluminum", "COMEX", "SHFE", "\u7f8e\u5143", "\u5229\u7387"],
     },
     "etf": {
         "dataset": "ETF",
         "domain": "ETF",
         "title": "ETF",
-        "match": r"\bETF\b|fund|index|tracking|holding|基金|指数|宽基|行业ETF|资金流|持仓|跟踪误差|融资融券",
+        "match": '\\bETF\\b|fund|index|tracking|holding|\u57fa\u91d1|\u6307\u6570|\u5bbd\u57fa|\u884c\u4e1aETF|\u8d44\u91d1\u6d41|\u6301\u4ed3|\u8ddf\u8e2a\u8bef\u5dee|\u878d\u8d44\u878d\u5238',
         "aliases": ["ETF", "fund flows", "index performance", "holdings", "valuation", "tracking error"],
     },
     "macro": {
         "dataset": "Macro",
         "domain": "Macro",
-        "title": "宏观",
-        "match": r"macro|GDP|CPI|PMI|inflation|employment|fiscal|monetary|宏观|经济|通胀|就业|财政|货币|社融|地产|内需|外需",
+        "title": "\u5b8f\u89c2",
+        "match": 'macro|GDP|CPI|PMI|inflation|employment|fiscal|monetary|\u5b8f\u89c2|\u7ecf\u6d4e|\u901a\u80c0|\u5c31\u4e1a|\u8d22\u653f|\u8d27\u5e01|\u793e\u878d|\u5730\u4ea7|\u5185\u9700|\u5916\u9700',
         "aliases": ["macro", "GDP", "CPI", "PMI", "inflation", "employment", "fiscal policy", "monetary policy"],
     },
     "cotton": {
         "dataset": "Cotton",
         "domain": "Cotton",
-        "title": "棉花",
-        "match": r"cotton|棉花|棉纱|纺织|郑棉",
+        "title": "\u68c9\u82b1",
+        "match": 'cotton|\u68c9\u82b1|\u68c9\u7eb1|\u7eba\u7ec7|\u90d1\u68c9',
         "aliases": ["cotton", "price", "supply", "demand", "strategy", "inventory"],
     },
     "agriculture": {
         "dataset": "Agriculture",
         "domain": "Agriculture",
-        "title": "农产品/农业",
-        "match": r"agriculture|corn|soybean|sugar|hog|农产品|农业|玉米|大豆|白糖|生猪|养殖|种植|饲料",
+        "title": "\u519c\u4ea7\u54c1/\u519c\u4e1a",
+        "match": 'agriculture|corn|soybean|sugar|hog|\u519c\u4ea7\u54c1|\u519c\u4e1a|\u7389\u7c73|\u5927\u8c46|\u767d\u7cd6|\u751f\u732a|\u517b\u6b96|\u79cd\u690d|\u9972\u6599',
         "aliases": ["agriculture", "commodity", "price", "supply", "demand", "inventory", "weather"],
     },
 }
@@ -109,76 +109,76 @@ DOMAIN_SPECS: dict[str, dict[str, Any]] = {
 GENERAL_SPEC = {
     "dataset": "",
     "domain": "General Research",
-    "title": "通用研究",
+    "title": "\u901a\u7528\u7814\u7a76",
     "match": r".*",
-    "aliases": ["background", "facts", "metrics", "conclusion", "risk", "背景", "事实", "指标", "结论", "风险"],
+    "aliases": ["background", "facts", "metrics", "conclusion", "risk", "\u80cc\u666f", "\u4e8b\u5b9e", "\u6307\u6807", "\u7ed3\u8bba", "\u98ce\u9669"],
 }
 
 SECTION_ALIASES: dict[str, list[str]] = {
-    "投资建议": ["investment recommendation", "rating", "target price", "配置建议"],
-    "行业观点": ["industry view", "sector view", "核心观点"],
-    "行情回顾": ["market review", "performance review", "涨跌幅", "价格走势"],
-    "行业跟踪": ["industry tracking", "copper", "aluminum", "gold", "供需", "库存"],
-    "风险提示": ["risk warning", "downside risk", "不及预期"],
-    "市场回顾": ["market review", "price performance"],
-    "行业信息": ["industry information", "supply demand", "news"],
-    "价格方面": ["price", "basis", "futures spot price"],
-    "供给方面": ["supply", "production", "import", "weather"],
-    "需求方面": ["demand", "consumption", "inventory"],
-    "总结和策略": ["summary", "strategy", "outlook"],
-    "二级市场概况": ["secondary market", "index performance", "turnover"],
-    "ETF 产品概况": ["ETF products", "assets under management", "product overview"],
-    "ETF 资金流情况": ["ETF fund flows", "subscription", "redemption"],
-    "ETF 融资融券情况": ["margin trading", "securities lending"],
-    "ETF 新发及上市情况": ["new ETF issuance", "listing"],
-    "高频数据观察": ["high-frequency data", "macro tracking"],
-    "工业": ["industrial production", "PMI", "manufacturing"],
-    "地产": ["real estate", "property sales", "investment"],
-    "内需": ["domestic demand", "consumption", "investment"],
-    "外需": ["external demand", "export", "trade"],
-    "价格": ["price", "CPI", "PPI", "inflation"],
-    "背景回顾": ["background", "context"],
-    "关键事实": ["facts", "evidence"],
-    "指标分析": ["metrics", "indicator"],
-    "结论判断": ["conclusion", "outlook"],
+    "\u6295\u8d44\u5efa\u8bae": ["investment recommendation", "rating", "target price", "\u914d\u7f6e\u5efa\u8bae"],
+    "\u884c\u4e1a\u89c2\u70b9": ["industry view", "sector view", "\u6838\u5fc3\u89c2\u70b9"],
+    "\u884c\u60c5\u56de\u987e": ["market review", "performance review", "\u6da8\u8dcc\u5e45", "\u4ef7\u683c\u8d70\u52bf"],
+    "\u884c\u4e1a\u8ddf\u8e2a": ["industry tracking", "copper", "aluminum", "gold", "\u4f9b\u9700", "\u5e93\u5b58"],
+    "\u98ce\u9669\u63d0\u793a": ["risk warning", "downside risk", "\u4e0d\u53ca\u9884\u671f"],
+    "\u5e02\u573a\u56de\u987e": ["market review", "price performance"],
+    "\u884c\u4e1a\u4fe1\u606f": ["industry information", "supply demand", "news"],
+    "\u4ef7\u683c\u65b9\u9762": ["price", "basis", "futures spot price"],
+    "\u4f9b\u7ed9\u65b9\u9762": ["supply", "production", "import", "weather"],
+    "\u9700\u6c42\u65b9\u9762": ["demand", "consumption", "inventory"],
+    "\u603b\u7ed3\u548c\u7b56\u7565": ["summary", "strategy", "outlook"],
+    "\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5": ["secondary market", "index performance", "turnover"],
+    "ETF \u4ea7\u54c1\u6982\u51b5": ["ETF products", "assets under management", "product overview"],
+    "ETF \u8d44\u91d1\u6d41\u60c5\u51b5": ["ETF fund flows", "subscription", "redemption"],
+    "ETF \u878d\u8d44\u878d\u5238\u60c5\u51b5": ["margin trading", "securities lending"],
+    "ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5": ["new ETF issuance", "listing"],
+    "\u9ad8\u9891\u6570\u636e\u89c2\u5bdf": ["high-frequency data", "macro tracking"],
+    "\u5de5\u4e1a": ["industrial production", "PMI", "manufacturing"],
+    "\u5730\u4ea7": ["real estate", "property sales", "investment"],
+    "\u5185\u9700": ["domestic demand", "consumption", "investment"],
+    "\u5916\u9700": ["external demand", "export", "trade"],
+    "\u4ef7\u683c": ["price", "CPI", "PPI", "inflation"],
+    "\u80cc\u666f\u56de\u987e": ["background", "context"],
+    "\u5173\u952e\u4e8b\u5b9e": ["facts", "evidence"],
+    "\u6307\u6807\u5206\u6790": ["metrics", "indicator"],
+    "\u7ed3\u8bba\u5224\u65ad": ["conclusion", "outlook"],
 }
 
-GENERAL_COLUMNS = ["背景回顾", "关键事实", "指标分析", "结论判断", "风险提示"]
+GENERAL_COLUMNS = ["\u80cc\u666f\u56de\u987e", "\u5173\u952e\u4e8b\u5b9e", "\u6307\u6807\u5206\u6790", "\u7ed3\u8bba\u5224\u65ad", "\u98ce\u9669\u63d0\u793a"]
 
 ENGLISH_STATE_LABELS = {
-    "报告任务入口": "Report Task Entry",
-    "贵金属报告任务入口": "Precious Metals Report Task Entry",
-    "Macro报告任务入口": "Macro Report Task Entry",
-    "ETF报告任务入口": "ETF Report Task Entry",
-    "棉花报告任务入口": "Cotton Report Task Entry",
-    "农产品报告任务入口": "Agriculture Report Task Entry",
-    "高频数据观察": "High-Frequency Indicators",
-    "工业": "Industrial Activity",
-    "地产": "Real Estate",
-    "内需": "Domestic Demand",
-    "外需": "External Demand",
-    "价格": "Prices and Inflation",
-    "风险提示": "Risk Factors",
-    "政策跟踪": "Policy Tracking",
-    "行情回顾": "Market Review",
-    "市场回顾": "Market Review",
-    "行业跟踪": "Industry Tracking",
-    "行业信息": "Industry Information",
-    "行业观点": "Industry View",
-    "投资建议": "Investment Recommendations",
-    "价格方面": "Price Trends",
-    "供给方面": "Supply",
-    "需求方面": "Demand",
-    "总结和策略": "Summary and Strategy",
-    "二级市场概况": "Secondary Market Overview",
-    "ETF 产品概况": "ETF Product Overview",
-    "ETF 资金流情况": "ETF Fund Flows",
-    "ETF 融资融券情况": "ETF Margin Financing and Securities Lending",
-    "ETF 新发及上市情况": "New ETF Issuance and Listings",
-    "背景回顾": "Background",
-    "关键事实": "Key Facts",
-    "指标分析": "Indicator Analysis",
-    "结论判断": "Conclusions",
+    "\u62a5\u544a\u4efb\u52a1\u5165\u53e3": "Report Task Entry",
+    "\u8d35\u91d1\u5c5e\u62a5\u544a\u4efb\u52a1\u5165\u53e3": "Precious Metals Report Task Entry",
+    "Macro\u62a5\u544a\u4efb\u52a1\u5165\u53e3": "Macro Report Task Entry",
+    "ETF\u62a5\u544a\u4efb\u52a1\u5165\u53e3": "ETF Report Task Entry",
+    "\u68c9\u82b1\u62a5\u544a\u4efb\u52a1\u5165\u53e3": "Cotton Report Task Entry",
+    "\u519c\u4ea7\u54c1\u62a5\u544a\u4efb\u52a1\u5165\u53e3": "Agriculture Report Task Entry",
+    "\u9ad8\u9891\u6570\u636e\u89c2\u5bdf": "High-Frequency Indicators",
+    "\u5de5\u4e1a": "Industrial Activity",
+    "\u5730\u4ea7": "Real Estate",
+    "\u5185\u9700": "Domestic Demand",
+    "\u5916\u9700": "External Demand",
+    "\u4ef7\u683c": "Prices and Inflation",
+    "\u98ce\u9669\u63d0\u793a": "Risk Factors",
+    "\u653f\u7b56\u8ddf\u8e2a": "Policy Tracking",
+    "\u884c\u60c5\u56de\u987e": "Market Review",
+    "\u5e02\u573a\u56de\u987e": "Market Review",
+    "\u884c\u4e1a\u8ddf\u8e2a": "Industry Tracking",
+    "\u884c\u4e1a\u4fe1\u606f": "Industry Information",
+    "\u884c\u4e1a\u89c2\u70b9": "Industry View",
+    "\u6295\u8d44\u5efa\u8bae": "Investment Recommendations",
+    "\u4ef7\u683c\u65b9\u9762": "Price Trends",
+    "\u4f9b\u7ed9\u65b9\u9762": "Supply",
+    "\u9700\u6c42\u65b9\u9762": "Demand",
+    "\u603b\u7ed3\u548c\u7b56\u7565": "Summary and Strategy",
+    "\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5": "Secondary Market Overview",
+    "ETF \u4ea7\u54c1\u6982\u51b5": "ETF Product Overview",
+    "ETF \u8d44\u91d1\u6d41\u60c5\u51b5": "ETF Fund Flows",
+    "ETF \u878d\u8d44\u878d\u5238\u60c5\u51b5": "ETF Margin Financing and Securities Lending",
+    "ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5": "New ETF Issuance and Listings",
+    "\u80cc\u666f\u56de\u987e": "Background",
+    "\u5173\u952e\u4e8b\u5b9e": "Key Facts",
+    "\u6307\u6807\u5206\u6790": "Indicator Analysis",
+    "\u7ed3\u8bba\u5224\u65ad": "Conclusions",
 }
 
 
@@ -279,26 +279,26 @@ def build_user_dfa_template(custom_dfa: dict[str, Any], domain_key: str, spec: d
     raw_nodes = custom_dfa.get("nodes", [])
     raw_edges = custom_dfa.get("edges", [])
     if not isinstance(raw_nodes, list) or not 2 <= len(raw_nodes) <= 80:
-        raise ValueError("用户 DFA 必须包含 2 至 80 个状态。")
+        raise ValueError("\u7528\u6237 DFA \u5fc5\u987b\u5305\u542b 2 \u81f3 80 \u4e2a\u72b6\u6001。")
     if not isinstance(raw_edges, list) or len(raw_edges) > 500:
-        raise ValueError("用户 DFA 的状态转移不能超过 500 条。")
+        raise ValueError("\u7528\u6237 DFA \u7684\u72b6\u6001\u8f6c\u79fb\u4e0d\u80fd\u8d85\u8fc7 500 \u6761。")
 
     node_ids: list[str] = []
     for raw_node in raw_nodes:
         if not isinstance(raw_node, dict):
-            raise ValueError("用户 DFA 节点格式无效。")
+            raise ValueError("\u7528\u6237 DFA \u8282\u70b9\u683c\u5f0f\u65e0\u6548。")
         node_id = _custom_dfa_text(raw_node.get("id"), 64)
         if not node_id or node_id in node_ids:
-            raise ValueError("用户 DFA 节点 ID 不能为空且不能重复。")
+            raise ValueError("\u7528\u6237 DFA \u8282\u70b9 ID \u4e0d\u80fd\u4e3a\u7a7a\u4e14\u4e0d\u80fd\u91cd\u590d。")
         node_ids.append(node_id)
 
     root_candidates = [n for n in raw_nodes if str(n.get("type","")).lower()=="root"]
     if not root_candidates:
         root_candidates = [n for n in raw_nodes if str(n.get("level"))=="0"]
     if len(root_candidates)>1:
-        raise ValueError("用户 DFA 只能有一个入口状态，请检查节点类型。")
+        raise ValueError("\u7528\u6237 DFA \u53ea\u80fd\u6709\u4e00\u4e2a\u5165\u53e3\u72b6\u6001，\u8bf7\u68c0\u67e5\u8282\u70b9\u7c7b\u578b。")
     if not root_candidates:
-        raise ValueError("用户 DFA 缺少入口状态。")
+        raise ValueError("\u7528\u6237 DFA \u7f3a\u5c11\u5165\u53e3\u72b6\u6001。")
     root_id = _custom_dfa_text(root_candidates[0].get("id"), 64)
     node_id_set = set(node_ids)
     nodes: list[dict[str, Any]] = []
@@ -326,7 +326,7 @@ def build_user_dfa_template(custom_dfa: dict[str, Any], domain_key: str, spec: d
                 "parent": parent,
                 "children": children,
                 "content_guideline": _custom_dfa_text(raw_node.get("guideline"), 8000)
-                or f"围绕“{label}”生成独立报告段落，使用可核验材料并说明证据边界。",
+                or f"\u56f4\u7ed5“{label}”\u751f\u6210\u72ec\u7acb\u62a5\u544a\u6bb5\u843d，\u4f7f\u7528\u53ef\u6838\u9a8c\u6750\u6599\u5e76\u8bf4\u660e\u8bc1\u636e\u8fb9\u754c。",
                 "required_materials": materials,
                 "length": max(80, len(_custom_dfa_text(raw_node.get("guideline"), 8000))),
                 "act": "route" if is_root else f"generate:{label}",
@@ -354,7 +354,7 @@ def build_user_dfa_template(custom_dfa: dict[str, Any], domain_key: str, spec: d
             edge_id += "_"
         priority = max(1,int(raw_edge.get("priority") or index))
         used_edge_ids.add(edge_id)
-        label = _custom_dfa_text(raw_edge.get("condition_label") or "用户定义转移", 240)
+        label = _custom_dfa_text(raw_edge.get("condition_label") or "\u7528\u6237\u5b9a\u4e49\u8f6c\u79fb", 240)
         predicate = _custom_dfa_text(raw_edge.get("predicate") or "user.condition", 500)
         if predicate in ("user.condition","TRUE") and dfa_decisions.expression({"condition_label":label}):
             predicate=label
@@ -393,16 +393,16 @@ def build_user_dfa_template(custom_dfa: dict[str, Any], domain_key: str, spec: d
         transition_function.append({"source": source, "condition": symbol, "target": target})
 
     if not transitions:
-        raise ValueError("用户 DFA 至少需要一条有效状态转移。")
+        raise ValueError("\u7528\u6237 DFA \u81f3\u5c11\u9700\u8981\u4e00\u6761\u6709\u6548\u72b6\u6001\u8f6c\u79fb。")
     outgoing = {edge["source"] for edge in transitions}
     final_states = [node_id for node_id in node_ids if node_id not in outgoing and node_id != root_id]
-    name = _custom_dfa_text(custom_dfa.get("name") or "我的 DFA", 160)
+    name = _custom_dfa_text(custom_dfa.get("name") or "\u6211\u7684 DFA", 160)
     return {
         "template_id": f"user_{domain_key}_{hashlib.sha256(name.encode('utf-8')).hexdigest()[:12]}",
         "language": "zh",
-        "template_description": f"{name} · 用户自定义 DFA",
+        "template_description": f"{name} · \u7528\u6237\u81ea\u5b9a\u4e49 DFA",
         "structure_pattern": {
-            "reasoning_logic": "按用户自定义的段落状态、材料规则和状态转移动态构建 Query-Specific Sub-DFA。",
+            "reasoning_logic": "\u6309\u7528\u6237\u81ea\u5b9a\u4e49\u7684\u6bb5\u843d\u72b6\u6001、\u6750\u6599\u89c4\u5219\u548c\u72b6\u6001\u8f6c\u79fb\u52a8\u6001\u6784\u5efa Query-Specific Sub-DFA。",
             "node_types": ["root", "leaf"],
             "transitions": transitions,
         },
@@ -418,8 +418,8 @@ def build_user_dfa_template(custom_dfa: dict[str, Any], domain_key: str, spec: d
             "deterministic": True,
         },
         "usage_instruction": {
-            "offline": "用户在“我的 DFA”中编辑并保存结构。",
-            "online": "对当前问题匹配用户状态，并按用户转移构建确定性执行顺序。",
+            "offline": "\u7528\u6237\u5728“\u6211\u7684 DFA”\u4e2d\u7f16\u8f91\u5e76\u4fdd\u5b58\u7ed3\u6784。",
+            "online": "\u5bf9\u5f53\u524d\u95ee\u9898\u5339\u914d\u7528\u6237\u72b6\u6001，\u5e76\u6309\u7528\u6237\u8f6c\u79fb\u6784\u5efa\u786e\u5b9a\u6027\u6267\u884c\u987a\u5e8f。",
         },
         "logicrag_metadata": {
             "schema_version": "autologic-user-dfa/v1",
@@ -454,7 +454,7 @@ def ensure_user_dfa_artifacts(
                 "artifact_mode": "user-custom",
                 "domain_key": domain_key,
                 "user_dfa_id": _custom_dfa_text(custom_dfa.get("id"), 160),
-                "user_dfa_name": _custom_dfa_text(custom_dfa.get("name") or "我的 DFA", 160),
+                "user_dfa_name": _custom_dfa_text(custom_dfa.get("name") or "\u6211\u7684 DFA", 160),
                 "content_hash": digest,
                 "outputs": {"global_template": str(template_path), "state_index": str(index_path)},
             },
@@ -475,18 +475,18 @@ DOMAIN_SIGNAL_PATTERNS: dict[str, tuple[tuple[str, int], ...]] = {
     # "tracking" or "positioning". This prevents a precious-metals query
     # from being classified as ETF merely because it asks for industry tracking.
     "precious_metals": (
-        (r"\b(?:gold|silver|comex|precious\s+metals|non[- ]ferrous|copper|aluminum|aluminium)\b|黄金|白银|贵金属|有色|铜|铝", 4),
-        (r"\bmetal(?:s)?\b|金属", 1),
+        ('\\b(?:gold|silver|comex|precious\\s+metals|non[- ]ferrous|copper|aluminum|aluminium)\\b|\u9ec4\u91d1|\u767d\u94f6|\u8d35\u91d1\u5c5e|\u6709\u8272|\u94dc|\u94dd', 4),
+        ('\\bmetal(?:s)?\\b|\u91d1\u5c5e', 1),
     ),
     "etf": (
-        (r"\b(?:ETF|fund|index)\b|基金|指数", 5),
-        (r"\b(?:tracking|holding|holdings|valuation|turnover)\b|跟踪误差|资金流|持仓", 1),
+        ('\\b(?:ETF|fund|index)\\b|\u57fa\u91d1|\u6307\u6570', 5),
+        ('\\b(?:tracking|holding|holdings|valuation|turnover)\\b|\u8ddf\u8e2a\u8bef\u5dee|\u8d44\u91d1\u6d41|\u6301\u4ed3', 1),
     ),
     "macro": (
-        (r"\b(?:macro|GDP|CPI|PMI|inflation|employment|fiscal|monetary)\b|宏观|经济|通胀|就业|财政|货币|社融|地产|内需|外需", 4),
+        ('\\b(?:macro|GDP|CPI|PMI|inflation|employment|fiscal|monetary)\\b|\u5b8f\u89c2|\u7ecf\u6d4e|\u901a\u80c0|\u5c31\u4e1a|\u8d22\u653f|\u8d27\u5e01|\u793e\u878d|\u5730\u4ea7|\u5185\u9700|\u5916\u9700', 4),
     ),
-    "cotton": ((r"\bcotton\b|棉花|棉纱|纺织|郑棉", 4),),
-    "agriculture": ((r"\b(?:agriculture|soybean|corn|hog|grain)\b|农产品|大豆|豆粕|玉米|生猪|粮食", 4),),
+    "cotton": (('\\bcotton\\b|\u68c9\u82b1|\u68c9\u7eb1|\u7eba\u7ec7|\u90d1\u68c9', 4),),
+    "agriculture": (('\\b(?:agriculture|soybean|corn|hog|grain)\\b|\u519c\u4ea7\u54c1|\u5927\u8c46|\u8c46\u7c95|\u7389\u7c73|\u751f\u732a|\u7cae\u98df', 4),),
 }
 
 
@@ -499,7 +499,7 @@ def _domain_signal_score(query: str, key: str) -> int:
 
 def select_domain(query: str, override: str = "") -> tuple[str, dict[str, Any]]:
     override = override.strip().lower()
-    if override and override not in {"auto", "automatic", "自动识别"} and override in DOMAIN_SPECS:
+    if override and override not in {"auto", "automatic", "\u81ea\u52a8\u8bc6\u522b"} and override in DOMAIN_SPECS:
         return override, DOMAIN_SPECS[override]
     # Use explicit anchors first and only fall back to the generic domain
     # matcher when no scored signal is present. Ties retain this stable order.
@@ -520,10 +520,10 @@ def select_market_domains(query: str, fallback: str) -> tuple[str, ...]:
         domains.append("gold_futures")
     for domain, signals in DOMAIN_SIGNAL_PATTERNS.items():
         if domain == "precious_metals" and gold_topic:
-            matched = re.search(r"白银|铜|铝|\b(?:silver|copper|alumin[ui]um)\b", query, re.I)
+            matched = re.search('\u767d\u94f6|\u94dc|\u94dd|\\b(?:silver|copper|alumin[ui]um)\\b', query, re.I)
             domain = "other_metals"
         elif domain == "etf":
-            matched = re.search(r"\bETF\d*\b|交易型开放式基金|\b(?:510300|159915|512100)\b", query, re.I)
+            matched = re.search('\\bETF\\d*\\b|\u4ea4\u6613\u578b\u5f00\u653e\u5f0f\u57fa\u91d1|\\b(?:510300|159915|512100)\\b', query, re.I)
         else:
             matched = any(weight >= 4 and re.search(pattern, query, re.I) for pattern, weight in signals)
         if matched:
@@ -543,8 +543,8 @@ def _valid_iso_date(year: int, month: int, day: int) -> str:
 def _explicit_month_range(query: str) -> tuple[str, str] | None:
     """Interpret month-only ranges as the first through last calendar day."""
     patterns = (
-        r"(?P<sy>20\d{2})\s*年\s*(?P<sm>\d{1,2})\s*月\s*(?:至|到|—|–|~|～|-)\s*(?:(?P<ey>20\d{2})\s*年\s*)?(?P<em>\d{1,2})\s*月",
-        r"(?P<sy>20\d{2})[-/.](?P<sm>\d{1,2})(?![-/.]\d)\s*(?:至|到|to|through|—|–|~|～|-)\s*(?:(?P<ey>20\d{2})[-/.])?(?P<em>\d{1,2})(?![-/.]\d)",
+        '(?P<sy>20\\d{2})\\s*\u5e74\\s*(?P<sm>\\d{1,2})\\s*\u6708\\s*(?:\u81f3|\u5230|—|–|~|～|-)\\s*(?:(?P<ey>20\\d{2})\\s*\u5e74\\s*)?(?P<em>\\d{1,2})\\s*\u6708',
+        '(?P<sy>20\\d{2})[-/.](?P<sm>\\d{1,2})(?![-/.]\\d)\\s*(?:\u81f3|\u5230|to|through|—|–|~|～|-)\\s*(?:(?P<ey>20\\d{2})[-/.])?(?P<em>\\d{1,2})(?![-/.]\\d)',
     )
     for pattern in patterns:
         match = re.search(pattern, query, flags=re.I)
@@ -611,7 +611,7 @@ def extract_date(query: str, today: date_type | None = None) -> str:
 
     numeric_range = re.search(
         r"(?P<sy>20\d{2})[-/.](?P<sm>\d{1,2})[-/.](?P<sd>\d{1,2})\s*"
-        r"(?:至|到|to|through|—|–|~|～|-)\s*"
+        '(?:\u81f3|\u5230|to|through|—|–|~|～|-)\\s*'
         r"(?:(?P<ey>20\d{2})[-/.])?(?P<em>\d{1,2})[-/.](?P<ed>\d{1,2})",
         query,
     )
@@ -627,9 +627,9 @@ def extract_date(query: str, today: date_type | None = None) -> str:
             return value
 
     chinese_range = re.search(
-        r"(?P<sy>20\d{2})\s*年\s*(?P<sm>\d{1,2})\s*月\s*(?P<sd>\d{1,2})\s*(?:日|号)?\s*"
-        r"(?:至|到|—|–|~|～|-)\s*"
-        r"(?:(?P<ey>20\d{2})\s*年\s*)?(?:(?P<em>\d{1,2})\s*月\s*)?(?P<ed>\d{1,2})\s*(?:日|号)?",
+        '(?P<sy>20\\d{2})\\s*\u5e74\\s*(?P<sm>\\d{1,2})\\s*\u6708\\s*(?P<sd>\\d{1,2})\\s*(?:\u65e5|\u53f7)?\\s*'
+        '(?:\u81f3|\u5230|—|–|~|～|-)\\s*'
+        '(?:(?P<ey>20\\d{2})\\s*\u5e74\\s*)?(?:(?P<em>\\d{1,2})\\s*\u6708\\s*)?(?P<ed>\\d{1,2})\\s*(?:\u65e5|\u53f7)?',
         query,
     )
     if chinese_range:
@@ -665,7 +665,7 @@ def extract_date(query: str, today: date_type | None = None) -> str:
         if value:
             return value
 
-    chinese_matches = re.findall(r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*(?:日|号)?", query)
+    chinese_matches = re.findall('(20\\d{2})\\s*\u5e74\\s*(\\d{1,2})\\s*\u6708\\s*(\\d{1,2})\\s*(?:\u65e5|\u53f7)?', query)
     for year, month, day in reversed(chinese_matches):
         value = _valid_iso_date(int(year), int(month), int(day))
         if value:
@@ -694,9 +694,9 @@ def extract_date(query: str, today: date_type | None = None) -> str:
         next_month = date_type(year + (quarter_end_month == 12), quarter_end_month % 12 + 1, 1)
         return (next_month - timedelta(days=1)).isoformat()
 
-    chinese_quarter_match = re.search(r"(20\d{2})\s*年?\s*第?\s*([一二三四1-4])\s*季度", query)
+    chinese_quarter_match = re.search('(20\\d{2})\\s*\u5e74?\\s*\u7b2c?\\s*([\u4e00\u4e8c\u4e09\u56db1-4])\\s*\u5b63\u5ea6', query)
     if chinese_quarter_match:
-        quarter_map = {"一": 1, "二": 2, "三": 3, "四": 4}
+        quarter_map = {"\u4e00": 1, "\u4e8c": 2, "\u4e09": 3, "\u56db": 4}
         year = int(chinese_quarter_match.group(1))
         quarter_text = chinese_quarter_match.group(2)
         quarter = quarter_map.get(quarter_text, int(quarter_text) if quarter_text.isdigit() else 1)
@@ -712,7 +712,7 @@ def extract_date(query: str, today: date_type | None = None) -> str:
         if value:
             return value
 
-    chinese_month_match = re.search(r"(20\d{2})\s*年\s*(\d{1,2})\s*月(?!\s*\d)", query)
+    chinese_month_match = re.search('(20\\d{2})\\s*\u5e74\\s*(\\d{1,2})\\s*\u6708(?!\\s*\\d)', query)
     if chinese_month_match:
         year = int(chinese_month_match.group(1))
         month = int(chinese_month_match.group(2))
@@ -733,11 +733,11 @@ def extract_date(query: str, today: date_type | None = None) -> str:
         )
 
     current_week_start = anchor - timedelta(days=anchor.weekday())
-    if re.search(r"上上周|前一个完整周", query):
+    if re.search('\u4e0a\u4e0a\u5468|\u524d\u4e00\u4e2a\u5b8c\u6574\u5468', query):
         return (current_week_start - timedelta(days=8)).isoformat()
-    if re.search(r"上一完整(?:数据|自然)?周|上个完整(?:数据|自然)?周|上周", query):
+    if re.search('\u4e0a\u4e00\u5b8c\u6574(?:\u6570\u636e|\u81ea\u7136)?\u5468|\u4e0a\u4e2a\u5b8c\u6574(?:\u6570\u636e|\u81ea\u7136)?\u5468|\u4e0a\u5468', query):
         return (current_week_start - timedelta(days=1)).isoformat()
-    if re.search(r"上个月|上月", query):
+    if re.search('\u4e0a\u4e2a\u6708|\u4e0a\u6708', query):
         return (anchor.replace(day=1) - timedelta(days=1)).isoformat()
     return anchor.isoformat()
 
@@ -754,7 +754,7 @@ def extract_date_range(query: str, today: date_type | None = None) -> tuple[str,
         return month_range
     numeric_range = re.search(
         r"(?P<sy>20\d{2})[-/.](?P<sm>\d{1,2})[-/.](?P<sd>\d{1,2})\s*"
-        r"(?:至|到|to|through|—|–|~|～|-)\s*"
+        '(?:\u81f3|\u5230|to|through|—|–|~|～|-)\\s*'
         r"(?:(?P<ey>20\d{2})[-/.])?(?P<em>\d{1,2})[-/.](?P<ed>\d{1,2})",
         query,
         flags=re.I,
@@ -772,9 +772,9 @@ def extract_date_range(query: str, today: date_type | None = None) -> tuple[str,
             return start, end
 
     chinese_range = re.search(
-        r"(?P<sy>20\d{2})\s*年\s*(?P<sm>\d{1,2})\s*月\s*(?P<sd>\d{1,2})\s*(?:日|号)?\s*"
-        r"(?:至|到|—|–|~|～|-)\s*"
-        r"(?:(?P<ey>20\d{2})\s*年\s*)?(?:(?P<em>\d{1,2})\s*月\s*)?(?P<ed>\d{1,2})\s*(?:日|号)?",
+        '(?P<sy>20\\d{2})\\s*\u5e74\\s*(?P<sm>\\d{1,2})\\s*\u6708\\s*(?P<sd>\\d{1,2})\\s*(?:\u65e5|\u53f7)?\\s*'
+        '(?:\u81f3|\u5230|—|–|~|～|-)\\s*'
+        '(?:(?P<ey>20\\d{2})\\s*\u5e74\\s*)?(?:(?P<em>\\d{1,2})\\s*\u6708\\s*)?(?P<ed>\\d{1,2})\\s*(?:\u65e5|\u53f7)?',
         query,
     )
     if chinese_range:
@@ -801,19 +801,24 @@ def extract_date_range(query: str, today: date_type | None = None) -> tuple[str,
         )
         for name in names
     }
-    english_written_range = re.search(
-        r"\b(?P<month>January|February|March|April|May|June|July|August|September|October|November|December|"
-        r"Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+"
-        r"(?P<start_day>\d{1,2})\s*(?:to|through|—|–|~|-)\s*(?P<end_day>\d{1,2}),?\s*(?P<year>20\d{2})\b",
+    # In a range such as November 1 to December 11, 2026, the trailing
+    # year applies to both dates unless the first month crosses New Year.
+    months = "|".join(sorted(english_months, key=len, reverse=True))
+    written = re.search(
+        rf"\b(?P<sm>{months})\.?\s+(?P<sd>\d{{1,2}})(?:st|nd|rd|th)?"
+        r"(?:,?\s+(?P<sy>20\d{2}))?\s*(?:to|through|—|–|~|-)\s*"
+        rf"(?:(?P<em>{months})\.?\s+)?(?P<ed>\d{{1,2}})(?:st|nd|rd|th)?,?\s+(?P<ey>20\d{{2}})\b",
         query,
         flags=re.I,
     )
-    if english_written_range:
-        year = int(english_written_range.group("year"))
-        month = english_months[english_written_range.group("month").lower()]
-        start = _valid_iso_date(year, month, int(english_written_range.group("start_day")))
-        end = _valid_iso_date(year, month, int(english_written_range.group("end_day")))
-        if start and end:
+    if written:
+        sm = english_months[written["sm"].lower()]
+        em = english_months[(written["em"] or written["sm"]).lower()]
+        ey = int(written["ey"])
+        sy = int(written["sy"]) if written["sy"] else ey - int(sm > em)
+        start = _valid_iso_date(sy, sm, int(written["sd"]))
+        end = _valid_iso_date(ey, em, int(written["ed"]))
+        if start and end and start <= end:
             return start, end
 
     return "", extract_date(query, today)
@@ -884,11 +889,11 @@ def sequence_from_csv_schema(document_id: str, columns: list[str], rows: list[di
         {
             "node_id": "1",
             "node_type": "root",
-            "template_description": f"{spec['title']}报告结构",
+            "template_description": f"{spec['title']}\u62a5\u544a\u7ed3\u6784",
             "level": 0,
             "parent": None,
             "children": children,
-            "content_guideline": f"组织 {spec['domain']} 报告的整体写作逻辑。",
+            "content_guideline": f"\u7ec4\u7ec7 {spec['domain']} \u62a5\u544a\u7684\u6574\u4f53\u5199\u4f5c\u903b\u8f91。",
             "required_materials": [],
             "length": 0,
         }
@@ -904,9 +909,9 @@ def sequence_from_csv_schema(document_id: str, columns: list[str], rows: list[di
                 "parent": "1",
                 "children": [],
                 "content_guideline": (
-                    f"围绕“{column}”生成 {spec['domain']} 报告段落。"
-                    f"可使用的状态别名和材料要求包括：{', '.join(material_names(column, spec))}。"
-                    + (f" 历史样例片段：{excerpt}" if excerpt else "")
+                    f"\u56f4\u7ed5“{column}”\u751f\u6210 {spec['domain']} \u62a5\u544a\u6bb5\u843d。"
+                    f"\u53ef\u4f7f\u7528\u7684\u72b6\u6001\u522b\u540d\u548c\u6750\u6599\u8981\u6c42\u5305\u62ec：{', '.join(material_names(column, spec))}。"
+                    + (f" \u5386\u53f2\u6837\u4f8b\u7247\u6bb5：{excerpt}" if excerpt else "")
                 ),
                 "required_materials": material_names(column, spec),
                 "length": max(80, len(excerpt)),
@@ -915,9 +920,9 @@ def sequence_from_csv_schema(document_id: str, columns: list[str], rows: list[di
     return {
         "document_id": document_id,
         "language": "zh",
-        "template_description": f"{spec['title']}报告",
+        "template_description": f"{spec['title']}\u62a5\u544a",
         "structure_pattern": {
-            "reasoning_logic": "按照历史报告栏目顺序组织：事实/数据 -> 分析 -> 判断/风险。",
+            "reasoning_logic": "\u6309\u7167\u5386\u53f2\u62a5\u544a\u680f\u76ee\u987a\u5e8f\u7ec4\u7ec7：\u4e8b\u5b9e/\u6570\u636e -> \u5206\u6790 -> \u5224\u65ad/\u98ce\u9669。",
             "node_types": ["root", "child", "leaf"],
         },
         "state_sequence": states,
@@ -1300,11 +1305,11 @@ def english_label(value: str) -> str:
     output = str(value)
     label_phrases = {
         **ENGLISH_STATE_LABELS,
-        "有色金属": "Base Metals",
-        "贵金属": "Precious Metals",
-        "农产品": "Agriculture",
-        "棉花": "Cotton",
-        "宏观": "Macro",
+        "\u6709\u8272\u91d1\u5c5e": "Base Metals",
+        "\u8d35\u91d1\u5c5e": "Precious Metals",
+        "\u519c\u4ea7\u54c1": "Agriculture",
+        "\u68c9\u82b1": "Cotton",
+        "\u5b8f\u89c2": "Macro",
     }
     for chinese, english in sorted(label_phrases.items(), key=lambda item: len(item[0]), reverse=True):
         output = output.replace(chinese, english)
@@ -1316,28 +1321,28 @@ def english_condition(value: Any) -> Any:
         return value
     output = value
     phrases = {
-        "用户意图要求": "User intent requests ",
-        "供给变化走弱/减少，转入": "Supply conditions weaken or decline; transition to ",
-        "供给变化走强/增加，转入": "Supply conditions strengthen or increase; transition to ",
-        "价格走势出现，转入": "A price trend emerges; transition to ",
-        "价格走势走强/增加，转入": "Prices strengthen or increase; transition to ",
-        "价格走势走弱/减少，转入": "Prices weaken or decline; transition to ",
-        "Price Trend出现，转入": "A price trend emerges; transition to ",
-        "Macro Growth出现，转入": "Macro growth is present; transition to ",
-        "Strategy Signal走强/增加，转入": "Strategy signal strengthens; transition to ",
-        "Market Liquidity走强/增加，转入": "Market liquidity strengthens; transition to ",
-        "Supply Change出现，转入": "A supply change is present; transition to ",
-        "宏观增长出现，转入": "Macro growth is present; transition to ",
-        "Macro增长出现，转入": "Macro growth is present; transition to ",
-        "策略信号走强/增加，转入": "Strategy signal strengthens; transition to ",
-        "市场流动性走强/增加，转入": "Market liquidity strengthens; transition to ",
-        "供给变化出现，转入": "A supply change is present; transition to ",
-        "风险信号波动/不确定，转入": "Risk signals fluctuate or remain uncertain; transition to ",
-        "需求变化走弱/减少，转入": "Demand conditions weaken or decline; transition to ",
-        "需求变化走强/增加，转入": "Demand conditions strengthen or increase; transition to ",
-        "稳定转移": "Stable transition",
-        "唯一稳定后继，直接转移": "Only stable successor; direct transition",
-        "用户定义转移": "User-defined transition",
+        "\u7528\u6237\u610f\u56fe\u8981\u6c42": "User intent requests ",
+        "\u4f9b\u7ed9\u53d8\u5316\u8d70\u5f31/\u51cf\u5c11，\u8f6c\u5165": "Supply conditions weaken or decline; transition to ",
+        "\u4f9b\u7ed9\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Supply conditions strengthen or increase; transition to ",
+        "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165": "A price trend emerges; transition to ",
+        "\u4ef7\u683c\u8d70\u52bf\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Prices strengthen or increase; transition to ",
+        "\u4ef7\u683c\u8d70\u52bf\u8d70\u5f31/\u51cf\u5c11，\u8f6c\u5165": "Prices weaken or decline; transition to ",
+        "Price Trend\u51fa\u73b0，\u8f6c\u5165": "A price trend emerges; transition to ",
+        "Macro Growth\u51fa\u73b0，\u8f6c\u5165": "Macro growth is present; transition to ",
+        "Strategy Signal\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Strategy signal strengthens; transition to ",
+        "Market Liquidity\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Market liquidity strengthens; transition to ",
+        "Supply Change\u51fa\u73b0，\u8f6c\u5165": "A supply change is present; transition to ",
+        "\u5b8f\u89c2\u589e\u957f\u51fa\u73b0，\u8f6c\u5165": "Macro growth is present; transition to ",
+        "Macro\u589e\u957f\u51fa\u73b0，\u8f6c\u5165": "Macro growth is present; transition to ",
+        "\u7b56\u7565\u4fe1\u53f7\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Strategy signal strengthens; transition to ",
+        "\u5e02\u573a\u6d41\u52a8\u6027\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Market liquidity strengthens; transition to ",
+        "\u4f9b\u7ed9\u53d8\u5316\u51fa\u73b0，\u8f6c\u5165": "A supply change is present; transition to ",
+        "\u98ce\u9669\u4fe1\u53f7\u6ce2\u52a8/\u4e0d\u786e\u5b9a，\u8f6c\u5165": "Risk signals fluctuate or remain uncertain; transition to ",
+        "\u9700\u6c42\u53d8\u5316\u8d70\u5f31/\u51cf\u5c11，\u8f6c\u5165": "Demand conditions weaken or decline; transition to ",
+        "\u9700\u6c42\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Demand conditions strengthen or increase; transition to ",
+        "\u7a33\u5b9a\u8f6c\u79fb": "Stable transition",
+        "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb": "Only stable successor; direct transition",
+        "\u7528\u6237\u5b9a\u4e49\u8f6c\u79fb": "User-defined transition",
     }
     for chinese, english in sorted(phrases.items(), key=lambda item: len(item[0]), reverse=True):
         output = output.replace(chinese, english)
@@ -1351,48 +1356,48 @@ def english_internal_text(value: Any) -> Any:
         return value
     output = value
     phrases = {
-        "需求变化走强/增加，转入": "Demand conditions strengthen or increase; transition to ",
-        "需求变化走弱/减少，转入": "Demand conditions weaken or decline; transition to ",
-        "供给变化走强/增加，转入": "Supply conditions strengthen or increase; transition to ",
-        "供给变化走弱/减少，转入": "Supply conditions weaken or decline; transition to ",
-        "价格走势走强/增加，转入": "Prices strengthen or increase; transition to ",
-        "价格走势走弱/减少，转入": "Prices weaken or decline; transition to ",
-        "价格走势出现，转入": "A price trend emerges; transition to ",
-        "宏观增长出现，转入": "Macro growth is present; transition to ",
-        "策略信号走强/增加，转入": "Strategy signal strengthens; transition to ",
-        "市场流动性走强/增加，转入": "Market liquidity strengthens; transition to ",
-        "供给变化出现，转入": "A supply change is present; transition to ",
-        "风险信号波动/不确定，转入": "Risk signals fluctuate or remain uncertain; transition to ",
-        "证据汇合与完整性校验": "Evidence Aggregation and Completeness Validation",
-        "段落输出与摘要传递": "Section Output and Summary Handoff",
-        "接收": "Receive ",
-        "的上游摘要、用户约束和运行参数": " upstream summaries, user constraints, and runtime parameters",
-        "合并状态材料，检查来源、截止日期、缺失值和记录完整性": "Merge state materials and validate sources, cutoff dates, missing values, and record completeness",
-        "按照状态写作规则组织事实、判断和边界说明": "Organize facts, judgments, and limitations according to the state writing rules",
-        "复核数字、来源、时间口径及相互冲突的证据": "Validate figures, sources, time conventions, and conflicting evidence",
-        "输出完整段落，只向后继状态传递结论和证据边界": "Output the complete section and pass only conclusions and evidence limitations to successor states",
-        "状态入口": "State Entry",
-        "证据校验": "Evidence Validation",
-        "摘要传递": "Summary Handoff",
-        "需求变化": "Demand Change",
-        "策略信号": "Strategy Signal",
-        "供给变化": "Supply Change",
-        "宏观增长": "Macro Growth",
-        "利率与汇率": "Rates and FX",
-        "价格走势": "Price Trend",
-        "风险信号": "Risk Signal",
-        "市场流动性": "Market Liquidity",
-        "相关事实与数据": " Supporting Facts and Data",
-        "政策与事件": "Policy and Events",
-        "库存变化": "Inventory Change",
-        "出现 / 被提及": "Present / Mentioned",
-        "走强 / 增加": "Strengthening / Increasing",
-        "走弱 / 减少": "Weakening / Decreasing",
-        "波动 / 不确定": "Volatile / Uncertain",
-        "进入条件": "Entry Condition",
-        "离开条件": "Exit Condition",
-        "生成": "Generate ",
-        "引用与冲突复核": "Citation and Conflict Review",
+        "\u9700\u6c42\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Demand conditions strengthen or increase; transition to ",
+        "\u9700\u6c42\u53d8\u5316\u8d70\u5f31/\u51cf\u5c11，\u8f6c\u5165": "Demand conditions weaken or decline; transition to ",
+        "\u4f9b\u7ed9\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Supply conditions strengthen or increase; transition to ",
+        "\u4f9b\u7ed9\u53d8\u5316\u8d70\u5f31/\u51cf\u5c11，\u8f6c\u5165": "Supply conditions weaken or decline; transition to ",
+        "\u4ef7\u683c\u8d70\u52bf\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Prices strengthen or increase; transition to ",
+        "\u4ef7\u683c\u8d70\u52bf\u8d70\u5f31/\u51cf\u5c11，\u8f6c\u5165": "Prices weaken or decline; transition to ",
+        "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165": "A price trend emerges; transition to ",
+        "\u5b8f\u89c2\u589e\u957f\u51fa\u73b0，\u8f6c\u5165": "Macro growth is present; transition to ",
+        "\u7b56\u7565\u4fe1\u53f7\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Strategy signal strengthens; transition to ",
+        "\u5e02\u573a\u6d41\u52a8\u6027\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165": "Market liquidity strengthens; transition to ",
+        "\u4f9b\u7ed9\u53d8\u5316\u51fa\u73b0，\u8f6c\u5165": "A supply change is present; transition to ",
+        "\u98ce\u9669\u4fe1\u53f7\u6ce2\u52a8/\u4e0d\u786e\u5b9a，\u8f6c\u5165": "Risk signals fluctuate or remain uncertain; transition to ",
+        "\u8bc1\u636e\u6c47\u5408\u4e0e\u5b8c\u6574\u6027\u6821\u9a8c": "Evidence Aggregation and Completeness Validation",
+        "\u6bb5\u843d\u8f93\u51fa\u4e0e\u6458\u8981\u4f20\u9012": "Section Output and Summary Handoff",
+        "\u63a5\u6536": "Receive ",
+        "\u7684\u4e0a\u6e38\u6458\u8981、\u7528\u6237\u7ea6\u675f\u548c\u8fd0\u884c\u53c2\u6570": " upstream summaries, user constraints, and runtime parameters",
+        "\u5408\u5e76\u72b6\u6001\u6750\u6599，\u68c0\u67e5\u6765\u6e90、\u622a\u6b62\u65e5\u671f、\u7f3a\u5931\u503c\u548c\u8bb0\u5f55\u5b8c\u6574\u6027": "Merge state materials and validate sources, cutoff dates, missing values, and record completeness",
+        "\u6309\u7167\u72b6\u6001\u5199\u4f5c\u89c4\u5219\u7ec4\u7ec7\u4e8b\u5b9e、\u5224\u65ad\u548c\u8fb9\u754c\u8bf4\u660e": "Organize facts, judgments, and limitations according to the state writing rules",
+        "\u590d\u6838\u6570\u5b57、\u6765\u6e90、\u65f6\u95f4\u53e3\u5f84\u53ca\u76f8\u4e92\u51b2\u7a81\u7684\u8bc1\u636e": "Validate figures, sources, time conventions, and conflicting evidence",
+        "\u8f93\u51fa\u5b8c\u6574\u6bb5\u843d，\u53ea\u5411\u540e\u7ee7\u72b6\u6001\u4f20\u9012\u7ed3\u8bba\u548c\u8bc1\u636e\u8fb9\u754c": "Output the complete section and pass only conclusions and evidence limitations to successor states",
+        "\u72b6\u6001\u5165\u53e3": "State Entry",
+        "\u8bc1\u636e\u6821\u9a8c": "Evidence Validation",
+        "\u6458\u8981\u4f20\u9012": "Summary Handoff",
+        "\u9700\u6c42\u53d8\u5316": "Demand Change",
+        "\u7b56\u7565\u4fe1\u53f7": "Strategy Signal",
+        "\u4f9b\u7ed9\u53d8\u5316": "Supply Change",
+        "\u5b8f\u89c2\u589e\u957f": "Macro Growth",
+        "\u5229\u7387\u4e0e\u6c47\u7387": "Rates and FX",
+        "\u4ef7\u683c\u8d70\u52bf": "Price Trend",
+        "\u98ce\u9669\u4fe1\u53f7": "Risk Signal",
+        "\u5e02\u573a\u6d41\u52a8\u6027": "Market Liquidity",
+        "\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e": " Supporting Facts and Data",
+        "\u653f\u7b56\u4e0e\u4e8b\u4ef6": "Policy and Events",
+        "\u5e93\u5b58\u53d8\u5316": "Inventory Change",
+        "\u51fa\u73b0 / \u88ab\u63d0\u53ca": "Present / Mentioned",
+        "\u8d70\u5f3a / \u589e\u52a0": "Strengthening / Increasing",
+        "\u8d70\u5f31 / \u51cf\u5c11": "Weakening / Decreasing",
+        "\u6ce2\u52a8 / \u4e0d\u786e\u5b9a": "Volatile / Uncertain",
+        "\u8fdb\u5165\u6761\u4ef6": "Entry Condition",
+        "\u79bb\u5f00\u6761\u4ef6": "Exit Condition",
+        "\u751f\u6210": "Generate ",
+        "\u5f15\u7528\u4e0e\u51b2\u7a81\u590d\u6838": "Citation and Conflict Review",
     }
     for chinese, english in sorted(phrases.items(), key=lambda item: len(item[0]), reverse=True):
         output = output.replace(chinese, english)
@@ -1460,21 +1465,21 @@ def internal_event_label(event: str) -> str:
     subject_key = ".".join(parts[:-1]) if len(parts) > 1 else str(event)
     signal_key = parts[-1] if parts else "present"
     subjects = {
-        "market.price": "价格走势",
-        "fundamentals.demand": "需求变化",
-        "fundamentals.supply": "供给变化",
-        "macro.rates_fx": "利率与汇率",
-        "macro.growth": "宏观增长",
-        "risk.signal": "风险信号",
-        "strategy.signal": "策略信号",
-        "query.intent": "用户意图",
+        "market.price": "\u4ef7\u683c\u8d70\u52bf",
+        "fundamentals.demand": "\u9700\u6c42\u53d8\u5316",
+        "fundamentals.supply": "\u4f9b\u7ed9\u53d8\u5316",
+        "macro.rates_fx": "\u5229\u7387\u4e0e\u6c47\u7387",
+        "macro.growth": "\u5b8f\u89c2\u589e\u957f",
+        "risk.signal": "\u98ce\u9669\u4fe1\u53f7",
+        "strategy.signal": "\u7b56\u7565\u4fe1\u53f7",
+        "query.intent": "\u7528\u6237\u610f\u56fe",
     }
     signals = {
-        "up": "走强 / 增加",
-        "down": "走弱 / 减少",
-        "volatile": "波动 / 不确定",
-        "present": "出现 / 被提及",
-        "stable": "稳定",
+        "up": "\u8d70\u5f3a / \u589e\u52a0",
+        "down": "\u8d70\u5f31 / \u51cf\u5c11",
+        "volatile": "\u6ce2\u52a8 / \u4e0d\u786e\u5b9a",
+        "present": "\u51fa\u73b0 / \u88ab\u63d0\u53ca",
+        "stable": "\u7a33\u5b9a",
     }
     return f"{subjects.get(subject_key, subject_key)} · {signals.get(signal_key, signal_key)}"
 
@@ -1495,8 +1500,8 @@ def build_internal_dfa(
         {
             "id": "I00",
             "stage": "entry",
-            "label": "状态入口",
-            "detail": f"接收“{node_name}”的上游摘要、用户约束和运行参数。",
+            "label": "\u72b6\u6001\u5165\u53e3",
+            "detail": f"\u63a5\u6536“{node_name}”\u7684\u4e0a\u6e38\u6458\u8981、\u7528\u6237\u7ea6\u675f\u548c\u8fd0\u884c\u53c2\u6570。",
             "support_documents": node_support,
         }
     ]
@@ -1504,7 +1509,7 @@ def build_internal_dfa(
 
     materials = list(node.get("required_materials", []) or [])
     if not materials and (node.get("node_type") == "root" or int(node.get("level") or 0) == 0):
-        materials = ["用户意图 (query.intent)", "需求范围 (query.scope)", "时间范围 (query.time_range)", "阈值配置 (runtime.thresholds)"]
+        materials = ["\u7528\u6237\u610f\u56fe (query.intent)", "\u9700\u6c42\u8303\u56f4 (query.scope)", "\u65f6\u95f4\u8303\u56f4 (query.time_range)", "\u9608\u503c\u914d\u7f6e (runtime.thresholds)"]
     material_ids: list[str] = []
     for index, material in enumerate(materials, start=1):
         state_id = f"M{index:02d}"
@@ -1524,8 +1529,8 @@ def build_internal_dfa(
         {
             "id": "V00",
             "stage": "evidence",
-            "label": "证据汇合与完整性校验",
-            "detail": "合并状态材料，检查来源、截止日期、缺失值和记录完整性。",
+            "label": "\u8bc1\u636e\u6c47\u5408\u4e0e\u5b8c\u6574\u6027\u6821\u9a8c",
+            "detail": "\u5408\u5e76\u72b6\u6001\u6750\u6599，\u68c0\u67e5\u6765\u6e90、\u622a\u6b62\u65e5\u671f、\u7f3a\u5931\u503c\u548c\u8bb0\u5f55\u5b8c\u6574\u6027。",
             "support_documents": node_support,
         }
     )
@@ -1566,12 +1571,12 @@ def build_internal_dfa(
         state_id = f"C{index:02d}"
         condition_ids.append(state_id)
         support = int(edge.get("support_documents") or condition.get("historical_support") or 0)
-        direction = "进入" if str(edge.get("target", "")) == node_id else "离开"
+        direction = "\u8fdb\u5165" if str(edge.get("target", "")) == node_id else "\u79bb\u5f00"
         states.append(
             {
                 "id": state_id,
                 "stage": "condition",
-                "label": f"{direction}条件 · {edge.get('condition_label') or condition.get('label') or '稳定转移'}",
+                "label": f"{direction}\u6761\u4ef6 · {edge.get('condition_label') or condition.get('label') or '\u7a33\u5b9a\u8f6c\u79fb'}",
                 "detail": condition.get("predicate") or ("TRUE" if edge.get("direct") else condition.get("mode", "historical condition")),
                 "support_documents": support,
             }
@@ -1583,22 +1588,22 @@ def build_internal_dfa(
             {
                 "id": "G00",
                 "stage": "generation",
-                "label": f"生成“{node_name}”",
-                "detail": "按照状态写作规则组织事实、判断和边界说明。",
+                "label": f"\u751f\u6210“{node_name}”",
+                "detail": "\u6309\u7167\u72b6\u6001\u5199\u4f5c\u89c4\u5219\u7ec4\u7ec7\u4e8b\u5b9e、\u5224\u65ad\u548c\u8fb9\u754c\u8bf4\u660e。",
                 "support_documents": node_support,
             },
             {
                 "id": "Q00",
                 "stage": "validation",
-                "label": "引用与冲突复核",
-                "detail": "复核数字、来源、时间口径及相互冲突的证据。",
+                "label": "\u5f15\u7528\u4e0e\u51b2\u7a81\u590d\u6838",
+                "detail": "\u590d\u6838\u6570\u5b57、\u6765\u6e90、\u65f6\u95f4\u53e3\u5f84\u53ca\u76f8\u4e92\u51b2\u7a81\u7684\u8bc1\u636e。",
                 "support_documents": node_support,
             },
             {
                 "id": "O00",
                 "stage": "output",
-                "label": "段落输出与摘要传递",
-                "detail": "输出完整段落，只向后继状态传递结论和证据边界。",
+                "label": "\u6bb5\u843d\u8f93\u51fa\u4e0e\u6458\u8981\u4f20\u9012",
+                "detail": "\u8f93\u51fa\u5b8c\u6574\u6bb5\u843d，\u53ea\u5411\u540e\u7ee7\u72b6\u6001\u4f20\u9012\u7ed3\u8bba\u548c\u8bc1\u636e\u8fb9\u754c。",
                 "support_documents": node_support,
             },
         ]
@@ -1848,9 +1853,9 @@ def materials_for(node_id: str, frontend_node: dict[str, Any], runtime: dict[str
         "label": frontend_node["label"],
         "required_materials": materials,
         "retrieved_facts": [
-            f"状态来源：{runtime['artifact_mode']} artifact / {runtime['domain']}",
-            f"状态材料要求：{', '.join(materials) if materials else '无显式材料要求'}",
-            "当前阶段展示写作 DFA 与状态级绑定；接入 iFinD 后可替换为真实检索数据。",
+            f"\u72b6\u6001\u6765\u6e90：{runtime['artifact_mode']} artifact / {runtime['domain']}",
+            f"\u72b6\u6001\u6750\u6599\u8981\u6c42：{', '.join(materials) if materials else '\u65e0\u663e\u5f0f\u6750\u6599\u8981\u6c42'}",
+            "\u5f53\u524d\u9636\u6bb5\u5c55\u793a\u5199\u4f5c DFA \u4e0e\u72b6\u6001\u7ea7\u7ed1\u5b9a；\u63a5\u5165 iFinD \u540e\u53ef\u66ff\u6362\u4e3a\u771f\u5b9e\u68c0\u7d22\u6570\u636e。",
         ],
     }
 
@@ -1981,15 +1986,15 @@ def retrieve_ifind_materials(
 
 def historical_demo_text(node: dict[str, Any]) -> str:
     guideline = str(node.get("guideline", "")).strip()
-    marker = "历史样例语义："
+    marker = "\u5386\u53f2\u6837\u4f8b\u8bed\u4e49："
     if marker in guideline:
         sample = guideline.split(marker, 1)[1].strip()
     else:
         sample = guideline
     sample = re.sub(r"\s+", " ", sample).strip()
     if sample:
-        return f"离线历史样例（仅用于演示流程，不代表实时市场）：{sample[:1400]}"
-    return f"离线演示证据：已完成“{node.get('label', '写作状态')}”的状态级材料绑定；该内容不代表实时市场。"
+        return f"\u79bb\u7ebf\u5386\u53f2\u6837\u4f8b（\u4ec5\u7528\u4e8e\u6f14\u793a\u6d41\u7a0b，\u4e0d\u4ee3\u8868\u5b9e\u65f6\u5e02\u573a）：{sample[:1400]}"
+    return f"\u79bb\u7ebf\u6f14\u793a\u8bc1\u636e：\u5df2\u5b8c\u6210“{node.get('label', '\u5199\u4f5c\u72b6\u6001')}”\u7684\u72b6\u6001\u7ea7\u6750\u6599\u7ed1\u5b9a；\u8be5\u5185\u5bb9\u4e0d\u4ee3\u8868\u5b9e\u65f6\u5e02\u573a。"
 
 
 def build_demo_materials(
@@ -2061,20 +2066,20 @@ def display_date(value: Any) -> str:
     text = str(value or "").strip()
     match = re.fullmatch(r"(20\d{2})-(\d{2})-(\d{2})", text)
     if match:
-        return f"{match.group(1)}年{int(match.group(2))}月{int(match.group(3))}日"
+        return f"{match.group(1)}\u5e74{int(match.group(2))}\u6708{int(match.group(3))}\u65e5"
     return text
 
 
-def change_description(metric: str, period: str, value: Any, growth_word: str = "上涨") -> str:
+def change_description(metric: str, period: str, value: Any, growth_word: str = "\u4e0a\u6da8") -> str:
     number = numeric_value(value)
     if number is None:
         return f"{metric}{period}{display_number(value)}%"
     if number > 0:
         direction = growth_word
     elif number < 0:
-        direction = "下降"
+        direction = "\u4e0b\u964d"
     else:
-        direction = "持平"
+        direction = "\u6301\u5e73"
     amount = "" if number == 0 else f"{abs(number):g}%"
     return f"{metric}{period}{direction}{amount}"
 
@@ -2086,75 +2091,75 @@ def market_binding_fact(
 ) -> str:
     latest = records[-1]
     previous = baseline or (records[-2] if len(records) > 1 else {})
-    instrument = str(binding.get("instrument", "相关标的"))
-    date = display_date(first_record_value(latest, "date", "trade_date", "日期", "月份"))
-    close = first_record_value(latest, "close", "收盘")
-    previous_close = first_record_value(previous, "close", "收盘")
-    high = max((v for r in records if (v:=numeric_value(first_record_value(r,"high","最高"))) is not None),default=None)
-    low = min((v for r in records if (v:=numeric_value(first_record_value(r,"low","最低"))) is not None),default=None)
-    volume = first_record_value(latest, "volume", "vol", "成交量")
-    hold = first_record_value(latest, "hold", "oi", "持仓量")
-    parts = [f"{instrument}{f'在{date}' if date else ''}收盘价为{display_number(close)}"]
+    instrument = str(binding.get("instrument", "\u76f8\u5173\u6807\u7684"))
+    date = display_date(first_record_value(latest, "date", "trade_date", "\u65e5\u671f", "\u6708\u4efd"))
+    close = first_record_value(latest, "close", "\u6536\u76d8")
+    previous_close = first_record_value(previous, "close", "\u6536\u76d8")
+    high = max((v for r in records if (v:=numeric_value(first_record_value(r,"high","\u6700\u9ad8"))) is not None),default=None)
+    low = min((v for r in records if (v:=numeric_value(first_record_value(r,"low","\u6700\u4f4e"))) is not None),default=None)
+    volume = first_record_value(latest, "volume", "vol", "\u6210\u4ea4\u91cf")
+    hold = first_record_value(latest, "hold", "oi", "\u6301\u4ed3\u91cf")
+    parts = [f"{instrument}{f'\u5728{date}' if date else ''}\u6536\u76d8\u4ef7\u4e3a{display_number(close)}"]
     close_number = numeric_value(close)
     previous_number = numeric_value(previous_close)
     if close_number is not None and previous_number not in (None, 0):
         change = (close_number / previous_number - 1) * 100
-        direction = "上涨" if change > 0 else "下跌" if change < 0 else "持平"
-        comparison = "较区间前基准" if baseline else "较上一期"
+        direction = "\u4e0a\u6da8" if change > 0 else "\u4e0b\u8dcc" if change < 0 else "\u6301\u5e73"
+        comparison = "\u8f83\u533a\u95f4\u524d\u57fa\u51c6" if baseline else "\u8f83\u4e0a\u4e00\u671f"
         parts.append(f"{comparison}{direction}{abs(change):.2f}%")
     if high is not None and low is not None:
-        parts.append(f"期内高低点为{display_number(high)}和{display_number(low)}")
+        parts.append(f"\u671f\u5185\u9ad8\u4f4e\u70b9\u4e3a{display_number(high)}\u548c{display_number(low)}")
     if volume is not None:
-        parts.append(f"成交量{display_number(volume, 0)}")
+        parts.append(f"\u6210\u4ea4\u91cf{display_number(volume, 0)}")
     if hold is not None:
-        parts.append(f"持仓量{display_number(hold, 0)}")
+        parts.append(f"\u6301\u4ed3\u91cf{display_number(hold, 0)}")
     return "，".join(parts)
 
 
 def macro_binding_fact(binding: dict[str, Any], records: list[dict[str, Any]]) -> str:
     latest = records[-1]
     endpoint = str(binding.get("endpoint", "")).lower()
-    instrument = str(binding.get("instrument", "宏观指标"))
-    date = display_date(first_record_value(latest, "月份", "季度", "month", "quarter", "date", "trade_date"))
+    instrument = str(binding.get("instrument", "\u5b8f\u89c2\u6307\u6807"))
+    date = display_date(first_record_value(latest, "\u6708\u4efd", "\u5b63\u5ea6", "month", "quarter", "date", "trade_date"))
     prefix = f"{date}，" if date else ""
     if "cpi" in endpoint:
-        yoy = first_record_value(latest, "全国-同比增长", "nt_yoy", "cpi_yoy")
-        mom = first_record_value(latest, "全国-环比增长", "nt_mom", "cpi_mom")
-        index = first_record_value(latest, "全国-当月", "nt_val")
-        parts = [change_description("全国CPI", "同比", yoy) if yoy is not None else f"全国CPI指数为{display_number(index)}"]
+        yoy = first_record_value(latest, "\u5168\u56fd-\u540c\u6bd4\u589e\u957f", "nt_yoy", "cpi_yoy")
+        mom = first_record_value(latest, "\u5168\u56fd-\u73af\u6bd4\u589e\u957f", "nt_mom", "cpi_mom")
+        index = first_record_value(latest, "\u5168\u56fd-\u5f53\u6708", "nt_val")
+        parts = [change_description("\u5168\u56fdCPI", "\u540c\u6bd4", yoy) if yoy is not None else f"\u5168\u56fdCPI\u6307\u6570\u4e3a{display_number(index)}"]
         if mom is not None:
-            parts.append(change_description("", "环比", mom))
+            parts.append(change_description("", "\u73af\u6bd4", mom))
         return prefix + "，".join(parts)
     if "ppi" in endpoint:
-        yoy = first_record_value(latest, "当月同比增长", "ppi_yoy")
-        index = first_record_value(latest, "当月", "ppi")
-        return prefix + (change_description("PPI", "同比", yoy) if yoy is not None else f"PPI指数为{display_number(index)}")
+        yoy = first_record_value(latest, "\u5f53\u6708\u540c\u6bd4\u589e\u957f", "ppi_yoy")
+        index = first_record_value(latest, "\u5f53\u6708", "ppi")
+        return prefix + (change_description("PPI", "\u540c\u6bd4", yoy) if yoy is not None else f"PPI\u6307\u6570\u4e3a{display_number(index)}")
     if "pmi" in endpoint:
-        manufacturing = first_record_value(latest, "制造业-指数", "pmi010000", "manufacturing_pmi")
-        non_manufacturing = first_record_value(latest, "非制造业-指数", "pmi020000", "non_manufacturing_pmi")
+        manufacturing = first_record_value(latest, "\u5236\u9020\u4e1a-\u6307\u6570", "pmi010000", "manufacturing_pmi")
+        non_manufacturing = first_record_value(latest, "\u975e\u5236\u9020\u4e1a-\u6307\u6570", "pmi020000", "non_manufacturing_pmi")
         parts = []
         if manufacturing is not None:
-            level = "扩张" if (numeric_value(manufacturing) or 0) >= 50 else "收缩"
-            parts.append(f"制造业PMI为{display_number(manufacturing)}，处于{level}区间")
+            level = "\u6269\u5f20" if (numeric_value(manufacturing) or 0) >= 50 else "\u6536\u7f29"
+            parts.append(f"\u5236\u9020\u4e1aPMI\u4e3a{display_number(manufacturing)}，\u5904\u4e8e{level}\u533a\u95f4")
         if non_manufacturing is not None:
-            level = "扩张" if (numeric_value(non_manufacturing) or 0) >= 50 else "收缩"
-            parts.append(f"非制造业PMI为{display_number(non_manufacturing)}，处于{level}区间")
-        return prefix + ("，".join(parts) if parts else f"{instrument}已取得最新观测值")
+            level = "\u6269\u5f20" if (numeric_value(non_manufacturing) or 0) >= 50 else "\u6536\u7f29"
+            parts.append(f"\u975e\u5236\u9020\u4e1aPMI\u4e3a{display_number(non_manufacturing)}，\u5904\u4e8e{level}\u533a\u95f4")
+        return prefix + ("，".join(parts) if parts else f"{instrument}\u5df2\u53d6\u5f97\u6700\u65b0\u89c2\u6d4b\u503c")
     if "gdp" in endpoint:
-        yoy = first_record_value(latest, "国内生产总值-同比增长", "gdp_yoy")
-        secondary = first_record_value(latest, "第二产业-同比增长", "si_yoy")
-        tertiary = first_record_value(latest, "第三产业-同比增长", "ti_yoy")
-        parts = [change_description("GDP", "同比", yoy, "增长") if yoy is not None else "GDP已取得最新观测值"]
+        yoy = first_record_value(latest, "\u56fd\u5185\u751f\u4ea7\u603b\u503c-\u540c\u6bd4\u589e\u957f", "gdp_yoy")
+        secondary = first_record_value(latest, "\u7b2c\u4e8c\u4ea7\u4e1a-\u540c\u6bd4\u589e\u957f", "si_yoy")
+        tertiary = first_record_value(latest, "\u7b2c\u4e09\u4ea7\u4e1a-\u540c\u6bd4\u589e\u957f", "ti_yoy")
+        parts = [change_description("GDP", "\u540c\u6bd4", yoy, "\u589e\u957f") if yoy is not None else "GDP\u5df2\u53d6\u5f97\u6700\u65b0\u89c2\u6d4b\u503c"]
         if secondary is not None:
-            parts.append(change_description("第二产业", "同比", secondary, "增长"))
+            parts.append(change_description("\u7b2c\u4e8c\u4ea7\u4e1a", "\u540c\u6bd4", secondary, "\u589e\u957f"))
         if tertiary is not None:
-            parts.append(change_description("第三产业", "同比", tertiary, "增长"))
+            parts.append(change_description("\u7b2c\u4e09\u4ea7\u4e1a", "\u540c\u6bd4", tertiary, "\u589e\u957f"))
         return prefix + "，".join(parts)
 
-    ignored = {"date", "trade_date", "日期", "月份", "季度", "ts_code", "code"}
+    ignored = {"date", "trade_date", "\u65e5\u671f", "\u6708\u4efd", "\u5b63\u5ea6", "ts_code", "code"}
     metrics = [(key, value) for key, value in latest.items() if key not in ignored and numeric_value(value) is not None][:4]
-    detail = "，".join(f"{key}为{display_number(value)}" for key, value in metrics)
-    return prefix + (f"{instrument}{detail}" if detail else f"{instrument}已取得最新观测值")
+    detail = "，".join(f"{key}\u4e3a{display_number(value)}" for key, value in metrics)
+    return prefix + (f"{instrument}{detail}" if detail else f"{instrument}\u5df2\u53d6\u5f97\u6700\u65b0\u89c2\u6d4b\u503c")
 
 
 def binding_to_fact(binding: dict[str, Any]) -> str:
@@ -2171,13 +2176,13 @@ def binding_to_fact(binding: dict[str, Any]) -> str:
         )[:1200]
     if binding.get("provider") == "Open-Meteo ERA5":
         records = [record for record in binding.get("records", []) if isinstance(record, dict)]
-        city = str(binding.get("instrument") or "目标地区")
+        city = str(binding.get("instrument") or "\u76ee\u6807\u5730\u533a")
         details = [
-            f"{row.get('month')}平均气温{row.get('mean_temperature_c')}℃、"
-            f"累计降水{row.get('precipitation_mm')}毫米、降雪{row.get('snowfall_cm')}厘米"
+            f"{row.get('month')}\u5e73\u5747\u6c14\u6e29{row.get('mean_temperature_c')}℃、"
+            f"\u7d2f\u8ba1\u964d\u6c34{row.get('precipitation_mm')}\u6beb\u7c73、\u964d\u96ea{row.get('snowfall_cm')}\u5398\u7c73"
             for row in records
         ]
-        return f"{city}附近 ERA5 网格历史天气：" + "；".join(details) + "。数据为网格再分析，非气象站实测或未来预报。"
+        return f"{city}\u9644\u8fd1 ERA5 \u7f51\u683c\u5386\u53f2\u5929\u6c14：" + "；".join(details) + "。\u6570\u636e\u4e3a\u7f51\u683c\u518d\u5206\u6790，\u975e\u6c14\u8c61\u7ad9\u5b9e\u6d4b\u6216\u672a\u6765\u9884\u62a5。"
     records = [record for record in binding.get("records", []) if isinstance(record, dict)]
     context_items = [item for item in binding.get("context_records", []) if isinstance(item, dict)]
     baseline = next(
@@ -2196,16 +2201,16 @@ def binding_to_fact(binding: dict[str, Any]) -> str:
     raw_text = re.sub(r"\s+", " ", str(binding.get("raw_text", "")).strip())
     if raw_text and not raw_text.startswith(("{", "[")):
         return raw_text[:900]
-    return f"{binding.get('instrument') or binding.get('provider') or '数据源'}已返回可核验记录"
+    return f"{binding.get('instrument') or binding.get('provider') or '\u6570\u636e\u6e90'}\u5df2\u8fd4\u56de\u53ef\u6838\u9a8c\u8bb0\u5f55"
 
 
 def section_bindings(label: str, bindings: list[dict[str, Any]]) -> list[dict[str, Any]]:
     endpoint_rules = {
-        "工业": ("pmi", "ppi", "gdp"),
-        "地产": ("gdp", "ppi", "pmi"),
-        "内需": ("cpi", "gdp", "pmi"),
-        "外需": ("pmi", "gdp"),
-        "价格": ("cpi", "ppi"),
+        "\u5de5\u4e1a": ("pmi", "ppi", "gdp"),
+        "\u5730\u4ea7": ("gdp", "ppi", "pmi"),
+        "\u5185\u9700": ("cpi", "gdp", "pmi"),
+        "\u5916\u9700": ("pmi", "gdp"),
+        "\u4ef7\u683c": ("cpi", "ppi"),
     }
     tokens = endpoint_rules.get(label)
     if not tokens:
@@ -2216,15 +2221,15 @@ def section_bindings(label: str, bindings: list[dict[str, Any]]) -> list[dict[st
 
 def section_closing(label: str) -> str:
     closings = {
-        "高频数据观察": "这些指标共同刻画了当前增长、景气与价格环境，后续判断仍需结合更新频率更高的需求和金融条件数据。",
-        "工业": "现有证据能够反映工业景气和价格环境，但尚不足以替代产量、库存及订单等行业数据。",
-        "地产": "现有宏观指标只能提供间接参照，房地产销售、投资与开工数据仍需单独核验。",
-        "内需": "物价、景气和增长指标可用于观察内需方向，但消费与投资的结构性差异仍需进一步拆分。",
-        "外需": "当前证据未直接覆盖进出口和海外订单，因此对外需仅作审慎判断。",
-        "价格": "CPI与PPI分别反映消费端和生产端价格变化，可作为通胀与工业品定价环境的主要观察依据。",
-        "风险提示": "数据修订、政策变化和外部冲击均可能使后续走势偏离当前观测。",
+        "\u9ad8\u9891\u6570\u636e\u89c2\u5bdf": "\u8fd9\u4e9b\u6307\u6807\u5171\u540c\u523b\u753b\u4e86\u5f53\u524d\u589e\u957f、\u666f\u6c14\u4e0e\u4ef7\u683c\u73af\u5883，\u540e\u7eed\u5224\u65ad\u4ecd\u9700\u7ed3\u5408\u66f4\u65b0\u9891\u7387\u66f4\u9ad8\u7684\u9700\u6c42\u548c\u91d1\u878d\u6761\u4ef6\u6570\u636e。",
+        "\u5de5\u4e1a": "\u73b0\u6709\u8bc1\u636e\u80fd\u591f\u53cd\u6620\u5de5\u4e1a\u666f\u6c14\u548c\u4ef7\u683c\u73af\u5883，\u4f46\u5c1a\u4e0d\u8db3\u4ee5\u66ff\u4ee3\u4ea7\u91cf、\u5e93\u5b58\u53ca\u8ba2\u5355\u7b49\u884c\u4e1a\u6570\u636e。",
+        "\u5730\u4ea7": "\u73b0\u6709\u5b8f\u89c2\u6307\u6807\u53ea\u80fd\u63d0\u4f9b\u95f4\u63a5\u53c2\u7167，\u623f\u5730\u4ea7\u9500\u552e、\u6295\u8d44\u4e0e\u5f00\u5de5\u6570\u636e\u4ecd\u9700\u5355\u72ec\u6838\u9a8c。",
+        "\u5185\u9700": "\u7269\u4ef7、\u666f\u6c14\u548c\u589e\u957f\u6307\u6807\u53ef\u7528\u4e8e\u89c2\u5bdf\u5185\u9700\u65b9\u5411，\u4f46\u6d88\u8d39\u4e0e\u6295\u8d44\u7684\u7ed3\u6784\u6027\u5dee\u5f02\u4ecd\u9700\u8fdb\u4e00\u6b65\u62c6\u5206。",
+        "\u5916\u9700": "\u5f53\u524d\u8bc1\u636e\u672a\u76f4\u63a5\u8986\u76d6\u8fdb\u51fa\u53e3\u548c\u6d77\u5916\u8ba2\u5355，\u56e0\u6b64\u5bf9\u5916\u9700\u4ec5\u4f5c\u5ba1\u614e\u5224\u65ad。",
+        "\u4ef7\u683c": "CPI\u4e0ePPI\u5206\u522b\u53cd\u6620\u6d88\u8d39\u7aef\u548c\u751f\u4ea7\u7aef\u4ef7\u683c\u53d8\u5316，\u53ef\u4f5c\u4e3a\u901a\u80c0\u4e0e\u5de5\u4e1a\u54c1\u5b9a\u4ef7\u73af\u5883\u7684\u4e3b\u8981\u89c2\u5bdf\u4f9d\u636e。",
+        "\u98ce\u9669\u63d0\u793a": "\u6570\u636e\u4fee\u8ba2、\u653f\u7b56\u53d8\u5316\u548c\u5916\u90e8\u51b2\u51fb\u5747\u53ef\u80fd\u4f7f\u540e\u7eed\u8d70\u52bf\u504f\u79bb\u5f53\u524d\u89c2\u6d4b。",
     }
-    return closings.get(label, "以上数据构成本节的量化依据，未覆盖部分仍需补充专项数据后再作判断。")
+    return closings.get(label, "\u4ee5\u4e0a\u6570\u636e\u6784\u6210\u672c\u8282\u7684\u91cf\u5316\u4f9d\u636e，\u672a\u8986\u76d6\u90e8\u5206\u4ecd\u9700\u8865\u5145\u4e13\u9879\u6570\u636e\u540e\u518d\u4f5c\u5224\u65ad。")
 
 
 def materials_for(
@@ -2264,26 +2269,26 @@ def single_contract_summary(label, binding):
         return ""
     name = binding.get("instrument","")
     first,last = rows[0],rows[-1]
-    if label=="背景回顾":
-        return f"{name} 的行情覆盖 {first['date']} 至 {last['date']}，共取得 {len(rows)} 个交易日的记录。"
-    if label=="关键事实":
-        parts=[f"{name} 在 {last['date']} 收盘报 {display_number(last['close'])}"]
-        for key,title in (("volume","成交量"),("hold","持仓量")):
+    if label=="\u80cc\u666f\u56de\u987e":
+        return f"{name} \u7684\u884c\u60c5\u8986\u76d6 {first['date']} \u81f3 {last['date']}，\u5171\u53d6\u5f97 {len(rows)} \u4e2a\u4ea4\u6613\u65e5\u7684\u8bb0\u5f55。"
+    if label=="\u5173\u952e\u4e8b\u5b9e":
+        parts=[f"{name} \u5728 {last['date']} \u6536\u76d8\u62a5 {display_number(last['close'])}"]
+        for key,title in (("volume","\u6210\u4ea4\u91cf"),("hold","\u6301\u4ed3\u91cf")):
             if numeric_value(last.get(key)) is not None:
                 parts.append(title+display_number(last[key],0))
         return "，".join(parts)+"。"
-    if label=="指标分析":
+    if label=="\u6307\u6807\u5206\u6790":
         if all(numeric_value(r.get(f)) is not None for r in rows for f in ("high","low")):
             high=max(rows,key=lambda r:numeric_value(r["high"]))
             low=min(rows,key=lambda r:numeric_value(r["low"]))
-            return (f"{name} 在 {high['date']} 触及区间最高价 {display_number(high['high'])}，"
-                    f"在 {low['date']} 触及区间最低价 {display_number(low['low'])}。")
-    if label=="结论判断" and len(rows)>1 and numeric_value(first["close"]):
+            return (f"{name} \u5728 {high['date']} \u89e6\u53ca\u533a\u95f4\u6700\u9ad8\u4ef7 {display_number(high['high'])}，"
+                    f"\u5728 {low['date']} \u89e6\u53ca\u533a\u95f4\u6700\u4f4e\u4ef7 {display_number(low['low'])}。")
+    if label=="\u7ed3\u8bba\u5224\u65ad" and len(rows)>1 and numeric_value(first["close"]):
         change=(numeric_value(last["close"])/numeric_value(first["close"])-1)*100
-        return (f"{name} 的收盘价从 {display_number(first['close'])} 变为 {display_number(last['close'])}，"
-                f"按区间首尾收盘价计算，涨跌幅为 {change:+.2f}%。")
-    if label=="风险提示":
-        return "连续合约的价格可能受主力换月影响。行情本身无法解释价格变化的原因，仍需核对各合约报价和同期披露。" if re.search("连续|主力",name) else "单一行情序列只能说明价格表现，无法据此确认波动原因。"
+        return (f"{name} \u7684\u6536\u76d8\u4ef7\u4ece {display_number(first['close'])} \u53d8\u4e3a {display_number(last['close'])}，"
+                f"\u6309\u533a\u95f4\u9996\u5c3e\u6536\u76d8\u4ef7\u8ba1\u7b97，\u6da8\u8dcc\u5e45\u4e3a {change:+.2f}%。")
+    if label=="\u98ce\u9669\u63d0\u793a":
+        return "\u8fde\u7eed\u5408\u7ea6\u7684\u4ef7\u683c\u53ef\u80fd\u53d7\u4e3b\u529b\u6362\u6708\u5f71\u54cd。\u884c\u60c5\u672c\u8eab\u65e0\u6cd5\u89e3\u91ca\u4ef7\u683c\u53d8\u5316\u7684\u539f\u56e0，\u4ecd\u9700\u6838\u5bf9\u5404\u5408\u7ea6\u62a5\u4ef7\u548c\u540c\u671f\u62ab\u9732。" if re.search("\u8fde\u7eed|\u4e3b\u529b",name) else "\u5355\u4e00\u884c\u60c5\u5e8f\u5217\u53ea\u80fd\u8bf4\u660e\u4ef7\u683c\u8868\u73b0，\u65e0\u6cd5\u636e\u6b64\u786e\u8ba4\u6ce2\u52a8\u539f\u56e0。"
     return ""
 
 
@@ -2314,11 +2319,11 @@ def draft_section(
                 + ". The signals should be interpreted within the stated data cutoff and evidence coverage."
             )
         elif demo_evidence:
-            content = f"{node['label']}（离线演示）：" + "；".join(facts)
+            content = f"{node['label']}（\u79bb\u7ebf\u6f14\u793a）：" + "；".join(facts)
         elif len(selected_bindings)==1 and (summary:=single_contract_summary(node["label"],selected_bindings[0])):
             content = summary
         else:
-            content = f"截至 {date}，可核验数据显示：" + "；".join(facts) + "。" + section_closing(str(node.get("label", "")))
+            content = f"\u622a\u81f3 {date}，\u53ef\u6838\u9a8c\u6570\u636e\u663e\u793a：" + "；".join(facts) + "。" + section_closing(str(node.get("label", "")))
     elif language == "en":
         content = (
             f"As of {date}, the available evidence is insufficient to form a reliable quantitative conclusion for “{node['label']}”. "
@@ -2326,8 +2331,8 @@ def draft_section(
         )
     else:
         content = (
-            f"截至 {date}，当前可用证据尚不足以对“{node['label']}”形成可靠的量化判断。"
-            "本节保留为待补充项，发布前需补充对应市场数据与可核验事实。"
+            f"\u622a\u81f3 {date}，\u5f53\u524d\u53ef\u7528\u8bc1\u636e\u5c1a\u4e0d\u8db3\u4ee5\u5bf9“{node['label']}”\u5f62\u6210\u53ef\u9760\u7684\u91cf\u5316\u5224\u65ad。"
+            "\u672c\u8282\u4fdd\u7559\u4e3a\u5f85\u8865\u5145\u9879，\u53d1\u5e03\u524d\u9700\u8865\u5145\u5bf9\u5e94\u5e02\u573a\u6570\u636e\u4e0e\u53ef\u6838\u9a8c\u4e8b\u5b9e。"
         )
     return {
         "node_id": node_id,
@@ -2369,21 +2374,21 @@ def build_steps(analysis: dict[str, Any], report_sections: list[dict[str, Any]])
     subdfa = analysis["subdfa"]
     edges = analysis["template"]["edges"]
     using_user_dfa = analysis.get("runtime", {}).get("dfa_source") in ("user", "library")
-    user_dfa_name = analysis.get("runtime", {}).get("user_dfa", {}).get("name", "我的 DFA") if using_user_dfa else ""
+    user_dfa_name = analysis.get("runtime", {}).get("user_dfa", {}).get("name", "\u6211\u7684 DFA") if using_user_dfa else ""
     steps = [
         {
-            "title": "接收 Query",
-            "description": "解析用户输入、领域、阈值和运行参数。",
+            "title": "\u63a5\u6536 Query",
+            "description": "\u89e3\u6790\u7528\u6237\u8f93\u5165、\u9886\u57df、\u9608\u503c\u548c\u8fd0\u884c\u53c2\u6570。",
             "active_nodes": [],
             "active_edges": [],
             "detail": {"query": analysis["query"], "constraints": analysis["constraints"]},
         },
         {
-            "title": "读取写作 DFA" if using_user_dfa else "AutoLogic 离线诱导",
+            "title": "\u8bfb\u53d6\u5199\u4f5c DFA" if using_user_dfa else "AutoLogic \u79bb\u7ebf\u8bf1\u5bfc",
             "description": (
-                f"读取本次选用的“{user_dfa_name}”，使用其段落状态、材料要求与转移结构构建本次 Query-Specific Sub-DFA。"
+                f"\u8bfb\u53d6\u672c\u6b21\u9009\u7528\u7684“{user_dfa_name}”，\u4f7f\u7528\u5176\u6bb5\u843d\u72b6\u6001、\u6750\u6599\u8981\u6c42\u4e0e\u8f6c\u79fb\u7ed3\u6784\u6784\u5efa\u672c\u6b21 Query-Specific Sub-DFA。"
                 if using_user_dfa
-                else "从同领域历史报告对齐语义状态、统计稳定转移并诱导归一化证据条件，生成或读取全局写作 DFA。"
+                else "\u4ece\u540c\u9886\u57df\u5386\u53f2\u62a5\u544a\u5bf9\u9f50\u8bed\u4e49\u72b6\u6001、\u7edf\u8ba1\u7a33\u5b9a\u8f6c\u79fb\u5e76\u8bf1\u5bfc\u5f52\u4e00\u5316\u8bc1\u636e\u6761\u4ef6，\u751f\u6210\u6216\u8bfb\u53d6\u5168\u5c40\u5199\u4f5c DFA。"
             ),
             "active_nodes": [node["id"] for node in analysis["template"]["nodes"]],
             "active_edges": [edge["id"] for edge in edges],
@@ -2400,21 +2405,21 @@ def build_steps(analysis: dict[str, Any], report_sections: list[dict[str, Any]])
         },
         {
             "title": "Query Processing",
-            "description": "调用 LogicRAG 源码的 run_query_processing，对 query embedding 与 state index 做相似度排序。",
+            "description": "\u8c03\u7528 LogicRAG \u6e90\u7801\u7684 run_query_processing，\u5bf9 query embedding \u4e0e state index \u505a\u76f8\u4f3c\u5ea6\u6392\u5e8f。",
             "active_nodes": [item["node_id"] for item in ranked_preview],
             "active_edges": [],
             "detail": {"top_ranked_preview": ranked_preview},
         },
         {
             "title": "Matched States",
-            "description": "应用 select_matched_states，保留 similarity > tau 的状态；必要时使用源码支持的 fallback_top_k。",
+            "description": "\u5e94\u7528 select_matched_states，\u4fdd\u7559 similarity > tau \u7684\u72b6\u6001；\u5fc5\u8981\u65f6\u4f7f\u7528\u6e90\u7801\u652f\u6301\u7684 fallback_top_k。",
             "active_nodes": [item["node_id"] for item in matched_states],
             "active_edges": [],
             "detail": {"tau": analysis["tau"], "fallback_top_k": analysis["runtime"]["fallback_top_k"], "matched_states": matched_states},
         },
         {
-            "title": "候选 Sub-DFA",
-            "description": "从初始状态到各命中状态寻找历史支持度最高的路径，并合并为候选 Sub-DFA。",
+            "title": "\u5019\u9009 Sub-DFA",
+            "description": "\u4ece\u521d\u59cb\u72b6\u6001\u5230\u5404\u547d\u4e2d\u72b6\u6001\u5bfb\u627e\u5386\u53f2\u652f\u6301\u5ea6\u6700\u9ad8\u7684\u8def\u5f84，\u5e76\u5408\u5e76\u4e3a\u5019\u9009 Sub-DFA。",
             "active_nodes": analysis["raw_subdfa"]["node_ids"],
             "active_edges": analysis["raw_subdfa"]["edge_ids"],
             "detail": {
@@ -2425,14 +2430,14 @@ def build_steps(analysis: dict[str, Any], report_sections: list[dict[str, Any]])
         },
         {
             "title": "Query-Specific Sub-DFA",
-            "description": "根据当前对话和条件优先级，从候选 Sub-DFA 中选择确定性的可执行路径。",
+            "description": "\u6839\u636e\u5f53\u524d\u5bf9\u8bdd\u548c\u6761\u4ef6\u4f18\u5148\u7ea7，\u4ece\u5019\u9009 Sub-DFA \u4e2d\u9009\u62e9\u786e\u5b9a\u6027\u7684\u53ef\u6267\u884c\u8def\u5f84。",
             "active_nodes": subdfa["node_ids"],
             "active_edges": subdfa["edge_ids"],
             "detail": {"visual_nodes": subdfa["node_ids"], "visual_edges": subdfa["edge_ids"]},
         },
         {
             "title": "Material Binding",
-            "description": "按 report_generator 的可执行状态顺序绑定 required_materials。",
+            "description": "\u6309 report_generator \u7684\u53ef\u6267\u884c\u72b6\u6001\u987a\u5e8f\u7ed1\u5b9a required_materials。",
             "active_nodes": analysis["execution_order"],
             "active_edges": subdfa["edge_ids"],
             "materials_ready": True,
@@ -2444,8 +2449,8 @@ def build_steps(analysis: dict[str, Any], report_sections: list[dict[str, Any]])
         edge = incoming_edge(section["node_id"], edges, included)
         steps.append(
             {
-                "title": f"生成片段 {index + 1}: {section['label']}",
-                "description": "按照 Query-Specific Sub-DFA 的确定性顺序逐状态生成，并只向下一状态传递摘要。",
+                "title": f"\u751f\u6210\u7247\u6bb5 {index + 1}: {section['label']}",
+                "description": "\u6309\u7167 Query-Specific Sub-DFA \u7684\u786e\u5b9a\u6027\u987a\u5e8f\u9010\u72b6\u6001\u751f\u6210，\u5e76\u53ea\u5411\u4e0b\u4e00\u72b6\u6001\u4f20\u9012\u6458\u8981。",
                 "active_nodes": [section["node_id"]],
                 "active_edges": [edge] if edge else [],
                 "generated_until": index + 1,
@@ -2454,8 +2459,8 @@ def build_steps(analysis: dict[str, Any], report_sections: list[dict[str, Any]])
         )
     steps.append(
         {
-            "title": "Report Trace 完成",
-            "description": "输出 query_subtree、状态材料、生成顺序和最终报告片段。",
+            "title": "Report Trace \u5b8c\u6210",
+            "description": "\u8f93\u51fa query_subtree、\u72b6\u6001\u6750\u6599、\u751f\u6210\u987a\u5e8f\u548c\u6700\u7ec8\u62a5\u544a\u7247\u6bb5。",
             "active_nodes": subdfa["node_ids"],
             "active_edges": subdfa["edge_ids"],
             "generated_until": len(report_sections),
@@ -2495,8 +2500,8 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         custom_evidence = None
     has_custom_evidence = isinstance(custom_evidence, dict) and bool(custom_evidence.get("url"))
     if (options.data_source=="auto" and domain_key=="general" and
-            re.search(r"天气|气温|降水|降雪|气象|weather|rainfall|temperature",query,re.I) and
-            re.search(r"皖北|安徽北部|亳州|阜阳|淮北|宿州|蚌埠|north(?:ern)? anhui",query,re.I)
+            re.search('\u5929\u6c14|\u6c14\u6e29|\u964d\u6c34|\u964d\u96ea|\u6c14\u8c61|weather|rainfall|temperature',query,re.I) and
+            re.search('\u7696\u5317|\u5b89\u5fbd\u5317\u90e8|\u4eb3\u5dde|\u961c\u9633|\u6dee\u5317|\u5bbf\u5dde|\u868c\u57e0|north(?:ern)? anhui',query,re.I)
             and not has_custom_evidence):
         options=replace(options,data_source="openmeteo")
     ref, ref_issue = None, ""
@@ -2509,16 +2514,16 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         else:
             ref, ref_issue = library.find_reference(graph,query,date)
             if not has_custom_evidence and start_date and ref and ref["date"] < start_date:
-                ref,ref_issue = None,"内置文献的发布日期早于请求区间，请补充期内资料或取消时间范围。"
+                ref,ref_issue = None,"\u5185\u7f6e\u6587\u732e\u7684\u53d1\u5e03\u65e5\u671f\u65e9\u4e8e\u8bf7\u6c42\u533a\u95f4，\u8bf7\u8865\u5145\u671f\u5185\u8d44\u6599\u6216\u53d6\u6d88\u65f6\u95f4\u8303\u56f4。"
     if built_in and profile=="nvidia" and options.data_source=="demo":
         quarter = library.library()["references"]["nvda4"]
         if (start_date and start_date <= quarter["date"] <= date and start_date[:7]==date[:7]
-                and re.search(quarter["pattern"],query,re.I) and re.search("财报|业绩|earnings",query,re.I)):
+                and re.search(quarter["pattern"],query,re.I) and re.search("\u8d22\u62a5|\u4e1a\u7ee9|earnings",query,re.I)):
             ref = {**graph["samples"][-1], **quarter}
     ctx = None if specialty or ref else hub_context.resolve(query,options.data_source,domain_key,start_date,date,options.language)
     if ctx and has_custom_evidence and not evidence_hub.requested(ctx):
         ctx=None
-    if ctx and not custom_dfa and options.domain_override.lower() in ("","auto","automatic","自动识别"):
+    if ctx and not custom_dfa and options.domain_override.lower() in ("","auto","automatic","\u81ea\u52a8\u8bc6\u522b"):
         if ctx["holdings"]:
             domain_key = "etf"
         elif ctx["stocks"] or any(s.startswith("^") for s in ctx["quotes"]):
@@ -2550,7 +2555,7 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
             match_template,intents = library.match_plan(graph,template,query,ref,archive)
         else:
             match_template = template
-            intents = {} if re.search("可选写作状态约束|Optional writing-state constraints",query) else {
+            intents = {} if re.search("\u53ef\u9009\u5199\u4f5c\u72b6\u6001\u7ea6\u675f|Optional writing-state constraints",query) else {
                 n["template_description"]:.44 for n in template["node_template"]["nodes"] if n["node_type"]!="root"}
         subtree = run_query_stage(query,tau,output_dir,options,template=match_template,intents=intents)
         for group in ("top_ranked_preview","matched_states"):
@@ -2582,22 +2587,22 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         order = [str(i) for i in metadata["execution_order"] if str(i) in frontend_node_by_id]
     order = [i for i in order if frontend_node_by_id[i]["type"]!="root"]
     if not routing["stop"] and not order:
-        routing["stop"]=dict(code="empty_route",label="子图中没有可写状态",
-                             detail="请检查入口与写作状态之间的连线。",action="edit" if custom_dfa else "template")
+        routing["stop"]=dict(code="empty_route",label="\u5b50\u56fe\u4e2d\u6ca1\u6709\u53ef\u5199\u72b6\u6001",
+                             detail="\u8bf7\u68c0\u67e5\u5165\u53e3\u4e0e\u5199\u4f5c\u72b6\u6001\u4e4b\u95f4\u7684\u8fde\u7ebf。",action="edit" if custom_dfa else "template")
     recognized_market=select_market_domains(query,"general") or select_domain(query)[0]!="general"
     if ref_issue and not has_custom_evidence and not routing["stop"]:
-        routing["stop"] = dict(code="reference_scope",label="没有匹配的公开资料",detail=ref_issue,action="evidence")
+        routing["stop"] = dict(code="reference_scope",label="\u6ca1\u6709\u5339\u914d\u7684\u516c\u5f00\u8d44\u6599",detail=ref_issue,action="evidence")
     if archive and not routing["stop"]:
-        routing["issues"].append(dict(code="archive_scope",label="按历史天气资料选择章节",
-            detail="ERA5 提供气温、降水和降雪。灾害损失、干旱评估与预报章节需要独立资料。"))
+        routing["issues"].append(dict(code="archive_scope",label="\u6309\u5386\u53f2\u5929\u6c14\u8d44\u6599\u9009\u62e9\u7ae0\u8282",
+            detail="ERA5 \u63d0\u4f9b\u6c14\u6e29、\u964d\u6c34\u548c\u964d\u96ea。\u707e\u5bb3\u635f\u5931、\u5e72\u65f1\u8bc4\u4f30\u4e0e\u9884\u62a5\u7ae0\u8282\u9700\u8981\u72ec\u7acb\u8d44\u6599。"))
     if (not specialty and not ref and not ctx and not has_custom_evidence and options.data_source not in ("openmeteo","ifind","none")
             and not routing["stop"] and (not recognized_market or options.data_source=="demo" and custom_dfa)):
         weather=routing.get("weather_hint")
-        routing["stop"]=dict(code="out_of_scope",label="当前接口未覆盖该问题",
-            detail=("皖北五市历史天气可选择 Open-Meteo ERA5，需写明城市和历史日期。该接口不提供未来预报。" if weather else
-                    "请明确研究标的和时间，或接入该领域的数据源。仅有写作模板不能证明事实。"),action="evidence")
+        routing["stop"]=dict(code="out_of_scope",label="\u5f53\u524d\u63a5\u53e3\u672a\u8986\u76d6\u8be5\u95ee\u9898",
+            detail=("\u7696\u5317\u4e94\u5e02\u5386\u53f2\u5929\u6c14\u53ef\u9009\u62e9 Open-Meteo ERA5，\u9700\u5199\u660e\u57ce\u5e02\u548c\u5386\u53f2\u65e5\u671f。\u8be5\u63a5\u53e3\u4e0d\u63d0\u4f9b\u672a\u6765\u9884\u62a5。" if weather else
+                    "\u8bf7\u660e\u786e\u7814\u7a76\u6807\u7684\u548c\u65f6\u95f4，\u6216\u63a5\u5165\u8be5\u9886\u57df\u7684\u6570\u636e\u6e90。\u4ec5\u6709\u5199\u4f5c\u6a21\u677f\u4e0d\u80fd\u8bc1\u660e\u4e8b\u5b9e。"),action="evidence")
     if (not specialty and not ref and not ctx and options.data_source=="demo" and not has_custom_evidence and not routing["stop"]):
-        routing["issues"].append(dict(code="illustration",label="仅供查看写作结构",detail="当前是历史示例，未核验本次问题的事实。"))
+        routing["issues"].append(dict(code="illustration",label="\u4ec5\u4f9b\u67e5\u770b\u5199\u4f5c\u7ed3\u6784",detail="\u5f53\u524d\u662f\u5386\u53f2\u793a\u4f8b，\u672a\u6838\u9a8c\u672c\u6b21\u95ee\u9898\u7684\u4e8b\u5b9e。"))
     evidence_steps,hub_gaps,run_status=[],[],"COMPLETED"
     batch_edges=None
     if custom_dfa and not built_in and not ctx and not routing["stop"]:
@@ -2624,7 +2629,7 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         "dfa_source": "user" if isinstance(custom_dfa, dict) else "system",
         "user_dfa": {
             "id": _custom_dfa_text(custom_dfa.get("id"), 160),
-            "name": _custom_dfa_text(custom_dfa.get("name") or "我的 DFA", 160),
+            "name": _custom_dfa_text(custom_dfa.get("name") or "\u6211\u7684 DFA", 160),
             "base_domain": _custom_dfa_text(custom_dfa.get("baseDomain") or domain_key, 80),
         } if isinstance(custom_dfa, dict) else None,
         "rebuilt": artifacts["rebuilt"],
@@ -2693,7 +2698,7 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
                 query=query,start_date=start_date,query_date=date,order=order,frontend_node_by_id=frontend_node_by_id,
                 **({"offline":True} if archive and options.data_source=="demo" else {}))
         except ValueError as exc:
-            routing["stop"]=dict(code="weather_scope",label="历史天气请求超出接口范围",
+            routing["stop"]=dict(code="weather_scope",label="\u5386\u53f2\u5929\u6c14\u8bf7\u6c42\u8d85\u51fa\u63a5\u53e3\u8303\u56f4",
                                  detail=str(exc),action="query")
             run_status="STOPPED_ROUTING"
             evidence_result=dict(mode="historical-weather",requested=True,enabled=True,status="no_data",
@@ -2777,9 +2782,9 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         # A price series by itself cannot fill a supply, consumption or property chapter.
         for node_id,items in list(evidence_by_node.items()):
             label = frontend_node_by_id[node_id]["label"]
-            if re.search("供给方面|需求方面|供给分析|需求分析|supply side|demand side|^地产$|^real estate$",label,re.I):
+            if re.search("\u4f9b\u7ed9\u65b9\u9762|\u9700\u6c42\u65b9\u9762|\u4f9b\u7ed9\u5206\u6790|\u9700\u6c42\u5206\u6790|supply side|demand side|^\u5730\u4ea7$|^real estate$",label,re.I):
                 evidence_by_node[node_id] = [b for b in items if b.get("provider") not in ("AkShare","Tushare")
-                    or re.search(r"库存|产量|房地产|消费量|开工率|inventory|real.estate",str(b.get("instrument","")),re.I)]
+                    or re.search('\u5e93\u5b58|\u4ea7\u91cf|\u623f\u5730\u4ea7|\u6d88\u8d39\u91cf|\u5f00\u5de5\u7387|inventory|real.estate',str(b.get("instrument","")),re.I)]
     materials = {
         node_id: materials_for(node_id, frontend_node_by_id[node_id], runtime, evidence_by_node.get(node_id, []))
         for node_id in order
@@ -2816,11 +2821,11 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
             text = evidence_hub.section_text(role,[b for b in chosen if b.get("connector_id")],ctx)
             if plan.get("needs_direct"):
                 text=("No direct indicator for this section. The following material provides context only." if options.language=="en"
-                      else "尚无本段的直接指标，以下材料仅用于说明背景。")+("\n\n"+text if text else "")
+                      else "\u5c1a\u65e0\u672c\u6bb5\u7684\u76f4\u63a5\u6307\u6807，\u4ee5\u4e0b\u6750\u6599\u4ec5\u7528\u4e8e\u8bf4\u660e\u80cc\u666f。")+("\n\n"+text if text else "")
             if text:
                 section["content"] = text
         if evidence_result.get("supplement_error"):
-            hub_gaps.append({"code":"custom_source","label":"自定义接口未返回可用记录","detail":evidence_result["supplement_error"]})
+            hub_gaps.append({"code":"custom_source","label":"\u81ea\u5b9a\u4e49\u63a5\u53e3\u672a\u8fd4\u56de\u53ef\u7528\u8bb0\u5f55","detail":evidence_result["supplement_error"]})
     if built_in and profile=="nvda" and ctx:
         library.market_summary(report_sections, materials, options.language)
     if graph:
@@ -2834,7 +2839,7 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
             if (specialty or ref) and evidence_result.get("mode") != "historical-weather":
                 facts = [b.get("canonical_fact_text") or binding_to_fact(b)
                          for b in material["evidence_bindings"] if b.get("status")=="found"]
-                section["content"] = "\n\n".join(facts) or ("No matching source." if options.language=="en" else "此节暂缺可核对的资料。")
+                section["content"] = "\n\n".join(facts) or ("No matching source." if options.language=="en" else "\u6b64\u8282\u6682\u7f3a\u53ef\u6838\u5bf9\u7684\u8d44\u6599。")
     link_verbatim(report_sections, materials)
     verified_sections = sum(1 for section in report_sections if section.get("evidence_verified"))
     gaps = hub_gaps if ctx else ([] if routing["stop"] else check_coverage(query, start_date, date, today, materials, evidence_result))
@@ -2842,8 +2847,8 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         gaps.append(routing["stop"])
     if not routing["stop"] and not verified_sections and not gaps:
         disabled = evidence_result.get("status") == "disabled"
-        gaps.append(dict(code="no_evidence",label="证据检索未启用" if disabled else "未取得可写入正文的证据",
-                         detail="请选择与问题匹配的证据接口或补充带日期的记录，核对标的和时间后再试。"))
+        gaps.append(dict(code="no_evidence",label="\u8bc1\u636e\u68c0\u7d22\u672a\u542f\u7528" if disabled else "\u672a\u53d6\u5f97\u53ef\u5199\u5165\u6b63\u6587\u7684\u8bc1\u636e",
+                         detail="\u8bf7\u9009\u62e9\u4e0e\u95ee\u9898\u5339\u914d\u7684\u8bc1\u636e\u63a5\u53e3\u6216\u8865\u5145\u5e26\u65e5\u671f\u7684\u8bb0\u5f55，\u6838\u5bf9\u6807\u7684\u548c\u65f6\u95f4\u540e\u518d\u8bd5。"))
     if not routing["stop"] and not verified_sections and gaps:
         blocker=next((g for g in reversed(gaps) if g["code"] in ("future_period","unknown_target","no_evidence")),gaps[0])
         routing["stop"]={**blocker,"action":"query" if blocker["code"] in ("future_period","unknown_target") else "evidence"}
@@ -2908,8 +2913,8 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         analysis["report_status"]="blocked"
     if ctx:
         analysis["query_context"]=ctx
-        if not custom_dfa and options.domain_override in ("","auto","automatic","自动识别"):
-            label = ("Global markets" if ctx["en"] else "全球市场") if not ctx["metals"] else spec["domain"]
+        if not custom_dfa and options.domain_override in ("","auto","automatic","\u81ea\u52a8\u8bc6\u522b"):
+            label = ("Global markets" if ctx["en"] else "\u5168\u7403\u5e02\u573a") if not ctx["metals"] else spec["domain"]
             analysis["domain"] = runtime["domain"] = analysis["constraints"]["domain"] = label
             analysis["logicrag_source"]["algorithm"] = "Writing DFA → state matching and path selection → state-level global evidence → condition checks"
     analysis["steps"] = build_steps(analysis, report_sections)

@@ -3,7 +3,7 @@
   "language": "zh",
   "template_description": "Agriculture condition-labeled writing DFA",
   "structure_pattern": {
-    "reasoning_logic": "按历史稳定写作状态与证据条件动态选择后继状态。",
+    "reasoning_logic": "\u6309\u5386\u53f2\u7a33\u5b9a\u5199\u4f5c\u72b6\u6001\u4e0e\u8bc1\u636e\u6761\u4ef6\u52a8\u6001\u9009\u62e9\u540e\u7ee7\u72b6\u6001。",
     "node_types": [
       "root",
       "leaf"
@@ -14,11 +14,11 @@
         "source": "S0",
         "target": "S1",
         "condition_symbol": "SIGMA_S0_S1_QUERY_INTENT_S1",
-        "condition_label": "用户意图要求“市场回顾”",
+        "condition_label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u5e02\u573a\u56de\u987e”",
         "condition": {
           "symbol": "SIGMA_S0_S1_QUERY_INTENT_S1",
-          "label": "用户意图要求“市场回顾”",
-          "predicate": "query.intent == '市场回顾'",
+          "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u5e02\u573a\u56de\u987e”",
+          "predicate": "query.intent == '\u5e02\u573a\u56de\u987e'",
           "evidence_schema": [
             "query.intent"
           ],
@@ -38,11 +38,11 @@
         "source": "S0",
         "target": "S2",
         "condition_symbol": "SIGMA_S0_S2_QUERY_INTENT_S2",
-        "condition_label": "用户意图要求“投资建议”",
+        "condition_label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u6295\u8d44\u5efa\u8bae”",
         "condition": {
           "symbol": "SIGMA_S0_S2_QUERY_INTENT_S2",
-          "label": "用户意图要求“投资建议”",
-          "predicate": "query.intent == '投资建议'",
+          "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u6295\u8d44\u5efa\u8bae”",
+          "predicate": "query.intent == '\u6295\u8d44\u5efa\u8bae'",
           "evidence_schema": [
             "query.intent"
           ],
@@ -62,10 +62,10 @@
         "source": "S1",
         "target": "S2",
         "condition_symbol": "SIGMA_S1_S2_MARKET_PRICE_UP",
-        "condition_label": "价格走势走强/增加，转入“投资建议”",
+        "condition_label": "\u4ef7\u683c\u8d70\u52bf\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u6295\u8d44\u5efa\u8bae”",
         "condition": {
           "symbol": "SIGMA_S1_S2_MARKET_PRICE_UP",
-          "label": "价格走势走强/增加，转入“投资建议”",
+          "label": "\u4ef7\u683c\u8d70\u52bf\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u6295\u8d44\u5efa\u8bae”",
           "predicate": "market.price.up",
           "evidence_schema": [
             "market.price"
@@ -92,10 +92,10 @@
         "source": "S1",
         "target": "S3",
         "condition_symbol": "SIGMA_S1_S3_MARKET_PRICE_PRESENT",
-        "condition_label": "价格走势出现，转入“行业信息”",
+        "condition_label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“\u884c\u4e1a\u4fe1\u606f”",
         "condition": {
           "symbol": "SIGMA_S1_S3_MARKET_PRICE_PRESENT",
-          "label": "价格走势出现，转入“行业信息”",
+          "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“\u884c\u4e1a\u4fe1\u606f”",
           "predicate": "market.price.present",
           "evidence_schema": [
             "market.price"
@@ -122,10 +122,10 @@
         "source": "S2",
         "target": "S3",
         "condition_symbol": "SIGMA_S2_S3_MARKET_PRICE_PRESENT",
-        "condition_label": "价格走势出现，转入“行业信息”",
+        "condition_label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“\u884c\u4e1a\u4fe1\u606f”",
         "condition": {
           "symbol": "SIGMA_S2_S3_MARKET_PRICE_PRESENT",
-          "label": "价格走势出现，转入“行业信息”",
+          "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“\u884c\u4e1a\u4fe1\u606f”",
           "predicate": "market.price.present",
           "evidence_schema": [
             "market.price"
@@ -152,10 +152,10 @@
         "source": "S2",
         "target": "S4",
         "condition_symbol": "SIGMA_S2_S4_RISK_SIGNAL_VOLATILE",
-        "condition_label": "风险信号波动/不确定，转入“风险提示”",
+        "condition_label": "\u98ce\u9669\u4fe1\u53f7\u6ce2\u52a8/\u4e0d\u786e\u5b9a，\u8f6c\u5165“\u98ce\u9669\u63d0\u793a”",
         "condition": {
           "symbol": "SIGMA_S2_S4_RISK_SIGNAL_VOLATILE",
-          "label": "风险信号波动/不确定，转入“风险提示”",
+          "label": "\u98ce\u9669\u4fe1\u53f7\u6ce2\u52a8/\u4e0d\u786e\u5b9a，\u8f6c\u5165“\u98ce\u9669\u63d0\u793a”",
           "predicate": "risk.signal.volatile",
           "evidence_schema": [
             "risk.signal"
@@ -182,10 +182,10 @@
         "source": "S3",
         "target": "S4",
         "condition_symbol": "SIGMA_S3_S4_DIRECT",
-        "condition_label": "唯一稳定后继，直接转移",
+        "condition_label": "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb",
         "condition": {
           "symbol": "SIGMA_S3_S4_DIRECT",
-          "label": "唯一稳定后继，直接转移",
+          "label": "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb",
           "predicate": "TRUE",
           "evidence_schema": [],
           "mode": "direct",
@@ -212,7 +212,7 @@
       {
         "node_id": "S0",
         "node_type": "root",
-        "template_description": "Agriculture报告任务入口",
+        "template_description": "Agriculture\u62a5\u544a\u4efb\u52a1\u5165\u53e3",
         "level": 0,
         "parent": null,
         "children": [
@@ -221,7 +221,7 @@
           "S3",
           "S4"
         ],
-        "content_guideline": "根据用户意图和可用证据选择第一个可执行写作状态。",
+        "content_guideline": "\u6839\u636e\u7528\u6237\u610f\u56fe\u548c\u53ef\u7528\u8bc1\u636e\u9009\u62e9\u7b2c\u4e00\u4e2a\u53ef\u6267\u884c\u5199\u4f5c\u72b6\u6001。",
         "required_materials": [],
         "length": 0,
         "act": "route",
@@ -232,28 +232,28 @@
       {
         "node_id": "S1",
         "node_type": "leaf",
-        "template_description": "市场回顾",
+        "template_description": "\u5e02\u573a\u56de\u987e",
         "level": 1,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“市场回顾”完成Agriculture报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：农业板块表现优于大市，畜禽养殖涨幅领先。1、本周，申万农业指数涨幅为 2.12%，上证综指涨幅为 1.06%，深成指涨幅为 2.07%，农业板块表现优于大市。2、二级子行业中，畜禽养殖（3.57%）、农产品加工（2.58%）涨幅领先，生猪养殖板块和国企改革个股受到市场追捧是农业上涨的主要动力；种植业（2%）、饲料（1.93%）、渔业（0.41%）上涨，但涨幅落后于整体；林业（-0.5%）、动保（-0.58%）、农综（-0.83%）下跌，拖累板块表现。3、前 10 大涨幅个股分散于生猪养殖、农产品加工和农业综合等子板",
+        "content_guideline": "\u56f4\u7ed5“\u5e02\u573a\u56de\u987e”\u5b8c\u6210Agriculture\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u519c\u4e1a\u677f\u5757\u8868\u73b0\u4f18\u4e8e\u5927\u5e02，\u755c\u79bd\u517b\u6b96\u6da8\u5e45\u9886\u5148。1、\u672c\u5468，\u7533\u4e07\u519c\u4e1a\u6307\u6570\u6da8\u5e45\u4e3a 2.12%，\u4e0a\u8bc1\u7efc\u6307\u6da8\u5e45\u4e3a 1.06%，\u6df1\u6210\u6307\u6da8\u5e45\u4e3a 2.07%，\u519c\u4e1a\u677f\u5757\u8868\u73b0\u4f18\u4e8e\u5927\u5e02。2、\u4e8c\u7ea7\u5b50\u884c\u4e1a\u4e2d，\u755c\u79bd\u517b\u6b96（3.57%）、\u519c\u4ea7\u54c1\u52a0\u5de5（2.58%）\u6da8\u5e45\u9886\u5148，\u751f\u732a\u517b\u6b96\u677f\u5757\u548c\u56fd\u4f01\u6539\u9769\u4e2a\u80a1\u53d7\u5230\u5e02\u573a\u8ffd\u6367\u662f\u519c\u4e1a\u4e0a\u6da8\u7684\u4e3b\u8981\u52a8\u529b；\u79cd\u690d\u4e1a（2%）、\u9972\u6599（1.93%）、\u6e14\u4e1a（0.41%）\u4e0a\u6da8，\u4f46\u6da8\u5e45\u843d\u540e\u4e8e\u6574\u4f53；\u6797\u4e1a（-0.5%）、\u52a8\u4fdd（-0.58%）、\u519c\u7efc（-0.83%）\u4e0b\u8dcc，\u62d6\u7d2f\u677f\u5757\u8868\u73b0。3、\u524d 10 \u5927\u6da8\u5e45\u4e2a\u80a1\u5206\u6563\u4e8e\u751f\u732a\u517b\u6b96、\u519c\u4ea7\u54c1\u52a0\u5de5\u548c\u519c\u4e1a\u7efc\u5408\u7b49\u5b50\u677f",
         "required_materials": [
-          "价格走势 (market.price)",
-          "风险信号 (risk.signal)",
-          "政策与事件 (policy.event)",
-          "供给变化 (fundamentals.supply)",
-          "需求变化 (fundamentals.demand)",
-          "策略信号 (strategy.signal)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)"
         ],
         "length": 277,
-        "act": "generate:市场回顾",
+        "act": "generate:\u5e02\u573a\u56de\u987e",
         "data": [
-          "价格走势 (market.price)",
-          "风险信号 (risk.signal)",
-          "政策与事件 (policy.event)",
-          "供给变化 (fundamentals.supply)",
-          "需求变化 (fundamentals.demand)",
-          "策略信号 (strategy.signal)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)"
         ],
         "state_order": 1,
         "state_frequency": 0.9494,
@@ -262,28 +262,28 @@
       {
         "node_id": "S2",
         "node_type": "leaf",
-        "template_description": "投资建议",
+        "template_description": "\u6295\u8d44\u5efa\u8bae",
         "level": 2,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“投资建议”完成Agriculture报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：1、养殖产业链 1）生猪：政策影响显现，猪价明显上涨猪价近期持续上涨，仔猪价格连续 4 周回落。本周末，全国生猪出厂均价 15.35 元 / 公斤，较上周涨 0.63 元；同期，主产区 15 公斤仔猪出栏均价 34.03 元 / 公斤，较上周环比持平。生猪宰后均重连续 6 周回落。本周末，16 省市规模屠宰企业生猪宰后均重 90.65 公斤 / 头，较上周降 0.57 公斤，较上年同期降 1.44 公斤；生猪宰后均重自高点以来连续 6 周回落，整体回落了 1.97 公斤。1-5 月，15 家上市公司生猪出栏量 70",
+        "content_guideline": "\u56f4\u7ed5“\u6295\u8d44\u5efa\u8bae”\u5b8c\u6210Agriculture\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：1、\u517b\u6b96\u4ea7\u4e1a\u94fe 1）\u751f\u732a：\u653f\u7b56\u5f71\u54cd\u663e\u73b0，\u732a\u4ef7\u660e\u663e\u4e0a\u6da8\u732a\u4ef7\u8fd1\u671f\u6301\u7eed\u4e0a\u6da8，\u4ed4\u732a\u4ef7\u683c\u8fde\u7eed 4 \u5468\u56de\u843d。\u672c\u5468\u672b，\u5168\u56fd\u751f\u732a\u51fa\u5382\u5747\u4ef7 15.35 \u5143 / \u516c\u65a4，\u8f83\u4e0a\u5468\u6da8 0.63 \u5143；\u540c\u671f，\u4e3b\u4ea7\u533a 15 \u516c\u65a4\u4ed4\u732a\u51fa\u680f\u5747\u4ef7 34.03 \u5143 / \u516c\u65a4，\u8f83\u4e0a\u5468\u73af\u6bd4\u6301\u5e73。\u751f\u732a\u5bb0\u540e\u5747\u91cd\u8fde\u7eed 6 \u5468\u56de\u843d。\u672c\u5468\u672b，16 \u7701\u5e02\u89c4\u6a21\u5c60\u5bb0\u4f01\u4e1a\u751f\u732a\u5bb0\u540e\u5747\u91cd 90.65 \u516c\u65a4 / \u5934，\u8f83\u4e0a\u5468\u964d 0.57 \u516c\u65a4，\u8f83\u4e0a\u5e74\u540c\u671f\u964d 1.44 \u516c\u65a4；\u751f\u732a\u5bb0\u540e\u5747\u91cd\u81ea\u9ad8\u70b9\u4ee5\u6765\u8fde\u7eed 6 \u5468\u56de\u843d，\u6574\u4f53\u56de\u843d\u4e86 1.97 \u516c\u65a4。1-5 \u6708，15 \u5bb6\u4e0a\u5e02\u516c\u53f8\u751f\u732a\u51fa\u680f\u91cf 70",
         "required_materials": [
-          "价格走势 (market.price)",
-          "策略信号 (strategy.signal)",
-          "供给变化 (fundamentals.supply)",
-          "需求变化 (fundamentals.demand)",
-          "政策与事件 (policy.event)",
-          "风险信号 (risk.signal)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)"
         ],
         "length": 1147,
-        "act": "generate:投资建议",
+        "act": "generate:\u6295\u8d44\u5efa\u8bae",
         "data": [
-          "价格走势 (market.price)",
-          "策略信号 (strategy.signal)",
-          "供给变化 (fundamentals.supply)",
-          "需求变化 (fundamentals.demand)",
-          "政策与事件 (policy.event)",
-          "风险信号 (risk.signal)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)"
         ],
         "state_order": 2,
         "state_frequency": 0.9504,
@@ -292,28 +292,28 @@
       {
         "node_id": "S3",
         "node_type": "leaf",
-        "template_description": "行业信息",
+        "template_description": "\u884c\u4e1a\u4fe1\u606f",
         "level": 3,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“行业信息”完成Agriculture报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：生猪：本周，辽宁产区生猪出场价为 14.12 元 / 公斤，环比持平；自繁自养头猪盈利（上周）265.49 元，环比上升 27.83 元。7 月末，全国生猪存栏量为 35237 万头，环比下降 0.7%，同比下降 4.8%；能繁母猪存栏量为 3554 万头，环比下降 0.9%，同比下降 4.2%。鸡：本周，山东烟台产区白羽肉鸡（二类厂）棚前价格 3.82 元 / 斤，环比下跌 0.05 元 / 斤；山东烟台产区白羽肉鸡苗出厂价 2.38 元 / 羽，环比下跌 0.9 元 / 羽；肉鸡养殖单羽盈利 5.03 元（上周",
+        "content_guideline": "\u56f4\u7ed5“\u884c\u4e1a\u4fe1\u606f”\u5b8c\u6210Agriculture\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u751f\u732a：\u672c\u5468，\u8fbd\u5b81\u4ea7\u533a\u751f\u732a\u51fa\u573a\u4ef7\u4e3a 14.12 \u5143 / \u516c\u65a4，\u73af\u6bd4\u6301\u5e73；\u81ea\u7e41\u81ea\u517b\u5934\u732a\u76c8\u5229（\u4e0a\u5468）265.49 \u5143，\u73af\u6bd4\u4e0a\u5347 27.83 \u5143。7 \u6708\u672b，\u5168\u56fd\u751f\u732a\u5b58\u680f\u91cf\u4e3a 35237 \u4e07\u5934，\u73af\u6bd4\u4e0b\u964d 0.7%，\u540c\u6bd4\u4e0b\u964d 4.8%；\u80fd\u7e41\u6bcd\u732a\u5b58\u680f\u91cf\u4e3a 3554 \u4e07\u5934，\u73af\u6bd4\u4e0b\u964d 0.9%，\u540c\u6bd4\u4e0b\u964d 4.2%。\u9e21：\u672c\u5468，\u5c71\u4e1c\u70df\u53f0\u4ea7\u533a\u767d\u7fbd\u8089\u9e21（\u4e8c\u7c7b\u5382）\u68da\u524d\u4ef7\u683c 3.82 \u5143 / \u65a4，\u73af\u6bd4\u4e0b\u8dcc 0.05 \u5143 / \u65a4；\u5c71\u4e1c\u70df\u53f0\u4ea7\u533a\u767d\u7fbd\u8089\u9e21\u82d7\u51fa\u5382\u4ef7 2.38 \u5143 / \u7fbd，\u73af\u6bd4\u4e0b\u8dcc 0.9 \u5143 / \u7fbd；\u8089\u9e21\u517b\u6b96\u5355\u7fbd\u76c8\u5229 5.03 \u5143（\u4e0a\u5468",
         "required_materials": [
-          "价格走势 (market.price)",
-          "市场流动性 (market.liquidity)",
-          "风险信号 (risk.signal)",
-          "供给变化 (fundamentals.supply)",
-          "需求变化 (fundamentals.demand)",
-          "政策与事件 (policy.event)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)"
         ],
         "length": 698,
-        "act": "generate:行业信息",
+        "act": "generate:\u884c\u4e1a\u4fe1\u606f",
         "data": [
-          "价格走势 (market.price)",
-          "市场流动性 (market.liquidity)",
-          "风险信号 (risk.signal)",
-          "供给变化 (fundamentals.supply)",
-          "需求变化 (fundamentals.demand)",
-          "政策与事件 (policy.event)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)"
         ],
         "state_order": 3,
         "state_frequency": 0.9525,
@@ -322,28 +322,28 @@
       {
         "node_id": "S4",
         "node_type": "leaf",
-        "template_description": "风险提示",
+        "template_description": "\u98ce\u9669\u63d0\u793a",
         "level": 4,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“风险提示”完成Agriculture报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：突发疫病、畜禽、水产价格、玉米等原料价格变化不及预期",
+        "content_guideline": "\u56f4\u7ed5“\u98ce\u9669\u63d0\u793a”\u5b8c\u6210Agriculture\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u7a81\u53d1\u75ab\u75c5、\u755c\u79bd、\u6c34\u4ea7\u4ef7\u683c、\u7389\u7c73\u7b49\u539f\u6599\u4ef7\u683c\u53d8\u5316\u4e0d\u53ca\u9884\u671f",
         "required_materials": [
-          "风险信号 (risk.signal)",
-          "价格走势 (market.price)",
-          "供给变化 (fundamentals.supply)",
-          "需求变化 (fundamentals.demand)",
-          "政策与事件 (policy.event)",
-          "策略信号 (strategy.signal)"
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)"
         ],
         "length": 101,
-        "act": "generate:风险提示",
+        "act": "generate:\u98ce\u9669\u63d0\u793a",
         "data": [
-          "风险信号 (risk.signal)",
-          "价格走势 (market.price)",
-          "供给变化 (fundamentals.supply)",
-          "需求变化 (fundamentals.demand)",
-          "政策与事件 (policy.event)",
-          "策略信号 (strategy.signal)"
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)"
         ],
         "state_order": 4,
         "state_frequency": 0.951,
@@ -352,13 +352,13 @@
     ]
   },
   "material_requirements_summary": [
-    "价格走势 (market.price)",
-    "供给变化 (fundamentals.supply)",
-    "市场流动性 (market.liquidity)",
-    "政策与事件 (policy.event)",
-    "策略信号 (strategy.signal)",
-    "需求变化 (fundamentals.demand)",
-    "风险信号 (risk.signal)"
+    "\u4ef7\u683c\u8d70\u52bf (market.price)",
+    "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+    "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+    "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)",
+    "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+    "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+    "\u98ce\u9669\u4fe1\u53f7 (risk.signal)"
   ],
   "dfa": {
     "kind": "condition-labeled-semantic-dfa",
@@ -372,8 +372,8 @@
     "alphabet": [
       {
         "symbol": "SIGMA_S0_S1_QUERY_INTENT_S1",
-        "label": "用户意图要求“市场回顾”",
-        "predicate": "query.intent == '市场回顾'",
+        "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u5e02\u573a\u56de\u987e”",
+        "predicate": "query.intent == '\u5e02\u573a\u56de\u987e'",
         "evidence_schema": [
           "query.intent"
         ],
@@ -385,8 +385,8 @@
       },
       {
         "symbol": "SIGMA_S0_S2_QUERY_INTENT_S2",
-        "label": "用户意图要求“投资建议”",
-        "predicate": "query.intent == '投资建议'",
+        "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u6295\u8d44\u5efa\u8bae”",
+        "predicate": "query.intent == '\u6295\u8d44\u5efa\u8bae'",
         "evidence_schema": [
           "query.intent"
         ],
@@ -398,7 +398,7 @@
       },
       {
         "symbol": "SIGMA_S1_S2_MARKET_PRICE_UP",
-        "label": "价格走势走强/增加，转入“投资建议”",
+        "label": "\u4ef7\u683c\u8d70\u52bf\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u6295\u8d44\u5efa\u8bae”",
         "predicate": "market.price.up",
         "evidence_schema": [
           "market.price"
@@ -417,7 +417,7 @@
       },
       {
         "symbol": "SIGMA_S1_S3_MARKET_PRICE_PRESENT",
-        "label": "价格走势出现，转入“行业信息”",
+        "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“\u884c\u4e1a\u4fe1\u606f”",
         "predicate": "market.price.present",
         "evidence_schema": [
           "market.price"
@@ -436,7 +436,7 @@
       },
       {
         "symbol": "SIGMA_S2_S3_MARKET_PRICE_PRESENT",
-        "label": "价格走势出现，转入“行业信息”",
+        "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“\u884c\u4e1a\u4fe1\u606f”",
         "predicate": "market.price.present",
         "evidence_schema": [
           "market.price"
@@ -455,7 +455,7 @@
       },
       {
         "symbol": "SIGMA_S2_S4_RISK_SIGNAL_VOLATILE",
-        "label": "风险信号波动/不确定，转入“风险提示”",
+        "label": "\u98ce\u9669\u4fe1\u53f7\u6ce2\u52a8/\u4e0d\u786e\u5b9a，\u8f6c\u5165“\u98ce\u9669\u63d0\u793a”",
         "predicate": "risk.signal.volatile",
         "evidence_schema": [
           "risk.signal"
@@ -474,7 +474,7 @@
       },
       {
         "symbol": "SIGMA_S3_S4_DIRECT",
-        "label": "唯一稳定后继，直接转移",
+        "label": "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb",
         "predicate": "TRUE",
         "evidence_schema": [],
         "mode": "direct",

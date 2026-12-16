@@ -91,10 +91,10 @@ def _date_text(value: Any) -> str:
     compact_quarter = re.fullmatch(r"((?:19|20)\d{2})\s*[Qq](\d)", text)
     if compact_quarter:
         return f"{compact_quarter.group(1)}-{int(compact_quarter.group(2)) * 3:02d}-01"
-    chinese_month = re.search(r"(20\d{2})\s*年\s*(\d{1,2})\s*月", text)
+    chinese_month = re.search('(20\\d{2})\\s*\u5e74\\s*(\\d{1,2})\\s*\u6708', text)
     if chinese_month:
         return f"{chinese_month.group(1)}-{int(chinese_month.group(2)):02d}-01"
-    chinese_quarter = re.search(r"(20\d{2}).*?(\d)(?:\s*-\s*(\d))?\s*季度", text)
+    chinese_quarter = re.search('(20\\d{2}).*?(\\d)(?:\\s*-\\s*(\\d))?\\s*\u5b63\u5ea6', text)
     if chinese_quarter:
         quarter = int(chinese_quarter.group(3) or chinese_quarter.group(2))
         return f"{chinese_quarter.group(1)}-{quarter * 3:02d}-01"
@@ -165,11 +165,11 @@ def _record_partitions_from_frame(
         "TRADE_DATE",
         "MONTH",
         "QUARTER",
-        "日期",
-        "月份",
-        "季度",
-        "报告期",
-        "统计时间",
+        "\u65e5\u671f",
+        "\u6708\u4efd",
+        "\u5b63\u5ea6",
+        "\u62a5\u544a\u671f",
+        "\u7edf\u8ba1\u65f6\u95f4",
     )
     for row in rows:
         clean = {str(key): _json_value(value) for key, value in row.items()}
@@ -290,7 +290,7 @@ def _akshare_snapshots(
 
     calls: list[tuple[str, str, str, Callable[[], Any]]] = []
     if domain_key == "gold_futures":
-        calls.append(("futures_zh_daily_sina", "沪金连续（AU0，人民币元/克）", "market", lambda: ak.futures_zh_daily_sina(symbol=GOLD_AKSHARE_SYMBOL)))
+        calls.append(("futures_zh_daily_sina", "\u6caa\u91d1\u8fde\u7eed（AU0，\u4eba\u6c11\u5e01\u5143/\u514b）", "market", lambda: ak.futures_zh_daily_sina(symbol=GOLD_AKSHARE_SYMBOL)))
     elif domain_key in FUTURES_SYMBOLS:
         for symbol in FUTURES_SYMBOLS[domain_key]:
             if contracts and domain_key=="agriculture" and symbol not in contracts:
@@ -311,10 +311,10 @@ def _akshare_snapshots(
             )
     else:
         macro_calls = (
-            ("macro_china_cpi", "中国CPI", "macro", ak.macro_china_cpi),
-            ("macro_china_ppi", "中国PPI", "macro", ak.macro_china_ppi),
-            ("macro_china_pmi", "中国PMI", "macro", ak.macro_china_pmi),
-            ("macro_china_gdp", "中国GDP", "macro", ak.macro_china_gdp),
+            ("macro_china_cpi", "\u4e2d\u56fdCPI", "macro", ak.macro_china_cpi),
+            ("macro_china_ppi", "\u4e2d\u56fdPPI", "macro", ak.macro_china_ppi),
+            ("macro_china_pmi", "\u4e2d\u56fdPMI", "macro", ak.macro_china_pmi),
+            ("macro_china_gdp", "\u4e2d\u56fdGDP", "macro", ak.macro_china_gdp),
         )
         calls.extend(macro_calls)
 
@@ -345,7 +345,7 @@ def _tushare_snapshots(
     start_text = retrieval_start.strftime("%Y%m%d")
     end = target.strftime("%Y%m%d")
     if domain_key == "gold_futures":
-        calls.append(("fut_daily", "沪金主力（AU.SHF，人民币元/克）", "market", lambda: pro.query(
+        calls.append(("fut_daily", "\u6caa\u91d1\u4e3b\u529b（AU.SHF，\u4eba\u6c11\u5e01\u5143/\u514b）", "market", lambda: pro.query(
             "fut_daily", ts_code=GOLD_TUSHARE_SYMBOL, start_date=start_text, end_date=end,
         )))
     elif domain_key in TUSHARE_FUTURES:
@@ -375,7 +375,7 @@ def _tushare_snapshots(
                 )
             )
     else:
-        for endpoint, instrument in (("cn_cpi", "中国CPI"), ("cn_ppi", "中国PPI"), ("cn_pmi", "中国PMI"), ("cn_gdp", "中国GDP")):
+        for endpoint, instrument in (("cn_cpi", "\u4e2d\u56fdCPI"), ("cn_ppi", "\u4e2d\u56fdPPI"), ("cn_pmi", "\u4e2d\u56fdPMI"), ("cn_gdp", "\u4e2d\u56fdGDP")):
             calls.append((endpoint, instrument, "macro", lambda endpoint=endpoint: pro.query(endpoint)))
 
     snapshots, errors = _run_calls(calls, "Tushare", target, start=start)
@@ -391,16 +391,16 @@ def _snapshot_text(snapshot: dict[str, Any], query_date: str) -> str:
     payload = json.dumps(snapshot["records"], ensure_ascii=False, separators=(",", ":"))
     context_payload = json.dumps(snapshot.get("context_records", []), ensure_ascii=False, separators=(",", ":"))
     return (
-        f"{snapshot['provider']} 可核验数据；接口={snapshot['endpoint']}；"
-        f"标的={snapshot['instrument']}；查询截止={query_date}；"
-        f"区间内记录={payload[:1500]}；区间前基线={context_payload[:800]}"
+        f"{snapshot['provider']} \u53ef\u6838\u9a8c\u6570\u636e；\u63a5\u53e3={snapshot['endpoint']}；"
+        f"\u6807\u7684={snapshot['instrument']}；\u67e5\u8be2\u622a\u6b62={query_date}；"
+        f"\u533a\u95f4\u5185\u8bb0\u5f55={payload[:1500]}；\u533a\u95f4\u524d\u57fa\u7ebf={context_payload[:800]}"
     )
 
 
 def _snapshots_for_node(node: dict[str, Any], snapshots: list[dict[str, Any]]) -> list[dict[str, Any]]:
     requirements = " ".join(str(item) for item in node.get("materials", [])).lower()
-    wants_macro = any(token in requirements for token in ("macro", "growth", "rates_fx", "policy", "宏观", "利率", "政策"))
-    wants_market = any(token in requirements for token in ("market", "price", "inventory", "supply", "demand", "价格", "库存", "供给", "需求"))
+    wants_macro = any(token in requirements for token in ("macro", "growth", "rates_fx", "policy", "\u5b8f\u89c2", "\u5229\u7387", "\u653f\u7b56"))
+    wants_market = any(token in requirements for token in ("market", "price", "inventory", "supply", "demand", "\u4ef7\u683c", "\u5e93\u5b58", "\u4f9b\u7ed9", "\u9700\u6c42"))
     chosen: list[dict[str, Any]] = []
     if wants_market:
         chosen.extend(item for item in snapshots if item["category"] == "market")
@@ -513,7 +513,7 @@ def retrieve_market_materials(
         start, target = target, start
         start_date, query_date = start.isoformat(), target.isoformat()
     domains = domain_keys if domain_keys is not None else (domain_key,)
-    contracts=tuple(sym for sym,pattern in (("C0","玉米|corn"),("M0","豆粕|soybean meal"),("SR0","白糖|sugar")) if re.search(pattern,query,re.I))
+    contracts=tuple(sym for sym,pattern in (("C0","\u7389\u7c73|corn"),("M0","\u8c46\u7c95|soybean meal"),("SR0","\u767d\u7cd6|sugar")) if re.search(pattern,query,re.I))
     key = (selected, domains, start_date, query_date,contracts)
     now = time.monotonic()
     with _CACHE_LOCK:

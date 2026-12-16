@@ -25,14 +25,14 @@ def analyze(query,tau=.2,source="demo",**kwargs):
 
 
 def dfa(tests,**params):
- nodes=[dict(id="s",type="root",label="入口",level=0),dict(id="a",type="leaf",label="行情回顾",level=1)]
+ nodes=[dict(id="s",type="root",label="\u5165\u53e3",level=0),dict(id="a",type="leaf",label="\u884c\u60c5\u56de\u987e",level=1)]
  edges=[dict(id="init",source="s",target="a",predicate="TRUE")]
  for i,(rule,priority) in enumerate(tests):
   target=f"t{i}"
-  nodes.append(dict(id=target,type="leaf",label=f"情形{i}",level=2))
+  nodes.append(dict(id=target,type="leaf",label=f"\u60c5\u5f62{i}",level=2))
   edges.append(dict(id=f"b{i}",source="a",target=target,priority=priority,condition_label=rule,predicate="user.condition" if rule else "TRUE"))
- return dict(custom_dfa=dict(name="条件测试",nodes=nodes,edges=edges),dfa_source="user",**params)
-nv="2026-11-13 至 2026-12-11 NVDA 行情回顾"
+ return dict(custom_dfa=dict(name="\u6761\u4ef6\u6d4b\u8bd5",nodes=nodes,edges=edges),dfa_source="user",**params)
+nv="2026-11-13 \u81f3 2026-12-11 NVDA \u884c\u60c5\u56de\u987e"
 
 
 def test_strict_mode_does_not_force_k_one():
@@ -47,16 +47,16 @@ def test_strict_mode_does_not_force_k_one():
 
 
 def test_out_of_domain_and_explicit_source():
-    a=analyze("2024年3月皖北地区历史天气研究")
+    a=analyze("2024\u5e743\u6708\u7696\u5317\u5730\u533a\u5386\u53f2\u5929\u6c14\u7814\u7a76")
     assert a["routing"]["stop"]["code"]=="out_of_scope" and not a["report_sections"]
-    b=analyze("2024年3月上海历史天气",source="openmeteo")
+    b=analyze("2024\u5e743\u6708\u4e0a\u6d77\u5386\u53f2\u5929\u6c14",source="openmeteo")
     assert b["routing"]["stop"]["code"]=="weather_scope"
-    c=analyze("皮肤病诊断综述",source="demo")
+    c=analyze("\u76ae\u80a4\u75c5\u8bca\u65ad\u7efc\u8ff0",source="demo")
     assert not c["evidence_summary"]["found_bindings"]
 
 
 def test_unreachable_state_does_not_create_a_report():
-    options=dfa([("涨跌幅 > 3%",1)])
+    options=dfa([("\u6da8\u8dcc\u5e45 > 3%",1)])
     options["custom_dfa"]["edges"].pop(0)
     a=analyze(nv,.8,**options)
     assert a["routing"]["stop"]["code"]=="unreachable"
@@ -64,21 +64,21 @@ def test_unreachable_state_does_not_create_a_report():
 
 
 def test_active_branch_priority_and_default():
-    a=analyze(nv,**dfa([("涨跌幅 < 0%",5),("涨跌幅 <= -15%",1)]))
+    a=analyze(nv,**dfa([("\u6da8\u8dcc\u5e45 < 0%",5),("\u6da8\u8dcc\u5e45 <= -15%",1)]))
     assert a["execution_order"]==["a","t1"]
     decision=a["evidence_steps"][1]["decision"]
     assert decision["mode"]=="overlap" and all(c["status"]=="true" for c in decision["checks"])
     assert {c["edge_id"] for c in decision["checks"]} <= set(a["raw_subdfa"]["edge_ids"])
-    b=analyze(nv,**dfa([("涨跌幅 > 5%",1),("",2)]))
+    b=analyze(nv,**dfa([("\u6da8\u8dcc\u5e45 > 5%",1),("",2)]))
     assert b["execution_order"]==["a","t1"] and b["routing"]["issues"][0]["code"]=="default"
 
 
 @pytest.mark.parametrize("rule,expected",[
     ("inventory_wow_pct > 1%","missing"),
-    ("气温 > 30","unsupported"),
-    ("涨跌幅 > -50% 且涨幅 < -30%","unsupported"),
-    ("利率变化 > 10%","unsupported"),
-    ("股价上涨","unsupported"),
+    ("\u6c14\u6e29 > 30","unsupported"),
+    ("\u6da8\u8dcc\u5e45 > -50% \u4e14\u6da8\u5e45 < -30%","unsupported"),
+    ("\u5229\u7387\u53d8\u5316 > 10%","unsupported"),
+    ("\u80a1\u4ef7\u4e0a\u6da8","unsupported"),
 ])
 def test_unknown_does_not_trigger_default(rule,expected):
     a=analyze(nv,**dfa([(rule,1),("",2)]))
@@ -88,15 +88,15 @@ def test_unknown_does_not_trigger_default(rule,expected):
 
 
 def test_any_instrument_is_not_the_first_instrument():
-    q=nv.replace("NVDA","NVDA 和 AAPL")
-    a=analyze(q,**dfa([("涨跌幅 < 0%",1)]))
+    q=nv.replace("NVDA","NVDA \u548c AAPL")
+    a=analyze(q,**dfa([("\u6da8\u8dcc\u5e45 < 0%",1)]))
     assert a["evidence_steps"][-1]["decision"]["mode"]=="ambiguous"
     b=analyze(q,**dfa([("NVDA.pct_change < 0%",1)]))
     assert b["execution_order"]==["a","t0"]
 
 
 def test_cycle_is_not_a_successful_terminal():
-    options=dfa([("涨跌幅 < 0%",1)])
+    options=dfa([("\u6da8\u8dcc\u5e45 < 0%",1)])
     options["custom_dfa"]["edges"].append(dict(id="back",source="t0",target="a",predicate="TRUE"))
     a=analyze(nv,**options)
     assert a["report_status"]=="blocked" and a["evidence_steps"][-1]["decision"]["mode"]=="cycle"
@@ -112,7 +112,7 @@ def test_tie_break_independent_of_storage_order():
 
 
 def test_different_values_for_one_symbol_do_not_pick_a_source():
-    edge=dict(id="e",target="x",condition_label="涨跌幅 >= 0%")
+    edge=dict(id="e",target="x",condition_label="\u6da8\u8dcc\u5e45 >= 0%")
     cards=[dict(instrument="MSFT",key_metrics={"pct_change":v}) for v in (0,-3)]
     assert routing.check(edge,cards)["status"]=="conflict"
     assert routing.check(edge,cards[:1])["status"]=="true"
@@ -121,23 +121,23 @@ def test_different_values_for_one_symbol_do_not_pick_a_source():
 
 def test_batch_source_also_checks_guards(monkeypatch):
     def snapshot(*args):
-        return dict(instrument="NVDA",provider="自定义接口",endpoint="test",evidence_kind="observed",
+        return dict(instrument="NVDA",provider="\u81ea\u5b9a\u4e49\u63a5\u53e3",endpoint="test",evidence_kind="observed",
                     records=[dict(date="2026-11-13",close=100),dict(date="2026-12-11",close=90)])
     monkeypatch.setattr("app.services.external_evidence.fetch_external_snapshot",snapshot)
     a=analyze(nv,source="none",external_evidence={"url":"https://example.org"},
-              **dfa([("涨跌幅 > 0%",1),("涨跌幅 <= 0%",2)]))
+              **dfa([("\u6da8\u8dcc\u5e45 > 0%",1),("\u6da8\u8dcc\u5e45 <= 0%",2)]))
     assert a["execution_order"]==["a","t1"] and a["evidence_steps"][1]["decision"]["checks"][1]["value"]==-10
     b=analyze(nv,source="none",external_evidence={"url":"https://example.org"},
-              **dfa([("涨跌幅 > 0%",1)]))
+              **dfa([("\u6da8\u8dcc\u5e45 > 0%",1)]))
     assert b["report_status"]=="blocked" and b["evidence_steps"][-1]["decision"]["mode"]=="false"
 
 
 def test_one_feed_multiple_prices_or_symbols():
-    edge = dict(id="e", target="x", condition_label="涨跌幅 > 0%")
+    edge = dict(id="e", target="x", condition_label="\u6da8\u8dcc\u5e45 > 0%")
     rows = [dict(date="2026-11-13", symbol="NVDA", close=100),
             dict(date="2026-12-11", symbol="NVDA", close=98),
             dict(date="2026-12-11", symbol="NVDA", close=102)]
-    card = dict(instrument="行情", records=rows)
+    card = dict(instrument="\u884c\u60c5", records=rows)
     assert routing.check(edge, [card])["status"] == "conflict"
     rows[-1]["symbol"] = "AAPL"
     rows.append(dict(date="2026-11-13", symbol="AAPL", close=99))
@@ -149,15 +149,15 @@ def test_one_feed_multiple_prices_or_symbols():
 
 def test_guard_at_entry_gets_data_without_writing_a_section(monkeypatch):
     def snapshot(*args):
-        return dict(instrument="NVDA", provider="自定义接口", endpoint="test", evidence_kind="observed",
+        return dict(instrument="NVDA", provider="\u81ea\u5b9a\u4e49\u63a5\u53e3", endpoint="test", evidence_kind="observed",
                     records=[dict(date="2026-11-13", close=100), dict(date="2026-12-11", close=90)])
     monkeypatch.setattr("app.services.external_evidence.fetch_external_snapshot", snapshot)
-    options = dfa([("涨跌幅 < 0%",1),("",2)])
+    options = dfa([("\u6da8\u8dcc\u5e45 < 0%",1),("",2)])
     data = options["custom_dfa"]
     data["edges"].pop(0)
     for edge in data["edges"]:
         edge["source"] = "s"
-    result = analyze("2026-11-13 至 2026-12-11 NVDA 情形0", source="none",
+    result = analyze("2026-11-13 \u81f3 2026-12-11 NVDA \u60c5\u5f620", source="none",
                      external_evidence={"url":"https://example.org"}, **options)
     assert result["evidence_steps"][0]["decision"]["mode"] == "measured"
     assert result["execution_order"] == ["t0"]
@@ -168,7 +168,7 @@ def test_supplement_is_read_once_before_guards(monkeypatch):
     calls = []
     def snapshot(*args):
         calls.append(args)
-        return dict(instrument="仓单", provider="自定义接口", endpoint="test", evidence_kind="observed",
+        return dict(instrument="\u4ed3\u5355", provider="\u81ea\u5b9a\u4e49\u63a5\u53e3", endpoint="test", evidence_kind="observed",
                     records=[dict(date="2026-12-11", inventory_wow_pct=7)])
     monkeypatch.setattr("app.services.external_evidence.fetch_external_snapshot", snapshot)
     a = analyze(nv, external_evidence={"url":"https://example.org"},
@@ -179,12 +179,12 @@ def test_supplement_is_read_once_before_guards(monkeypatch):
 
 def test_auto_weather_succeeds_and_fails_without_demo_replacement(monkeypatch):
     def snapshot(*args):
-        return {"city":"亳州", "latitude":33.88, "longitude":115.77,
+        return {"city":"\u4eb3\u5dde", "latitude":33.88, "longitude":115.77,
                 "source_url":"https://archive-api.open-meteo.com/v1/archive?test=1",
                 "records":[{"month":"2023-11", "precipitation_mm":2.5, "mean_temperature_c":10}], "days":30}
     def unavailable(*args):
         raise ValueError("offline")
-    query = "2023-11-01 至 2023-11-30 亳州历史天气"
+    query = "2023-11-01 \u81f3 2023-11-30 \u4eb3\u5dde\u5386\u53f2\u5929\u6c14"
     monkeypatch.setattr("app.services.weather_data._fetch_city", snapshot)
     a = analyze(query, source="auto")
     assert a["runtime"]["domain_key"] == "general" and a["runtime"]["data_source"] == "openmeteo"
@@ -198,6 +198,6 @@ def test_auto_weather_succeeds_and_fails_without_demo_replacement(monkeypatch):
 def test_disabled_source_and_unresolved_sibling_are_explained():
     a = analyze(nv, source="none")
     assert a["routing"]["stop"]["code"] == "no_evidence"
-    b = analyze(nv, **dfa([("涨跌幅 < 0%",5),("inventory_wow_pct > 1%",1)]))
+    b = analyze(nv, **dfa([("\u6da8\u8dcc\u5e45 < 0%",5),("inventory_wow_pct > 1%",1)]))
     assert b["execution_order"] == ["a","t0"]
     assert any(item["code"] == "undecided" for item in b["routing"]["issues"])

@@ -68,20 +68,20 @@ class MarketDataRangeTests(unittest.TestCase):
 
 
 def test_gold_and_macro_evidence_are_routed_independently_of_the_dfa():
-    query = "金价波动与 CPI 的关系"
+    query = "\u91d1\u4ef7\u6ce2\u52a8\u4e0e CPI \u7684\u5173\u7cfb"
     writing_domain, _ = select_domain(query, "macro")
     assert writing_domain == "macro"
     assert select_market_domains(query, writing_domain) == ("gold_futures", "macro")
-    assert select_market_domains("分析金价走势", "general") == ("gold_futures",)
-    assert select_market_domains("分析基金价格", "etf") == ("etf",)
-    assert select_market_domains("皖北历史降水", "general") == ()
-    assert select_market_domains("对比伦敦金和沪铜", "precious_metals") == ("other_metals",)
+    assert select_market_domains("\u5206\u6790\u91d1\u4ef7\u8d70\u52bf", "general") == ("gold_futures",)
+    assert select_market_domains("\u5206\u6790\u57fa\u91d1\u4ef7\u683c", "etf") == ("etf",)
+    assert select_market_domains("\u7696\u5317\u5386\u53f2\u964d\u6c34", "general") == ()
+    assert select_market_domains("\u5bf9\u6bd4\u4f26\u6566\u91d1\u548c\u6caa\u94dc", "precious_metals") == ("other_metals",)
 
 
 def test_historical_shfe_quotes_do_not_cover_requested_international_spot_prices():
-    query = "分析 XAU/USD 国际金价"
+    query = "\u5206\u6790 XAU/USD \u56fd\u9645\u91d1\u4ef7"
     assert select_market_domains(query, "precious_metals") == ()
-    materials = {"S1": {"label": "价格", "evidence_bindings": [{
+    materials = {"S1": {"label": "\u4ef7\u683c", "evidence_bindings": [{
         "instrument": "AU0", "status": "found", "provider": "AkShare",
         "records": [{"date": "2025-06-06", "close": 800}],
     }]}}
@@ -100,13 +100,13 @@ def test_cached_market_data_is_bound_to_current_writing_states():
         patch("app.services.market_data.settings.akshare_enabled", True),
         patch("app.services.market_data._akshare_snapshots", return_value=provider_result) as fetch,
     ):
-        first = retrieve_market_materials(**params, order=["S1"], frontend_node_by_id={"S1": {"label": "背景"}})
-        second = retrieve_market_materials(**params, order=["S2"], frontend_node_by_id={"S2": {"label": "行情"}})
+        first = retrieve_market_materials(**params, order=["S1"], frontend_node_by_id={"S1": {"label": "\u80cc\u666f"}})
+        second = retrieve_market_materials(**params, order=["S2"], frontend_node_by_id={"S2": {"label": "\u884c\u60c5"}})
     assert fetch.call_count == 1
     assert first["bindings_by_node"]["S1"][0]["instrument"] == "AU0"
     assert second["cache_hit"] is True
     assert list(second["bindings_by_node"]) == ["S2"]
-    assert second["bindings_by_node"]["S2"][0]["state_label"] == "行情"
+    assert second["bindings_by_node"]["S2"][0]["state_label"] == "\u884c\u60c5"
 
 
 if __name__ == "__main__":

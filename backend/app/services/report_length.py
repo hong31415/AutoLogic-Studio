@@ -7,19 +7,19 @@ DEFAULT_REPORT_LENGTH = "standard"
 
 REPORT_LENGTH_PRESETS: dict[str, dict[str, Any]] = {
     "concise": {
-        "label_zh": "精简",
+        "label_zh": "\u7cbe\u7b80",
         "label_en": "Concise",
         "zh_range": (800, 1200),
         "en_range": (500, 800),
     },
     "standard": {
-        "label_zh": "标准",
+        "label_zh": "\u6807\u51c6",
         "label_en": "Standard",
         "zh_range": (1800, 2500),
         "en_range": (1000, 1600),
     },
     "detailed": {
-        "label_zh": "详细",
+        "label_zh": "\u8be6\u7ec6",
         "label_en": "Detailed",
         "zh_range": (3500, 5000),
         "en_range": (2200, 3200),

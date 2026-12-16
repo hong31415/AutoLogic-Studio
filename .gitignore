@@ -82,7 +82,8 @@ Desktop.ini
 *.env
 *.env.*
 !**/.env.example
-*启用码*
+# Exclude non-ASCII release filenames, including locally named activation files.
+*[! -~]*
 *.db-*
 *.sqlite-*
 *.rar

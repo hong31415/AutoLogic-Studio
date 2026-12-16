@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="zh-CN" translate="no">
+<html lang="en" translate="no">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <meta name="google" content="notranslate" />
     <title>AutoLogic Studio</title>
+    <link rel="stylesheet" href="./demo-examples.css?v=1" />
     <link rel="preload" as="image" href="./assets/autologic-research-cover-4k.png?v=20261215" fetchpriority="high" />
     <link rel="stylesheet" href="./styles.css?v=research1" />
     <link rel="stylesheet" href="./service-pages.css?v=ev5" />
@@ -33,7 +34,7 @@
         />
         <span class="landing-enter-prompt">
           <strong>Enter AutoLogic Studio</strong>
-          <small>进入系统</small>
+
           <b aria-hidden="true">→</b>
         </span>
       </button>
@@ -49,54 +50,54 @@
           </div>
         </div>
 
-        <button id="languageToggleButton" data-language-toggle class="language-toggle-button" type="button" aria-label="切换国际版">
+        <button id="languageToggleButton" data-language-toggle class="language-toggle-button" type="button" aria-label="Switch Language">
           <span aria-hidden="true">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
               <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
             </svg>
             <b class="lang-short">EN</b>
           </span>
-          <strong>界面语言</strong>
+          <strong>Language</strong>
           <small>English</small>
         </button>
 
         <button id="newChatButton" class="new-task-button" type="button">
           <span aria-hidden="true">＋</span>
-          新建任务
+          New Task
         </button>
 
         <button id="openWritingLibrary" class="wl-launch" type="button" aria-haspopup="dialog" aria-controls="writingLibrary">
-          <span aria-hidden="true">⇄</span> 切换写作 DFA
+          <span aria-hidden="true">⇄</span> Switch writing DFA
         </button>
-        <button id="offlineDfaButton" class="offline-dfa-button" type="button" aria-haspopup="dialog" aria-controls="offlineDfaModal" title="查看全局写作 DFA">
+        <button id="offlineDfaButton" class="offline-dfa-button" type="button" aria-haspopup="dialog" aria-controls="offlineDfaModal" title="View Global Writing DFA">
           <span aria-hidden="true">◇</span>
-          查看全局写作 DFA
+          View Global Writing DFA
         </button>
 
         <button id="myDfaButton" class="my-dfa-button" type="button">
           <span aria-hidden="true">✦</span>
-          我的 DFA
+          My DFA
         </button>
 
         <button id="uploadDfaButton" class="upload-dfa-button" type="button">
           <span aria-hidden="true">⇧</span>
-          上传模板构建
+          Build from Templates
         </button>
 
         <button id="apiSettingsButton" class="api-settings-button" type="button">
           <span aria-hidden="true">⌁</span>
-          API 配置
-          <i id="apiSettingsIndicator" aria-label="API 配置状态"></i>
+          API Settings
+          <i id="apiSettingsIndicator" aria-label="API settings status"></i>
         </button>
-        <button id="externalEvidenceButton" class="external-evidence-button" type="button" aria-controls="externalEvidenceSettings" title="证据接口" hidden>
+        <button id="externalEvidenceButton" class="external-evidence-button" type="button" aria-controls="externalEvidenceSettings" title="Evidence sources" hidden>
           <span aria-hidden="true">⊕</span>
-          证据接口
+          Evidence sources
           <small id="evidenceButtonStatus"></small>
         </button>
 
         <section class="sidebar-section history-section">
           <div class="section-label">
-            <span>最近任务</span>
+            <span>Recent Tasks</span>
             <span id="historyCount">0</span>
           </div>
           <div id="historyList" class="history-list"></div>
@@ -106,66 +107,66 @@
 
         <details class="config-panel">
           <summary>
-            <span>运行配置</span>
+            <span>Runtime Settings</span>
             <span aria-hidden="true">⌄</span>
           </summary>
           <div class="config-body">
             <label class="field-label">
-              <span>报告领域</span>
+              <span>Report Domain</span>
               <select id="domainSelect">
-                <option value="">自动识别</option>
-                <option value="precious_metals">贵金属 / 有色</option>
+                <option value="">Auto Detect</option>
+                <option value="precious_metals">Precious &amp; Base Metals</option>
                 <option value="etf">ETF</option>
-                <option value="macro">宏观</option>
-                <option value="cotton">棉花</option>
-                <option value="agriculture">农产品</option>
+                <option value="macro">Macro</option>
+                <option value="cotton">Cotton</option>
+                <option value="agriculture">Agriculture</option>
               </select>
             </label>
 
             <label class="field-label range-field">
-              <span>写作模式频率阈值 θ <strong id="thetaValue">0.50</strong></span>
+              <span>Writing-pattern frequency θ <strong id="thetaValue">0.50</strong></span>
               <input id="thetaInput" type="range" min="0.10" max="0.95" step="0.01" value="0.50" />
             </label>
 
             <details class="advanced-config">
-              <summary>高级参数</summary>
+              <summary>Advanced Parameters</summary>
               <div class="advanced-grid">
                 <label class="field-label range-field">
-                  <span>状态匹配阈值 τ <strong id="tauValue">0.20</strong></span>
+                  <span>State match threshold τ <strong id="tauValue">0.20</strong></span>
                   <input id="tauInput" type="range" min="0.05" max="0.85" step="0.01" value="0.20" />
                 </label>
                 <label class="field-label">
-                  <span>Top-K 兜底（0 关闭）</span>
+                  <span>Fallback top-K (0 disables)</span>
                   <input id="fallbackTopKInput" type="number" min="0" max="8" step="1" value="3" />
                 </label>
               </div>
             </details>
 
             <label class="field-label data-source-field">
-              <span>证据数据源</span>
+              <span>Evidence Data Source</span>
               <select id="dataSourceSelect">
-                <option value="auto">自动选择（国内与全球市场）</option>
-                <option value="global">全球市场与新闻</option>
-                <option value="openmeteo">Open-Meteo ERA5（历史天气）</option>
+                <option value="auto">Auto (China and global markets)</option>
+                <option value="global">Global markets &amp; news</option>
+                <option value="openmeteo">Open-Meteo ERA5 (Historical Weather)</option>
                 <option value="akshare">AkShare</option>
                 <option value="tushare">Tushare</option>
                 <option value="ifind">iFinD</option>
-                <option value="demo">离线演示</option>
-                <option value="none">不调用内置证据源</option>
+                <option value="demo">Offline Demo</option>
+                <option value="none">No built-in source</option>
               </select>
             </label>
 
             <div class="toggle-stack">
               <label class="toggle-row">
-                <span>语义 Embedding</span>
+                <span>Semantic Embedding</span>
                 <input id="remoteEmbeddingInput" type="checkbox" />
               </label>
               <label class="toggle-row">
-                <span>重新诱导全局写作 DFA</span>
+                <span>Re-induce Global Writing DFA</span>
                 <input id="sourceLearningInput" type="checkbox" />
               </label>
               <label class="toggle-row">
-                <span>忽略本地全局写作 DFA 缓存</span>
+                <span>Ignore Local Global Writing DFA Cache</span>
                 <input id="forceRelearnInput" type="checkbox" />
               </label>
             </div>
@@ -175,12 +176,12 @@
         <div class="runtime-summary">
           <div class="runtime-heading">
             <span id="runtimeDot" class="runtime-dot"></span>
-            <strong id="runtimeStatus">正在检查服务</strong>
+            <strong id="runtimeStatus">Checking Services</strong>
           </div>
           <dl>
-            <div><dt>DFA</dt><dd id="dfaRuntime">等待任务</dd></div>
-            <div><dt>证据源</dt><dd id="evidenceRuntime">本地材料</dd></div>
-            <div><dt>模型</dt><dd id="modelRuntime">-</dd></div>
+            <div><dt>DFA</dt><dd id="dfaRuntime">Waiting for Task</dd></div>
+            <div><dt>Evidence Source</dt><dd id="evidenceRuntime">Local Materials</dd></div>
+            <div><dt>Model</dt><dd id="modelRuntime">-</dd></div>
           </dl>
         </div>
       </aside>
@@ -189,28 +190,29 @@
         <header class="topbar">
           <div class="topbar-title">
             <p>Logic-Driven Document Generation</p>
-            <h1>证据驱动报告工作台</h1>
+            <h1>Evidence-Driven Report Workspace</h1>
           </div>
           <button type="button" class="lang-compact" data-language-toggle></button>
           <div class="topbar-status">
-            <button id="mobileGlobalDfaButton" class="mobile-global-dfa-button" type="button" aria-haspopup="dialog" aria-controls="offlineDfaModal" aria-label="查看全局写作 DFA"><span aria-hidden="true">◇</span> DFA</button>
+            <button id="mobileGlobalDfaButton" class="mobile-global-dfa-button" type="button" aria-haspopup="dialog" aria-controls="offlineDfaModal" aria-label="View Global Writing DFA"><span aria-hidden="true">◇</span> DFA</button>
             <span class="method-badge"><i></i> AutoLogic · LDP</span>
             <details id="timingDetails" class="timing-details" hidden>
               <summary id="timingButton"></summary>
               <div id="timingBreakdown" class="stage-timing"></div>
             </details>
-            <span id="apiStatus" class="api-status">连接中</span>
+            <span id="apiStatus" class="api-status">Connecting</span>
           </div>
         </header>
 
         <aside id="pagesDemoBanner" class="pages-demo-banner" hidden aria-live="polite">
           <div>
-            <strong>GitHub Pages 在线交互演示版</strong>
-            <span>选择一条市场快照，按回车查看证据、子 DFA 和报告。演示使用历史数据，实时检索和模型生成需要 Python 后端。</span>
+            <strong id="sampleMode">Interactive demo</strong>
+            <span id="sampleNote">Open a saved report in one click.</span>
           </div>
-          <nav aria-label="Showcase links">
-            <a href="./video.html">扩展演示 · 4:56</a>
-            <a href="https://github.com/hong31415/AutoLogic-Studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <nav aria-label="Demo resources">
+            <button type="button" id="sampleBack" hidden>← Examples</button>
+            <a href="https://www.youtube.com/watch?v=7jqls7QMEUM" target="_blank" rel="noopener noreferrer">▶ Video · 2 min</a>
+            <a href="https://github.com/hong31415/AutoLogic-Studio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </nav>
         </aside>
 
@@ -218,33 +220,33 @@
           <section id="emptyState" class="empty-state">
             <img class="empty-mark" src="./assets/autologic-studio-mark-light.png?v=20260802a" alt="" aria-hidden="true" />
             <p class="empty-kicker">AutoLogic Studio</p>
-            <h2>让证据决定报告的下一步</h2>
-            <div class="method-flow" aria-label="AutoLogic 方法流程">
-              <span><b>01</b> 全局写作 DFA</span>
+            <h2>Let Evidence Determine the Next Step</h2>
+            <div class="method-flow" aria-label="AutoLogic Workflow">
+              <span><b>01</b> Global Writing DFA</span>
               <i aria-hidden="true">→</i>
-              <span><b>02</b> 对话解析</span>
+              <span><b>02</b> Query Parsing</span>
               <i aria-hidden="true">→</i>
-              <span><b>03</b> 状态匹配</span>
+              <span><b>03</b> State Matching</span>
               <i aria-hidden="true">→</i>
               <span><b>04</b> Query-Specific Sub-DFA</span>
               <i aria-hidden="true">→</i>
-              <span><b>05</b> 数据证据</span>
+              <span><b>05</b> Data Evidence</span>
               <i aria-hidden="true">→</i>
-              <span><b>06</b> 报告生成</span>
+              <span><b>06</b> Report Generation</span>
             </div>
             <div id="writingChoice" class="wl-choice"></div>
             <div class="example-grid">
-              <button type="button" data-prompt="请为投资研究读者生成一篇黄金及相关贵金属周度分析，解释指定时间内的市场变化，以及这些变化对投资仓位和下行风险的影响。请由系统依据历史写作逻辑与可用证据决定报告结构。" data-scope="黄金现货、COMEX 黄金与中国市场，兼顾白银及相关有色品种。" data-time-preset="complete-week" data-domain="precious_metals" data-fallback-top-k="5">
-                <span>黄金周报</span>
-                <small>多状态 · 深度周报</small>
+              <button type="button" data-prompt="Generate a weekly analysis of gold and related precious metals for investment-research readers. Explain the market changes during the specified period and their implications for positioning and downside exposure. Let the system determine the report structure from the learned writing logic and available evidence." data-scope="Spot gold, COMEX gold, and the Chinese market, with silver and related non-ferrous metals" data-time-preset="complete-week" data-domain="precious_metals" data-fallback-top-k="5">
+                <span>Gold Weekly</span>
+                <small>Multi-state · In-depth Weekly</small>
               </button>
-              <button type="button" data-prompt="请为投资研究读者生成一篇有色金属行业跟踪报告，判断指定时间内产业链与市场环境的主要变化，并说明这些变化对配置决策和下行风险的影响。请由系统依据历史写作逻辑与可用证据决定报告结构。" data-scope="铜、铝产业链，兼顾贵金属、小金属和新能源金属。" data-time-preset="complete-week" data-domain="precious_metals" data-fallback-top-k="5">
-                <span>有色金属跟踪</span>
-                <small>多状态 · 铜铝供需</small>
+              <button type="button" data-prompt="Generate a base-metals industry tracking report for investment-research readers. Identify the main changes in the value chain and market environment during the specified period, and explain their implications for allocation decisions and downside exposure. Let the system determine the report structure from the learned writing logic and available evidence." data-scope="Copper and aluminum value chains, with precious, minor, and energy-transition metals" data-time-preset="complete-week" data-domain="precious_metals" data-fallback-top-k="5">
+                <span>Base Metals Tracker</span>
+                <small>Multi-state · Copper &amp; Aluminum Supply-Demand</small>
               </button>
-              <button type="button" data-prompt="请为投资研究读者生成一篇宏观专题报告，判断指定时间内宏观环境的主要变化，以及这些变化对增长预期、大宗商品配置和下行风险的影响。请由系统依据历史写作逻辑与可用证据决定报告结构。" data-scope="全球宏观变量与中国经济，关注对大宗商品的影响。" data-time-preset="complete-data-month" data-domain="macro" data-fallback-top-k="7">
-                <span>宏观专题</span>
-                <small>全链路 · 宏观专题</small>
+              <button type="button" data-prompt="Generate a macro research report for investment-research readers. Identify the main changes in the macro environment during the specified period and explain their implications for growth expectations, commodity allocation, and downside exposure. Let the system determine the report structure from the learned writing logic and available evidence." data-scope="Global macro variables and the Chinese economy, focusing on their impact on commodities" data-time-preset="complete-data-month" data-domain="macro" data-fallback-top-k="7">
+                <span>Macro Research</span>
+                <small>Full Pipeline · Macro Research</small>
               </button>
             </div>
           </section>
@@ -254,10 +256,10 @@
           <section id="currentTurn" class="current-turn turn-hidden">
             <div class="user-message-row">
               <div class="user-bubble">
-                <span>你的问题</span>
+                <span>Your Request</span>
                 <p id="queryEcho"></p>
               </div>
-              <div class="user-avatar" aria-hidden="true">你</div>
+              <div class="user-avatar" aria-hidden="true">You</div>
             </div>
 
             <div class="assistant-message-row">
@@ -266,28 +268,28 @@
                 <header class="run-header">
                   <div>
                     <div class="run-title-line">
-                      <h2 id="runTitle">正在准备 AutoLogic</h2>
-                      <span id="runBadge" class="run-badge running">运行中</span>
+                      <h2 id="runTitle">Preparing AutoLogic</h2>
+                      <span id="runBadge" class="run-badge running">Running</span>
                       <button type="button" id="routeNotice" hidden></button>
                     </div>
-                    <p id="runSubtitle">正在载入离线全局写作 DFA</p>
+                    <p id="runSubtitle">Loading the offline global writing DFA</p>
                   </div>
                 </header>
 
                 <div id="stageTiming" class="stage-timing" hidden></div>
                 <div id="bindingProgress" class="et-progress" role="status" hidden></div>
-                <div id="stageRail" class="result-tabs" role="tablist" aria-label="报告工作区">
+                <div id="stageRail" class="result-tabs" role="tablist" aria-label="Report workspace">
                   <button id="evidenceTab" data-result-tab="evidence" role="tab" aria-controls="evidencePanel" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
-                    <span>证据</span><small></small>
+                    <span>Evidence links</span><small></small>
                   </button>
                   <button id="pathTab" data-result-tab="path" role="tab" aria-controls="pathPanel" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M12 8v4M5 16v-4h14v4"/></svg>
-                    <span>子 DFA</span><small></small>
+                    <span>Sub-DFA</span><small></small>
                   </button>
                   <button id="bodyTab" data-result-tab="body" role="tab" aria-controls="bodyPanel" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V3a1 1 0 0 1 1-1ZM14 2v6h6M8 12h8M8 16h6"/></svg>
-                    <span>报告正文</span><small></small>
+                    <span>Report</span><small></small>
                   </button>
                 </div>
                 <div class="result-views">
@@ -300,16 +302,16 @@
                     <div class="pane-heading report-heading">
                       <div>
                         <span id="primaryKicker" class="pane-kicker">Primary Output</span>
-                        <h3 id="primaryTitle">生成报告</h3>
+                        <h3 id="primaryTitle">Generated Report</h3>
                       </div>
                       <div class="report-actions">
-                        <span id="reportProgress">等待生成</span>
-                        <button id="copyReportButton" class="icon-button" type="button" title="复制报告" aria-label="复制报告">⧉</button>
-                        <button id="downloadReportButton" class="icon-button" type="button" title="下载 Markdown 报告" aria-label="下载 Markdown 报告">⇩</button>
+                        <span id="reportProgress">Waiting to Generate</span>
+                        <button id="copyReportButton" class="icon-button" type="button" title="Copy Report" aria-label="Copy Report">⧉</button>
+                        <button id="downloadReportButton" class="icon-button" type="button" title="Download Markdown Report" aria-label="Download Markdown Report">⇩</button>
                       </div>
                     </div>
                     <div id="reportMeta" class="report-meta"></div>
-                    <nav id="reportOutline" aria-label="章节目录"></nav>
+                    <nav id="reportOutline" aria-label="Report outline"></nav>
                     <div id="reportPreview" class="report-preview is-loading">
                       <div class="loading-lines"><i></i><i></i><i></i><i></i></div>
                     </div>
@@ -328,91 +330,91 @@
         <footer class="composer-shell">
           <div id="mainComposer" class="composer">
             <div id="composerFields" class="composer-fields">
-              <label><span>需求范围</span><input id="scopeInput" type="text" placeholder="如：黄金现货、COMEX 与国内市场" /></label>
+              <label><span>Research Scope</span><input id="scopeInput" type="text" placeholder="e.g. spot gold, COMEX, and the domestic market" /></label>
               <label class="time-range-field">
-                <span>时间范围</span>
+                <span>Time Range</span>
                 <div class="time-range-control">
-                  <input id="timeRangeInput" type="text" autocomplete="off" placeholder="如：2025-06-02 至 2025-06-08" />
-                  <select id="timeRangePresetSelect" aria-label="选择时间示例"><option value="">选择示例</option></select>
+                  <input id="timeRangeInput" type="text" autocomplete="off" placeholder="e.g. 2025-06-02 to 2025-06-08" />
+                  <select id="timeRangePresetSelect" aria-label="Select a Time Example"><option value="">Select Example</option></select>
                 </div>
               </label>
               <label class="state-constraints-field">
-                <span>写作状态约束（可选）</span>
-                <input id="stateConstraintsInput" type="text" autocomplete="off" placeholder="如：风险提示；留空则由 DFA 根据查询与证据选择 writing states" />
+                <span>Writing-State Constraints (Optional)</span>
+                <input id="stateConstraintsInput" type="text" autocomplete="off" placeholder="e.g. Risk Factors; leave blank for the DFA to select writing states from the query and evidence" />
               </label>
             </div>
-            <textarea id="queryInput" rows="1" spellcheck="false" placeholder="输入报告主题、目标读者和关注重点"></textarea>
+            <textarea id="queryInput" rows="1" spellcheck="false" placeholder="Enter the report topic, target audience, and key focus"></textarea>
             <div class="composer-footer">
               <div class="composer-options">
-                <button type="button" id="revisionDfaSwitch">⇄ 换结构再试</button>
-                <button id="modeButton" type="button" title="当前运行模式"><span></span> 证据驱动</button>
-                <button id="composerApiSettingsButton" class="composer-api-settings-button" type="button" title="配置模型与数据源 API">
+                <button type="button" id="revisionDfaSwitch">⇄ Try another structure</button>
+                <button id="modeButton" type="button" title="Current Runtime Mode"><span></span> Evidence Driven</button>
+                <button id="composerApiSettingsButton" class="composer-api-settings-button" type="button" title="Configure model and data APIs">
                   <span aria-hidden="true">⌁</span>
-                  API 配置
+                  API Settings
                 </button>
                 <button id="composerExternalEvidenceButton" class="composer-external-evidence-button" type="button" aria-controls="externalEvidenceSettings" hidden>
-                  <span aria-hidden="true">⊕</span> 证据接口
+                  <span aria-hidden="true">⊕</span> Evidence sources
                 </button>
                 <details id="reportLengthControl" class="report-length-control">
-                  <summary aria-label="设置报告篇幅">
+                  <summary aria-label="Set report length">
                     <span aria-hidden="true">≡</span>
-                    <strong>篇幅 · <b id="reportLengthLabel">标准</b></strong>
-                    <small id="reportLengthMeta">1800–2500 字</small>
+                    <strong>Length · <b id="reportLengthLabel">Standard</b></strong>
+                    <small id="reportLengthMeta">1,000–1,600 words</small>
                   </summary>
                   <div class="report-length-popover">
                     <header>
-                      <strong>报告篇幅</strong>
-                      <small>总字数会按实际写作状态数量动态分配到各段。</small>
+                      <strong>Report length</strong>
+                      <small>The word budget is distributed across the selected sections.</small>
                     </header>
-                    <div class="threshold-preset-grid compact report-length-grid" role="group" aria-label="选择报告篇幅">
-                      <button type="button" data-report-length="concise"><strong>精简</strong><span>800–1200 字</span></button>
-                      <button type="button" data-report-length="standard" class="active" aria-pressed="true"><strong>标准</strong><span>1800–2500 字</span></button>
-                      <button type="button" data-report-length="detailed"><strong>详细</strong><span>3500–5000 字</span></button>
+                    <div class="threshold-preset-grid compact report-length-grid" role="group" aria-label="Choose report length">
+                      <button type="button" data-report-length="concise"><strong>Compact</strong><span>450–750 words</span></button>
+                      <button type="button" data-report-length="standard" class="active" aria-pressed="true"><strong>Standard</strong><span>1,000–1,600 words</span></button>
+                      <button type="button" data-report-length="detailed"><strong>Detailed</strong><span>2,000–3,200 words</span></button>
                     </div>
-                    <p id="reportLengthHint">适合完整研究报告，兼顾分析深度与阅读效率。</p>
+                    <p id="reportLengthHint">A full research report with focused analysis.</p>
                   </div>
                 </details>
                 <div id="composerDfaSourceControl" class="composer-dfa-source-control">
-                  <button type="button" id="browseWritingLibrary" aria-haspopup="dialog" aria-controls="writingLibrary" aria-label="选择生成报告使用的 DFA">
-                    <strong>⇄ <b id="composerDfaSourceLabel">切换 DFA</b></strong>
-                    <small id="composerDfaSourceMeta">按垂类自动选择</small>
+                  <button type="button" id="browseWritingLibrary" aria-haspopup="dialog" aria-controls="writingLibrary" aria-label="Choose the DFA used to generate the report">
+                    <strong>⇄ <b id="composerDfaSourceLabel">Switch DFA</b></strong>
+                    <small id="composerDfaSourceMeta">Auto-select by domain</small>
                   </button>
                 </div>
                 <details id="composerThresholdControl" class="composer-threshold-control">
-                  <summary aria-label="设置 DFA 状态覆盖范围">
+                  <summary aria-label="Configure DFA State Coverage">
                     <span aria-hidden="true">◇</span>
-                    <strong>DFA · <b id="thresholdPresetButtonLabel">均衡</b></strong>
+                    <strong>DFA · <b id="thresholdPresetButtonLabel">Balanced</b></strong>
                     <small id="thresholdPresetButtonMeta">θ 0.50 · τ 0.20 · Top-3</small>
                   </summary>
                   <div class="composer-threshold-popover">
                     <header>
-                      <strong id="thresholdPresetLabel">DFA 状态覆盖范围</strong>
-                      <small id="thresholdPresetSummary">均衡 · 兼顾核心与覆盖 · θ 0.50 / τ 0.20 / Top-3</small>
+                      <strong id="thresholdPresetLabel">DFA State Coverage</strong>
+                      <small id="thresholdPresetSummary">Balanced · θ 0.50 / τ 0.20 / Top-3</small>
                     </header>
-                    <div class="threshold-preset-grid compact" role="group" aria-label="选择 DFA 状态覆盖范围">
-                      <button type="button" data-threshold-preset="core"><strong>核心</strong><span>θ .70 · τ .45 · Top-2</span></button>
-                      <button type="button" data-threshold-preset="balanced" class="active" aria-pressed="true"><strong>均衡</strong><span>θ .50 · τ .20 · Top-3</span></button>
-                      <button type="button" data-threshold-preset="comprehensive"><strong>全面</strong><span>θ .30 · τ .10 · Top-8</span></button>
+                    <div class="threshold-preset-grid compact" role="group" aria-label="Select DFA State Coverage">
+                      <button type="button" data-threshold-preset="core"><strong>Core</strong><span>θ .70 · τ .45 · Top-2</span></button>
+                      <button type="button" data-threshold-preset="balanced" class="active" aria-pressed="true"><strong>Balanced</strong><span>θ .50 · τ .20 · Top-3</span></button>
+                      <button type="button" data-threshold-preset="comprehensive"><strong>Comprehensive</strong><span>θ .30 · τ .10 · Top-8</span></button>
                     </div>
                     <div class="composer-threshold-sliders">
                       <label>
-                        <span>频率阈值 θ <strong id="composerThetaValue">0.50</strong></span>
+                        <span>Frequency Threshold θ <strong id="composerThetaValue">0.50</strong></span>
                         <input id="composerThetaInput" type="range" min="0.10" max="0.95" step="0.01" value="0.50" />
                       </label>
                       <label>
-                        <span>匹配阈值 τ <strong id="composerTauValue">0.20</strong></span>
+                        <span>Match Threshold τ <strong id="composerTauValue">0.20</strong></span>
                         <input id="composerTauInput" type="range" min="0.05" max="0.85" step="0.01" value="0.20" />
                       </label>
                       <label class="composer-top-k-field">
-                        <span>Top-K（0 关）</span>
+                        <span>Top-K (0 disables)</span>
                         <input id="composerFallbackTopKInput" type="number" min="0" max="8" step="1" value="3" />
                       </label>
                     </div>
                   </div>
                 </details>
-                <span>Enter 发送 · Shift+Enter 换行</span>
+                <span>Enter to send · Shift+Enter for a new line</span>
               </div>
-              <button id="composerRunButton" class="send-button" type="button" title="发送并生成报告" aria-label="发送并生成报告">↑</button>
+              <button id="composerRunButton" class="send-button" type="button" title="Send and Generate Report" aria-label="Send and Generate Report">↑</button>
             </div>
           </div>
         </footer>
@@ -423,48 +425,48 @@
       <header class="service-header">
         <nav class="service-wrap">
           <div class="service-logo"><img src="./assets/autologic-studio-mark-light.png?v=20260802a" width="34" height="34" alt="" />AutoLogic Studio</div>
-          <a href="#/evidence" data-section="evidence">证据接口</a>
-          <a href="#/api" data-section="api">API 配置</a>
+          <a href="#/evidence" data-section="evidence">Evidence sources</a>
+          <a href="#/api" data-section="api">API Settings</a>
           <button type="button" class="lang-compact" data-language-toggle></button>
-          <button id="backToStudio" class="service-back" type="button"><span aria-hidden="true">←</span> 返回工作台</button>
+          <button id="backToStudio" class="service-back" type="button"><span aria-hidden="true">←</span> Back to studio</button>
         </nav>
       </header>
       <div id="serviceContent" class="service-wrap">
       <section id="apiSettingsPage" hidden aria-labelledby="apiPageTitle">
         <header class="service-title">
-          <h1 id="apiPageTitle" tabindex="-1">API 配置</h1>
+          <h1 id="apiPageTitle" tabindex="-1">API Settings</h1>
           <details class="ac-policy">
-            <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 4.5-5"/></svg>密钥安全</summary>
-            <p>密钥由后端私有配置文件保存，页面只显示脱敏信息。部署到服务器时请使用 HTTPS，并设置管理令牌。</p>
+            <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 4.5-5"/></svg>Key security</summary>
+            <p>Keys are stored privately on the backend. Only masked values are displayed. Use HTTPS and an admin token for server deployments.</p>
           </details>
         </header>
         <form id="apiSettingsForm" autocomplete="off" novalidate>
-          <nav id="apiCategories" class="ac-categories" aria-label="配置类别"></nav>
+          <nav id="apiCategories" class="ac-categories" aria-label="Configuration categories"></nav>
           <section id="apiAdminSection" class="api-settings-admin" hidden>
             <label>
-              <span>服务器配置管理令牌</span>
-              <input id="apiAdminTokenInput" type="password" autocomplete="off" placeholder="填写 SUBDFA_CONFIG_ADMIN_TOKEN" />
+              <span>Server Configuration Admin Token</span>
+              <input id="apiAdminTokenInput" type="password" autocomplete="off" placeholder="Enter SUBDFA_CONFIG_ADMIN_TOKEN" />
             </label>
-            <small>令牌仅用于本次保存。</small>
+            <small>The token is only used for this save.</small>
           </section>
           <div class="ac-workspace" id="apiWorkspace" hidden>
             <aside class="ac-sidebar">
-              <header><h2 id="apiListTitle">模型服务商</h2><span id="apiListCount"></span></header>
+              <header><h2 id="apiListTitle">Model providers</h2><span id="apiListCount"></span></header>
               <div id="apiProviderList" aria-labelledby="apiListTitle"></div>
               <select id="apiProviderPicker" aria-labelledby="apiListTitle"></select>
             </aside>
             <section class="ac-editor" aria-labelledby="apiProviderName">
               <div id="apiDefaultSource" hidden>
-                <label for="evidenceActiveSourceSelect">默认证据源</label>
+                <label for="evidenceActiveSourceSelect">Default Evidence Source</label>
                 <select id="evidenceActiveSourceSelect">
-                  <option value="auto">自动选择（国内与全球市场）</option>
-                  <option value="global">全球市场与新闻</option>
-                  <option value="openmeteo">Open-Meteo ERA5（历史天气）</option>
+                  <option value="auto">Auto (China and global markets)</option>
+                  <option value="global">Global markets &amp; news</option>
+                  <option value="openmeteo">Open-Meteo ERA5 (Historical Weather)</option>
                   <option value="akshare">AkShare</option>
                   <option value="tushare">Tushare</option>
                   <option value="ifind">iFinD</option>
-                  <option value="demo">离线演示</option>
-                  <option value="none">不调用内置证据源</option>
+                  <option value="demo">Offline Demo</option>
+                  <option value="none">No built-in source</option>
                 </select>
               </div>
               <header class="ac-profile-heading">
@@ -476,64 +478,64 @@
               <div id="embeddingProviderProfiles" hidden></div>
               <div id="marketSettings" hidden>
                 <section data-source-id="akshare">
-                  <label class="ac-toggle"><span>启用 AkShare</span><input id="akshareEnabledInput" type="checkbox" role="switch" checked /></label>
+                  <label class="ac-toggle"><span>Enable AkShare</span><input id="akshareEnabledInput" type="checkbox" role="switch" checked /></label>
                   <p id="akshareStatusText"></p>
                 </section>
                 <section data-source-id="tushare">
                   <label><span>Token</span><input id="tushareTokenInput" type="password" autocomplete="new-password" /></label>
-                  <label class="ac-clear"><input id="clearTushareTokenInput" type="checkbox" /><span>清除已保存的 Tushare Token</span></label>
+                  <label class="ac-clear"><input id="clearTushareTokenInput" type="checkbox" /><span>Remove the saved Tushare token</span></label>
                 </section>
                 <section data-source-id="ifind">
-                  <label class="ac-toggle"><span>启用 iFinD</span><input id="ifindEnabledInput" type="checkbox" role="switch" /></label>
+                  <label class="ac-toggle"><span>Enable iFinD</span><input id="ifindEnabledInput" type="checkbox" role="switch" /></label>
                   <div class="ac-pair">
-                    <label><span>用户名</span><input id="ifindUsernameInput" type="text" maxlength="200" autocomplete="off" /></label>
-                    <label><span>密码</span><input id="ifindPasswordInput" type="password" autocomplete="new-password" /></label>
+                    <label><span>Username</span><input id="ifindUsernameInput" type="text" maxlength="200" autocomplete="off" /></label>
+                    <label><span>Password</span><input id="ifindPasswordInput" type="password" autocomplete="new-password" /></label>
                   </div>
-                  <label class="ac-clear"><input id="clearIfindCredentialsInput" type="checkbox" /><span>清除已保存的 iFinD 账号和密码</span></label>
+                  <label class="ac-clear"><input id="clearIfindCredentialsInput" type="checkbox" /><span>Remove the saved iFinD username and password</span></label>
                 </section>
                 <section data-source-id="openmeteo">
-                  <p>使用历史天气接口时，结束日期至少提前 5 天。</p>
+                  <p>The end date for historical weather must be at least five days ago.</p>
                 </section>
                 <section data-source-id="fred">
                   <label><span>API Key</span><input id="fredKey" type="password" autocomplete="new-password" /></label>
-                  <label class="ac-clear"><input id="fredClear" type="checkbox" /><span>清除已保存的密钥</span></label>
+                  <label class="ac-clear"><input id="fredClear" type="checkbox" /><span>Clear saved key</span></label>
                 </section>
                 <section data-source-id="tavily">
                   <label><span>API Key</span><input id="tavilyKey" type="password" autocomplete="new-password" /></label>
-                  <label class="ac-clear"><input id="tavilyClear" type="checkbox" /><span>清除已保存的密钥</span></label>
+                  <label class="ac-clear"><input id="tavilyClear" type="checkbox" /><span>Clear saved key</span></label>
                 </section>
-                <div id="apiSourceGuide" hidden><span></span><a href="#/evidence" class="source-link">查看详情</a></div>
-                <button id="apiEvidenceLibrary" class="source-link" type="button">查看补充接口</button>
+                <div id="apiSourceGuide" hidden><span></span><a href="#/evidence" class="source-link">View details</a></div>
+                <button id="apiEvidenceLibrary" class="source-link" type="button">View supplemental sources</button>
               </div>
             </section>
           </div>
           <footer>
-            <div id="apiSettingsMessage" class="api-settings-message" role="status" aria-live="polite">正在读取当前配置……</div>
-            <button id="retryApiSettings" type="button" hidden>重试</button>
-            <button id="cancelApiSettingsButton" type="button">取消</button>
-            <button id="saveApiSettingsButton" class="primary" type="submit" disabled>保存并立即应用</button>
+            <div id="apiSettingsMessage" class="api-settings-message" role="status" aria-live="polite">Loading current configuration…</div>
+            <button id="retryApiSettings" type="button" hidden>Retry</button>
+            <button id="cancelApiSettingsButton" type="button">Cancel</button>
+            <button id="saveApiSettingsButton" class="primary" type="submit" disabled>Save and Apply</button>
           </footer>
         </form>
       </section>
     <section id="externalEvidenceSettings" aria-labelledby="externalEvidenceTitle" hidden>
       <header class="service-title">
-        <div><h1 id="externalEvidenceTitle" tabindex="-1">证据接口</h1><p id="evidenceSubtitle"></p></div>
-        <button id="newExternalEvidence" class="service-primary" type="button">＋ 新增补充接口</button>
-        <button id="backToEvidence" class="service-back" type="button">← 返回接口列表</button>
+        <div><h1 id="externalEvidenceTitle" tabindex="-1">Evidence sources</h1><p id="evidenceSubtitle"></p></div>
+        <button id="newExternalEvidence" class="service-primary" type="button">+ Add supplemental source</button>
+        <button id="backToEvidence" class="service-back" type="button">← Back to sources</button>
       </header>
       <div id="evidenceOverview">
-        <nav id="sourceCategories" aria-label="证据来源分类">
+        <nav id="sourceCategories" aria-label="Source categories">
           <a href="#/evidence" data-library="global">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19"/></svg>
-            <span><strong>全球市场与新闻</strong><small id="feedSummary"></small></span>
+            <span><strong>Global markets &amp; news</strong><small id="feedSummary"></small></span>
           </a>
           <a href="#/evidence/builtin" data-library="builtin">
             <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 4.5 17 4.5 17 0v-13m-17 6.5c0 4.5 17 4.5 17 0"/></svg>
-            <span><strong>内置接口</strong><small id="providerCount"></small></span>
+            <span><strong>Built-in sources</strong><small id="providerCount"></small></span>
           </a>
           <a href="#/evidence/supplemental" data-library="supplemental">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5 13 4a5 5 0 1 1 7 7l-4.5 4.5m0 0L11 20a5 5 0 0 1-7-7l4.5-4.5M8 16l8-8"/></svg>
-            <span><strong>我的补充接口</strong><small id="savedEvidenceCount"></small></span>
+            <span><strong>My supplemental sources</strong><small id="savedEvidenceCount"></small></span>
           </a>
         </nav>
         <div class="sources-layout">
@@ -541,15 +543,15 @@
             <section id="globalSources" hidden></section>
             <section id="builtinSources" hidden>
               <header class="evidence-section-title">
-                <h2>内置接口</h2>
-                <button id="configureEvidence" type="button" class="source-link">管理内置配置 <span aria-hidden="true">↗</span></button>
+                <h2>Built-in sources</h2>
+                <button id="configureEvidence" type="button" class="source-link">Manage settings <span aria-hidden="true">↗</span></button>
               </header>
               <div id="evidenceProviders" class="evidence-providers" aria-live="polite"></div>
             </section>
             <section id="supplementalSection" hidden>
               <header class="evidence-section-title">
-                <h2>我的补充接口</h2>
-                <button id="clearSupplement" class="source-link" type="button" hidden>取消选用</button>
+                <h2>My supplemental sources</h2>
+                <button id="clearSupplement" class="source-link" type="button" hidden>Deselect</button>
               </header>
               <div id="savedEvidenceList" class="evidence-list"></div>
               <small id="evidenceLibraryMessage" role="status"></small>
@@ -557,14 +559,14 @@
           </div>
           <aside class="sources-aside">
             <section class="service-panel source-selection">
-              <h2>本次报告</h2>
-              <label for="taskEvidenceSource">内置数据源</label>
+              <h2>Report selection</h2>
+              <label for="taskEvidenceSource">Built-in source</label>
               <select id="taskEvidenceSource"></select>
               <div id="sourceExplanation" aria-live="polite"></div>
-              <div class="source-supplement"><span>补充接口</span><a id="selectedSupplement" href="#/evidence/supplemental"></a></div>
+              <div class="source-supplement"><span>Supplemental source</span><a id="selectedSupplement" href="#/evidence/supplemental"></a></div>
               <div id="evidenceDefault"></div>
-              <button id="rerunWithEvidence" class="service-primary" type="button" hidden disabled>重新生成当前报告</button>
-              <button id="closeExternalEvidenceButton" class="service-primary" type="button">完成并返回工作台</button>
+              <button id="rerunWithEvidence" class="service-primary" type="button" hidden disabled>Regenerate current report</button>
+              <button id="closeExternalEvidenceButton" class="service-primary" type="button">Done and return to studio</button>
             </section>
             <section class="service-panel" id="lastEvidenceRun" hidden></section>
             <section id="sourceExamples" class="service-panel" hidden></section>
@@ -576,40 +578,40 @@
         <div class="sources-layout">
         <div class="sources-main">
         <div class="api-settings-card external-evidence-fields">
-          <h2 class="external-evidence-wide">接口与数据类型</h2>
-          <label><span>接口名称（选填）</span>
-            <input id="externalEvidenceName" type="text" maxlength="60" placeholder="例如 皖北逐日气温" />
+          <h2 class="external-evidence-wide">Endpoint and data type</h2>
+          <label><span>Source name (optional)</span>
+            <input id="externalEvidenceName" type="text" maxlength="60" placeholder="e.g. Daily temperatures in northern Anhui" />
           </label>
           <div class="external-evidence-type">
-            <label><span>证据类型</span><select id="externalEvidenceKind" aria-describedby="externalEvidenceTypeHint"><option value="reference">参考资料</option><option value="observed">历史时序数据</option><option value="forecast">预测数据</option><option value="gold_price">黄金价格序列</option><optgroup id="externalEvidenceCustomTypes" label="我的类型" hidden></optgroup></select></label>
-            <button id="addExternalEvidenceType" type="button" class="evidence-type-add" aria-controls="externalEvidenceTypeEditor" aria-expanded="false">＋ 新增类型</button>
+            <label><span>Evidence type</span><select id="externalEvidenceKind" aria-describedby="externalEvidenceTypeHint"><option value="reference">Reference material</option><option value="observed">Historical time series</option><option value="forecast">Forecast data</option><option value="gold_price">Gold price series</option><optgroup id="externalEvidenceCustomTypes" label="My types" hidden></optgroup></select></label>
+            <button id="addExternalEvidenceType" type="button" class="evidence-type-add" aria-controls="externalEvidenceTypeEditor" aria-expanded="false">+ Add type</button>
           </div>
           <small id="externalEvidenceTypeHint" class="external-evidence-wide evidence-type-hint" aria-live="polite"></small>
           <div id="externalEvidenceTypeEditor" class="external-evidence-wide evidence-type-editor" hidden>
-            <label><span>类型名称</span><input id="externalEvidenceTypeName" type="text" maxlength="40" placeholder="如 地面气象站观测" /></label>
-            <label><span>按哪种数据处理</span><select id="externalEvidenceTypeMode"><option value="reference">参考资料</option><option value="observed">历史时序数据</option><option value="forecast">预测数据</option><option value="gold_price">黄金价格序列</option></select></label>
-            <small id="externalEvidenceTypeMessage" class="evidence-type-message" role="status">此浏览器只记住类型名称和处理方式。</small>
-            <div class="evidence-type-actions"><button id="cancelExternalEvidenceType" type="button">取消</button><button id="saveExternalEvidenceType" type="button">添加并选用</button></div>
+            <label><span>Type name</span><input id="externalEvidenceTypeName" type="text" maxlength="40" placeholder="e.g. Weather station observations" /></label>
+            <label><span>Handle data as</span><select id="externalEvidenceTypeMode"><option value="reference">Reference material</option><option value="observed">Historical time series</option><option value="forecast">Forecast data</option><option value="gold_price">Gold price series</option></select></label>
+            <small id="externalEvidenceTypeMessage" class="evidence-type-message" role="status">Only the type name and handling mode are saved in this browser.</small>
+            <div class="evidence-type-actions"><button id="cancelExternalEvidenceType" type="button">Cancel</button><button id="saveExternalEvidenceType" type="button">Add and select</button></div>
           </div>
-          <label class="external-evidence-wide"><span>HTTPS 接口地址</span>
+          <label class="external-evidence-wide"><span>HTTPS endpoint URL</span>
             <input id="externalEvidenceUrl" type="url" maxlength="2500" placeholder="https://…" required />
           </label>
-          <small class="external-evidence-wide">支持返回 JSON 或 CSV 的 GET 接口。日期参数可用 {start_date} 和 {end_date}。密钥请单独填写。</small>
+          <small class="external-evidence-wide">GET endpoints must return JSON or CSV. Use {start_date} and {end_date} for dates. Enter the API key separately.</small>
         </div>
         <div class="api-settings-card external-evidence-fields">
-          <h2 class="external-evidence-wide">字段映射</h2>
-          <label><span id="externalEvidenceDateLabel">日期字段（可选）</span><input id="externalEvidenceDate" type="text" maxlength="80" placeholder="如 date 或 time" /></label>
-          <label id="externalEvidencePriceRow" hidden><span>价格字段</span><input id="externalEvidencePrice" type="text" maxlength="80" placeholder="如 close" /></label>
-          <label><span>JSON 记录路径（可选）</span><input id="externalEvidencePath" type="text" maxlength="150" placeholder="如 results 或 daily" /></label>
-          <label><span>保留字段（可选，逗号分隔）</span><input id="externalEvidenceFields" type="text" maxlength="600" placeholder="如 close, volume" /></label>
-          <label class="ev-instrument"><span>数据对象和单位</span><input id="externalEvidenceInstrument" type="text" maxlength="100" placeholder="如 亳州气温（℃）或 XAU/USD 现货（美元/盎司）" /></label>
+          <h2 class="external-evidence-wide">Field mapping</h2>
+          <label><span id="externalEvidenceDateLabel">Date field (optional)</span><input id="externalEvidenceDate" type="text" maxlength="80" placeholder="e.g. date or time" /></label>
+          <label id="externalEvidencePriceRow" hidden><span>Price field</span><input id="externalEvidencePrice" type="text" maxlength="80" placeholder="e.g. close" /></label>
+          <label><span>JSON record path (optional)</span><input id="externalEvidencePath" type="text" maxlength="150" placeholder="e.g. results or daily" /></label>
+          <label><span>Fields to keep (optional, comma-separated)</span><input id="externalEvidenceFields" type="text" maxlength="600" placeholder="e.g. close, volume" /></label>
+          <label class="ev-instrument"><span>Data subject and units</span><input id="externalEvidenceInstrument" type="text" maxlength="100" placeholder="e.g. Bozhou temperature (°C) or XAU/USD spot (USD/oz)" /></label>
         </div>
         <details id="externalEvidenceCredentials" class="api-settings-card external-evidence-credentials">
-          <summary>接口需要密钥时填写</summary>
+          <summary>Authentication for endpoints that require a key</summary>
           <div class="external-evidence-fields">
-            <label><span>API Key（公开接口可留空）</span><input id="externalEvidenceKey" type="password" maxlength="1000" autocomplete="new-password" /></label>
-            <label><span>认证方式</span><select id="externalEvidenceAuth"><option value="bearer">Bearer</option><option value="x-api-key">X-API-Key</option><option value="query">URL 查询参数</option></select></label>
-            <label id="externalEvidenceKeyParamRow" hidden><span>密钥参数名</span><input id="externalEvidenceKeyParam" type="text" maxlength="40" placeholder="如 apikey" /></label>
+            <label><span>API key (optional for public endpoints)</span><input id="externalEvidenceKey" type="password" maxlength="1000" autocomplete="new-password" /></label>
+            <label><span>Authentication method</span><select id="externalEvidenceAuth"><option value="bearer">Bearer</option><option value="x-api-key">X-API-Key</option><option value="query">URL query parameter</option></select></label>
+            <label id="externalEvidenceKeyParamRow" hidden><span>API key parameter name</span><input id="externalEvidenceKeyParam" type="text" maxlength="40" placeholder="e.g. apikey" /></label>
           </div>
         </details>
         </div>
@@ -620,9 +622,9 @@
         </div>
         <footer>
           <small id="evidenceSaveNote" role="status"></small>
-          <button id="cancelEvidenceEditor" type="button">返回列表</button>
-          <button id="useTemporaryEvidence" type="button">临时使用</button>
-          <button class="primary" type="submit">保存并使用</button>
+          <button id="cancelEvidenceEditor" type="button">Back to list</button>
+          <button id="useTemporaryEvidence" type="button">Use temporarily</button>
+          <button class="primary" type="submit">Save and use</button>
         </footer>
       </form>
     </section>
@@ -635,54 +637,54 @@
       <header>
         <div>
           <span class="pane-kicker">Template-to-DFA Builder</span>
-          <h2 id="uploadWorkspaceTitle">上传模板自动构建 DFA</h2>
-          <p id="uploadDfaSummary">每批只放同一归纳对象的样本，系统按文档中的章节和顺序归纳写作结构。</p>
+          <h2 id="uploadWorkspaceTitle">Build a DFA from Templates</h2>
+          <p id="uploadDfaSummary">Use one field, institution or author per batch. The system learns the structure from section titles and order.</p>
         </div>
         <button type="button" class="lang-compact" data-language-toggle></button>
-        <button id="closeUploadDfaButton" class="icon-button" type="button" title="关闭" aria-label="关闭模板构建器">×</button>
+        <button id="closeUploadDfaButton" class="icon-button" type="button" title="Close" aria-label="Close Template Builder">×</button>
       </header>
 
       <div class="upload-dfa-layout">
         <section class="upload-builder-panel">
           <div class="upload-builder-heading">
-            <div><span>01</span><strong>准备构建材料</strong></div>
-            <small>建议上传 2–10 份同领域、同报告类型的样本</small>
+            <div><span>01</span><strong>Prepare Source Templates</strong></div>
+            <small>For best results, upload 2–10 samples from the same domain and report type</small>
           </div>
           <div class="upload-builder-fields">
-            <label><span>归纳对象</span><select id="uploadDfaKind"><option value="domain">领域</option><option value="institution">机构</option><option value="author">作者</option></select></label>
-            <label><span id="uploadDfaOwnerLabel">领域名称（可选）</span><input type="text" id="uploadDfaOwner" maxlength="60" placeholder="如：半导体行业研究" /></label>
-            <label><span>DFA 名称</span><input id="uploadDfaNameInput" name="demo_dfa_name" type="text" maxlength="120" autocomplete="off" placeholder="如：贵金属周报 DFA" /></label>
-            <label><span>模板分类</span><input id="uploadDfaCategoryInput" name="demo_template_category" type="text" maxlength="80" autocomplete="off" list="templateCategorySuggestions" placeholder="如：周报 / 策略报告" /></label>
+            <label><span>Learn from</span><select id="uploadDfaKind"><option value="domain">Domain</option><option value="institution">Institution</option><option value="author">Author</option></select></label>
+            <label><span id="uploadDfaOwnerLabel">Field (optional)</span><input type="text" id="uploadDfaOwner" maxlength="60" placeholder="e.g. Semiconductor research" /></label>
+            <label><span>DFA Name</span><input id="uploadDfaNameInput" name="demo_dfa_name" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Precious-Metals Weekly DFA" /></label>
+            <label><span>Template Category</span><input id="uploadDfaCategoryInput" name="demo_template_category" type="text" maxlength="80" autocomplete="off" list="templateCategorySuggestions" placeholder="e.g. Weekly Report / Strategy Report" /></label>
             <datalist id="templateCategorySuggestions">
-              <option>周报模板</option>
-              <option>月报模板</option>
-              <option>专题报告</option>
-              <option>策略报告</option>
-              <option>行业跟踪</option>
+              <option>Weekly Report Template</option>
+              <option>Monthly Report Template</option>
+              <option>Special Report</option>
+              <option>Strategy Report</option>
+              <option>Industry Tracking</option>
             </datalist>
-            <label><span>报告领域</span><select id="uploadDfaDomainSelect"><option value="auto">自动识别</option><option value="precious_metals">贵金属 / 有色</option><option value="etf">ETF</option><option value="macro">宏观</option><option value="cotton">棉花</option><option value="agriculture">农产品</option><option value="medical">医疗</option><option value="legal">法律</option><option value="weather">气象</option></select></label>
-            <label class="upload-threshold-field"><span>稳定模式阈值 θ <strong id="uploadDfaThetaValue">0.30</strong></span><input id="uploadDfaThetaInput" type="range" min="0.05" max="0.90" step="0.05" value="0.30" /><small>样本少时建议 0.20–0.35；样本多时可提高阈值过滤偶然结构。</small></label>
+            <label><span>Report Domain</span><select id="uploadDfaDomainSelect"><option value="auto">Auto Detect</option><option value="precious_metals">Precious &amp; Base Metals</option><option value="etf">ETF</option><option value="macro">Macro</option><option value="cotton">Cotton</option><option value="agriculture">Agriculture</option><option value="medical">Health</option><option value="legal">Law</option><option value="weather">Weather</option></select></label>
+            <label class="upload-threshold-field"><span>Stable-pattern Threshold θ <strong id="uploadDfaThetaValue">0.30</strong></span><input id="uploadDfaThetaInput" type="range" min="0.05" max="0.90" step="0.05" value="0.30" /><small>Use 0.20–0.35 for small sample sets; raise the threshold with more samples to filter incidental structures.</small></label>
           </div>
 
           <label id="uploadDfaDropzone" class="upload-dropzone" tabindex="0">
             <input id="uploadDfaFileInput" type="file" multiple accept=".txt,.md,.csv,.json,.html,.htm,.docx,.pptx,.xlsx,.pdf" />
             <span aria-hidden="true">⇧</span>
-            <strong>选择文件或拖到这里</strong>
-            <p>支持 TXT、Markdown、CSV、JSON、HTML、Word、PPT、Excel 和 PDF</p>
-            <small>单文件不超过 10 MB，一次最多 20 个；扫描版 PDF 请先进行 OCR。</small>
+            <strong>Choose Files or Drop Them Here</strong>
+            <p>Supports TXT, Markdown, CSV, JSON, HTML, Word, PowerPoint, Excel, and PDF</p>
+            <small>Maximum 10 MB per file and 20 files per upload; run OCR on scanned PDFs first.</small>
           </label>
-          <div id="uploadDfaFileList" class="upload-file-list"><div class="upload-file-empty">尚未选择模板文件</div></div>
+          <div id="uploadDfaFileList" class="upload-file-list"><div class="upload-file-empty">No template files selected</div></div>
           <div class="upload-guidance">
-            <strong>怎样获得更稳定的 DFA？</strong>
-            <ul><li>按作者归纳时只上传同一作者的作品，按机构归纳时只上传该机构的报告。</li><li>保留章节标题和段落顺序，系统会据此识别写作状态。</li><li>至少两份样本有助于区分稳定结构与偶然段落。</li></ul>
+            <strong>How to Build a More Stable DFA</strong>
+            <ul><li>For an author or institution, use samples from that author or institution only.</li><li>Preserve section headings and paragraph order so the system can identify writing states.</li><li>At least two samples help separate stable structures from incidental sections.</li></ul>
           </div>
-          <button id="startUploadDfaBuildButton" class="upload-build-button" type="button">开始构建 DFA</button>
+          <button id="startUploadDfaBuildButton" class="upload-build-button" type="button">Start Building DFA</button>
 
           <section id="uploadDfaProgress" class="upload-progress" hidden aria-live="polite">
-            <header><div><span id="uploadDfaProgressStage">等待开始</span><strong id="uploadDfaProgressPercent">0%</strong></div><p id="uploadDfaProgressMessage">正在准备构建任务。</p></header>
+            <header><div><span id="uploadDfaProgressStage">Waiting to Start</span><strong id="uploadDfaProgressPercent">0%</strong></div><p id="uploadDfaProgressMessage">Preparing the DFA build job.</p></header>
             <div class="upload-progress-track"><i id="uploadDfaProgressBar"></i></div>
             <div id="uploadDfaProgressSteps" class="upload-progress-steps">
-              <span data-build-stage="extracting">文件解析</span><span data-build-stage="classifying">领域识别</span><span data-build-stage="aligning">状态对齐</span><span data-build-stage="inducing">转移归纳</span><span data-build-stage="saving">分类保存</span>
+              <span data-build-stage="extracting">File Parsing</span><span data-build-stage="classifying">Domain Detection</span><span data-build-stage="aligning">State Alignment</span><span data-build-stage="inducing">Transition Induction</span><span data-build-stage="saving">Categorized Storage</span>
             </div>
             <div id="uploadTiming" class="stage-timing" hidden></div>
             <div id="uploadDfaProgressLog" class="upload-progress-log"></div>
@@ -691,20 +693,20 @@
 
         <section class="upload-library-panel">
           <div class="upload-builder-heading">
-            <div><span>02</span><strong>模板 DFA 库</strong></div>
-            <small id="uploadDfaLibraryCount">0 个已构建 DFA</small>
+            <div><span>02</span><strong>Template DFA Library</strong></div>
+            <small id="uploadDfaLibraryCount">0 built DFAs</small>
           </div>
           <div class="upload-library-toolbar">
-            <label><span>领域</span><select id="uploadDfaLibraryDomain"><option value="all">全部领域</option><option value="precious_metals">贵金属 / 有色</option><option value="etf">ETF</option><option value="macro">宏观</option><option value="cotton">棉花</option><option value="agriculture">农产品</option><option value="medical">医疗</option><option value="legal">法律</option><option value="weather">气象</option></select></label>
-            <label><span>搜索</span><input id="uploadDfaLibrarySearch" type="search" placeholder="名称或分类" /></label>
-            <button id="refreshUploadDfaLibraryButton" type="button">刷新</button>
+            <label><span>Domain</span><select id="uploadDfaLibraryDomain"><option value="all">All Domains</option><option value="precious_metals">Precious &amp; Base Metals</option><option value="etf">ETF</option><option value="macro">Macro</option><option value="cotton">Cotton</option><option value="agriculture">Agriculture</option><option value="medical">Health</option><option value="legal">Law</option><option value="weather">Weather</option></select></label>
+            <label><span>Search</span><input id="uploadDfaLibrarySearch" type="search" placeholder="Name or category" /></label>
+            <button id="refreshUploadDfaLibraryButton" type="button">Refresh</button>
           </div>
-          <div id="uploadDfaLibrary" class="upload-dfa-library"><div class="upload-library-empty">构建完成的 DFA 会按领域和分类保存在这里。</div></div>
+          <div id="uploadDfaLibrary" class="upload-dfa-library"><div class="upload-library-empty">Completed DFAs are saved here by domain and category.</div></div>
           <section id="uploadDfaPreview" class="upload-dfa-preview" hidden>
-            <header><div><span id="uploadDfaPreviewCategory">模板 DFA</span><strong id="uploadDfaPreviewName">未选择 DFA</strong></div><button id="closeUploadDfaPreviewButton" type="button">收起预览</button></header>
+            <header><div><span id="uploadDfaPreviewCategory">Template DFA</span><strong id="uploadDfaPreviewName">No DFA Selected</strong></div><button id="closeUploadDfaPreviewButton" type="button">Close Preview</button></header>
             <div id="uploadDfaPreviewMetrics" class="upload-preview-metrics"></div>
             <section class="dfa-board">
-              <div class="upload-preview-canvas"><svg id="uploadDfaPreviewSvg" role="img" aria-label="上传模板构建的 DFA"></svg></div>
+              <div class="upload-preview-canvas"><svg id="uploadDfaPreviewSvg" role="img" aria-label="DFA from uploaded templates"></svg></div>
             </section>
             <div id="uploadDfaPreviewFiles" class="upload-preview-files"></div>
           </section>
@@ -716,69 +718,69 @@
       <header>
         <div>
           <span class="pane-kicker">User DFA Workspace</span>
-          <h2 id="myDfaTitle">我的 DFA</h2>
-          <p id="myDfaSummary">从系统垂类导入副本，自主调整段落状态与转移结构。</p>
+          <h2 id="myDfaTitle">My DFA</h2>
+          <p id="myDfaSummary">Import a system-domain copy and customize its section states and transitions.</p>
         </div>
         <button type="button" class="lang-compact" data-language-toggle></button>
-        <button id="closeMyDfaButton" class="icon-button" type="button" title="关闭" aria-label="关闭我的 DFA">×</button>
+        <button id="closeMyDfaButton" class="icon-button" type="button" title="Close" aria-label="Close My DFA">×</button>
       </header>
       <div class="my-dfa-layout">
         <aside class="my-dfa-library">
           <section class="my-dfa-import">
-            <span>导入系统垂类</span>
-            <select id="myDfaDomainSelect" aria-label="选择要导入的垂类">
-              <option value="precious_metals">贵金属 / 有色</option>
+            <span>Import a System Domain</span>
+            <select id="myDfaDomainSelect" aria-label="Select a domain to import">
+              <option value="precious_metals">Precious &amp; Base Metals</option>
               <option value="etf">ETF</option>
-              <option value="macro">宏观</option>
-              <option value="cotton">棉花</option>
-              <option value="agriculture">农产品</option>
+              <option value="macro">Macro</option>
+              <option value="cotton">Cotton</option>
+              <option value="agriculture">Agriculture</option>
             </select>
-            <button id="importMyDfaButton" type="button">导入为我的 DFA</button>
-            <small>导入创建独立副本，不修改系统训练模板。</small>
+            <button id="importMyDfaButton" type="button">Import as My DFA</button>
+            <small>Importing creates an independent copy and does not modify the system template.</small>
           </section>
           <section class="my-dfa-saved">
-            <div><strong>我的垂类结构</strong><span id="myDfaCount">0</span></div>
+            <div><strong>My Domain Structures</strong><span id="myDfaCount">0</span></div>
             <div id="myDfaList" class="my-dfa-list"></div>
           </section>
         </aside>
         <main class="my-dfa-main">
           <div id="myDfaEmpty" class="my-dfa-empty">
             <span>✦</span>
-            <strong>还没有用户 DFA</strong>
-            <p>从左侧选择一个系统垂类导入，即可开始构建自己的段落状态机。</p>
+            <strong>No User DFA Yet</strong>
+            <p>Import a system domain from the left to start building your own paragraph state machine.</p>
           </div>
           <section id="myDfaEditor" class="my-dfa-editor" hidden>
             <header class="my-dfa-editor-toolbar">
-              <label><span>DFA 名称</span><input id="myDfaNameInput" type="text" maxlength="60" /></label>
+              <label><span>DFA Name</span><input id="myDfaNameInput" type="text" maxlength="60" /></label>
               <div>
-                <button id="addMyDfaNodeButton" type="button">＋ 添加段落</button>
-                <button id="saveMyDfaButton" class="primary" type="button">保存结构</button>
-                <button id="deleteMyDfaButton" class="danger" type="button">删除</button>
+                <button id="addMyDfaNodeButton" type="button">+ Add Section</button>
+                <button id="saveMyDfaButton" class="primary" type="button">Save Structure</button>
+                <button id="deleteMyDfaButton" class="danger" type="button">Delete</button>
               </div>
             </header>
             <div id="myDfaMetrics" class="my-dfa-metrics"></div>
             <div class="my-dfa-workspace">
               <section class="dfa-board">
                 <div class="my-dfa-canvas">
-                  <svg id="myDfaSvg" role="group" aria-label="用户 DFA"></svg>
+                  <svg id="myDfaSvg" role="group" aria-label="User DFA"></svg>
                 </div>
               </section>
               <aside class="my-dfa-inspector">
                 <nav class="dfa-inspector-nav">
-                  <button type="button" data-view="node" aria-pressed="true" aria-controls="myDfaNodeEditor">段落设置</button>
-                  <button type="button" data-view="edge" aria-pressed="false" aria-controls="myDfaEdgeEditor">状态转移</button>
+                  <button type="button" data-view="node" aria-pressed="true" aria-controls="myDfaNodeEditor">Section settings</button>
+                  <button type="button" data-view="edge" aria-pressed="false" aria-controls="myDfaEdgeEditor">State Transitions</button>
                 </nav>
                 <section id="myDfaNodeEditor" class="my-dfa-node-editor"></section>
                 <section id="myDfaEdgeEditor" class="my-dfa-edge-editor" hidden>
-                  <p class="dfa-guard-help">数值条件示例　NVDA.pct_change &gt; 0%　利率变化 ≥ 10 bp<br>数值条件同时成立时，优先级数字小的优先。同级按转移编号排序。留空添加直接转移，缺数据时不会自动走默认分支。</p>
+                  <p class="dfa-guard-help">Examples · NVDA.pct_change &gt; 0% or yield change ≥ 10 bp<br>Lower priority numbers win. Ties use transition IDs. Leave blank for a direct transition. Missing data does not trigger the default branch.</p>
                   <div class="my-dfa-add-edge">
-                    <select id="myDfaEdgeSource" aria-label="转移起点"></select>
+                    <select id="myDfaEdgeSource" aria-label="Transition source"></select>
                     <span>→</span>
-                    <select id="myDfaEdgeTarget" aria-label="转移终点"></select>
-                    <input id="myDfaEdgeCondition" type="text" maxlength="100" placeholder="例如 涨跌幅 &gt; 0%" />
-                    <button id="addMyDfaEdgeButton" type="button">添加转移</button>
+                    <select id="myDfaEdgeTarget" aria-label="Transition target"></select>
+                    <input id="myDfaEdgeCondition" type="text" maxlength="100" placeholder="Example · price change &gt; 0%" />
+                    <button id="addMyDfaEdgeButton" type="button">Add Transition</button>
                   </div>
-                  <header><strong>状态转移</strong><small id="myDfaEdgeCount">0 条</small></header>
+                  <header><strong>State Transitions</strong><small id="myDfaEdgeCount">0 transitions</small></header>
                   <div id="myDfaEdgeList" class="my-dfa-edge-list"></div>
                 </section>
               </aside>
@@ -786,12 +788,12 @@
           </section>
         </main>
       </div>
-      <p class="my-dfa-note">用户 DFA 保存在当前浏览器本机存储中；系统原始全局写作 DFA 始终保持只读并可重新导入。</p>
+      <p class="my-dfa-note">User DFAs are stored locally in this browser. Original system Global Writing DFAs remain read-only and can always be re-imported.</p>
     </dialog>
 
     <script src="./hub-examples.js?v=1"></script>
-    <script src="./pages-demo.js?v=hub2"></script>
-    <script src="./i18n.js?v=lang3"></script>
+    <script src="./pages-demo.js?v=examples1"></script>
+    <script src="./i18n.js?v=examples1"></script>
     <script src="./dfa-state-diagram.js?v=lang1"></script>
     <script src="./dfa-workspace.js?v=branch1"></script>
     <script src="./global-dfa.js?v=lang1"></script>
@@ -808,14 +810,16 @@
     <script src="./result-views.js?v=rank1"></script>
     <dialog id="writingLibrary" class="wl-dialog" aria-labelledby="wlTitle">
       <div id="writingShortcuts" class="wl-shortcuts">
-        <label><span>快速切换</span><select id="composerDfaSelect" aria-label="选择生成使用的 DFA"></select></label>
-        <button id="manageComposerDfaButton" type="button">我的 DFA</button>
-        <button id="uploadComposerDfaButton" type="button">上传模板构建</button>
+        <label><span>Quick switch</span><select id="composerDfaSelect" aria-label="Select the writing DFA"></select></label>
+        <button id="manageComposerDfaButton" type="button">My DFA</button>
+        <button id="uploadComposerDfaButton" type="button">Build from Templates</button>
       </div>
     </dialog>
     <script src="./writing-library.js?v=lang3"></script>
     <script src="./stage-timing.js?v=lang1"></script>
-    <script src="./app.js?v=gateway2"></script>
+    <script src="./demo-chart.js?v=1"></script>
+    <script src="./demo-examples.js?v=1"></script>
+    <script src="./app.js?v=examples1"></script>
     <script>
       (() => {
         const cover = document.getElementById("landingCover");

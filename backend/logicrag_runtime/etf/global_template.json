@@ -3,7 +3,7 @@
   "language": "zh",
   "template_description": "ETF condition-labeled writing DFA",
   "structure_pattern": {
-    "reasoning_logic": "按历史稳定写作状态与证据条件动态选择后继状态。",
+    "reasoning_logic": "\u6309\u5386\u53f2\u7a33\u5b9a\u5199\u4f5c\u72b6\u6001\u4e0e\u8bc1\u636e\u6761\u4ef6\u52a8\u6001\u9009\u62e9\u540e\u7ee7\u72b6\u6001。",
     "node_types": [
       "root",
       "leaf"
@@ -14,11 +14,11 @@
         "source": "S0",
         "target": "S1",
         "condition_symbol": "SIGMA_S0_S1_QUERY_INTENT_S1",
-        "condition_label": "用户意图要求“二级市场概况”",
+        "condition_label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5”",
         "condition": {
           "symbol": "SIGMA_S0_S1_QUERY_INTENT_S1",
-          "label": "用户意图要求“二级市场概况”",
-          "predicate": "query.intent == '二级市场概况'",
+          "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5”",
+          "predicate": "query.intent == '\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5'",
           "evidence_schema": [
             "query.intent"
           ],
@@ -38,11 +38,11 @@
         "source": "S0",
         "target": "S2",
         "condition_symbol": "SIGMA_S0_S2_QUERY_INTENT_S2",
-        "condition_label": "用户意图要求“ETF 产品概况”",
+        "condition_label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“ETF \u4ea7\u54c1\u6982\u51b5”",
         "condition": {
           "symbol": "SIGMA_S0_S2_QUERY_INTENT_S2",
-          "label": "用户意图要求“ETF 产品概况”",
-          "predicate": "query.intent == 'ETF 产品概况'",
+          "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“ETF \u4ea7\u54c1\u6982\u51b5”",
+          "predicate": "query.intent == 'ETF \u4ea7\u54c1\u6982\u51b5'",
           "evidence_schema": [
             "query.intent"
           ],
@@ -62,10 +62,10 @@
         "source": "S1",
         "target": "S2",
         "condition_symbol": "SIGMA_S1_S2_MARKET_PRICE_PRESENT",
-        "condition_label": "价格走势出现，转入“ETF 产品概况”",
+        "condition_label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“ETF \u4ea7\u54c1\u6982\u51b5”",
         "condition": {
           "symbol": "SIGMA_S1_S2_MARKET_PRICE_PRESENT",
-          "label": "价格走势出现，转入“ETF 产品概况”",
+          "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“ETF \u4ea7\u54c1\u6982\u51b5”",
           "predicate": "market.price.present",
           "evidence_schema": [
             "market.price"
@@ -92,10 +92,10 @@
         "source": "S1",
         "target": "S3",
         "condition_symbol": "SIGMA_S1_S3_MACRO_GROWTH_PRESENT",
-        "condition_label": "宏观增长出现，转入“ETF 资金流情况”",
+        "condition_label": "\u5b8f\u89c2\u589e\u957f\u51fa\u73b0，\u8f6c\u5165“ETF \u8d44\u91d1\u6d41\u60c5\u51b5”",
         "condition": {
           "symbol": "SIGMA_S1_S3_MACRO_GROWTH_PRESENT",
-          "label": "宏观增长出现，转入“ETF 资金流情况”",
+          "label": "\u5b8f\u89c2\u589e\u957f\u51fa\u73b0，\u8f6c\u5165“ETF \u8d44\u91d1\u6d41\u60c5\u51b5”",
           "predicate": "macro.growth.present",
           "evidence_schema": [
             "macro.growth"
@@ -122,10 +122,10 @@
         "source": "S1",
         "target": "S4",
         "condition_symbol": "SIGMA_S1_S4_STRATEGY_SIGNAL_UP",
-        "condition_label": "策略信号走强/增加，转入“ETF 融资融券情况”",
+        "condition_label": "\u7b56\u7565\u4fe1\u53f7\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“ETF \u878d\u8d44\u878d\u5238\u60c5\u51b5”",
         "condition": {
           "symbol": "SIGMA_S1_S4_STRATEGY_SIGNAL_UP",
-          "label": "策略信号走强/增加，转入“ETF 融资融券情况”",
+          "label": "\u7b56\u7565\u4fe1\u53f7\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“ETF \u878d\u8d44\u878d\u5238\u60c5\u51b5”",
           "predicate": "strategy.signal.up",
           "evidence_schema": [
             "strategy.signal"
@@ -152,10 +152,10 @@
         "source": "S2",
         "target": "S3",
         "condition_symbol": "SIGMA_S2_S3_MARKET_LIQUIDITY_UP",
-        "condition_label": "市场流动性走强/增加，转入“ETF 资金流情况”",
+        "condition_label": "\u5e02\u573a\u6d41\u52a8\u6027\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“ETF \u8d44\u91d1\u6d41\u60c5\u51b5”",
         "condition": {
           "symbol": "SIGMA_S2_S3_MARKET_LIQUIDITY_UP",
-          "label": "市场流动性走强/增加，转入“ETF 资金流情况”",
+          "label": "\u5e02\u573a\u6d41\u52a8\u6027\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“ETF \u8d44\u91d1\u6d41\u60c5\u51b5”",
           "predicate": "market.liquidity.up",
           "evidence_schema": [
             "market.liquidity"
@@ -182,10 +182,10 @@
         "source": "S2",
         "target": "S5",
         "condition_symbol": "SIGMA_S2_S5_MARKET_PRICE_PRESENT",
-        "condition_label": "价格走势出现，转入“ETF 新发及上市情况”",
+        "condition_label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5”",
         "condition": {
           "symbol": "SIGMA_S2_S5_MARKET_PRICE_PRESENT",
-          "label": "价格走势出现，转入“ETF 新发及上市情况”",
+          "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5”",
           "predicate": "market.price.present",
           "evidence_schema": [
             "market.price"
@@ -212,10 +212,10 @@
         "source": "S3",
         "target": "S4",
         "condition_symbol": "SIGMA_S3_S4_MARKET_LIQUIDITY_UP",
-        "condition_label": "市场流动性走强/增加，转入“ETF 融资融券情况”",
+        "condition_label": "\u5e02\u573a\u6d41\u52a8\u6027\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“ETF \u878d\u8d44\u878d\u5238\u60c5\u51b5”",
         "condition": {
           "symbol": "SIGMA_S3_S4_MARKET_LIQUIDITY_UP",
-          "label": "市场流动性走强/增加，转入“ETF 融资融券情况”",
+          "label": "\u5e02\u573a\u6d41\u52a8\u6027\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“ETF \u878d\u8d44\u878d\u5238\u60c5\u51b5”",
           "predicate": "market.liquidity.up",
           "evidence_schema": [
             "market.liquidity"
@@ -242,10 +242,10 @@
         "source": "S3",
         "target": "S5",
         "condition_symbol": "SIGMA_S3_S5_MARKET_PRICE_PRESENT",
-        "condition_label": "价格走势出现，转入“ETF 新发及上市情况”",
+        "condition_label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5”",
         "condition": {
           "symbol": "SIGMA_S3_S5_MARKET_PRICE_PRESENT",
-          "label": "价格走势出现，转入“ETF 新发及上市情况”",
+          "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5”",
           "predicate": "market.price.present",
           "evidence_schema": [
             "market.price"
@@ -272,10 +272,10 @@
         "source": "S4",
         "target": "S5",
         "condition_symbol": "SIGMA_S4_S5_DIRECT",
-        "condition_label": "唯一稳定后继，直接转移",
+        "condition_label": "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb",
         "condition": {
           "symbol": "SIGMA_S4_S5_DIRECT",
-          "label": "唯一稳定后继，直接转移",
+          "label": "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb",
           "predicate": "TRUE",
           "evidence_schema": [],
           "mode": "direct",
@@ -302,7 +302,7 @@
       {
         "node_id": "S0",
         "node_type": "root",
-        "template_description": "ETF报告任务入口",
+        "template_description": "ETF\u62a5\u544a\u4efb\u52a1\u5165\u53e3",
         "level": 0,
         "parent": null,
         "children": [
@@ -312,7 +312,7 @@
           "S4",
           "S5"
         ],
-        "content_guideline": "根据用户意图和可用证据选择第一个可执行写作状态。",
+        "content_guideline": "\u6839\u636e\u7528\u6237\u610f\u56fe\u548c\u53ef\u7528\u8bc1\u636e\u9009\u62e9\u7b2c\u4e00\u4e2a\u53ef\u6267\u884c\u5199\u4f5c\u72b6\u6001。",
         "required_materials": [],
         "length": 0,
         "act": "route",
@@ -323,28 +323,28 @@
       {
         "node_id": "S1",
         "node_type": "leaf",
-        "template_description": "二级市场概况",
+        "template_description": "\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5",
         "level": 1,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“二级市场概况”完成ETF报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：统计 A 股、海外主要宽基指数、黄金指数和南华商 品指数的走势，样本期内标普 500、恒生指数和创业板指本周收益排名靠 前，分别为 5.27%、2.09%和 1.38%。计算所有申万一级行业在样本期内的收 益情况，其中美容护理、非银金融和汽车的收益排名靠前，分别为 3.08%、 2.49%和 2.40%，计算机、国防军工和传媒的收益排名较为靠后，分别为1.26%、-1.18%和-0.77%。",
+        "content_guideline": "\u56f4\u7ed5“\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5”\u5b8c\u6210ETF\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u7edf\u8ba1 A \u80a1、\u6d77\u5916\u4e3b\u8981\u5bbd\u57fa\u6307\u6570、\u9ec4\u91d1\u6307\u6570\u548c\u5357\u534e\u5546 \u54c1\u6307\u6570\u7684\u8d70\u52bf，\u6837\u672c\u671f\u5185\u6807\u666e 500、\u6052\u751f\u6307\u6570\u548c\u521b\u4e1a\u677f\u6307\u672c\u5468\u6536\u76ca\u6392\u540d\u9760 \u524d，\u5206\u522b\u4e3a 5.27%、2.09%\u548c 1.38%。\u8ba1\u7b97\u6240\u6709\u7533\u4e07\u4e00\u7ea7\u884c\u4e1a\u5728\u6837\u672c\u671f\u5185\u7684\u6536 \u76ca\u60c5\u51b5，\u5176\u4e2d\u7f8e\u5bb9\u62a4\u7406、\u975e\u94f6\u91d1\u878d\u548c\u6c7d\u8f66\u7684\u6536\u76ca\u6392\u540d\u9760\u524d，\u5206\u522b\u4e3a 3.08%、 2.49%\u548c 2.40%，\u8ba1\u7b97\u673a、\u56fd\u9632\u519b\u5de5\u548c\u4f20\u5a92\u7684\u6536\u76ca\u6392\u540d\u8f83\u4e3a\u9760\u540e，\u5206\u522b\u4e3a1.26%、-1.18%\u548c-0.77%。",
         "required_materials": [
-          "价格走势 (market.price)",
-          "宏观增长 (macro.growth)",
-          "市场流动性 (market.liquidity)",
-          "二级市场概况相关事实与数据",
-          "策略信号 (strategy.signal)",
-          "需求变化 (fundamentals.demand)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)"
         ],
         "length": 200,
-        "act": "generate:二级市场概况",
+        "act": "generate:\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5",
         "data": [
-          "价格走势 (market.price)",
-          "宏观增长 (macro.growth)",
-          "市场流动性 (market.liquidity)",
-          "二级市场概况相关事实与数据",
-          "策略信号 (strategy.signal)",
-          "需求变化 (fundamentals.demand)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)"
         ],
         "state_order": 1,
         "state_frequency": 0.93345,
@@ -353,28 +353,28 @@
       {
         "node_id": "S2",
         "node_type": "leaf",
-        "template_description": "ETF 产品概况",
+        "template_description": "ETF \u4ea7\u54c1\u6982\u51b5",
         "level": 2,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“ETF 产品概况”完成ETF报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：从不同类别 ETF 角度来看，债券 ETF 的资金净流入 最多，为 93.42 亿元；宽基 ETF 的资金净流入最少，为-192.59 亿元。从 ETF 跟踪指数及其成分股上市板块角度来看，科创板相关 ETF 的资金净流入 最多，为 24.56 亿元；港股 ETF 的资金净流入最少，为-74.08 亿元。从行 业板块角度来看，科技板块 ETF 的资金净流入最多，为 18.53 亿元；生物 医药板块 ETF 的资金净流入最少，为-15.21 亿元。从主题角度里看，芯片 半导体和军工 ETF 的资金净流入最多，分别为 ",
+        "content_guideline": "\u56f4\u7ed5“ETF \u4ea7\u54c1\u6982\u51b5”\u5b8c\u6210ETF\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u4ece\u4e0d\u540c\u7c7b\u522b ETF \u89d2\u5ea6\u6765\u770b，\u503a\u5238 ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165 \u6700\u591a，\u4e3a 93.42 \u4ebf\u5143；\u5bbd\u57fa ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165\u6700\u5c11，\u4e3a-192.59 \u4ebf\u5143。\u4ece ETF \u8ddf\u8e2a\u6307\u6570\u53ca\u5176\u6210\u5206\u80a1\u4e0a\u5e02\u677f\u5757\u89d2\u5ea6\u6765\u770b，\u79d1\u521b\u677f\u76f8\u5173 ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165 \u6700\u591a，\u4e3a 24.56 \u4ebf\u5143；\u6e2f\u80a1 ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165\u6700\u5c11，\u4e3a-74.08 \u4ebf\u5143。\u4ece\u884c \u4e1a\u677f\u5757\u89d2\u5ea6\u6765\u770b，\u79d1\u6280\u677f\u5757 ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165\u6700\u591a，\u4e3a 18.53 \u4ebf\u5143；\u751f\u7269 \u533b\u836f\u677f\u5757 ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165\u6700\u5c11，\u4e3a-15.21 \u4ebf\u5143。\u4ece\u4e3b\u9898\u89d2\u5ea6\u91cc\u770b，\u82af\u7247 \u534a\u5bfc\u4f53\u548c\u519b\u5de5 ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165\u6700\u591a，\u5206\u522b\u4e3a ",
         "required_materials": [
-          "价格走势 (market.price)",
-          "市场流动性 (market.liquidity)",
-          "ETF 产品概况相关事实与数据",
-          "策略信号 (strategy.signal)",
-          "宏观增长 (macro.growth)",
-          "需求变化 (fundamentals.demand)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "ETF \u4ea7\u54c1\u6982\u51b5\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)"
         ],
         "length": 291,
-        "act": "generate:ETF 产品概况",
+        "act": "generate:ETF \u4ea7\u54c1\u6982\u51b5",
         "data": [
-          "价格走势 (market.price)",
-          "市场流动性 (market.liquidity)",
-          "ETF 产品概况相关事实与数据",
-          "策略信号 (strategy.signal)",
-          "宏观增长 (macro.growth)",
-          "需求变化 (fundamentals.demand)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "ETF \u4ea7\u54c1\u6982\u51b5\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)"
         ],
         "state_order": 2,
         "state_frequency": 0.2989,
@@ -383,28 +383,28 @@
       {
         "node_id": "S3",
         "node_type": "leaf",
-        "template_description": "ETF 资金流情况",
+        "template_description": "ETF \u8d44\u91d1\u6d41\u60c5\u51b5",
         "level": 3,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“ETF 资金流情况”完成ETF报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：从不同类别 ETF 角度来看，行业主题 ETF 的资金净 流入最多，为 170.28 亿元；宽基 ETF 的资金净流入最少，为-297.09 亿元。 从 ETF 跟踪指数及其成分股上市板块角度来看，港股 ETF 的资金净流入最 多，为 100.64 亿元；沪深 300ETF 的资金净流入最少，为-88.41 亿元。从 行业板块角度来看，金融地产板块 ETF 的资金净流入最多，为 99.19 亿元； 生物医药板块 ETF 的资金净流入最少，为-26.07 亿元。从主题角度里看， 非银和芯片半导体 ETF 的资金净流入",
+        "content_guideline": "\u56f4\u7ed5“ETF \u8d44\u91d1\u6d41\u60c5\u51b5”\u5b8c\u6210ETF\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u4ece\u4e0d\u540c\u7c7b\u522b ETF \u89d2\u5ea6\u6765\u770b，\u884c\u4e1a\u4e3b\u9898 ETF \u7684\u8d44\u91d1\u51c0 \u6d41\u5165\u6700\u591a，\u4e3a 170.28 \u4ebf\u5143；\u5bbd\u57fa ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165\u6700\u5c11，\u4e3a-297.09 \u4ebf\u5143。 \u4ece ETF \u8ddf\u8e2a\u6307\u6570\u53ca\u5176\u6210\u5206\u80a1\u4e0a\u5e02\u677f\u5757\u89d2\u5ea6\u6765\u770b，\u6e2f\u80a1 ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165\u6700 \u591a，\u4e3a 100.64 \u4ebf\u5143；\u6caa\u6df1 300ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165\u6700\u5c11，\u4e3a-88.41 \u4ebf\u5143。\u4ece \u884c\u4e1a\u677f\u5757\u89d2\u5ea6\u6765\u770b，\u91d1\u878d\u5730\u4ea7\u677f\u5757 ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165\u6700\u591a，\u4e3a 99.19 \u4ebf\u5143； \u751f\u7269\u533b\u836f\u677f\u5757 ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165\u6700\u5c11，\u4e3a-26.07 \u4ebf\u5143。\u4ece\u4e3b\u9898\u89d2\u5ea6\u91cc\u770b， \u975e\u94f6\u548c\u82af\u7247\u534a\u5bfc\u4f53 ETF \u7684\u8d44\u91d1\u51c0\u6d41\u5165",
         "required_materials": [
-          "市场流动性 (market.liquidity)",
-          "价格走势 (market.price)",
-          "宏观增长 (macro.growth)",
-          "需求变化 (fundamentals.demand)",
-          "策略信号 (strategy.signal)",
-          "风险信号 (risk.signal)"
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)"
         ],
         "length": 314,
-        "act": "generate:ETF 资金流情况",
+        "act": "generate:ETF \u8d44\u91d1\u6d41\u60c5\u51b5",
         "data": [
-          "市场流动性 (market.liquidity)",
-          "价格走势 (market.price)",
-          "宏观增长 (macro.growth)",
-          "需求变化 (fundamentals.demand)",
-          "策略信号 (strategy.signal)",
-          "风险信号 (risk.signal)"
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)"
         ],
         "state_order": 3,
         "state_frequency": 0.71255,
@@ -413,28 +413,28 @@
       {
         "node_id": "S4",
         "node_type": "leaf",
-        "template_description": "ETF 融资融券情况",
+        "template_description": "ETF \u878d\u8d44\u878d\u5238\u60c5\u51b5",
         "level": 4,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“ETF 融资融券情况”完成ETF报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：在样本期内，所有股票型 ETF 的融资净买入为5.12 亿元，融券净卖出为-0.65 亿元。统计所有股票型 ETF 中融资净买入 排名前 10 和融券净卖出排名前 10 的 ETF 基金。样本期内，华夏上证科创 板 50ETF 的融资净买入最多，华夏中证 1000ETF 的融券净卖出最多。",
+        "content_guideline": "\u56f4\u7ed5“ETF \u878d\u8d44\u878d\u5238\u60c5\u51b5”\u5b8c\u6210ETF\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u5728\u6837\u672c\u671f\u5185，\u6240\u6709\u80a1\u7968\u578b ETF \u7684\u878d\u8d44\u51c0\u4e70\u5165\u4e3a5.12 \u4ebf\u5143，\u878d\u5238\u51c0\u5356\u51fa\u4e3a-0.65 \u4ebf\u5143。\u7edf\u8ba1\u6240\u6709\u80a1\u7968\u578b ETF \u4e2d\u878d\u8d44\u51c0\u4e70\u5165 \u6392\u540d\u524d 10 \u548c\u878d\u5238\u51c0\u5356\u51fa\u6392\u540d\u524d 10 \u7684 ETF \u57fa\u91d1。\u6837\u672c\u671f\u5185，\u534e\u590f\u4e0a\u8bc1\u79d1\u521b \u677f 50ETF \u7684\u878d\u8d44\u51c0\u4e70\u5165\u6700\u591a，\u534e\u590f\u4e2d\u8bc1 1000ETF \u7684\u878d\u5238\u51c0\u5356\u51fa\u6700\u591a。",
         "required_materials": [
-          "市场流动性 (market.liquidity)",
-          "策略信号 (strategy.signal)",
-          "价格走势 (market.price)",
-          "需求变化 (fundamentals.demand)",
-          "风险信号 (risk.signal)",
-          "宏观增长 (macro.growth)"
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)"
         ],
         "length": 151,
-        "act": "generate:ETF 融资融券情况",
+        "act": "generate:ETF \u878d\u8d44\u878d\u5238\u60c5\u51b5",
         "data": [
-          "市场流动性 (market.liquidity)",
-          "策略信号 (strategy.signal)",
-          "价格走势 (market.price)",
-          "需求变化 (fundamentals.demand)",
-          "风险信号 (risk.signal)",
-          "宏观增长 (macro.growth)"
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)"
         ],
         "state_order": 4,
         "state_frequency": 0.7075,
@@ -443,28 +443,28 @@
       {
         "node_id": "S5",
         "node_type": "leaf",
-        "template_description": "ETF 新发及上市情况",
+        "template_description": "ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5",
         "level": 5,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“ETF 新发及上市情况”完成ETF报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：在样本期内一共有 3 只基金成立，13 只基金上 市。",
+        "content_guideline": "\u56f4\u7ed5“ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5”\u5b8c\u6210ETF\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u5728\u6837\u672c\u671f\u5185\u4e00\u5171\u6709 3 \u53ea\u57fa\u91d1\u6210\u7acb，13 \u53ea\u57fa\u91d1\u4e0a \u5e02。",
         "required_materials": [
-          "ETF 新发及上市情况相关事实与数据",
-          "价格走势 (market.price)",
-          "需求变化 (fundamentals.demand)",
-          "风险信号 (risk.signal)",
-          "市场流动性 (market.liquidity)",
-          "策略信号 (strategy.signal)"
+          "ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)"
         ],
         "length": 93,
-        "act": "generate:ETF 新发及上市情况",
+        "act": "generate:ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5",
         "data": [
-          "ETF 新发及上市情况相关事实与数据",
-          "价格走势 (market.price)",
-          "需求变化 (fundamentals.demand)",
-          "风险信号 (risk.signal)",
-          "市场流动性 (market.liquidity)",
-          "策略信号 (strategy.signal)"
+          "ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)"
         ],
         "state_order": 5,
         "state_frequency": 0.93895,
@@ -473,15 +473,15 @@
     ]
   },
   "material_requirements_summary": [
-    "ETF 产品概况相关事实与数据",
-    "ETF 新发及上市情况相关事实与数据",
-    "二级市场概况相关事实与数据",
-    "价格走势 (market.price)",
-    "宏观增长 (macro.growth)",
-    "市场流动性 (market.liquidity)",
-    "策略信号 (strategy.signal)",
-    "需求变化 (fundamentals.demand)",
-    "风险信号 (risk.signal)"
+    "ETF \u4ea7\u54c1\u6982\u51b5\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e",
+    "ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e",
+    "\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e",
+    "\u4ef7\u683c\u8d70\u52bf (market.price)",
+    "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+    "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+    "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+    "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+    "\u98ce\u9669\u4fe1\u53f7 (risk.signal)"
   ],
   "dfa": {
     "kind": "condition-labeled-semantic-dfa",
@@ -496,8 +496,8 @@
     "alphabet": [
       {
         "symbol": "SIGMA_S0_S1_QUERY_INTENT_S1",
-        "label": "用户意图要求“二级市场概况”",
-        "predicate": "query.intent == '二级市场概况'",
+        "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5”",
+        "predicate": "query.intent == '\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5'",
         "evidence_schema": [
           "query.intent"
         ],
@@ -509,8 +509,8 @@
       },
       {
         "symbol": "SIGMA_S0_S2_QUERY_INTENT_S2",
-        "label": "用户意图要求“ETF 产品概况”",
-        "predicate": "query.intent == 'ETF 产品概况'",
+        "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“ETF \u4ea7\u54c1\u6982\u51b5”",
+        "predicate": "query.intent == 'ETF \u4ea7\u54c1\u6982\u51b5'",
         "evidence_schema": [
           "query.intent"
         ],
@@ -522,7 +522,7 @@
       },
       {
         "symbol": "SIGMA_S1_S2_MARKET_PRICE_PRESENT",
-        "label": "价格走势出现，转入“ETF 产品概况”",
+        "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“ETF \u4ea7\u54c1\u6982\u51b5”",
         "predicate": "market.price.present",
         "evidence_schema": [
           "market.price"
@@ -541,7 +541,7 @@
       },
       {
         "symbol": "SIGMA_S1_S3_MACRO_GROWTH_PRESENT",
-        "label": "宏观增长出现，转入“ETF 资金流情况”",
+        "label": "\u5b8f\u89c2\u589e\u957f\u51fa\u73b0，\u8f6c\u5165“ETF \u8d44\u91d1\u6d41\u60c5\u51b5”",
         "predicate": "macro.growth.present",
         "evidence_schema": [
           "macro.growth"
@@ -560,7 +560,7 @@
       },
       {
         "symbol": "SIGMA_S1_S4_STRATEGY_SIGNAL_UP",
-        "label": "策略信号走强/增加，转入“ETF 融资融券情况”",
+        "label": "\u7b56\u7565\u4fe1\u53f7\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“ETF \u878d\u8d44\u878d\u5238\u60c5\u51b5”",
         "predicate": "strategy.signal.up",
         "evidence_schema": [
           "strategy.signal"
@@ -579,7 +579,7 @@
       },
       {
         "symbol": "SIGMA_S2_S3_MARKET_LIQUIDITY_UP",
-        "label": "市场流动性走强/增加，转入“ETF 资金流情况”",
+        "label": "\u5e02\u573a\u6d41\u52a8\u6027\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“ETF \u8d44\u91d1\u6d41\u60c5\u51b5”",
         "predicate": "market.liquidity.up",
         "evidence_schema": [
           "market.liquidity"
@@ -598,7 +598,7 @@
       },
       {
         "symbol": "SIGMA_S2_S5_MARKET_PRICE_PRESENT",
-        "label": "价格走势出现，转入“ETF 新发及上市情况”",
+        "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5”",
         "predicate": "market.price.present",
         "evidence_schema": [
           "market.price"
@@ -617,7 +617,7 @@
       },
       {
         "symbol": "SIGMA_S3_S4_MARKET_LIQUIDITY_UP",
-        "label": "市场流动性走强/增加，转入“ETF 融资融券情况”",
+        "label": "\u5e02\u573a\u6d41\u52a8\u6027\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“ETF \u878d\u8d44\u878d\u5238\u60c5\u51b5”",
         "predicate": "market.liquidity.up",
         "evidence_schema": [
           "market.liquidity"
@@ -636,7 +636,7 @@
       },
       {
         "symbol": "SIGMA_S3_S5_MARKET_PRICE_PRESENT",
-        "label": "价格走势出现，转入“ETF 新发及上市情况”",
+        "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“ETF \u65b0\u53d1\u53ca\u4e0a\u5e02\u60c5\u51b5”",
         "predicate": "market.price.present",
         "evidence_schema": [
           "market.price"
@@ -655,7 +655,7 @@
       },
       {
         "symbol": "SIGMA_S4_S5_DIRECT",
-        "label": "唯一稳定后继，直接转移",
+        "label": "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb",
         "predicate": "TRUE",
         "evidence_schema": [],
         "mode": "direct",

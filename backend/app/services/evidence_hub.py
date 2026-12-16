@@ -33,49 +33,49 @@ def intent_scores(c,query):
     domain = c["domain_key"]
     if domain=="general":
         if c["quotes"]:
-            scores["指标分析"] = .72
+            scores["\u6307\u6807\u5206\u6790"] = .72
         if c["topics"]:
-            scores["关键事实"] = .66
+            scores["\u5173\u952e\u4e8b\u5b9e"] = .66
         if c["macros"]:
-            scores["背景回顾"] = .68
-        if re.search("风险|risk|波动",query,re.I):
-            scores["风险提示"] = .71
-        if re.search("报告|综合|判断|outlook|report",query,re.I):
-            scores["结论判断"] = .58
+            scores["\u80cc\u666f\u56de\u987e"] = .68
+        if re.search("\u98ce\u9669|risk|\u6ce2\u52a8",query,re.I):
+            scores["\u98ce\u9669\u63d0\u793a"] = .71
+        if re.search("\u62a5\u544a|\u7efc\u5408|\u5224\u65ad|outlook|report",query,re.I):
+            scores["\u7ed3\u8bba\u5224\u65ad"] = .58
     elif domain=="etf":
         if c["quotes"]:
-            scores["二级市场概况"] = .72
+            scores["\u4e8c\u7ea7\u5e02\u573a\u6982\u51b5"] = .72
         if c["holdings"]:
-            scores["ETF 产品概况"] = .78
+            scores["ETF \u4ea7\u54c1\u6982\u51b5"] = .78
     elif domain=="macro" and c["stocks"]:
-        scores.update({"高频数据观察":.72, "价格":.70, "风险提示":.60})
+        scores.update({"\u9ad8\u9891\u6570\u636e\u89c2\u5bdf":.72, "\u4ef7\u683c":.70, "\u98ce\u9669\u63d0\u793a":.60})
     elif domain=="macro" and c["macros"]:
-        scores["高频数据观察"] = .74
+        scores["\u9ad8\u9891\u6570\u636e\u89c2\u5bdf"] = .74
     elif domain=="cotton" and c["agriculture"]:
-        scores.update({"价格方面":.76,"供给方面":.75,"需求方面":.74,"总结和策略":.68})
+        scores.update({"\u4ef7\u683c\u65b9\u9762":.76,"\u4f9b\u7ed9\u65b9\u9762":.75,"\u9700\u6c42\u65b9\u9762":.74,"\u603b\u7ed3\u548c\u7b56\u7565":.68})
     elif domain=="agriculture" and c["agriculture"]:
-        scores.update({"市场回顾":.75,"行业信息":.74,"风险提示":.7})
+        scores.update({"\u5e02\u573a\u56de\u987e":.75,"\u884c\u4e1a\u4fe1\u606f":.74,"\u98ce\u9669\u63d0\u793a":.7})
     elif domain=="precious_metals":
         if c["quotes"]:
-            scores["行情回顾"] = .76
+            scores["\u884c\u60c5\u56de\u987e"] = .76
         if c["metals"]:
-            scores.update({"行业跟踪":.72,"行业观点":.63,"风险提示":.62})
+            scores.update({"\u884c\u4e1a\u8ddf\u8e2a":.72,"\u884c\u4e1a\u89c2\u70b9":.63,"\u98ce\u9669\u63d0\u793a":.62})
     return scores
 
 
 def state_role(node):
     for role,pattern in (
-        ("none",r"过渡段|纯导语|^NONE$"),
-        ("fund",r"基金持仓|持仓|成分股|产品概况|holdings|product overview|ETF_HOLDINGS"),
-        ("supply",r"供需|库存|仓单|supply|inventory|行业跟踪|industry tracking"),
-        ("background",r"背景|background"),
-        ("facts",r"Company disclosures|经营与业务|财报|盈利质量|季度业绩|财务|业绩指引|数据中心|游戏与专业|汽车与机器|业务进展|关键事实|key facts"),
-        ("risk",r"风险|risk"),
-        ("macro",r"Treasury yields|经济现状|经济活动|通胀|劳动力|货币条件|形势概览|政策目标|历史经验|高频数据|宏观|利率|经济数据|macro|rate|非农|cpi|high.frequency"),
-        ("news",r"新闻|政策|事件|risk|news|politic|行业信息"),
-        ("price",r"指标|量价|成交量|价格|indicator|volume|price"),
-        ("review",r"行情|市场|走势|market|performance"),
-        ("conclusion",r"^Assessment$|总结与|结论|策略|判断|建议|conclusion|outlook|recommendation"),
+        ("none",'\u8fc7\u6e21\u6bb5|\u7eaf\u5bfc\u8bed|^NONE$'),
+        ("fund",'\u57fa\u91d1\u6301\u4ed3|\u6301\u4ed3|\u6210\u5206\u80a1|\u4ea7\u54c1\u6982\u51b5|holdings|product overview|ETF_HOLDINGS'),
+        ("supply",'\u4f9b\u9700|\u5e93\u5b58|\u4ed3\u5355|supply|inventory|\u884c\u4e1a\u8ddf\u8e2a|industry tracking'),
+        ("background",'\u80cc\u666f|background'),
+        ("facts",'Company disclosures|\u7ecf\u8425\u4e0e\u4e1a\u52a1|\u8d22\u62a5|\u76c8\u5229\u8d28\u91cf|\u5b63\u5ea6\u4e1a\u7ee9|\u8d22\u52a1|\u4e1a\u7ee9\u6307\u5f15|\u6570\u636e\u4e2d\u5fc3|\u6e38\u620f\u4e0e\u4e13\u4e1a|\u6c7d\u8f66\u4e0e\u673a\u5668|\u4e1a\u52a1\u8fdb\u5c55|\u5173\u952e\u4e8b\u5b9e|key facts'),
+        ("risk",'\u98ce\u9669|risk'),
+        ("macro",'Treasury yields|\u7ecf\u6d4e\u73b0\u72b6|\u7ecf\u6d4e\u6d3b\u52a8|\u901a\u80c0|\u52b3\u52a8\u529b|\u8d27\u5e01\u6761\u4ef6|\u5f62\u52bf\u6982\u89c8|\u653f\u7b56\u76ee\u6807|\u5386\u53f2\u7ecf\u9a8c|\u9ad8\u9891\u6570\u636e|\u5b8f\u89c2|\u5229\u7387|\u7ecf\u6d4e\u6570\u636e|macro|rate|\u975e\u519c|cpi|high.frequency'),
+        ("news",'\u65b0\u95fb|\u653f\u7b56|\u4e8b\u4ef6|risk|news|politic|\u884c\u4e1a\u4fe1\u606f'),
+        ("price",'\u6307\u6807|\u91cf\u4ef7|\u6210\u4ea4\u91cf|\u4ef7\u683c|indicator|volume|price'),
+        ("review",'\u884c\u60c5|\u5e02\u573a|\u8d70\u52bf|market|performance'),
+        ("conclusion",'^Assessment$|\u603b\u7ed3\u4e0e|\u7ed3\u8bba|\u7b56\u7565|\u5224\u65ad|\u5efa\u8bae|conclusion|outlook|recommendation'),
     ):
         if re.search(pattern,node["label"],re.I):
             return role
@@ -104,11 +104,11 @@ def prepare_graph(template,ctx,node_ids,edge_ids,order,custom):
     for n in route:
         role = state_role(n)
         if ctx["agriculture"]:
-            if re.search(r"供给|供需|库存|供应|supply|inventory",n["label"],re.I):
+            if re.search('\u4f9b\u7ed9|\u4f9b\u9700|\u5e93\u5b58|\u4f9b\u5e94|supply|inventory',n["label"],re.I):
                 role = "farm_supply"
-            elif re.search(r"需求|消费|demand|consumption",n["label"],re.I):
+            elif re.search('\u9700\u6c42|\u6d88\u8d39|demand|consumption',n["label"],re.I):
                 role = "farm_demand"
-        if ctx["metals"] and not custom and n["label"] in ("行情回顾","Market Review"):
+        if ctx["metals"] and not custom and n["label"] in ("\u884c\u60c5\u56de\u987e","Market Review"):
             role = "price"
         n["evidence_role"] = role
         n["writing_focus"] = FOCUS.get(role,"")
@@ -122,7 +122,7 @@ def prepare_graph(template,ctx,node_ids,edge_ids,order,custom):
             parent,child = nodes[edge["source"]],nodes[edge["target"]]
             if parent["evidence_role"]!="supply" or child["evidence_role"]!="risk":
                 continue
-            macro = dict(id="macro",label="Macroeconomic Analysis" if ctx["en"] else "宏观数据与利率",
+            macro = dict(id="macro",label="Macroeconomic Analysis" if ctx["en"] else "\u5b8f\u89c2\u6570\u636e\u4e0e\u5229\u7387",
                          type="leaf",materials=[MACRO],evidence_role="macro",writing_focus=FOCUS["macro"],
                          x=parent["x"],y=max(n["y"] for n in nodes.values())+130,children=[],parent=None,level=parent.get("level",0)+1)
             template["nodes"].append(macro)
@@ -131,7 +131,7 @@ def prepare_graph(template,ctx,node_ids,edge_ids,order,custom):
             # The runtime rule overrides the template's direct edge for this run only.
             edge.update(label="10Y < +10 bp",condition_label="10Y < +10 bp",predicate="period_delta_bps < 10",
                         direct=False,condition_symbol=None,condition_mode="measurement",evidence_schema=["DGS10"])
-            for a,b,title in [(parent,macro,"10Y ≥ +10 bp"),(macro,child,"宏观风险复核")]:
+            for a,b,title in [(parent,macro,"10Y ≥ +10 bp"),(macro,child,"\u5b8f\u89c2\u98ce\u9669\u590d\u6838")]:
                 extra = dict(id=a["id"]+"-"+b["id"],source=a["id"],target=b["id"],label=title,condition_label=title,
                              direct=a==macro,condition_mode="measurement" if a==parent else "direct")
                 template["edges"].append(extra)
@@ -175,52 +175,52 @@ def audit_feed(kind,rows,ctx,gap):
     if kind==FILING and ctx["filing_explicit"]:
         for sym in ctx["filings"]:
             if sym not in present:
-                gap("filing_missing","未取得区间内公司申报",sym+" 在指定日期内没有匹配的 SEC 文件，请补充公告原文或调整披露日期。")
+                gap("filing_missing","\u672a\u53d6\u5f97\u533a\u95f4\u5185\u516c\u53f8\u7533\u62a5",sym+" \u5728\u6307\u5b9a\u65e5\u671f\u5185\u6ca1\u6709\u5339\u914d\u7684 SEC \u6587\u4ef6，\u8bf7\u8865\u5145\u516c\u544a\u539f\u6587\u6216\u8c03\u6574\u62ab\u9732\u65e5\u671f。")
             elif ctx["wants_financials"] and not any(
                     r["endpoint"]==sym and all(k in r["key_metrics"] for k in ("revenue_usd","net_income_usd")) for r in rows):
-                gap("financials_missing","未取得完整财务数据",sym+" 缺少同一份季报或年报中的营收及净利润，不能用临时公告或新闻代替。")
+                gap("financials_missing","\u672a\u53d6\u5f97\u5b8c\u6574\u8d22\u52a1\u6570\u636e",sym+" \u7f3a\u5c11\u540c\u4e00\u4efd\u5b63\u62a5\u6216\u5e74\u62a5\u4e2d\u7684\u8425\u6536\u53ca\u51c0\u5229\u6da6，\u4e0d\u80fd\u7528\u4e34\u65f6\u516c\u544a\u6216\u65b0\u95fb\u4ee3\u66ff。")
     elif kind==AGRI:
         for sym in ctx["agriculture"]:
             if sym not in present:
-                gap("farm_missing","缺少农业供需数据",sym+" 在指定时间内没有可核对的中国供需表。价格不能代替库存和需求。")
+                gap("farm_missing","\u7f3a\u5c11\u519c\u4e1a\u4f9b\u9700\u6570\u636e",sym+" \u5728\u6307\u5b9a\u65f6\u95f4\u5185\u6ca1\u6709\u53ef\u6838\u5bf9\u7684\u4e2d\u56fd\u4f9b\u9700\u8868。\u4ef7\u683c\u4e0d\u80fd\u4ee3\u66ff\u5e93\u5b58\u548c\u9700\u6c42。")
             elif sym=="M0" and ctx["wants_feed"]:
-                gap("feed_missing","缺少豆粕饲料用量分项","供需表只提供豆粕国内总消费，尚不能判断饲料用途的实际变化。")
+                gap("feed_missing","\u7f3a\u5c11\u8c46\u7c95\u9972\u6599\u7528\u91cf\u5206\u9879","\u4f9b\u9700\u8868\u53ea\u63d0\u4f9b\u8c46\u7c95\u56fd\u5185\u603b\u6d88\u8d39，\u5c1a\u4e0d\u80fd\u5224\u65ad\u9972\u6599\u7528\u9014\u7684\u5b9e\u9645\u53d8\u5316。")
         if rows and ctx["wants_monthly"]:
-            gap("farm_actuals","缺少月度实测数据","WASDE 是市场年度预测，仍需当月海关、库存或下游实测资料。")
+            gap("farm_actuals","\u7f3a\u5c11\u6708\u5ea6\u5b9e\u6d4b\u6570\u636e","WASDE \u662f\u5e02\u573a\u5e74\u5ea6\u9884\u6d4b，\u4ecd\u9700\u5f53\u6708\u6d77\u5173、\u5e93\u5b58\u6216\u4e0b\u6e38\u5b9e\u6d4b\u8d44\u6599。")
     elif kind==SUPPLY:
         if ctx["wants_warehouse_change"]:
             missing=[b["endpoint"] for b in rows if b["key_metrics"].get("inventory_change") is None]
             if missing:
-                gap("warehouse_base","缺少同口径仓单基期","、".join(missing)+" 缺少恰好一周前的仓单。其他交易日的差值仅供参考，不能作为标准周环比。")
+                gap("warehouse_base","\u7f3a\u5c11\u540c\u53e3\u5f84\u4ed3\u5355\u57fa\u671f","、".join(missing)+" \u7f3a\u5c11\u6070\u597d\u4e00\u5468\u524d\u7684\u4ed3\u5355。\u5176\u4ed6\u4ea4\u6613\u65e5\u7684\u5dee\u503c\u4ec5\u4f9b\u53c2\u8003，\u4e0d\u80fd\u4f5c\u4e3a\u6807\u51c6\u5468\u73af\u6bd4。")
     elif kind==MACRO:
         missing = set(ctx["macros"])-present
         if missing:
-            gap("macro_missing","缺少区间内的宏观发布","、".join(sorted(missing))+" 缺少本期发布值。")
+            gap("macro_missing","\u7f3a\u5c11\u533a\u95f4\u5185\u7684\u5b8f\u89c2\u53d1\u5e03","、".join(sorted(missing))+" \u7f3a\u5c11\u672c\u671f\u53d1\u5e03\u503c。")
         if ctx["wants_period"]:
             absent=[b["endpoint"] for b in rows if b["endpoint"] in ("NFP","CPI","ADP","UNRATE") and not b["key_metrics"].get("period")]
             if absent:
-                gap("period_unknown","统计月份尚未核实","、".join(absent)+" 来源仅给出公告日。请查看原始发布文件中的统计月份。")
+                gap("period_unknown","\u7edf\u8ba1\u6708\u4efd\u5c1a\u672a\u6838\u5b9e","、".join(absent)+" \u6765\u6e90\u4ec5\u7ed9\u51fa\u516c\u544a\u65e5。\u8bf7\u67e5\u770b\u539f\u59cb\u53d1\u5e03\u6587\u4ef6\u4e2d\u7684\u7edf\u8ba1\u6708\u4efd。")
     elif kind==HOLDINGS:
         missing = set(ctx["holdings"])-present
         if missing and len(ctx["holdings"])<=5:
-            gap("fund_missing","部分持仓未核实","、".join(sorted(missing))+" 缺少本期持仓明细，不能据此认定持仓为零。")
+            gap("fund_missing","\u90e8\u5206\u6301\u4ed3\u672a\u6838\u5b9e","、".join(sorted(missing))+" \u7f3a\u5c11\u672c\u671f\u6301\u4ed3\u660e\u7ec6，\u4e0d\u80fd\u636e\u6b64\u8ba4\u5b9a\u6301\u4ed3\u4e3a\u96f6。")
     elif kind==QUOTE:
         missing = [s for s in ctx["quotes"] if not any(p.split(".")[0]==s or p==s for p in present)]
         if missing:
-            gap("missing_quote","缺少直接行情","、".join(missing)+" 无指定区间行情。")
+            gap("missing_quote","\u7f3a\u5c11\u76f4\u63a5\u884c\u60c5","、".join(missing)+" \u65e0\u6307\u5b9a\u533a\u95f4\u884c\u60c5。")
         if ctx["comparison"] and len({(r["start_date"],r["end_date"]) for r in rows if not r.get("secondary_source")})>1:
-            gap("different_sessions","比较窗口不一致","标的首尾交易日不同，请以相同交易日重新计算相对表现。")
+            gap("different_sessions","\u6bd4\u8f83\u7a97\u53e3\u4e0d\u4e00\u81f4","\u6807\u7684\u9996\u5c3e\u4ea4\u6613\u65e5\u4e0d\u540c，\u8bf7\u4ee5\u76f8\u540c\u4ea4\u6613\u65e5\u91cd\u65b0\u8ba1\u7b97\u76f8\u5bf9\u8868\u73b0。")
         for row in rows:
             if row["start_date"]>shift(ctx["start"],7) or row["end_date"]<shift(ctx["end"],-7):
-                gap("quote_window","行情未覆盖完整区间",row["endpoint"]+" 仅取得 "+row["start_date"]+" 至 "+row["end_date"]+" 的记录。")
+                gap("quote_window","\u884c\u60c5\u672a\u8986\u76d6\u5b8c\u6574\u533a\u95f4",row["endpoint"]+" \u4ec5\u53d6\u5f97 "+row["start_date"]+" \u81f3 "+row["end_date"]+" \u7684\u8bb0\u5f55。")
             if ctx["start"]==ctx["end"] and row["key_metrics"].get("same_date_change_pct") is None:
-                gap("previous_close","缺少上一交易日收盘",row["endpoint"]+" 仅有当日价格，无法计算日涨跌幅。")
+                gap("previous_close","\u7f3a\u5c11\u4e0a\u4e00\u4ea4\u6613\u65e5\u6536\u76d8",row["endpoint"]+" \u4ec5\u6709\u5f53\u65e5\u4ef7\u683c，\u65e0\u6cd5\u8ba1\u7b97\u65e5\u6da8\u8dcc\u5e45。")
     elif kind==NEWS:
         missing = [s for s in ctx["topics"] if s not in present and "reinstatement" not in s]
         if not rows:
-            gap("news_missing","没有匹配的同期新闻","请补充带发布日期的新闻源或调整时间范围。")
+            gap("news_missing","\u6ca1\u6709\u5339\u914d\u7684\u540c\u671f\u65b0\u95fb","\u8bf7\u8865\u5145\u5e26\u53d1\u5e03\u65e5\u671f\u7684\u65b0\u95fb\u6e90\u6216\u8c03\u6574\u65f6\u95f4\u8303\u56f4。")
         elif missing and ctx["news_explicit"]:
-            gap("news_topics","部分新闻主题未命中"," / ".join(missing)+" 缺少独立的同期报道。")
+            gap("news_topics","\u90e8\u5206\u65b0\u95fb\u4e3b\u9898\u672a\u547d\u4e2d"," / ".join(missing)+" \u7f3a\u5c11\u72ec\u7acb\u7684\u540c\u671f\u62a5\u9053。")
 
 
 def replay_path(graph,ctx,fetch,notify,custom,supplement=None):
@@ -233,19 +233,19 @@ def replay_path(graph,ctx,fetch,notify,custom,supplement=None):
     def gap(code,label,detail):
         gaps.append({"code":code,"label":label,"detail":detail})
     if ctx["event"]:
-        gap("unconfirmed_event","人事事件尚未核实","需核对公司公告或监管披露。同期新闻和价格波动不能证明任免事实或因果关系。")
+        gap("unconfirmed_event","\u4eba\u4e8b\u4e8b\u4ef6\u5c1a\u672a\u6838\u5b9e","\u9700\u6838\u5bf9\u516c\u53f8\u516c\u544a\u6216\u76d1\u7ba1\u62ab\u9732。\u540c\u671f\u65b0\u95fb\u548c\u4ef7\u683c\u6ce2\u52a8\u4e0d\u80fd\u8bc1\u660e\u4efb\u514d\u4e8b\u5b9e\u6216\u56e0\u679c\u5173\u7cfb。")
     if ctx.get("filing_explicit"):
         unknown=sorted(set(ctx["stocks"])-set(ctx["filings"]))
         if unknown:
-            gap("filing_unsupported","尚无公司申报映射","、".join(unknown)+" 暂无对应的 SEC 申报主体，请补充公司披露原文。")
+            gap("filing_unsupported","\u5c1a\u65e0\u516c\u53f8\u7533\u62a5\u6620\u5c04","、".join(unknown)+" \u6682\u65e0\u5bf9\u5e94\u7684 SEC \u7533\u62a5\u4e3b\u4f53，\u8bf7\u8865\u5145\u516c\u53f8\u62ab\u9732\u539f\u6587。")
     if ctx["start"]>ctx["end"]:
-        gap("future_period","整个时间段尚未发生","历史实测数据截至 "+ctx["end"]+"。请调整日期后重试。")
+        gap("future_period","\u6574\u4e2a\u65f6\u95f4\u6bb5\u5c1a\u672a\u53d1\u751f","\u5386\u53f2\u5b9e\u6d4b\u6570\u636e\u622a\u81f3 "+ctx["end"]+"。\u8bf7\u8c03\u6574\u65e5\u671f\u540e\u91cd\u8bd5。")
         current = None
     elif ctx.get("unresolved") or not requested(ctx):
-        gap("unknown_target","未识别可检索的标的或指标","请填写交易所代码或明确的数据指标，例如 ORCL、0700.HK、纳斯达克100或美国失业率。")
+        gap("unknown_target","\u672a\u8bc6\u522b\u53ef\u68c0\u7d22\u7684\u6807\u7684\u6216\u6307\u6807","\u8bf7\u586b\u5199\u4ea4\u6613\u6240\u4ee3\u7801\u6216\u660e\u786e\u7684\u6570\u636e\u6307\u6807，\u4f8b\u5982 ORCL、0700.HK、\u7eb3\u65af\u8fbe\u514b100\u6216\u7f8e\u56fd\u5931\u4e1a\u7387。")
         current = None
     elif ctx["requested_end"]>ctx["end"]:
-        gap("future_cutoff","部分日期在未来","仅使用截至 "+ctx["end"]+" 已公开的数据。")
+        gap("future_cutoff","\u90e8\u5206\u65e5\u671f\u5728\u672a\u6765","\u4ec5\u4f7f\u7528\u622a\u81f3 "+ctx["end"]+" \u5df2\u516c\u5f00\u7684\u6570\u636e。")
     notify("sub_dfa_activated",graph)
     visited,checked = set(),set()
     while current and current not in visited and current in nodes:
@@ -256,7 +256,7 @@ def replay_path(graph,ctx,fetch,notify,custom,supplement=None):
         outgoing = [e for e in edges if e["source"]==current and e["target"] in nodes]
         kinds = list(node["feeds"])
         if current==root and ctx["holdings"] and not custom:
-            notify("state_retrieving",{"state_id":current,"state_label":"ETF 持仓核验","evidence_type":HOLDINGS})
+            notify("state_retrieving",{"state_id":current,"state_label":"ETF \u6301\u4ed3\u6838\u9a8c","evidence_type":HOLDINGS})
             if not fetch.get(HOLDINGS):
                 kinds = [HOLDINGS]
         state_feeds=set(kinds)
@@ -305,14 +305,14 @@ def replay_path(graph,ctx,fetch,notify,custom,supplement=None):
             chosen,decision,reason=decisions.decide(outgoing,[*cards,*extra],visited)
             detail["decision"]=decision
             if not chosen:
-                gap("unsupported_transition",decision["label"],"停在「"+label+"」。"+decision["detail"])
+                gap("unsupported_transition",decision["label"],"\u505c\u5728「"+label+"」。"+decision["detail"])
                 blocked=True
         if not blocked and (missing_core or (kind!="NONE" and not cards)):
             # A supplementary news search may be empty even though the price/holdings request succeeded.
             optional = not missing_core and not custom and (any(bindings.values()) or len(requested(ctx))>1)
             if not optional:
                 blocked = True
-                gap("no_evidence",label+"缺少证据","未取得满足日期和标的要求的记录，已停止生成。请补充相应来源或调整时间范围。")
+                gap("no_evidence",label+"\u7f3a\u5c11\u8bc1\u636e","\u672a\u53d6\u5f97\u6ee1\u8db3\u65e5\u671f\u548c\u6807\u7684\u8981\u6c42\u7684\u8bb0\u5f55，\u5df2\u505c\u6b62\u751f\u6210。\u8bf7\u8865\u5145\u76f8\u5e94\u6765\u6e90\u6216\u8c03\u6574\u65f6\u95f4\u8303\u56f4。")
         if blocked:
             chosen,reason=None,""
             if decision:
@@ -336,13 +336,13 @@ def replay_path(graph,ctx,fetch,notify,custom,supplement=None):
     if not any(bindings.values()):
         blocked = True
         if not gaps:
-            gap("no_evidence","未获得可用于正文的证据","请检查标的、日期及已启用的数据接口。")
+            gap("no_evidence","\u672a\u83b7\u5f97\u53ef\u7528\u4e8e\u6b63\u6587\u7684\u8bc1\u636e","\u8bf7\u68c0\u67e5\u6807\u7684、\u65e5\u671f\u53ca\u5df2\u542f\u7528\u7684\u6570\u636e\u63a5\u53e3。")
     elif ctx["agriculture"] and not any(c["evidence_kind"] in (AGRI,QUOTE) for bs in bindings.values() for c in bs):
-        gap("no_evidence","缺少农业行情和供需数据","仅取得相关报道，无法据此核实价格或供需数量。")
+        gap("no_evidence","\u7f3a\u5c11\u519c\u4e1a\u884c\u60c5\u548c\u4f9b\u9700\u6570\u636e","\u4ec5\u53d6\u5f97\u76f8\u5173\u62a5\u9053，\u65e0\u6cd5\u636e\u6b64\u6838\u5b9e\u4ef7\u683c\u6216\u4f9b\u9700\u6570\u91cf。")
         blocked = True
     if not blocked:
         for feed in sorted(set(requested(ctx))-checked):
-            gap("inactive_feed","执行路径未覆盖所需证据",feed+" 未进入实际路径，不能据此得出结论。")
+            gap("inactive_feed","\u6267\u884c\u8def\u5f84\u672a\u8986\u76d6\u6240\u9700\u8bc1\u636e",feed+" \u672a\u8fdb\u5165\u5b9e\u9645\u8def\u5f84，\u4e0d\u80fd\u636e\u6b64\u5f97\u51fa\u7ed3\u8bba。")
     found = len({(c["connector_id"],c["endpoint"],c["instrument"],c["source_url"],c["date"]) for rows in bindings.values() for c in rows})
     providers = list(dict.fromkeys(c["provider"] for rows in bindings.values() for c in rows))
     result = dict(mode="global-evidence",source="global",requested=True,enabled=True,used=bool(found),providers_used=providers,
@@ -376,8 +376,8 @@ def run(ctx,template,custom,emit,disabled,node_ids,edge_ids,order,external=None)
             for i,items in evidence["bindings_by_node"].items():
                 extra=supplement.get("bindings_by_node",{}).get(i,[])
                 items[:0]=extra
-                if extra and "自定义接口" not in evidence["providers_used"]:
-                    evidence["providers_used"].append("自定义接口")
+                if extra and "\u81ea\u5b9a\u4e49\u63a5\u53e3" not in evidence["providers_used"]:
+                    evidence["providers_used"].append("\u81ea\u5b9a\u4e49\u63a5\u53e3")
                     evidence["summary"]["found"]+=1
                     evidence["summary"]["total"]+=1
         return template,result
@@ -388,7 +388,7 @@ def section_text(node_id,bindings,ctx):
     if node_id=="background" and bindings and all(b.get("evidence_kind")==QUOTE for b in bindings):
         return "\n".join(
             f'{b["instrument"]} · {b["start_date"]} → {b["end_date"]} · {b["record_count"]} '
-            +("trading days" if en else "个交易日")+f' · {b["key_metrics"]["unit"]}' for b in bindings)
+            +("trading days" if en else "\u4e2a\u4ea4\u6613\u65e5")+f' · {b["key_metrics"]["unit"]}' for b in bindings)
     if node_id in ("farm_supply","farm_demand"):
         parts=[]
         for b in bindings:
@@ -396,31 +396,31 @@ def section_text(node_id,bindings,ctx):
                 continue
             m=b["key_metrics"]
             prefix=b["canonical_fact_text"].rsplit(" · ",1)[0]
-            keys = [("production","产量"),("imports","进口"),("ending_stocks","期末库存")] if node_id=="farm_supply" else [("domestic_use","国内消费"),("feed","其中饲料用量")]
+            keys = [("production","\u4ea7\u91cf"),("imports","\u8fdb\u53e3"),("ending_stocks","\u671f\u672b\u5e93\u5b58")] if node_id=="farm_supply" else [("domestic_use","\u56fd\u5185\u6d88\u8d39"),("feed","\u5176\u4e2d\u9972\u6599\u7528\u91cf")]
             parts.append(prefix+" · "+", ".join((k.replace("_"," ") if en else label)+f' {m[k]:g}' for k,label in keys if k in m))
         return "\n\n".join(parts)
     if node_id=="risk" and bindings:
         stories=[b["canonical_fact_text"] for b in bindings if b.get("evidence_kind")==NEWS and b.get("canonical_fact_text")]
         if stories:
             note=("Risk signals from news headlines. Verify against disclosures and publication times." if en else
-                  "以下为风险相关报道的标题。判断事件影响前，请核对公告和发布时间。")
+                  "\u4ee5\u4e0b\u4e3a\u98ce\u9669\u76f8\u5173\u62a5\u9053\u7684\u6807\u9898。\u5224\u65ad\u4e8b\u4ef6\u5f71\u54cd\u524d，\u8bf7\u6838\u5bf9\u516c\u544a\u548c\u53d1\u5e03\u65f6\u95f4。")
             return "\n\n".join([note,*stories[:4]])
         return ("Reassess the outlook as new data are released." if en else
-                "当前判断只覆盖已披露数据。若后续数据出现修订，应重新核对变化的方向和幅度。")
+                "\u5f53\u524d\u5224\u65ad\u53ea\u8986\u76d6\u5df2\u62ab\u9732\u6570\u636e。\u82e5\u540e\u7eed\u6570\u636e\u51fa\u73b0\u4fee\u8ba2，\u5e94\u91cd\u65b0\u6838\u5bf9\u53d8\u5316\u7684\u65b9\u5411\u548c\u5e45\u5ea6。")
     if node_id=="conclusion" and bindings:
         prices = [b for b in bindings if b.get("evidence_kind")==QUOTE]
         if len(prices)>1:
-            return "\n".join(b["canonical_fact_text"] for b in prices)+("\nCompare only matching trading windows." if en else "\n仅在首尾交易日一致时比较区间表现。")
+            return "\n".join(b["canonical_fact_text"] for b in prices)+("\nCompare only matching trading windows." if en else "\n\u4ec5\u5728\u9996\u5c3e\u4ea4\u6613\u65e5\u4e00\u81f4\u65f6\u6bd4\u8f83\u533a\u95f4\u8868\u73b0。")
         if prices and prices[0]["key_metrics"].get("same_date_change_pct") is not None:
             return prices[0]["canonical_fact_text"]
         if prices and prices[0]["key_metrics"].get("pct_change") is not None:
             change = prices[0]["key_metrics"]["pct_change"]
             sym = prices[0]["instrument"]
-            trend = ("fell" if en else "下跌") if change<0 else ("rose" if en else "上涨") if change>0 else ("was unchanged" if en else "持平")
+            trend = ("fell" if en else "\u4e0b\u8dcc") if change<0 else ("rose" if en else "\u4e0a\u6da8") if change>0 else ("was unchanged" if en else "\u6301\u5e73")
             return (f"{sym} {trend} over the period. This comparison alone cannot establish the main driver or whether the move will persist." if en else
-                    f"{sym} 的期末收盘价较期初{trend}。区间首尾价格可以确定走势方向，尚不足以解释主要原因或判断趋势能否持续。")
+                    f"{sym} \u7684\u671f\u672b\u6536\u76d8\u4ef7\u8f83\u671f\u521d{trend}。\u533a\u95f4\u9996\u5c3e\u4ef7\u683c\u53ef\u4ee5\u786e\u5b9a\u8d70\u52bf\u65b9\u5411，\u5c1a\u4e0d\u8db3\u4ee5\u89e3\u91ca\u4e3b\u8981\u539f\u56e0\u6216\u5224\u65ad\u8d8b\u52bf\u80fd\u5426\u6301\u7eed。")
         return ("The available releases do not establish a causal effect." if en else
-                "现有资料可用于核对事件和数据的发布时间。缺少可比行情时，无法据此确定市场反应的幅度。")
+                "\u73b0\u6709\u8d44\u6599\u53ef\u7528\u4e8e\u6838\u5bf9\u4e8b\u4ef6\u548c\u6570\u636e\u7684\u53d1\u5e03\u65f6\u95f4。\u7f3a\u5c11\u53ef\u6bd4\u884c\u60c5\u65f6，\u65e0\u6cd5\u636e\u6b64\u786e\u5b9a\u5e02\u573a\u53cd\u5e94\u7684\u5e45\u5ea6。")
     facts = []
     headlines = []
     kinds = set()
@@ -434,10 +434,10 @@ def section_text(node_id,bindings,ctx):
             headlines.append(b["canonical_fact_text"])
         elif node_id=="price" and kind==QUOTE and m.get("period_high") is not None and m.get("period_low") is not None:
             facts.append(b["canonical_fact_text"])
-            facts.append(b["instrument"]+" · "+("High " if en else "区间最高 ")+f'{m["period_high"]} ({m["high_date"]})'+
-                         (" · Low " if en else "，最低 ")+f'{m["period_low"]} ({m["low_date"]}) {m["unit"]}')
+            facts.append(b["instrument"]+" · "+("High " if en else "\u533a\u95f4\u6700\u9ad8 ")+f'{m["period_high"]} ({m["high_date"]})'+
+                         (" · Low " if en else "，\u6700\u4f4e ")+f'{m["period_low"]} ({m["low_date"]}) {m["unit"]}')
             if m.get("volume_wow_pct") is not None:
-                facts.append(("Seven-day volume change " if en else "近七日成交量环比 ")+f'{m["volume_wow_pct"]:+.2f}%')
+                facts.append(("Seven-day volume change " if en else "\u8fd1\u4e03\u65e5\u6210\u4ea4\u91cf\u73af\u6bd4 ")+f'{m["volume_wow_pct"]:+.2f}%')
         elif kind==HOLDINGS:
             facts.append(f'{b["endpoint"]} · {m["ticker"]} · {m["weight_pct"]:.4f}% · {b["date"]}')
         elif kind==MACRO and node_id=="supply":
@@ -447,17 +447,17 @@ def section_text(node_id,bindings,ctx):
     if FILING in kinds:
         if {"10-Q","10-K"} <= {b["key_metrics"].get("form") for b in bindings if b.get("evidence_kind")==FILING}:
             facts.append("Annual and quarterly results cover different periods and are not comparable totals." if en else
-                         "上述年报和季报覆盖的时长不同，不能直接比较两家公司的营收和利润总额。")
+                         "\u4e0a\u8ff0\u5e74\u62a5\u548c\u5b63\u62a5\u8986\u76d6\u7684\u65f6\u957f\u4e0d\u540c，\u4e0d\u80fd\u76f4\u63a5\u6bd4\u8f83\u4e24\u5bb6\u516c\u53f8\u7684\u8425\u6536\u548c\u5229\u6da6\u603b\u989d。")
     if headlines:
         facts.append("Headlines are dated in UTC. Same-date moves do not establish causation." if en else
-                     "以下为同期报道标题，尚需核对原文。报道按 UTC 日期列示，同日涨跌不能证明因果关系。")
+                     "\u4ee5\u4e0b\u4e3a\u540c\u671f\u62a5\u9053\u6807\u9898，\u5c1a\u9700\u6838\u5bf9\u539f\u6587。\u62a5\u9053\u6309 UTC \u65e5\u671f\u5217\u793a，\u540c\u65e5\u6da8\u8dcc\u4e0d\u80fd\u8bc1\u660e\u56e0\u679c\u5173\u7cfb。")
         # The local preview is not the model input. Keep the complete set in the evidence pane.
         facts.extend(headlines[:6])
         if len(headlines)>6:
             facts.append((f"Showing 6 of {len(headlines)} prioritized headlines. See Evidence for all records." if en else
-                          f"本段优先匹配了 {len(headlines)} 条报道，此处预览前 6 条。全部记录可在证据绑定中查阅。"))
+                          f"\u672c\u6bb5\u4f18\u5148\u5339\u914d\u4e86 {len(headlines)} \u6761\u62a5\u9053，\u6b64\u5904\u9884\u89c8\u524d 6 \u6761。\u5168\u90e8\u8bb0\u5f55\u53ef\u5728\u8bc1\u636e\u7ed1\u5b9a\u4e2d\u67e5\u9605。"))
     if HOLDINGS in kinds:
         matches = len({b["endpoint"] for b in bindings if b.get("evidence_kind")==HOLDINGS})
         facts.insert(0,(f'{matches} of {len(ctx["holdings"])} candidate funds have matching positions. Some sources only list top holdings.' if en else
-                        f'在 {len(ctx["holdings"])} 只候选基金中，有 {matches} 只披露了匹配的持仓。部分来源只列出前列持仓，未列出不代表没有持有。'))
+                        f'\u5728 {len(ctx["holdings"])} \u53ea\u5019\u9009\u57fa\u91d1\u4e2d，\u6709 {matches} \u53ea\u62ab\u9732\u4e86\u5339\u914d\u7684\u6301\u4ed3。\u90e8\u5206\u6765\u6e90\u53ea\u5217\u51fa\u524d\u5217\u6301\u4ed3，\u672a\u5217\u51fa\u4e0d\u4ee3\u8868\u6ca1\u6709\u6301\u6709。'))
     return "\n\n".join(facts)

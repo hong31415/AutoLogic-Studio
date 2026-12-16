@@ -32,47 +32,47 @@ MAX_EXTRACTED_CHARACTERS = 2_000_000
 SUPPORTED_SUFFIXES = {".txt", ".md", ".csv", ".json", ".html", ".htm", ".docx", ".pptx", ".xlsx", ".pdf"}
 
 DOMAIN_KEYWORDS: dict[str, tuple[str, ...]] = {
-    "precious_metals": ("黄金", "白银", "贵金属", "有色", "铜", "铝", "金价", "银价", "gold", "silver", "copper", "aluminum"),
-    "etf": ("etf", "基金", "申购", "赎回", "份额", "净值", "指数基金"),
-    "macro": ("宏观", "gdp", "pmi", "cpi", "ppi", "通胀", "利率", "汇率", "财政", "货币政策", "房地产"),
-    "cotton": ("棉花", "棉纱", "纺织", "郑棉", "cotton"),
-    "agriculture": ("农产品", "玉米", "大豆", "豆粕", "白糖", "生猪", "小麦", "agriculture"),
-    "medical": ("高血压", "糖尿病", "哮喘", "诊疗", "临床症状", "并发症", "hypertension", "diabetes"),
-    "legal": ("判决", "法律适用", "原告", "被告", "法院", "裁判要旨", "supreme court"),
-    "weather": ("气象", "降水量", "气温", "降雪", "气候月报", "precipitation"),
+    "precious_metals": ("\u9ec4\u91d1", "\u767d\u94f6", "\u8d35\u91d1\u5c5e", "\u6709\u8272", "\u94dc", "\u94dd", "\u91d1\u4ef7", "\u94f6\u4ef7", "gold", "silver", "copper", "aluminum"),
+    "etf": ("etf", "\u57fa\u91d1", "\u7533\u8d2d", "\u8d4e\u56de", "\u4efd\u989d", "\u51c0\u503c", "\u6307\u6570\u57fa\u91d1"),
+    "macro": ("\u5b8f\u89c2", "gdp", "pmi", "cpi", "ppi", "\u901a\u80c0", "\u5229\u7387", "\u6c47\u7387", "\u8d22\u653f", "\u8d27\u5e01\u653f\u7b56", "\u623f\u5730\u4ea7"),
+    "cotton": ("\u68c9\u82b1", "\u68c9\u7eb1", "\u7eba\u7ec7", "\u90d1\u68c9", "cotton"),
+    "agriculture": ("\u519c\u4ea7\u54c1", "\u7389\u7c73", "\u5927\u8c46", "\u8c46\u7c95", "\u767d\u7cd6", "\u751f\u732a", "\u5c0f\u9ea6", "agriculture"),
+    "medical": ("\u9ad8\u8840\u538b", "\u7cd6\u5c3f\u75c5", "\u54ee\u5598", "\u8bca\u7597", "\u4e34\u5e8a\u75c7\u72b6", "\u5e76\u53d1\u75c7", "hypertension", "diabetes"),
+    "legal": ("\u5224\u51b3", "\u6cd5\u5f8b\u9002\u7528", "\u539f\u544a", "\u88ab\u544a", "\u6cd5\u9662", "\u88c1\u5224\u8981\u65e8", "supreme court"),
+    "weather": ("\u6c14\u8c61", "\u964d\u6c34\u91cf", "\u6c14\u6e29", "\u964d\u96ea", "\u6c14\u5019\u6708\u62a5", "precipitation"),
 }
 DOMAIN_ANCHORS: dict[str, tuple[str, ...]] = {
-    "precious_metals": ("黄金", "白银", "贵金属", "有色", "gold", "silver", "copper", "aluminum"),
-    "etf": ("etf", "指数基金", "基金份额"),
-    "macro": ("宏观报告", "gdp", "pmi", "cpi", "ppi"),
-    "cotton": ("棉花", "棉纱", "郑棉", "cotton"),
-    "agriculture": ("农产品", "玉米", "大豆", "豆粕", "白糖", "生猪", "小麦"),
+    "precious_metals": ("\u9ec4\u91d1", "\u767d\u94f6", "\u8d35\u91d1\u5c5e", "\u6709\u8272", "gold", "silver", "copper", "aluminum"),
+    "etf": ("etf", "\u6307\u6570\u57fa\u91d1", "\u57fa\u91d1\u4efd\u989d"),
+    "macro": ("\u5b8f\u89c2\u62a5\u544a", "gdp", "pmi", "cpi", "ppi"),
+    "cotton": ("\u68c9\u82b1", "\u68c9\u7eb1", "\u90d1\u68c9", "cotton"),
+    "agriculture": ("\u519c\u4ea7\u54c1", "\u7389\u7c73", "\u5927\u8c46", "\u8c46\u7c95", "\u767d\u7cd6", "\u751f\u732a", "\u5c0f\u9ea6"),
 }
 
 STATE_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("投资建议", ("投资建议", "配置建议", "操作建议", "策略建议", "investment", "recommendation", "strategy")),
-    ("行业观点", ("行业观点", "核心观点", "市场观点", "观点", "view", "outlook")),
-    ("行情回顾", ("行情回顾", "市场回顾", "价格回顾", "市场表现", "本周走势", "行情", "market review", "performance")),
-    ("宏观与政策", ("宏观", "利率", "汇率", "美元", "通胀", "政策", "macro", "interest rate", "policy", "inflation")),
-    ("供给分析", ("供给", "供应", "产量", "产能", "进口", "矿端", "supply", "production", "import")),
-    ("需求分析", ("需求", "消费", "下游", "采购", "订单", "demand", "consumption")),
-    ("库存分析", ("库存", "仓单", "去库", "累库", "inventory", "stock")),
-    ("行业跟踪", ("行业跟踪", "产业跟踪", "基本面", "产业链", "industry tracking", "fundamentals")),
-    ("风险提示", ("风险", "不确定", "下行", "波动", "risk", "uncertainty")),
-    ("结论与展望", ("结论", "总结", "展望", "后市", "conclusion", "summary")),
+    ("\u6295\u8d44\u5efa\u8bae", ("\u6295\u8d44\u5efa\u8bae", "\u914d\u7f6e\u5efa\u8bae", "\u64cd\u4f5c\u5efa\u8bae", "\u7b56\u7565\u5efa\u8bae", "investment", "recommendation", "strategy")),
+    ("\u884c\u4e1a\u89c2\u70b9", ("\u884c\u4e1a\u89c2\u70b9", "\u6838\u5fc3\u89c2\u70b9", "\u5e02\u573a\u89c2\u70b9", "\u89c2\u70b9", "view", "outlook")),
+    ("\u884c\u60c5\u56de\u987e", ("\u884c\u60c5\u56de\u987e", "\u5e02\u573a\u56de\u987e", "\u4ef7\u683c\u56de\u987e", "\u5e02\u573a\u8868\u73b0", "\u672c\u5468\u8d70\u52bf", "\u884c\u60c5", "market review", "performance")),
+    ("\u5b8f\u89c2\u4e0e\u653f\u7b56", ("\u5b8f\u89c2", "\u5229\u7387", "\u6c47\u7387", "\u7f8e\u5143", "\u901a\u80c0", "\u653f\u7b56", "macro", "interest rate", "policy", "inflation")),
+    ("\u4f9b\u7ed9\u5206\u6790", ("\u4f9b\u7ed9", "\u4f9b\u5e94", "\u4ea7\u91cf", "\u4ea7\u80fd", "\u8fdb\u53e3", "\u77ff\u7aef", "supply", "production", "import")),
+    ("\u9700\u6c42\u5206\u6790", ("\u9700\u6c42", "\u6d88\u8d39", "\u4e0b\u6e38", "\u91c7\u8d2d", "\u8ba2\u5355", "demand", "consumption")),
+    ("\u5e93\u5b58\u5206\u6790", ("\u5e93\u5b58", "\u4ed3\u5355", "\u53bb\u5e93", "\u7d2f\u5e93", "inventory", "stock")),
+    ("\u884c\u4e1a\u8ddf\u8e2a", ("\u884c\u4e1a\u8ddf\u8e2a", "\u4ea7\u4e1a\u8ddf\u8e2a", "\u57fa\u672c\u9762", "\u4ea7\u4e1a\u94fe", "industry tracking", "fundamentals")),
+    ("\u98ce\u9669\u63d0\u793a", ("\u98ce\u9669", "\u4e0d\u786e\u5b9a", "\u4e0b\u884c", "\u6ce2\u52a8", "risk", "uncertainty")),
+    ("\u7ed3\u8bba\u4e0e\u5c55\u671b", ("\u7ed3\u8bba", "\u603b\u7ed3", "\u5c55\u671b", "\u540e\u5e02", "conclusion", "summary")),
 )
 
 MATERIAL_RULES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
-    ("价格走势", "market.price", ("价格", "行情", "涨跌", "结算价", "收盘", "price", "return")),
-    ("成交与持仓", "market.liquidity", ("成交", "持仓", "资金流", "申购", "赎回", "volume", "liquidity")),
-    ("供给变化", "fundamentals.supply", ("供给", "供应", "产量", "进口", "产能", "supply")),
-    ("需求变化", "fundamentals.demand", ("需求", "消费", "下游", "订单", "demand")),
-    ("库存变化", "fundamentals.inventory", ("库存", "仓单", "去库", "累库", "inventory")),
-    ("利率与汇率", "macro.rates_fx", ("利率", "汇率", "美元", "美债", "rates", "fx")),
-    ("宏观增长", "macro.growth", ("gdp", "pmi", "cpi", "ppi", "增长", "通胀", "制造业", "macro")),
-    ("政策事件", "policy.event", ("政策", "监管", "财政", "货币", "制裁", "policy")),
-    ("风险信号", "risk.signal", ("风险", "波动", "不确定", "下行", "risk")),
-    ("策略信号", "strategy.signal", ("建议", "配置", "评级", "目标价", "策略", "recommendation")),
+    ("\u4ef7\u683c\u8d70\u52bf", "market.price", ("\u4ef7\u683c", "\u884c\u60c5", "\u6da8\u8dcc", "\u7ed3\u7b97\u4ef7", "\u6536\u76d8", "price", "return")),
+    ("\u6210\u4ea4\u4e0e\u6301\u4ed3", "market.liquidity", ("\u6210\u4ea4", "\u6301\u4ed3", "\u8d44\u91d1\u6d41", "\u7533\u8d2d", "\u8d4e\u56de", "volume", "liquidity")),
+    ("\u4f9b\u7ed9\u53d8\u5316", "fundamentals.supply", ("\u4f9b\u7ed9", "\u4f9b\u5e94", "\u4ea7\u91cf", "\u8fdb\u53e3", "\u4ea7\u80fd", "supply")),
+    ("\u9700\u6c42\u53d8\u5316", "fundamentals.demand", ("\u9700\u6c42", "\u6d88\u8d39", "\u4e0b\u6e38", "\u8ba2\u5355", "demand")),
+    ("\u5e93\u5b58\u53d8\u5316", "fundamentals.inventory", ("\u5e93\u5b58", "\u4ed3\u5355", "\u53bb\u5e93", "\u7d2f\u5e93", "inventory")),
+    ("\u5229\u7387\u4e0e\u6c47\u7387", "macro.rates_fx", ("\u5229\u7387", "\u6c47\u7387", "\u7f8e\u5143", "\u7f8e\u503a", "rates", "fx")),
+    ("\u5b8f\u89c2\u589e\u957f", "macro.growth", ("gdp", "pmi", "cpi", "ppi", "\u589e\u957f", "\u901a\u80c0", "\u5236\u9020\u4e1a", "macro")),
+    ("\u653f\u7b56\u4e8b\u4ef6", "policy.event", ("\u653f\u7b56", "\u76d1\u7ba1", "\u8d22\u653f", "\u8d27\u5e01", "\u5236\u88c1", "policy")),
+    ("\u98ce\u9669\u4fe1\u53f7", "risk.signal", ("\u98ce\u9669", "\u6ce2\u52a8", "\u4e0d\u786e\u5b9a", "\u4e0b\u884c", "risk")),
+    ("\u7b56\u7565\u4fe1\u53f7", "strategy.signal", ("\u5efa\u8bae", "\u914d\u7f6e", "\u8bc4\u7ea7", "\u76ee\u6807\u4ef7", "\u7b56\u7565", "recommendation")),
 )
 
 
@@ -102,9 +102,9 @@ def _save_file_record(
     now = datetime.now().isoformat(timespec="seconds")
     record = {
         "id": str(graph.get("id") or ""),
-        "name": str(graph.get("name") or "上传模板 DFA"),
+        "name": str(graph.get("name") or "\u4e0a\u4f20\u6a21\u677f DFA"),
         "domain": str(graph.get("baseDomain") or "macro"),
-        "category": str(graph.get("category") or "未分类模板"),
+        "category": str(graph.get("category") or "\u672a\u5206\u7c7b\u6a21\u677f"),
         "origin": "uploaded-template",
         "graph": graph,
         "quality": quality,
@@ -174,7 +174,7 @@ def _checked_zip_names(archive: zipfile.ZipFile, names: list[str]) -> list[str]:
     selected = [name for name in names if name in info_by_name]
     expanded_size = sum(info_by_name[name].file_size for name in selected)
     if expanded_size > MAX_EXTRACTED_BYTES:
-        raise ValueError("压缩模板展开后超过 25 MB 安全限制")
+        raise ValueError("\u538b\u7f29\u6a21\u677f\u5c55\u5f00\u540e\u8d85\u8fc7 25 MB \u5b89\u5168\u9650\u5236")
     return selected
 
 
@@ -182,7 +182,7 @@ def _extract_docx(data: bytes) -> str:
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         names = _checked_zip_names(archive, ["word/document.xml"])
         if not names:
-            raise ValueError("DOCX 中没有找到正文内容")
+            raise ValueError("DOCX \u4e2d\u6ca1\u6709\u627e\u5230\u6b63\u6587\u5185\u5bb9")
         return _xml_text(archive.read(names[0]), ("}p",))
 
 
@@ -224,10 +224,10 @@ def _extract_pdf(data: bytes) -> str:
     try:
         from pypdf import PdfReader
     except ModuleNotFoundError as exc:
-        raise ValueError("PDF 解析组件尚未安装，请安装 requirements.txt 后重试。") from exc
+        raise ValueError("PDF \u89e3\u6790\u7ec4\u4ef6\u5c1a\u672a\u5b89\u88c5，\u8bf7\u5b89\u88c5 requirements.txt \u540e\u91cd\u8bd5。") from exc
     reader = PdfReader(io.BytesIO(data))
     if len(reader.pages) > 300:
-        raise ValueError("PDF 超过 300 页安全限制，请拆分后上传")
+        raise ValueError("PDF \u8d85\u8fc7 300 \u9875\u5b89\u5168\u9650\u5236，\u8bf7\u62c6\u5206\u540e\u4e0a\u4f20")
     return "\n\n".join(page.extract_text() or "" for page in reader.pages)
 
 
@@ -247,14 +247,14 @@ def _extract_raw_text(name: str, data: bytes) -> str:
         return _extract_xlsx(data)
     if suffix == ".pdf":
         return _extract_pdf(data)
-    raise ValueError(f"不支持的文件格式：{suffix or '未知'}")
+    raise ValueError(f"\u4e0d\u652f\u6301\u7684\u6587\u4ef6\u683c\u5f0f：{suffix or '\u672a\u77e5'}")
 
 
 def _looks_like_heading(line: str) -> bool:
     stripped = line.strip().strip("#* ")
     if not stripped or len(stripped) > 70:
         return False
-    if re.match(r"^(#{1,6}\s+|第[一二三四五六七八九十百\d]+[章节部分]|[一二三四五六七八九十]+[、.]|\d+(?:\.\d+)*[、.．)）\s])", line.strip(), re.I):
+    if re.match('^(#{1,6}\\s+|\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\\d]+[\u7ae0\u8282\u90e8\u5206]|[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]+[、.]|\\d+(?:\\.\\d+)*[、.．)）\\s])', line.strip(), re.I):
         return True
     if stripped.endswith(("：", ":")) and len(stripped) <= 36:
         return True
@@ -274,10 +274,10 @@ def _sectionize(name: str, text: str) -> list[tuple[str, str]]:
             if isinstance(candidates, list):
                 for index, item in enumerate(candidates, start=1):
                     if isinstance(item, dict):
-                        title = next((str(item.get(key) or "").strip() for key in ("title", "name", "label", "section") if item.get(key)), f"内容单元 {index}")
+                        title = next((str(item.get(key) or "").strip() for key in ("title", "name", "label", "section") if item.get(key)), f"\u5185\u5bb9\u5355\u5143 {index}")
                         content = next((item.get(key) for key in ("content", "text", "body", "value") if item.get(key) is not None), item)
                     else:
-                        title, content = f"内容单元 {index}", item
+                        title, content = f"\u5185\u5bb9\u5355\u5143 {index}", item
                     rendered = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False, default=str)
                     if rendered.strip():
                         sections.append((title[:80], rendered.strip()[:8000]))
@@ -310,7 +310,7 @@ def _sectionize(name: str, text: str) -> list[tuple[str, str]]:
             width = max(len(row) for row in rows)
             sections = []
             for column in range(width):
-                title = rows[0][column] if column < len(rows[0]) and rows[0][column] else f"字段 {column + 1}"
+                title = rows[0][column] if column < len(rows[0]) and rows[0][column] else f"\u5b57\u6bb5 {column + 1}"
                 content = "\n".join(row[column] for row in rows[1:] if column < len(row) and row[column])
                 if content:
                     sections.append((title[:80], content[:8000]))
@@ -328,7 +328,7 @@ def _sectionize(name: str, text: str) -> list[tuple[str, str]]:
         if _looks_like_heading(line):
             if current_title and any(item.strip() for item in buffer):
                 sections.append((current_title, "\n".join(buffer).strip()))
-            current_title = re.sub(r"^(#{1,6}\s+|第[一二三四五六七八九十百\d]+[章节部分]\s*|[一二三四五六七八九十]+[、.]\s*|\d+(?:\.\d+)*[、.．)）\s]*)", "", line).strip(" ：:")
+            current_title = re.sub('^(#{1,6}\\s+|\u7b2c[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\\d]+[\u7ae0\u8282\u90e8\u5206]\\s*|[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341]+[、.]\\s*|\\d+(?:\\.\\d+)*[、.．)）\\s]*)', "", line).strip(" ：:")
             buffer = []
         elif line:
             buffer.append(line)
@@ -345,7 +345,7 @@ def _sectionize(name: str, text: str) -> list[tuple[str, str]]:
     for index in range(0, len(paragraphs), chunk_size):
         chunk = "\n".join(paragraphs[index:index + chunk_size]).strip()
         first = re.split(r"[。！？.!?\n]", chunk)[0].strip()
-        fallback.append((first[:28] or f"内容单元 {len(fallback) + 1}", chunk[:8000]))
+        fallback.append((first[:28] or f"\u5185\u5bb9\u5355\u5143 {len(fallback) + 1}", chunk[:8000]))
     return fallback[:10]
 
 
@@ -355,8 +355,8 @@ def _canonical_label(label: str, content: str) -> str:
         if any(alias.lower() in haystack for alias in aliases):
             return canonical
     cleaned = re.sub(r"[^\w\u4e00-\u9fff]+", "", label, flags=re.UNICODE)
-    cleaned = re.sub(r"^(第?[一二三四五六七八九十百\d]+)(章节部分)?", "", cleaned)
-    return (cleaned[:24] or "内容分析").strip()
+    cleaned = re.sub('^(\u7b2c?[\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e\\d]+)(\u7ae0\u8282\u90e8\u5206)?', "", cleaned)
+    return (cleaned[:24] or "\u5185\u5bb9\u5206\u6790").strip()
 
 
 def _merge_label(label: str, existing: list[str]) -> str:
@@ -371,7 +371,7 @@ def _merge_label(label: str, existing: list[str]) -> str:
 def _infer_materials(label: str, content: str) -> list[str]:
     haystack = f"{label} {content[:1600]}".lower()
     found = [f"{title} ({key})" for title, key, aliases in MATERIAL_RULES if any(alias.lower() in haystack for alias in aliases)]
-    return found[:6] or [f"{label}相关事实与数据"]
+    return found[:6] or [f"{label}\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e"]
 
 
 def _classify_domain(documents: list[ParsedDocument], hint: str) -> tuple[str, dict[str, int]]:
@@ -391,22 +391,22 @@ def _parse_uploaded_file(file_item: dict[str, Any], job_dir: Path) -> ParsedDocu
     name = _safe_name(str(file_item.get("name") or "template.txt"))
     suffix = Path(name).suffix.lower()
     if suffix not in SUPPORTED_SUFFIXES:
-        raise ValueError(f"{name}：暂不支持 {suffix or '未知'} 格式")
+        raise ValueError(f"{name}：\u6682\u4e0d\u652f\u6301 {suffix or '\u672a\u77e5'} \u683c\u5f0f")
     try:
         data = base64.b64decode(str(file_item.get("content_base64") or ""), validate=True)
     except ValueError as exc:
-        raise ValueError(f"{name}：文件内容编码无效") from exc
+        raise ValueError(f"{name}：\u6587\u4ef6\u5185\u5bb9\u7f16\u7801\u65e0\u6548") from exc
     if not data:
-        raise ValueError(f"{name}：文件为空")
+        raise ValueError(f"{name}：\u6587\u4ef6\u4e3a\u7a7a")
     if len(data) > MAX_FILE_BYTES:
-        raise ValueError(f"{name}：文件超过 10 MB 限制")
+        raise ValueError(f"{name}：\u6587\u4ef6\u8d85\u8fc7 10 MB \u9650\u5236")
     stored_name = f"{uuid.uuid4().hex[:10]}-{name}"
     (job_dir / stored_name).write_bytes(data)
     text = _clean_text(_extract_raw_text(name, data))
     if len(text) > MAX_EXTRACTED_CHARACTERS:
-        raise ValueError(f"{name}：提取文本超过 200 万字符，请拆分后上传")
+        raise ValueError(f"{name}：\u63d0\u53d6\u6587\u672c\u8d85\u8fc7 200 \u4e07\u5b57\u7b26，\u8bf7\u62c6\u5206\u540e\u4e0a\u4f20")
     if len(text) < 20:
-        raise ValueError(f"{name}：没有提取到足够的可读文本")
+        raise ValueError(f"{name}：\u6ca1\u6709\u63d0\u53d6\u5230\u8db3\u591f\u7684\u53ef\u8bfb\u6587\u672c")
     return ParsedDocument(name=name, suffix=suffix, text=text, sections=_sectionize(name, text))
 
 
@@ -425,7 +425,7 @@ def _build_graph(documents: list[ParsedDocument], name: str, domain: str, catego
         seen: set[str] = set()
         for position, (raw_label, content) in enumerate(document.sections, start=1):
             label = raw_label.strip()[:48] if specialist else _canonical_label(raw_label, content)
-            canonical = _merge_label(label or "内容分析", known_labels)
+            canonical = _merge_label(label or "\u5185\u5bb9\u5206\u6790", known_labels)
             if canonical not in known_labels:
                 known_labels.append(canonical)
             if sequence and sequence[-1] == canonical:
@@ -434,7 +434,7 @@ def _build_graph(documents: list[ParsedDocument], name: str, domain: str, catego
             state_positions[canonical].append(position)
             if len(state_examples[canonical]) < 3:
                 state_examples[canonical].append(content[:320])
-            state_materials[canonical].update([f"{canonical}相关资料"] if specialist else _infer_materials(canonical, content))
+            state_materials[canonical].update([f"{canonical}\u76f8\u5173\u8d44\u6599"] if specialist else _infer_materials(canonical, content))
             if canonical not in seen:
                 state_docs[canonical] += 1
                 seen.add(canonical)
@@ -444,7 +444,7 @@ def _build_graph(documents: list[ParsedDocument], name: str, domain: str, catego
 
     document_count = len(sequences)
     if not document_count:
-        raise ValueError("上传文件中没有识别出可用的写作状态序列")
+        raise ValueError("\u4e0a\u4f20\u6587\u4ef6\u4e2d\u6ca1\u6709\u8bc6\u522b\u51fa\u53ef\u7528\u7684\u5199\u4f5c\u72b6\u6001\u5e8f\u5217")
     retained = [label for label in known_labels if state_docs[label] / document_count >= threshold]
     if len(retained) < 2:
         retained = sorted(known_labels, key=lambda item: (-state_docs[item], sum(state_positions[item]) / len(state_positions[item])))[:max(2, min(8, len(known_labels)))]
@@ -462,8 +462,8 @@ def _build_graph(documents: list[ParsedDocument], name: str, domain: str, catego
         transition_counts.update(sorted(set((a,b) for a,b in zip(filtered, filtered[1:]) if a != b)))
 
     nodes: list[dict[str, Any]] = [{
-        "id": "S0", "label": "任务入口", "type": "root", "level": 0, "parent": None,
-        "children": [], "guideline": "根据用户意图和上传模板归纳的结构选择第一个写作状态。",
+        "id": "S0", "label": "\u4efb\u52a1\u5165\u53e3", "type": "root", "level": 0, "parent": None,
+        "children": [], "guideline": "\u6839\u636e\u7528\u6237\u610f\u56fe\u548c\u4e0a\u4f20\u6a21\u677f\u5f52\u7eb3\u7684\u7ed3\u6784\u9009\u62e9\u7b2c\u4e00\u4e2a\u5199\u4f5c\u72b6\u6001。",
         "materials": [], "support_documents": document_count, "frequency": 1.0,
     }]
     for index, label in enumerate(ordered, start=1):
@@ -471,7 +471,7 @@ def _build_graph(documents: list[ParsedDocument], name: str, domain: str, catego
         examples = [] if specialist else state_examples[label]
         nodes.append({
             "id": state_ids[label], "label": label, "type": "leaf", "level": index, "parent": "S0", "children": [],
-            "guideline": f"按照上传模板中“{label}”的稳定语义功能完成该段落。" + (f" 参考表达：{examples[0][:180]}" if examples else ""),
+            "guideline": f"\u6309\u7167\u4e0a\u4f20\u6a21\u677f\u4e2d“{label}”\u7684\u7a33\u5b9a\u8bed\u4e49\u529f\u80fd\u5b8c\u6210\u8be5\u6bb5\u843d。" + (f" \u53c2\u8003\u8868\u8fbe：{examples[0][:180]}" if examples else ""),
             "materials": materials, "support_documents": state_docs[label],
             "frequency": round(state_docs[label] / document_count, 6),
         })
@@ -510,7 +510,7 @@ def _build_graph(documents: list[ParsedDocument], name: str, domain: str, catego
         seen_edges.add((source, target))
         branching = len({item[1] for item in outgoing[source]}) > 1
         target_label = label_by_id[target]
-        condition_label = f"用户意图或模板证据需要“{target_label}”" if branching or source == "S0" else "唯一稳定后继，直接转移"
+        condition_label = f"\u7528\u6237\u610f\u56fe\u6216\u6a21\u677f\u8bc1\u636e\u9700\u8981“{target_label}”" if branching or source == "S0" else "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb"
         predicate = f"evidence.supports('{target_label}')" if branching or source == "S0" else "TRUE"
         edges.append({
             "id": f"T{len(edges) + 1:03d}", "source": source, "target": target,
@@ -527,7 +527,7 @@ def _build_graph(documents: list[ParsedDocument], name: str, domain: str, catego
         "id": graph_id,
         "name": name,
         "baseDomain": domain,
-        "category": category or "未分类模板",
+        "category": category or "\u672a\u5206\u7c7b\u6a21\u677f",
         "origin": "uploaded-template",
         "nodes": nodes,
         "edges": edges,
@@ -570,44 +570,44 @@ def _run_build(job_id: str, payload: dict[str, Any]) -> None:
         files = payload.get("files") or []
         job_dir = UPLOAD_ROOT / job_id
         job_dir.mkdir(parents=True, exist_ok=True)
-        _update_job(job_id, status="running", progress=8, stage="validating", message="已验证上传清单，开始读取模板文件。")
+        _update_job(job_id, status="running", progress=8, stage="validating", message="\u5df2\u9a8c\u8bc1\u4e0a\u4f20\u6e05\u5355，\u5f00\u59cb\u8bfb\u53d6\u6a21\u677f\u6587\u4ef6。")
 
         documents: list[ParsedDocument] = []
         errors: list[str] = []
-        _update_job(job_id, progress=18, stage="extracting", message=f"正在解析 {len(files)} 个模板文件。")
+        _update_job(job_id, progress=18, stage="extracting", message=f"\u6b63\u5728\u89e3\u6790 {len(files)} \u4e2a\u6a21\u677f\u6587\u4ef6。")
         for index, file_item in enumerate(files, start=1):
             try:
                 document = _parse_uploaded_file(file_item, job_dir)
                 documents.append(document)
-                _update_job(job_id, progress=min(42, 18 + round(index / len(files) * 24)), message=f"已解析 {document.name}，识别 {len(document.sections)} 个内容单元。")
+                _update_job(job_id, progress=min(42, 18 + round(index / len(files) * 24)), message=f"\u5df2\u89e3\u6790 {document.name}，\u8bc6\u522b {len(document.sections)} \u4e2a\u5185\u5bb9\u5355\u5143。")
             except Exception as exc:  # noqa: BLE001 - report individual file failures without losing valid files.
                 errors.append(str(exc))
-                _update_job(job_id, message=f"跳过文件：{exc}")
+                _update_job(job_id, message=f"\u8df3\u8fc7\u6587\u4ef6：{exc}")
         if not documents:
-            raise ValueError("所有文件均解析失败：" + "；".join(errors[:5]))
+            raise ValueError("\u6240\u6709\u6587\u4ef6\u5747\u89e3\u6790\u5931\u8d25：" + "；".join(errors[:5]))
 
         clock.mark("parse")
-        _update_job(job_id, progress=50, stage="classifying", message="正在识别报告领域和模板类别。")
+        _update_job(job_id, progress=50, stage="classifying", message="\u6b63\u5728\u8bc6\u522b\u62a5\u544a\u9886\u57df\u548c\u6a21\u677f\u7c7b\u522b。")
         domain, domain_scores = _classify_domain(documents, str(payload.get("domain") or "auto"))
-        _update_job(job_id, progress=62, stage="aligning", message="正在对齐不同文件中的同义写作状态。")
-        _update_job(job_id, progress=74, stage="inducing", message="正在统计状态频率和相邻转移，归纳稳定结构。")
+        _update_job(job_id, progress=62, stage="aligning", message="\u6b63\u5728\u5bf9\u9f50\u4e0d\u540c\u6587\u4ef6\u4e2d\u7684\u540c\u4e49\u5199\u4f5c\u72b6\u6001。")
+        _update_job(job_id, progress=74, stage="inducing", message="\u6b63\u5728\u7edf\u8ba1\u72b6\u6001\u9891\u7387\u548c\u76f8\u90bb\u8f6c\u79fb，\u5f52\u7eb3\u7a33\u5b9a\u7ed3\u6784。")
         graph, quality = _build_graph(
             documents,
-            str(payload.get("name") or "上传模板 DFA").strip()[:120] or "上传模板 DFA",
+            str(payload.get("name") or "\u4e0a\u4f20\u6a21\u677f DFA").strip()[:120] or "\u4e0a\u4f20\u6a21\u677f DFA",
             domain,
-            str(payload.get("category") or "未分类模板").strip()[:80],
+            str(payload.get("category") or "\u672a\u5206\u7c7b\u6a21\u677f").strip()[:80],
             max(0.05, min(0.95, float(payload.get("frequency_threshold") or 0.3))),
         )
         clock.mark("induction")
         graph["subjectKind"] = payload.get("subject_kind", "domain")
         graph["subjectName"] = str(payload.get("subject_name") or "").strip()[:60]
-        graph["method"] = "按本批上传文件的章节顺序归纳，样本归属由上传者指定。支持数为 0 的入口连线仅用于保证可达性。"
+        graph["method"] = "\u6309\u672c\u6279\u4e0a\u4f20\u6587\u4ef6\u7684\u7ae0\u8282\u987a\u5e8f\u5f52\u7eb3，\u6837\u672c\u5f52\u5c5e\u7531\u4e0a\u4f20\u8005\u6307\u5b9a。\u652f\u6301\u6570\u4e3a 0 \u7684\u5165\u53e3\u8fde\u7ebf\u4ec5\u7528\u4e8e\u4fdd\u8bc1\u53ef\u8fbe\u6027。"
         quality["domain_scores"] = domain_scores
         quality["file_errors"] = errors
-        _update_job(job_id, progress=88, stage="validating_graph", message="正在检查入口、可达性、转移唯一性和材料规则。")
+        _update_job(job_id, progress=88, stage="validating_graph", message="\u6b63\u5728\u68c0\u67e5\u5165\u53e3、\u53ef\u8fbe\u6027、\u8f6c\u79fb\u552f\u4e00\u6027\u548c\u6750\u6599\u89c4\u5219。")
         if not graph["nodes"] or not graph["edges"]:
-            raise ValueError("构建结果缺少可执行状态或转移")
-        _update_job(job_id, progress=95, stage="saving", message="结构检查通过，正在按领域与类别归档。")
+            raise ValueError("\u6784\u5efa\u7ed3\u679c\u7f3a\u5c11\u53ef\u6267\u884c\u72b6\u6001\u6216\u8f6c\u79fb")
+        _update_job(job_id, progress=95, stage="saving", message="\u7ed3\u6784\u68c0\u67e5\u901a\u8fc7，\u6b63\u5728\u6309\u9886\u57df\u4e0e\u7c7b\u522b\u5f52\u6863。")
         file_summaries = [
             {"name": document.name, "suffix": document.suffix, "section_count": len(document.sections), "text_length": len(document.text)}
             for document in documents
@@ -622,9 +622,9 @@ def _run_build(job_id: str, payload: dict[str, Any]) -> None:
             )
         except Exception as exc:  # noqa: BLE001 - local file archive remains available if the database is offline.
             saved_id = None
-            quality.setdefault("warnings", []).append(f"数据库归档暂不可用，已保存到本地文件：{exc}")
+            quality.setdefault("warnings", []).append(f"\u6570\u636e\u5e93\u5f52\u6863\u6682\u4e0d\u53ef\u7528，\u5df2\u4fdd\u5b58\u5230\u672c\u5730\u6587\u4ef6：{exc}")
             _save_file_record(job_dir, graph, quality, file_summaries)
-            _update_job(job_id, message="数据库归档暂不可用，已自动切换到本地文件保存。")
+            _update_job(job_id, message="\u6570\u636e\u5e93\u5f52\u6863\u6682\u4e0d\u53ef\u7528，\u5df2\u81ea\u52a8\u5207\u6362\u5230\u672c\u5730\u6587\u4ef6\u4fdd\u5b58。")
         if saved_id:
             graph["serverId"] = saved_id
         clock.mark("save")
@@ -634,29 +634,29 @@ def _run_build(job_id: str, payload: dict[str, Any]) -> None:
             progress=100,
             stage="complete",
             timing=clock.snapshot(),
-            message=f"构建完成：{len(graph['nodes']) - 1} 个写作状态、{len(graph['edges'])} 条转移。",
+            message=f"\u6784\u5efa\u5b8c\u6210：{len(graph['nodes']) - 1} \u4e2a\u5199\u4f5c\u72b6\u6001、{len(graph['edges'])} \u6761\u8f6c\u79fb。",
             result_dfa_id=saved_id or graph["id"],
             result=graph,
             quality=quality,
         )
     except Exception as exc:  # noqa: BLE001 - surfaced to the progress UI.
-        _update_job(job_id, status="error", stage="error", error=str(exc), message=f"构建失败：{exc}")
+        _update_job(job_id, status="error", stage="error", error=str(exc), message=f"\u6784\u5efa\u5931\u8d25：{exc}")
 
 
 def create_template_dfa_job(payload: dict[str, Any]) -> dict[str, Any]:
     kind = payload.get("subject_kind","domain")
     if kind not in ("domain","institution","author"):
-        raise ValueError("请选择领域、机构或作者。")
+        raise ValueError("\u8bf7\u9009\u62e9\u9886\u57df、\u673a\u6784\u6216\u4f5c\u8005。")
     if kind != "domain" and not str(payload.get("subject_name") or "").strip():
-        raise ValueError("请注明同批文档所属的作者或机构。")
+        raise ValueError("\u8bf7\u6ce8\u660e\u540c\u6279\u6587\u6863\u6240\u5c5e\u7684\u4f5c\u8005\u6216\u673a\u6784。")
     files = payload.get("files")
     if not isinstance(files, list) or not files:
-        raise ValueError("请至少上传一个模板文件")
+        raise ValueError("\u8bf7\u81f3\u5c11\u4e0a\u4f20\u4e00\u4e2a\u6a21\u677f\u6587\u4ef6")
     if len(files) > MAX_FILE_COUNT:
-        raise ValueError(f"一次最多上传 {MAX_FILE_COUNT} 个文件")
+        raise ValueError(f"\u4e00\u6b21\u6700\u591a\u4e0a\u4f20 {MAX_FILE_COUNT} \u4e2a\u6587\u4ef6")
     estimated_total = sum(max(0, len(str(item.get("content_base64") or "")) * 3 // 4) for item in files if isinstance(item, dict))
     if estimated_total > MAX_TOTAL_BYTES:
-        raise ValueError("本次上传内容超过 40 MB 限制")
+        raise ValueError("\u672c\u6b21\u4e0a\u4f20\u5185\u5bb9\u8d85\u8fc7 40 MB \u9650\u5236")
     job_id = uuid.uuid4().hex
     now = datetime.now().isoformat(timespec="seconds")
     with _JOBS_LOCK:
@@ -665,8 +665,8 @@ def create_template_dfa_job(payload: dict[str, Any]) -> dict[str, Any]:
             "status": "queued",
             "progress": 2,
             "stage": "queued",
-            "name": str(payload.get("name") or "上传模板 DFA")[:120],
-            "logs": [{"time": datetime.now().strftime("%H:%M:%S"), "message": "构建任务已创建，等待处理。"}],
+            "name": str(payload.get("name") or "\u4e0a\u4f20\u6a21\u677f DFA")[:120],
+            "logs": [{"time": datetime.now().strftime("%H:%M:%S"), "message": "\u6784\u5efa\u4efb\u52a1\u5df2\u521b\u5efa，\u7b49\u5f85\u5904\u7406。"}],
             "created_at": now,
             "updated_at": now,
         }

@@ -522,9 +522,9 @@ def save_template_dfa(
                 """,
                 (
                     dfa_id,
-                    str(graph.get("name") or "上传模板 DFA"),
+                    str(graph.get("name") or "\u4e0a\u4f20\u6a21\u677f DFA"),
                     str(graph.get("baseDomain") or "macro"),
-                    str(graph.get("category") or "未分类模板"),
+                    str(graph.get("category") or "\u672a\u5206\u7c7b\u6a21\u677f"),
                     str(graph.get("origin") or "uploaded-template"),
                     graph_json,
                     quality_json,
@@ -553,9 +553,9 @@ def save_template_dfa(
                 """,
                 (
                     dfa_id,
-                    str(graph.get("name") or "上传模板 DFA"),
+                    str(graph.get("name") or "\u4e0a\u4f20\u6a21\u677f DFA"),
                     str(graph.get("baseDomain") or "macro"),
-                    str(graph.get("category") or "未分类模板"),
+                    str(graph.get("category") or "\u672a\u5206\u7c7b\u6a21\u677f"),
                     str(graph.get("origin") or "uploaded-template"),
                     graph_json,
                     quality_json,

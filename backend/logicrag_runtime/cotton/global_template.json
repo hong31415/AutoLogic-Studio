@@ -3,7 +3,7 @@
   "language": "zh",
   "template_description": "Cotton condition-labeled writing DFA",
   "structure_pattern": {
-    "reasoning_logic": "按历史稳定写作状态与证据条件动态选择后继状态。",
+    "reasoning_logic": "\u6309\u5386\u53f2\u7a33\u5b9a\u5199\u4f5c\u72b6\u6001\u4e0e\u8bc1\u636e\u6761\u4ef6\u52a8\u6001\u9009\u62e9\u540e\u7ee7\u72b6\u6001。",
     "node_types": [
       "root",
       "leaf"
@@ -14,11 +14,11 @@
         "source": "S0",
         "target": "S1",
         "condition_symbol": "SIGMA_S0_S1_QUERY_INTENT_S1",
-        "condition_label": "用户意图要求“价格方面”",
+        "condition_label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u4ef7\u683c\u65b9\u9762”",
         "condition": {
           "symbol": "SIGMA_S0_S1_QUERY_INTENT_S1",
-          "label": "用户意图要求“价格方面”",
-          "predicate": "query.intent == '价格方面'",
+          "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u4ef7\u683c\u65b9\u9762”",
+          "predicate": "query.intent == '\u4ef7\u683c\u65b9\u9762'",
           "evidence_schema": [
             "query.intent"
           ],
@@ -38,11 +38,11 @@
         "source": "S0",
         "target": "S2",
         "condition_symbol": "SIGMA_S0_S2_QUERY_INTENT_S2",
-        "condition_label": "用户意图要求“供给方面”",
+        "condition_label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u4f9b\u7ed9\u65b9\u9762”",
         "condition": {
           "symbol": "SIGMA_S0_S2_QUERY_INTENT_S2",
-          "label": "用户意图要求“供给方面”",
-          "predicate": "query.intent == '供给方面'",
+          "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u4f9b\u7ed9\u65b9\u9762”",
+          "predicate": "query.intent == '\u4f9b\u7ed9\u65b9\u9762'",
           "evidence_schema": [
             "query.intent"
           ],
@@ -62,10 +62,10 @@
         "source": "S1",
         "target": "S2",
         "condition_symbol": "SIGMA_S1_S2_FUNDAMENTALS_SUPPLY_PRESENT",
-        "condition_label": "供给变化出现，转入“供给方面”",
+        "condition_label": "\u4f9b\u7ed9\u53d8\u5316\u51fa\u73b0，\u8f6c\u5165“\u4f9b\u7ed9\u65b9\u9762”",
         "condition": {
           "symbol": "SIGMA_S1_S2_FUNDAMENTALS_SUPPLY_PRESENT",
-          "label": "供给变化出现，转入“供给方面”",
+          "label": "\u4f9b\u7ed9\u53d8\u5316\u51fa\u73b0，\u8f6c\u5165“\u4f9b\u7ed9\u65b9\u9762”",
           "predicate": "fundamentals.supply.present",
           "evidence_schema": [
             "fundamentals.supply"
@@ -92,10 +92,10 @@
         "source": "S1",
         "target": "S3",
         "condition_symbol": "SIGMA_S1_S3_FUNDAMENTALS_SUPPLY_UP",
-        "condition_label": "供给变化走强/增加，转入“需求方面”",
+        "condition_label": "\u4f9b\u7ed9\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u9700\u6c42\u65b9\u9762”",
         "condition": {
           "symbol": "SIGMA_S1_S3_FUNDAMENTALS_SUPPLY_UP",
-          "label": "供给变化走强/增加，转入“需求方面”",
+          "label": "\u4f9b\u7ed9\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u9700\u6c42\u65b9\u9762”",
           "predicate": "fundamentals.supply.up",
           "evidence_schema": [
             "fundamentals.supply"
@@ -122,10 +122,10 @@
         "source": "S2",
         "target": "S3",
         "condition_symbol": "SIGMA_S2_S3_FUNDAMENTALS_SUPPLY_UP",
-        "condition_label": "供给变化走强/增加，转入“需求方面”",
+        "condition_label": "\u4f9b\u7ed9\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u9700\u6c42\u65b9\u9762”",
         "condition": {
           "symbol": "SIGMA_S2_S3_FUNDAMENTALS_SUPPLY_UP",
-          "label": "供给变化走强/增加，转入“需求方面”",
+          "label": "\u4f9b\u7ed9\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u9700\u6c42\u65b9\u9762”",
           "predicate": "fundamentals.supply.up",
           "evidence_schema": [
             "fundamentals.supply"
@@ -152,10 +152,10 @@
         "source": "S2",
         "target": "S4",
         "condition_symbol": "SIGMA_S2_S4_MARKET_PRICE_PRESENT",
-        "condition_label": "价格走势出现，转入“总结和策略”",
+        "condition_label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“\u603b\u7ed3\u548c\u7b56\u7565”",
         "condition": {
           "symbol": "SIGMA_S2_S4_MARKET_PRICE_PRESENT",
-          "label": "价格走势出现，转入“总结和策略”",
+          "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“\u603b\u7ed3\u548c\u7b56\u7565”",
           "predicate": "market.price.present",
           "evidence_schema": [
             "market.price"
@@ -182,10 +182,10 @@
         "source": "S3",
         "target": "S4",
         "condition_symbol": "SIGMA_S3_S4_MARKET_PRICE_UP",
-        "condition_label": "价格走势走强/增加，转入“总结和策略”",
+        "condition_label": "\u4ef7\u683c\u8d70\u52bf\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u603b\u7ed3\u548c\u7b56\u7565”",
         "condition": {
           "symbol": "SIGMA_S3_S4_MARKET_PRICE_UP",
-          "label": "价格走势走强/增加，转入“总结和策略”",
+          "label": "\u4ef7\u683c\u8d70\u52bf\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u603b\u7ed3\u548c\u7b56\u7565”",
           "predicate": "market.price.up",
           "evidence_schema": [
             "market.price"
@@ -212,10 +212,10 @@
         "source": "S3",
         "target": "S5",
         "condition_symbol": "SIGMA_S3_S5_RISK_SIGNAL_VOLATILE",
-        "condition_label": "风险信号波动/不确定，转入“风险提示”",
+        "condition_label": "\u98ce\u9669\u4fe1\u53f7\u6ce2\u52a8/\u4e0d\u786e\u5b9a，\u8f6c\u5165“\u98ce\u9669\u63d0\u793a”",
         "condition": {
           "symbol": "SIGMA_S3_S5_RISK_SIGNAL_VOLATILE",
-          "label": "风险信号波动/不确定，转入“风险提示”",
+          "label": "\u98ce\u9669\u4fe1\u53f7\u6ce2\u52a8/\u4e0d\u786e\u5b9a，\u8f6c\u5165“\u98ce\u9669\u63d0\u793a”",
           "predicate": "risk.signal.volatile",
           "evidence_schema": [
             "risk.signal"
@@ -242,10 +242,10 @@
         "source": "S4",
         "target": "S5",
         "condition_symbol": "SIGMA_S4_S5_DIRECT",
-        "condition_label": "唯一稳定后继，直接转移",
+        "condition_label": "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb",
         "condition": {
           "symbol": "SIGMA_S4_S5_DIRECT",
-          "label": "唯一稳定后继，直接转移",
+          "label": "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb",
           "predicate": "TRUE",
           "evidence_schema": [],
           "mode": "direct",
@@ -272,7 +272,7 @@
       {
         "node_id": "S0",
         "node_type": "root",
-        "template_description": "Cotton报告任务入口",
+        "template_description": "Cotton\u62a5\u544a\u4efb\u52a1\u5165\u53e3",
         "level": 0,
         "parent": null,
         "children": [
@@ -282,7 +282,7 @@
           "S4",
           "S5"
         ],
-        "content_guideline": "根据用户意图和可用证据选择第一个可执行写作状态。",
+        "content_guideline": "\u6839\u636e\u7528\u6237\u610f\u56fe\u548c\u53ef\u7528\u8bc1\u636e\u9009\u62e9\u7b2c\u4e00\u4e2a\u53ef\u6267\u884c\u5199\u4f5c\u72b6\u6001。",
         "required_materials": [],
         "length": 0,
         "act": "route",
@@ -293,28 +293,28 @@
       {
         "node_id": "S1",
         "node_type": "leaf",
-        "template_description": "价格方面",
+        "template_description": "\u4ef7\u683c\u65b9\u9762",
         "level": 1,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“价格方面”完成Cotton报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：截至 7 月 5 日收盘，国际 ICE 美棉期价维持下跌趋势，主力 12 月合约收盘 71.10 美分 / 磅，环比下跌 1.61 美分 / 磅，环比降幅 2.21%。国内郑棉期价反弹后进入弱势震荡走势，郑棉主力 9 月合约收盘至 14770 元 / 吨，环比上涨 65 元 / 吨，环比涨幅 0.44%。",
+        "content_guideline": "\u56f4\u7ed5“\u4ef7\u683c\u65b9\u9762”\u5b8c\u6210Cotton\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u622a\u81f3 7 \u6708 5 \u65e5\u6536\u76d8，\u56fd\u9645 ICE \u7f8e\u68c9\u671f\u4ef7\u7ef4\u6301\u4e0b\u8dcc\u8d8b\u52bf，\u4e3b\u529b 12 \u6708\u5408\u7ea6\u6536\u76d8 71.10 \u7f8e\u5206 / \u78c5，\u73af\u6bd4\u4e0b\u8dcc 1.61 \u7f8e\u5206 / \u78c5，\u73af\u6bd4\u964d\u5e45 2.21%。\u56fd\u5185\u90d1\u68c9\u671f\u4ef7\u53cd\u5f39\u540e\u8fdb\u5165\u5f31\u52bf\u9707\u8361\u8d70\u52bf，\u90d1\u68c9\u4e3b\u529b 9 \u6708\u5408\u7ea6\u6536\u76d8\u81f3 14770 \u5143 / \u5428，\u73af\u6bd4\u4e0a\u6da8 65 \u5143 / \u5428，\u73af\u6bd4\u6da8\u5e45 0.44%。",
         "required_materials": [
-          "价格走势 (market.price)",
-          "需求变化 (fundamentals.demand)",
-          "供给变化 (fundamentals.supply)",
-          "宏观增长 (macro.growth)",
-          "政策与事件 (policy.event)",
-          "库存变化 (fundamentals.inventory)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)",
+          "\u5e93\u5b58\u53d8\u5316 (fundamentals.inventory)"
         ],
         "length": 139,
-        "act": "generate:价格方面",
+        "act": "generate:\u4ef7\u683c\u65b9\u9762",
         "data": [
-          "价格走势 (market.price)",
-          "需求变化 (fundamentals.demand)",
-          "供给变化 (fundamentals.supply)",
-          "宏观增长 (macro.growth)",
-          "政策与事件 (policy.event)",
-          "库存变化 (fundamentals.inventory)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)",
+          "\u5e93\u5b58\u53d8\u5316 (fundamentals.inventory)"
         ],
         "state_order": 1,
         "state_frequency": 0.9596,
@@ -323,28 +323,28 @@
       {
         "node_id": "S2",
         "node_type": "leaf",
-        "template_description": "供给方面",
+        "template_description": "\u4f9b\u7ed9\u65b9\u9762",
         "level": 2,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“供给方面”完成Cotton报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：USDA：1、截止 7 月 1 日，新作美棉种植进度 97%，较上周提高 3 个百分点，本年度播种进度基本完成。棉花质量方面，生长情况好的占比为 44%，生长情况一般的占比为 33%，生长情况不好的占比为 9%。2、截至 6 月 27 日，23/24 年度美国陆地棉净签约量 11.54 万包，较前一周提高 27%，但较前四周均值降低 23%；同期，出口装运量 17.58 万包，较前一周和前四周均值分别提高 25% 和 3%。3、2024/25 年度作物实播面积报告，美棉新年度实播面积在 1167.0 万英亩，同比增",
+        "content_guideline": "\u56f4\u7ed5“\u4f9b\u7ed9\u65b9\u9762”\u5b8c\u6210Cotton\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：USDA：1、\u622a\u6b62 7 \u6708 1 \u65e5，\u65b0\u4f5c\u7f8e\u68c9\u79cd\u690d\u8fdb\u5ea6 97%，\u8f83\u4e0a\u5468\u63d0\u9ad8 3 \u4e2a\u767e\u5206\u70b9，\u672c\u5e74\u5ea6\u64ad\u79cd\u8fdb\u5ea6\u57fa\u672c\u5b8c\u6210。\u68c9\u82b1\u8d28\u91cf\u65b9\u9762，\u751f\u957f\u60c5\u51b5\u597d\u7684\u5360\u6bd4\u4e3a 44%，\u751f\u957f\u60c5\u51b5\u4e00\u822c\u7684\u5360\u6bd4\u4e3a 33%，\u751f\u957f\u60c5\u51b5\u4e0d\u597d\u7684\u5360\u6bd4\u4e3a 9%。2、\u622a\u81f3 6 \u6708 27 \u65e5，23/24 \u5e74\u5ea6\u7f8e\u56fd\u9646\u5730\u68c9\u51c0\u7b7e\u7ea6\u91cf 11.54 \u4e07\u5305，\u8f83\u524d\u4e00\u5468\u63d0\u9ad8 27%，\u4f46\u8f83\u524d\u56db\u5468\u5747\u503c\u964d\u4f4e 23%；\u540c\u671f，\u51fa\u53e3\u88c5\u8fd0\u91cf 17.58 \u4e07\u5305，\u8f83\u524d\u4e00\u5468\u548c\u524d\u56db\u5468\u5747\u503c\u5206\u522b\u63d0\u9ad8 25% \u548c 3%。3、2024/25 \u5e74\u5ea6\u4f5c\u7269\u5b9e\u64ad\u9762\u79ef\u62a5\u544a，\u7f8e\u68c9\u65b0\u5e74\u5ea6\u5b9e\u64ad\u9762\u79ef\u5728 1167.0 \u4e07\u82f1\u4ea9，\u540c\u6bd4\u589e",
         "required_materials": [
-          "供给变化 (fundamentals.supply)",
-          "库存变化 (fundamentals.inventory)",
-          "价格走势 (market.price)",
-          "宏观增长 (macro.growth)",
-          "需求变化 (fundamentals.demand)",
-          "利率与汇率 (macro.rates_fx)"
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u5e93\u5b58\u53d8\u5316 (fundamentals.inventory)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u5229\u7387\u4e0e\u6c47\u7387 (macro.rates_fx)"
         ],
         "length": 304,
-        "act": "generate:供给方面",
+        "act": "generate:\u4f9b\u7ed9\u65b9\u9762",
         "data": [
-          "供给变化 (fundamentals.supply)",
-          "库存变化 (fundamentals.inventory)",
-          "价格走势 (market.price)",
-          "宏观增长 (macro.growth)",
-          "需求变化 (fundamentals.demand)",
-          "利率与汇率 (macro.rates_fx)"
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u5e93\u5b58\u53d8\u5316 (fundamentals.inventory)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u5229\u7387\u4e0e\u6c47\u7387 (macro.rates_fx)"
         ],
         "state_order": 2,
         "state_frequency": 0.9617,
@@ -353,28 +353,28 @@
       {
         "node_id": "S3",
         "node_type": "leaf",
-        "template_description": "需求方面",
+        "template_description": "\u9700\u6c42\u65b9\u9762",
         "level": 3,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“需求方面”完成Cotton报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：国家统计局：1、2024 年 1-5 月，社会消费品零售总额 195237 亿元，同比增长 4.1%。1-5 月服装、鞋帽、针纺织品类商品累计零售额为 5856 亿元，同比增加 2%。中国物流采购联合会：1、2024 年 6 月，中国大宗商品价格指数为 116.8 点，环比小幅回落 1.7%。分行业看，矿产品和化工价格指数环比上涨，有色和黑色价格指数环比下跌。其中，6 月份化工价格指数为 119.3 点，连续六个月上涨，再创年内新高。海关数据：1、2024 年 1-5 月，我国出口纺织品服装 1158.43 亿美元",
+        "content_guideline": "\u56f4\u7ed5“\u9700\u6c42\u65b9\u9762”\u5b8c\u6210Cotton\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u56fd\u5bb6\u7edf\u8ba1\u5c40：1、2024 \u5e74 1-5 \u6708，\u793e\u4f1a\u6d88\u8d39\u54c1\u96f6\u552e\u603b\u989d 195237 \u4ebf\u5143，\u540c\u6bd4\u589e\u957f 4.1%。1-5 \u6708\u670d\u88c5、\u978b\u5e3d、\u9488\u7eba\u7ec7\u54c1\u7c7b\u5546\u54c1\u7d2f\u8ba1\u96f6\u552e\u989d\u4e3a 5856 \u4ebf\u5143，\u540c\u6bd4\u589e\u52a0 2%。\u4e2d\u56fd\u7269\u6d41\u91c7\u8d2d\u8054\u5408\u4f1a：1、2024 \u5e74 6 \u6708，\u4e2d\u56fd\u5927\u5b97\u5546\u54c1\u4ef7\u683c\u6307\u6570\u4e3a 116.8 \u70b9，\u73af\u6bd4\u5c0f\u5e45\u56de\u843d 1.7%。\u5206\u884c\u4e1a\u770b，\u77ff\u4ea7\u54c1\u548c\u5316\u5de5\u4ef7\u683c\u6307\u6570\u73af\u6bd4\u4e0a\u6da8，\u6709\u8272\u548c\u9ed1\u8272\u4ef7\u683c\u6307\u6570\u73af\u6bd4\u4e0b\u8dcc。\u5176\u4e2d，6 \u6708\u4efd\u5316\u5de5\u4ef7\u683c\u6307\u6570\u4e3a 119.3 \u70b9，\u8fde\u7eed\u516d\u4e2a\u6708\u4e0a\u6da8，\u518d\u521b\u5e74\u5185\u65b0\u9ad8。\u6d77\u5173\u6570\u636e：1、2024 \u5e74 1-5 \u6708，\u6211\u56fd\u51fa\u53e3\u7eba\u7ec7\u54c1\u670d\u88c5 1158.43 \u4ebf\u7f8e\u5143",
         "required_materials": [
-          "需求变化 (fundamentals.demand)",
-          "供给变化 (fundamentals.supply)",
-          "利率与汇率 (macro.rates_fx)",
-          "价格走势 (market.price)",
-          "宏观增长 (macro.growth)",
-          "库存变化 (fundamentals.inventory)"
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u5229\u7387\u4e0e\u6c47\u7387 (macro.rates_fx)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u5e93\u5b58\u53d8\u5316 (fundamentals.inventory)"
         ],
         "length": 302,
-        "act": "generate:需求方面",
+        "act": "generate:\u9700\u6c42\u65b9\u9762",
         "data": [
-          "需求变化 (fundamentals.demand)",
-          "供给变化 (fundamentals.supply)",
-          "利率与汇率 (macro.rates_fx)",
-          "价格走势 (market.price)",
-          "宏观增长 (macro.growth)",
-          "库存变化 (fundamentals.inventory)"
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u5229\u7387\u4e0e\u6c47\u7387 (macro.rates_fx)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+          "\u5e93\u5b58\u53d8\u5316 (fundamentals.inventory)"
         ],
         "state_order": 3,
         "state_frequency": 0.9595,
@@ -383,28 +383,28 @@
       {
         "node_id": "S4",
         "node_type": "leaf",
-        "template_description": "总结和策略",
+        "template_description": "\u603b\u7ed3\u548c\u7b56\u7565",
         "level": 4,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“总结和策略”完成Cotton报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：国际方面，美棉新作收获面积高于市场预期，继续利空棉价下跌。美陆地棉出口环比提高，装运量提高，间接提高进口国家的港口库存压力。国内方面，现货企业优先以去库存为主，逢高反弹会有少量套保头寸入场。多数企业已开始筹备新作棉花收购相关工作，普遍认为新花籽棉收购价格偏低。当周，织厂原料库存降至低位，短期内若坯布成品库存有所下降将会对纱线类商品增加采购需求，有利于纱厂成品库存下降。策略方面，套保策略以逢高反弹的期货空单 + CF2409C15000 及以上卖出期权策略为主，9-1 价差维持反套策略。",
+        "content_guideline": "\u56f4\u7ed5“\u603b\u7ed3\u548c\u7b56\u7565”\u5b8c\u6210Cotton\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u56fd\u9645\u65b9\u9762，\u7f8e\u68c9\u65b0\u4f5c\u6536\u83b7\u9762\u79ef\u9ad8\u4e8e\u5e02\u573a\u9884\u671f，\u7ee7\u7eed\u5229\u7a7a\u68c9\u4ef7\u4e0b\u8dcc。\u7f8e\u9646\u5730\u68c9\u51fa\u53e3\u73af\u6bd4\u63d0\u9ad8，\u88c5\u8fd0\u91cf\u63d0\u9ad8，\u95f4\u63a5\u63d0\u9ad8\u8fdb\u53e3\u56fd\u5bb6\u7684\u6e2f\u53e3\u5e93\u5b58\u538b\u529b。\u56fd\u5185\u65b9\u9762，\u73b0\u8d27\u4f01\u4e1a\u4f18\u5148\u4ee5\u53bb\u5e93\u5b58\u4e3a\u4e3b，\u9022\u9ad8\u53cd\u5f39\u4f1a\u6709\u5c11\u91cf\u5957\u4fdd\u5934\u5bf8\u5165\u573a。\u591a\u6570\u4f01\u4e1a\u5df2\u5f00\u59cb\u7b79\u5907\u65b0\u4f5c\u68c9\u82b1\u6536\u8d2d\u76f8\u5173\u5de5\u4f5c，\u666e\u904d\u8ba4\u4e3a\u65b0\u82b1\u7c7d\u68c9\u6536\u8d2d\u4ef7\u683c\u504f\u4f4e。\u5f53\u5468，\u7ec7\u5382\u539f\u6599\u5e93\u5b58\u964d\u81f3\u4f4e\u4f4d，\u77ed\u671f\u5185\u82e5\u576f\u5e03\u6210\u54c1\u5e93\u5b58\u6709\u6240\u4e0b\u964d\u5c06\u4f1a\u5bf9\u7eb1\u7ebf\u7c7b\u5546\u54c1\u589e\u52a0\u91c7\u8d2d\u9700\u6c42，\u6709\u5229\u4e8e\u7eb1\u5382\u6210\u54c1\u5e93\u5b58\u4e0b\u964d。\u7b56\u7565\u65b9\u9762，\u5957\u4fdd\u7b56\u7565\u4ee5\u9022\u9ad8\u53cd\u5f39\u7684\u671f\u8d27\u7a7a\u5355 + CF2409C15000 \u53ca\u4ee5\u4e0a\u5356\u51fa\u671f\u6743\u7b56\u7565\u4e3a\u4e3b，9-1 \u4ef7\u5dee\u7ef4\u6301\u53cd\u5957\u7b56\u7565。",
         "required_materials": [
-          "价格走势 (market.price)",
-          "需求变化 (fundamentals.demand)",
-          "库存变化 (fundamentals.inventory)",
-          "供给变化 (fundamentals.supply)",
-          "市场流动性 (market.liquidity)",
-          "策略信号 (strategy.signal)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u5e93\u5b58\u53d8\u5316 (fundamentals.inventory)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)"
         ],
         "length": 237,
-        "act": "generate:总结和策略",
+        "act": "generate:\u603b\u7ed3\u548c\u7b56\u7565",
         "data": [
-          "价格走势 (market.price)",
-          "需求变化 (fundamentals.demand)",
-          "库存变化 (fundamentals.inventory)",
-          "供给变化 (fundamentals.supply)",
-          "市场流动性 (market.liquidity)",
-          "策略信号 (strategy.signal)"
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u5e93\u5b58\u53d8\u5316 (fundamentals.inventory)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+          "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)"
         ],
         "state_order": 4,
         "state_frequency": 0.9606,
@@ -413,28 +413,28 @@
       {
         "node_id": "S5",
         "node_type": "leaf",
-        "template_description": "风险提示",
+        "template_description": "\u98ce\u9669\u63d0\u793a",
         "level": 5,
         "parent": "S0",
         "children": [],
-        "content_guideline": "围绕“风险提示”完成Cotton报告中的独立语义写作任务，引用可核验的状态级证据。 历史样例语义：国际和国内宏观环境变化，中国市场下游订单变化。",
+        "content_guideline": "\u56f4\u7ed5“\u98ce\u9669\u63d0\u793a”\u5b8c\u6210Cotton\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。 \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：\u56fd\u9645\u548c\u56fd\u5185\u5b8f\u89c2\u73af\u5883\u53d8\u5316，\u4e2d\u56fd\u5e02\u573a\u4e0b\u6e38\u8ba2\u5355\u53d8\u5316。",
         "required_materials": [
-          "风险信号 (risk.signal)",
-          "需求变化 (fundamentals.demand)",
-          "供给变化 (fundamentals.supply)",
-          "价格走势 (market.price)",
-          "利率与汇率 (macro.rates_fx)",
-          "库存变化 (fundamentals.inventory)"
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5229\u7387\u4e0e\u6c47\u7387 (macro.rates_fx)",
+          "\u5e93\u5b58\u53d8\u5316 (fundamentals.inventory)"
         ],
         "length": 37,
-        "act": "generate:风险提示",
+        "act": "generate:\u98ce\u9669\u63d0\u793a",
         "data": [
-          "风险信号 (risk.signal)",
-          "需求变化 (fundamentals.demand)",
-          "供给变化 (fundamentals.supply)",
-          "价格走势 (market.price)",
-          "利率与汇率 (macro.rates_fx)",
-          "库存变化 (fundamentals.inventory)"
+          "\u98ce\u9669\u4fe1\u53f7 (risk.signal)",
+          "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+          "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+          "\u4ef7\u683c\u8d70\u52bf (market.price)",
+          "\u5229\u7387\u4e0e\u6c47\u7387 (macro.rates_fx)",
+          "\u5e93\u5b58\u53d8\u5316 (fundamentals.inventory)"
         ],
         "state_order": 5,
         "state_frequency": 0.9621,
@@ -443,16 +443,16 @@
     ]
   },
   "material_requirements_summary": [
-    "价格走势 (market.price)",
-    "供给变化 (fundamentals.supply)",
-    "利率与汇率 (macro.rates_fx)",
-    "宏观增长 (macro.growth)",
-    "市场流动性 (market.liquidity)",
-    "库存变化 (fundamentals.inventory)",
-    "政策与事件 (policy.event)",
-    "策略信号 (strategy.signal)",
-    "需求变化 (fundamentals.demand)",
-    "风险信号 (risk.signal)"
+    "\u4ef7\u683c\u8d70\u52bf (market.price)",
+    "\u4f9b\u7ed9\u53d8\u5316 (fundamentals.supply)",
+    "\u5229\u7387\u4e0e\u6c47\u7387 (macro.rates_fx)",
+    "\u5b8f\u89c2\u589e\u957f (macro.growth)",
+    "\u5e02\u573a\u6d41\u52a8\u6027 (market.liquidity)",
+    "\u5e93\u5b58\u53d8\u5316 (fundamentals.inventory)",
+    "\u653f\u7b56\u4e0e\u4e8b\u4ef6 (policy.event)",
+    "\u7b56\u7565\u4fe1\u53f7 (strategy.signal)",
+    "\u9700\u6c42\u53d8\u5316 (fundamentals.demand)",
+    "\u98ce\u9669\u4fe1\u53f7 (risk.signal)"
   ],
   "dfa": {
     "kind": "condition-labeled-semantic-dfa",
@@ -467,8 +467,8 @@
     "alphabet": [
       {
         "symbol": "SIGMA_S0_S1_QUERY_INTENT_S1",
-        "label": "用户意图要求“价格方面”",
-        "predicate": "query.intent == '价格方面'",
+        "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u4ef7\u683c\u65b9\u9762”",
+        "predicate": "query.intent == '\u4ef7\u683c\u65b9\u9762'",
         "evidence_schema": [
           "query.intent"
         ],
@@ -480,8 +480,8 @@
       },
       {
         "symbol": "SIGMA_S0_S2_QUERY_INTENT_S2",
-        "label": "用户意图要求“供给方面”",
-        "predicate": "query.intent == '供给方面'",
+        "label": "\u7528\u6237\u610f\u56fe\u8981\u6c42“\u4f9b\u7ed9\u65b9\u9762”",
+        "predicate": "query.intent == '\u4f9b\u7ed9\u65b9\u9762'",
         "evidence_schema": [
           "query.intent"
         ],
@@ -493,7 +493,7 @@
       },
       {
         "symbol": "SIGMA_S1_S2_FUNDAMENTALS_SUPPLY_PRESENT",
-        "label": "供给变化出现，转入“供给方面”",
+        "label": "\u4f9b\u7ed9\u53d8\u5316\u51fa\u73b0，\u8f6c\u5165“\u4f9b\u7ed9\u65b9\u9762”",
         "predicate": "fundamentals.supply.present",
         "evidence_schema": [
           "fundamentals.supply"
@@ -512,7 +512,7 @@
       },
       {
         "symbol": "SIGMA_S1_S3_FUNDAMENTALS_SUPPLY_UP",
-        "label": "供给变化走强/增加，转入“需求方面”",
+        "label": "\u4f9b\u7ed9\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u9700\u6c42\u65b9\u9762”",
         "predicate": "fundamentals.supply.up",
         "evidence_schema": [
           "fundamentals.supply"
@@ -531,7 +531,7 @@
       },
       {
         "symbol": "SIGMA_S2_S3_FUNDAMENTALS_SUPPLY_UP",
-        "label": "供给变化走强/增加，转入“需求方面”",
+        "label": "\u4f9b\u7ed9\u53d8\u5316\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u9700\u6c42\u65b9\u9762”",
         "predicate": "fundamentals.supply.up",
         "evidence_schema": [
           "fundamentals.supply"
@@ -550,7 +550,7 @@
       },
       {
         "symbol": "SIGMA_S2_S4_MARKET_PRICE_PRESENT",
-        "label": "价格走势出现，转入“总结和策略”",
+        "label": "\u4ef7\u683c\u8d70\u52bf\u51fa\u73b0，\u8f6c\u5165“\u603b\u7ed3\u548c\u7b56\u7565”",
         "predicate": "market.price.present",
         "evidence_schema": [
           "market.price"
@@ -569,7 +569,7 @@
       },
       {
         "symbol": "SIGMA_S3_S4_MARKET_PRICE_UP",
-        "label": "价格走势走强/增加，转入“总结和策略”",
+        "label": "\u4ef7\u683c\u8d70\u52bf\u8d70\u5f3a/\u589e\u52a0，\u8f6c\u5165“\u603b\u7ed3\u548c\u7b56\u7565”",
         "predicate": "market.price.up",
         "evidence_schema": [
           "market.price"
@@ -588,7 +588,7 @@
       },
       {
         "symbol": "SIGMA_S3_S5_RISK_SIGNAL_VOLATILE",
-        "label": "风险信号波动/不确定，转入“风险提示”",
+        "label": "\u98ce\u9669\u4fe1\u53f7\u6ce2\u52a8/\u4e0d\u786e\u5b9a，\u8f6c\u5165“\u98ce\u9669\u63d0\u793a”",
         "predicate": "risk.signal.volatile",
         "evidence_schema": [
           "risk.signal"
@@ -607,7 +607,7 @@
       },
       {
         "symbol": "SIGMA_S4_S5_DIRECT",
-        "label": "唯一稳定后继，直接转移",
+        "label": "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb",
         "predicate": "TRUE",
         "evidence_schema": [],
         "mode": "direct",

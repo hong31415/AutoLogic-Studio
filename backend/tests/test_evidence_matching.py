@@ -19,8 +19,8 @@ def card(kind, symbol, title="", date="2026-11-12", publisher="Wire", sid=""):
 
 
 def scenario():
-    nodes=[("S1","高频数据观察","macro"),("S2","工业","review"),("S3","地产","review"),
-           ("S4","内需","review"),("S5","外需","review"),("S6","价格","price"),("S7","风险提示","risk")]
+    nodes=[("S1","\u9ad8\u9891\u6570\u636e\u89c2\u5bdf","macro"),("S2","\u5de5\u4e1a","review"),("S3","\u5730\u4ea7","review"),
+           ("S4","\u5185\u9700","review"),("S5","\u5916\u9700","review"),("S6","\u4ef7\u683c","price"),("S7","\u98ce\u9669\u63d0\u793a","risk")]
     template={"nodes":[dict(id=k,label=l,evidence_role=r) for k,l,r in nodes]}
     materials={k:dict(label=l,evidence_bindings=[card(QUOTE,"NVDA")]) for k,l,_ in nodes}
     materials["S1"]["evidence_bindings"]=[card(MACRO,"DGS10"),card(FILING,"NVDA")]
@@ -78,7 +78,7 @@ def test_cross_section_facts_and_batched_priority_refs(monkeypatch):
         c["records"][0]["snippet"]="z"*2100
     index_sources(mats,a["evidence_steps"])
     plans(mats,a["template"],a["evidence_steps"],a["query_context"],a["query"])
-    sections=[dict(node_id="S5",label="外需",order=1,content=mats["S7"]["evidence_bindings"][0]["canonical_fact_text"])]
+    sections=[dict(node_id="S5",label="\u5916\u9700",order=1,content=mats["S7"]["evidence_bindings"][0]["canonical_fact_text"])]
     link_verbatim(sections,mats)
     assert sections[0]["citations"][0]["evidence_ids"]==["E4"]
     prompt=json.loads(build_prompt("NVDA","2026-12-11",sections,mats))

@@ -1,20 +1,38 @@
-# AutoLogic Studio · Evidence-Grounded Writing DFA Platform
+# AutoLogic Studio
 
-**[Try the interactive demo](https://hong31415.github.io/AutoLogic-Studio/)** · [Extended video tour (4:56)](https://hong31415.github.io/AutoLogic-Studio/video.html) · [Local setup](#quick-start-on-windows) · [MIT License](LICENSE)
+[**Explore the interactive demo**](https://hong31415.github.io/AutoLogic-Studio/) &nbsp; · &nbsp; [**Watch the two-minute video**](https://www.youtube.com/watch?v=7jqls7QMEUM) &nbsp; · &nbsp; [Local installation](#quick-start-on-windows) &nbsp; · &nbsp; [MIT License](LICENSE)
 
-Click **Enter AutoLogic Studio**, choose **NVDA holdings** under **Market snapshots**, and press **Enter**. Switch between **Evidence links**, **Sub-DFA**, and **Report** to see which records support each section and how the sections fit together.
+AutoLogic Studio learns how writers organize professional reports. A writing DFA represents recurring sections and the conditions for moving between them. For a new request, the system selects a path, gathers evidence for each section and drafts a report that readers can inspect.
 
-The browser demo uses bundled historical snapshots and needs no API key. The ETF holdings example is separate from the paper’s macroeconomic case study. Live retrieval and model generation require the Python backend.
+## Open a report in one click
 
-[在线体验](https://hong31415.github.io/AutoLogic-Studio/) · 进入系统后，在「全球市场快照」中选择「英伟达持仓」，按回车查看每一节用到的证据、写作路径和报告正文。
+Each link opens the original question and its saved result. Select **Evidence links** to inspect the source records, **Sub-DFA** to follow the writing decisions, or **Report** to read the sections. Select **Examples** to return to the gallery. No installation or API key is required.
 
-AutoLogic Studio is a bilingual, evidence-driven research report workspace. It induces a reusable Global Writing DFA from historical reports, constructs a Query-Specific Sub-DFA for each request, binds market evidence to its states, exposes the complete execution trace, and generates or revises structured reports in Chinese or English.
+| Open example | What to inspect |
+| --- | --- |
+| [**NVIDIA vs. Nasdaq · video example →**](https://hong31415.github.io/AutoLogic-Studio/?example=nvda) | Follow a Macro DFA through eight states and read the seven sections shown in the video. |
+| [ETF holdings →](https://hong31415.github.io/AutoLogic-Studio/?example=etf) | Match a fund's NVIDIA weight to its disclosure date. |
+| [US employment and inflation →](https://hong31415.github.io/AutoLogic-Studio/?example=jobs) | Compare nonfarm payrolls, ADP and CPI release dates. |
+| [Oil and shipping →](https://hong31415.github.io/AutoLogic-Studio/?example=oil) | Compare Brent and WTI with news about the Strait of Hormuz. |
+| [Fed decisions and politics →](https://hong31415.github.io/AutoLogic-Studio/?example=rates) | Separate rate decisions from political commentary. |
+| [Metals weekly →](https://hong31415.github.io/AutoLogic-Studio/?example=metals) | Trace prices and inventories through the weekly report. |
+| [Rising yields →](https://hong31415.github.io/AutoLogic-Studio/?example=yields) | Compare the extra macro risk branch with the metals example. |
+
+### The NVIDIA request in the video
+
+> Please prepare a stock analysis report on NVIDIA (NVDA) covering November 1 to December 11, 2026. Compare NVIDIA’s market performance with the Nasdaq Composite and examine the potential impact of changes in US 10-year Treasury yields and WTI crude oil prices on technology stock valuations. Focus on stock price movements and trading volume, incorporating major corporate news, developments in the artificial intelligence industry, US policy changes, and macroeconomic conditions. Identify the key drivers of unusual price fluctuations and assess market risks for the coming quarter.
+
+The report compares the first trading close on November 2 with December 11. NVIDIA fell 36.89% and the Nasdaq Composite fell 6.26% in the recorded example. The report then examines trading volume, interest rates, oil prices, company news and policy risks.
+
+[Watch the request and results](https://www.youtube.com/watch?v=7jqls7QMEUM&t=73s) or [jump to the report](https://www.youtube.com/watch?v=7jqls7QMEUM&t=106s). The recording shows **409 unique evidence items**, **8 states** and **7 sections**. A candidate item can appear in multiple sections. Its presence alone does not establish a citation or a causal link.
+
+The browser example pairs the video transcript with **143 public evidence items** rebuilt from the included dataset. It does not call a live model or reproduce every record from the recording. See the [evidence guide](EVIDENCE.md) for coverage, dates and limitations.
 
 ## Running this source release
 
 This repository contains the research demo and its Python backend. It has no bundled account credentials or personal work history. The Windows portable distribution and its encrypted configuration are managed separately.
 
-For an offline walkthrough, install the dependencies below and run the website. Open **Switch writing DFA**, select **NVDA · Driver check**, then choose **Use offline example**. The demonstration uses historical snapshots. For live generation, configure your own providers in **API Settings**. The optional **Claude / API** and **GPT / API** profiles use a third-party gateway configured by the server operator.
+For a separate offline walkthrough in the locally installed application, install the dependencies below and run the website. Open **Switch writing DFA**, select **NVDA · Driver check**, then choose **Use offline example**. The demonstration uses historical snapshots. For live generation, configure your own providers in **API Settings**. The optional **Claude / API** and **GPT / API** profiles use a third-party gateway configured by the server operator.
 
 In **My DFA**, select a node and choose **Add Section after** to create a branch. Choose **Connect from** to change the incoming link of a section you added. Saving updates the local copy only.
 
@@ -36,7 +54,7 @@ In **My DFA**, select a node and choose **Add Section after** to create a branch
 ## Repository layout
 
 ```text
-subdfa-report-platform/
+AutoLogic-Studio/
   backend/
     app/                       # HTTP API, pipeline, providers, persistence
     logicrag_core/             # Bundled DFA learning and query-processing code
@@ -55,7 +73,7 @@ Personal queries, custom user DFAs, raw corpora, retrieved market data, logs, pe
 
 ## Frontend demo and complete application
 
-For the global evidence feeds, example queries, snapshot dates and limitations, see the [Chinese demo guide](全球市场证据演示.md).
+For the global evidence feeds, example queries, snapshot dates and limitations, see the [evidence guide](EVIDENCE.md).
 
 The static frontend can show an offline demonstration, but live market data and model-generated conclusions require the Python backend. Follow the Windows quick start below to run the complete application. The frontend is served at `http://127.0.0.1:8790/` by default.
 

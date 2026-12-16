@@ -4,10 +4,10 @@ const evidenceTrace = (() => {
   const esc=s=>escapeHtml(s);
   const unique=items=>[...new Set(items)];
   const modes={
-    calculation:["计算依据","Calculation"],
-    record:["记录摘取","Source record"],
-    verbatim:["原文匹配","Exact text"],
-    model:["模型标注","Model citation"]
+    calculation:["\u8ba1\u7b97\u4f9d\u636e","Calculation"],
+    record:["\u8bb0\u5f55\u6458\u53d6","Source record"],
+    verbatim:["\u539f\u6587\u5339\u914d","Exact text"],
+    model:["\u6a21\u578b\u6807\u6ce8","Model citation"]
   };
   // Older reports did not store quote IDs. A literal or a pair of distinctive
   // values can help a reader find a record, but cannot recover the original citation.
@@ -28,13 +28,13 @@ const evidenceTrace = (() => {
       let pairs=[],subject;
       if(c.type==="MARKET_QUOTE") {
         pairs=[[k.open_close,k.end_close],[k.period_high,k.period_low]];
-        subject=({__proto__:null,NVDA:/英伟达|NVIDIA|\bNVDA\b/i,"^IXIC":/纳指|纳斯达克|Nasdaq/i,"CL=F":/WTI|原油/i})[c.endpoint];
+        subject=({__proto__:null,NVDA:/\u82f1\u4f1f\u8fbe|NVIDIA|\bNVDA\b/i,"^IXIC":/\u7eb3\u6307|\u7eb3\u65af\u8fbe\u514b|Nasdaq/i,"CL=F":/WTI|\u539f\u6cb9/i})[c.endpoint];
       } else if(c.type==="MACRO_SIGNAL" && c.endpoint==="DGS10") {
         pairs=[[c.records[0]?.value,c.records.at(-1)?.value]];
-        subject=/十年期|10\s*年期|10[ -]?(?:year|yr|y)\b/i;
+        subject=/\u5341\u5e74\u671f|10\s*\u5e74\u671f|10[ -]?(?:year|yr|y)\b/i;
       } else if(c.type==="SEC_FILING" && k.revenue_usd && k.net_income_usd) {
         pairs=[[k.revenue_usd/1e8,k.net_income_usd/1e8]];
-        subject=/(?:营收|收入).*净利/;
+        subject=/(?:\u8425\u6536|\u6536\u5165).*\u51c0\u5229/;
       } else continue;
       for(const [a,b] of pairs) {
         if(!num(a)||!num(b)||num(a)===num(b)) continue;
@@ -49,7 +49,7 @@ const evidenceTrace = (() => {
         const prices=new Set(c.records.flatMap(r=>[r.high,r.low,r.open,r.close]).map(num).filter(Boolean));
         const priceSentence=sentences.find(s=>{
           if(!subject.test(s)) return false;
-          const values=[...s.replace(/,/g,"").matchAll(/(\d+\.\d+)\s*(?:美元|元|点|USD|pts\b)/ig)].map(m=>m[1]);
+          const values=[...s.replace(/,/g,"").matchAll(/(\d+\.\d+)\s*(?:\u7f8e\u5143|\u5143|\u70b9|USD|pts\b)/ig)].map(m=>m[1]);
           return new Set(values.filter(n=>prices.has(n))).size>=2;
         });
         if(priceSentence) add(c,priceSentence);
@@ -118,14 +118,14 @@ const evidenceTrace = (() => {
       checked:pool.sources.filter(c=>tests.has(c))};
   }
   function counts(trace,group=trace) {
-    if(!trace.published) return t("候选材料","Candidates");
-    if(group===trace?trace.hasCitations:group.tracked) return t(`正文引用 ${group.cited.length}`,`Cited ${group.cited.length}`);
-    if(group.matched.length) return t(`文本匹配 ${group.matched.length}`,`Text matches ${group.matched.length}`);
-    return t("无引用记录","No citation log");
+    if(!trace.published) return t("\u5019\u9009\u6750\u6599","Candidates");
+    if(group===trace?trace.hasCitations:group.tracked) return t(`\u6b63\u6587\u5f15\u7528 ${group.cited.length}`,`Cited ${group.cited.length}`);
+    if(group.matched.length) return t(`\u6587\u672c\u5339\u914d ${group.matched.length}`,`Text matches ${group.matched.length}`);
+    return t("\u65e0\u5f15\u7528\u8bb0\u5f55","No citation log");
   }
   function restLabel(trace,group=trace) {
     return (group===trace?trace.hasCitations && !trace.hasMatches:group.tracked)?
-      t("未引用","Uncited"):t("其余材料","Other items");
+      t("\u672a\u5f15\u7528","Uncited"):t("\u5176\u4f59\u6750\u6599","Other items");
   }
   function refButton(card,item,entry,version) {
     const title=t(...modes[entry.method])+" · "+card.ref+" · "+card.title;
@@ -173,13 +173,13 @@ const evidenceTrace = (() => {
     const first=rows.find(r=>r.cited.length) || rows.find(r=>r.matched.length) || rows.find(r=>r.test) || rows[0];
     const methods=unique(rows.flatMap(r=>r.quotes.map(q=>q.method)));
     const summary=methods.includes("model") ?
-      t("点击句后编号核对模型标注的出处。标注不代表结论已核实。","Select an ID to inspect a model citation. Check the claim against the source.") :
-      cited.length ? t("点击句后编号查看对应的原始资料。","Select an ID after a claim to inspect its sources.") :
-      trace.hasMatches?t("未留存引用记录，可查看与正文相符的文本和数据。","No original citations. Review text and value matches.") : t("未找到逐句引用，可按段落查看候选材料。","No sentence references. Browse candidates by section.");
-    return `<div class="et-summary"><div><strong>${t("证据绑定","Evidence links")}</strong>
-      <span>${t("证据库","Library")} <b>${m.cards.length}</b></span><span>${t("关联正文","In text")} <b>${trace.hasCitations?cited.length:"—"}</b></span>
-      <span>${t("分支判定","Branch inputs")} <b>${trace.indexed?checked.length:"—"}</b></span></div>
-      <small>${summary}</small><button type="button" data-bind-open="${first.row.i}" data-version="${version}">${t("查看绑定过程","Trace evidence")} →</button></div>`;
+      t("\u70b9\u51fb\u53e5\u540e\u7f16\u53f7\u6838\u5bf9\u6a21\u578b\u6807\u6ce8\u7684\u51fa\u5904。\u6807\u6ce8\u4e0d\u4ee3\u8868\u7ed3\u8bba\u5df2\u6838\u5b9e。","Select an ID to inspect a model citation. Check the claim against the source.") :
+      cited.length ? t("\u70b9\u51fb\u53e5\u540e\u7f16\u53f7\u67e5\u770b\u5bf9\u5e94\u7684\u539f\u59cb\u8d44\u6599。","Select an ID after a claim to inspect its sources.") :
+      trace.hasMatches?t("\u672a\u7559\u5b58\u5f15\u7528\u8bb0\u5f55，\u53ef\u67e5\u770b\u4e0e\u6b63\u6587\u76f8\u7b26\u7684\u6587\u672c\u548c\u6570\u636e。","No original citations. Review text and value matches.") : t("\u672a\u627e\u5230\u9010\u53e5\u5f15\u7528，\u53ef\u6309\u6bb5\u843d\u67e5\u770b\u5019\u9009\u6750\u6599。","No sentence references. Browse candidates by section.");
+    return `<div class="et-summary"><div><strong>${t("\u8bc1\u636e\u7ed1\u5b9a","Evidence links")}</strong>
+      <span>${t("\u8bc1\u636e\u5e93","Library")} <b>${m.cards.length}</b></span><span>${t("\u5173\u8054\u6b63\u6587","In text")} <b>${trace.hasCitations?cited.length:"—"}</b></span>
+      <span>${t("\u5206\u652f\u5224\u5b9a","Branch inputs")} <b>${trace.indexed?checked.length:"—"}</b></span></div>
+      <small>${summary}</small><button type="button" data-bind-open="${first.row.i}" data-version="${version}">${t("\u67e5\u770b\u7ed1\u5b9a\u8fc7\u7a0b","Trace evidence")} →</button></div>`;
   }
   const button=(kind,title,text,attrs,tip="")=>`<button type="button" class="et-step et-${kind}" ${attrs} title="${esc(tip||text)}">
     <span>${title}</span><strong>${esc(text)}</strong></button>`;
@@ -194,43 +194,43 @@ const evidenceTrace = (() => {
     const stop=route?.row.step?.selected_condition==="STOP";
     const actual=test ? `${test.subject} ${test.value}${test.unit || ""} ${test.op} ${test.threshold}${test.unit || ""}` : "";
     const condition=actual ? actual+" → "+next :
-      stop ? t("转移中止","Stopped") : next ? (route.row.step?.decision?.mode==="default"?t("默认分支","Default"):t("按结构","By structure"))+" → "+next :
-      route?.row.step?.selected_condition==="END" ? t("本段为终点","End of path") : t("查看子 DFA","Inspect Sub-DFA");
+      stop ? t("\u8f6c\u79fb\u4e2d\u6b62","Stopped") : next ? (route.row.step?.decision?.mode==="default"?t("\u9ed8\u8ba4\u5206\u652f","Default"):t("\u6309\u7ed3\u6784","By structure"))+" → "+next :
+      route?.row.step?.selected_condition==="END" ? t("\u672c\u6bb5\u4e3a\u7ec8\u70b9","End of path") : t("\u67e5\u770b\u5b50 DFA","Inspect Sub-DFA");
     const bound=group.sources.length;
     const binding=published && (trace.hasCitations||trace.hasMatches) ? (row?row.id+" · ":"")+counts(trace,group) :
-      t(`${bound} 份候选材料`,`${bound} candidates`);
+      t(`${bound} \u4efd\u5019\u9009\u6750\u6599`,`${bound} candidates`);
     const sourceCount=unique(group.sources.map(c=>c.provider)).length;
     const selected=scope==="all"?'aria-pressed="true"':'aria-pressed="false"';
     const target=item || trace.rows.find(r=>r.cited.length) || trace.rows.find(r=>r.matched.length) || trace.rows.find(r=>r.section);
-    const output=!published ? state.reportReady?t("正文未生成","Unavailable"):t("等待正文","Awaiting text") :
-      !target?.section?t("本版未保留此段","Section removed"):
-      group.cited.length?t(`${group.cited.length} 条出处 · 定位正文`,`${group.cited.length} sources · Show text`):t("无逐句标注 · 看正文","No citations · Show text");
-    const name=row ? row.id+" · "+row.name : t("全部段落","All sections");
-    return `<div class="et-chain" aria-label="${t("证据绑定过程","Evidence flow")}">
-      ${button("source",t("01　检索来源","01　Sources"),t(`${sourceCount} 个来源 · 检索记录`,`${sourceCount} providers · Log`),"data-bv-audit")}
-      ${button("bind",m.analysis.retrieving?t("02　候选资料","02　Candidates"):t("02　段落绑定","02　Section links"),binding,"data-et-filter=all "+selected,name)}
-      ${button("branch",t("03　转移判定","03　Transition"),condition,`data-et-node="${esc(src || "")}"`,test?test.label+" · "+condition:condition)}
-      ${button("text",t("04　正文溯源","04　Report"),output,target?.section?`data-et-text="${target.row.i}" data-version="${version}"`:"disabled")}
+    const output=!published ? state.reportReady?t("\u6b63\u6587\u672a\u751f\u6210","Unavailable"):t("\u7b49\u5f85\u6b63\u6587","Awaiting text") :
+      !target?.section?t("\u672c\u7248\u672a\u4fdd\u7559\u6b64\u6bb5","Section removed"):
+      group.cited.length?t(`${group.cited.length} \u6761\u51fa\u5904 · \u5b9a\u4f4d\u6b63\u6587`,`${group.cited.length} sources · Show text`):t("\u65e0\u9010\u53e5\u6807\u6ce8 · \u770b\u6b63\u6587","No citations · Show text");
+    const name=row ? row.id+" · "+row.name : t("\u5168\u90e8\u6bb5\u843d","All sections");
+    return `<div class="et-chain" aria-label="${t("\u8bc1\u636e\u7ed1\u5b9a\u8fc7\u7a0b","Evidence flow")}">
+      ${button("source",t("01　\u68c0\u7d22\u6765\u6e90","01　Sources"),t(`${sourceCount} \u4e2a\u6765\u6e90 · \u68c0\u7d22\u8bb0\u5f55`,`${sourceCount} providers · Log`),"data-bv-audit")}
+      ${button("bind",m.analysis.retrieving?t("02　\u5019\u9009\u8d44\u6599","02　Candidates"):t("02　\u6bb5\u843d\u7ed1\u5b9a","02　Section links"),binding,"data-et-filter=all "+selected,name)}
+      ${button("branch",t("03　\u8f6c\u79fb\u5224\u5b9a","03　Transition"),condition,`data-et-node="${esc(src || "")}"`,test?test.label+" · "+condition:condition)}
+      ${button("text",t("04　\u6b63\u6587\u6eaf\u6e90","04　Report"),output,target?.section?`data-et-text="${target.row.i}" data-version="${version}"`:"disabled")}
     </div>`;
   }
   function filters(trace,row,scope) {
     const group=trace.rows[row?.i] || trace;
-    const filters=[["all",t("全部","All"),group.sources.length]];
+    const filters=[["all",t("\u5168\u90e8","All"),group.sources.length]];
     if(trace.published) {
-      if(row?group.tracked:trace.hasCitations) filters.push(["cited",t("已引用","Cited"),group.cited.length]);
-      if(group.matched.length) filters.push(["matched",t("文本匹配","Matched"),group.matched.length]);
+      if(row?group.tracked:trace.hasCitations) filters.push(["cited",t("\u5df2\u5f15\u7528","Cited"),group.cited.length]);
+      if(group.matched.length) filters.push(["matched",t("\u6587\u672c\u5339\u914d","Matched"),group.matched.length]);
       if(row?group.tracked||group.matched.length:trace.hasCitations||trace.hasMatches) filters.push(["rest",restLabel(trace,group),group.rest.length]);
     }
     return [...filters,...evidenceRanking.filters(trace,row,group),
-      ["checked",t("判定","Branch"),group.checked.length]].map(([key,title,count])=>
+      ["checked",t("\u5224\u5b9a","Branch"),group.checked.length]].map(([key,title,count])=>
       `<button type="button" data-et-filter="${key}" aria-pressed="${scope===key}" ${!count && scope!==key?"disabled":""}>${title} <b>${key==="cited"&&!trace.hasCitations || key==="checked"&&!trace.indexed?"—":count}</b></button>`).join("");
   }
   function badge(trace,row,card) {
     const group=trace.rows[row?.i] || trace;
     const marks=[];
-    if(group.cited.includes(card)) marks.push(t("已引用","Cited"));
-    else if(group.matched.includes(card)) marks.push(t("文本匹配","Text match"));
-    if(group.checked.includes(card)) marks.push(t("判定","Guard"));
+    if(group.cited.includes(card)) marks.push(t("\u5df2\u5f15\u7528","Cited"));
+    else if(group.matched.includes(card)) marks.push(t("\u6587\u672c\u5339\u914d","Text match"));
+    if(group.checked.includes(card)) marks.push(t("\u5224\u5b9a","Guard"));
     return marks.length?`<span class="et-mark">${marks.join(" · ")}</span>`:"";
   }
   function excerpts(trace,row,card,quoteIndex) {
@@ -240,38 +240,38 @@ const evidenceTrace = (() => {
     for(const item of items) {
       const r=item.row;
       for(const hit of item.matches.filter(h=>h.card===card)) entries.push(
-        `<button type="button" data-et-text="${r.i}" data-version="${trace.version}"><b>${esc(r.id)} · ${t("文本匹配，未记录原始引用","Text match, no original citation")} ↗</b><span data-i18n-skip>${esc(hit.quote)}</span></button>`);
+        `<button type="button" data-et-text="${r.i}" data-version="${trace.version}"><b>${esc(r.id)} · ${t("\u6587\u672c\u5339\u914d，\u672a\u8bb0\u5f55\u539f\u59cb\u5f15\u7528","Text match, no original citation")} ↗</b><span data-i18n-skip>${esc(hit.quote)}</span></button>`);
       if(item.checked.includes(card)) entries.push(
-        `<button type="button" data-et-node="${esc(r.id)}" class="et-rule"><b>${t("转移判定","Branch")} · ${esc(r.id)} → ${esc(r.step.next_state_id)}</b>
+        `<button type="button" data-et-node="${esc(r.id)}" class="et-rule"><b>${t("\u8f6c\u79fb\u5224\u5b9a","Branch")} · ${esc(r.id)} → ${esc(r.step.next_state_id)}</b>
         <span>${esc(item.test.subject)} ${esc(item.test.value)}${esc(item.test.unit)} ${esc(item.test.op)} ${esc(item.test.threshold)}${esc(item.test.unit)} ↗</span></button>`);
       for(const q of item.quotes.filter(v=>v.cards.includes(card))) {
         const selected=row && q.i===quoteIndex;
-        const extra=r.cards.includes(card)?"":t(" · 跨段引用"," · Cross-section");
+        const extra=r.cards.includes(card)?"":t(" · \u8de8\u6bb5\u5f15\u7528"," · Cross-section");
         const text=`<button type="button" data-et-text="${r.i}" data-quote="${q.i}" data-et-ref="${card.ref}" data-version="${trace.version}" class="${selected?"et-picked":""}">
           <b>${esc(r.id)} · ${t(...modes[q.method])}${extra} ↗</b><span data-i18n-skip>${esc(q.quote)}</span></button>`;
         const peers=q.cards.filter(source=>source!==card);
-        const related=peers.length ? `<div class="et-peers"><span>${t("同句出处","Also cited")}</span>${peers.map(source=>
+        const related=peers.length ? `<div class="et-peers"><span>${t("\u540c\u53e5\u51fa\u5904","Also cited")}</span>${peers.map(source=>
           `<button type="button" data-et-peer="${source.ref}" data-row="${r.i}" data-quote="${q.i}" title="${esc(source.title)}">${source.ref} · ${esc(source.endpoint)} ↗</button>`).join("")}</div>` : "";
         const link=related?`<div class="et-claim">${text}${related}</div>`:text;
         if(selected) entries.unshift(link); else entries.push(link);
       }
     }
     if(!entries.length && trace.m.analysis.retrieving) return "";
-    if(!entries.length && trace.m.ranked) return `<div class="et-only">${trace.published?t("未记录该材料对应的原句或分支判定。","No sentence or branch reference recorded for this item."):t("正文出处将在生成后显示。","Citations will appear after drafting.")}</div>`;
-    if(!entries.length) return `<div class="et-only">${trace.published?t("仅有段落绑定，未记录对应原句或分支判定。","Available to the section. No sentence or branch link recorded."):t("已绑定到段落。","Available to the section.")}</div>`;
+    if(!entries.length && trace.m.ranked) return `<div class="et-only">${trace.published?t("\u672a\u8bb0\u5f55\u8be5\u6750\u6599\u5bf9\u5e94\u7684\u539f\u53e5\u6216\u5206\u652f\u5224\u5b9a。","No sentence or branch reference recorded for this item."):t("\u6b63\u6587\u51fa\u5904\u5c06\u5728\u751f\u6210\u540e\u663e\u793a。","Citations will appear after drafting.")}</div>`;
+    if(!entries.length) return `<div class="et-only">${trace.published?t("\u4ec5\u6709\u6bb5\u843d\u7ed1\u5b9a，\u672a\u8bb0\u5f55\u5bf9\u5e94\u539f\u53e5\u6216\u5206\u652f\u5224\u5b9a。","Available to the section. No sentence or branch link recorded."):t("\u5df2\u7ed1\u5b9a\u5230\u6bb5\u843d。","Available to the section.")}</div>`;
     return `<div class="et-excerpts">${entries.join("")}</div>`;
   }
   function journal(trace) {
     const stages=trace.rows.filter(item=>item.row.step);
     if(!stages.length) return "";
-    return `<h2>${t("逐段绑定记录","Section binding log")}</h2>
+    return `<h2>${t("\u9010\u6bb5\u7ed1\u5b9a\u8bb0\u5f55","Section binding log")}</h2>
       <div class="bv-scroll"><table class="et-journal"><thead><tr>
-      ${[t("写作状态","State"),...(trace.m.ranked?[t("优先材料","Priority"),t("核心 / 辅助 / 背景","Core / Support / Context")]:[t("段落可用","Available")]),t("正文引用","Cited"),...(trace.hasMatches?[t("文本匹配","Matches")]:[]),t("转移依据","Transition"),t("下一状态","Next"),t("处理用时","Elapsed")].map(s=>`<th>${s}</th>`).join("")}
+      ${[t("\u5199\u4f5c\u72b6\u6001","State"),...(trace.m.ranked?[t("\u4f18\u5148\u6750\u6599","Priority"),t("\u6838\u5fc3 / \u8f85\u52a9 / \u80cc\u666f","Core / Support / Context")]:[t("\u6bb5\u843d\u53ef\u7528","Available")]),t("\u6b63\u6587\u5f15\u7528","Cited"),...(trace.hasMatches?[t("\u6587\u672c\u5339\u914d","Matches")]:[]),t("\u8f6c\u79fb\u4f9d\u636e","Transition"),t("\u4e0b\u4e00\u72b6\u6001","Next"),t("\u5904\u7406\u7528\u65f6","Elapsed")].map(s=>`<th>${s}</th>`).join("")}
       </tr></thead><tbody>${stages.map(({row,cited,matched,tracked,checked,test,core,support,background})=>{
         const s=row.step, stop=s.selected_condition==="STOP";
         const reason=test ? `${test.subject} ${test.value}${test.unit||""} ${test.op} ${test.threshold}${test.unit||""}`:
-          stop ? t("证据或条件不足","Unresolved") : s.decision?.mode==="default"?t("默认分支","Default"):
-          s.next_state_id ? t("结构转移","Structural"):s.selected_condition==="END"?t("终点","End"):t("待判定","Pending");
+          stop ? t("\u8bc1\u636e\u6216\u6761\u4ef6\u4e0d\u8db3","Unresolved") : s.decision?.mode==="default"?t("\u9ed8\u8ba4\u5206\u652f","Default"):
+          s.next_state_id ? t("\u7ed3\u6784\u8f6c\u79fb","Structural"):s.selected_condition==="END"?t("\u7ec8\u70b9","End"):t("\u5f85\u5224\u5b9a","Pending");
         return `<tr><td><button type="button" data-bind-open="${row.i}">${esc(row.id)} · ${esc(row.name)} ↗</button></td>
           <td>${row.cards.length}</td>${trace.m.ranked?`<td>${core?.length||0} / ${support?.length||0} / ${background?.length||0}</td>`:""}<td>${tracked?cited.length:"—"}</td>${trace.hasMatches?`<td>${tracked?"—":matched.length}</td>`:""}<td>${esc(reason)} ${checked.map(c=>c.ref).join(" ")}</td>
           <td><button type="button" data-et-node="${esc(row.id)}">${esc(s.next_state_id||s.selected_condition||"—")} ↗</button></td>

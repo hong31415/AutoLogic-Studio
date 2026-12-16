@@ -167,7 +167,7 @@ def read_and_write(payload, system, send, temperature):
         except RuntimeError as exc:
             if not any(word in str(exc).lower() for word in (
                 "context_length", "maximum context", "too many tokens", "context window",
-                "input is too long", "prompt is too long", "http 413", "上下文长度")):
+                "input is too long", "prompt is too long", "http 413", "\u4e0a\u4e0b\u6587\u957f\u5ea6")):
                 raise
             budget = min(budget, max(12000, _size(raw) // 2))
 
@@ -179,20 +179,20 @@ def read_and_write(payload, system, send, temperature):
         "Use the model's source-attributed evidence_notes from all batches as the shared catalog. "
         "Combine events across batches and keep the requested section order."]
     if _size(encode(final)) >= budget:
-        raise RuntimeError("报告正文或修改要求已超出单次输入预算，请提高 SUBDFA_PROMPT_BYTES。")
+        raise RuntimeError("\u62a5\u544a\u6b63\u6587\u6216\u4fee\u6539\u8981\u6c42\u5df2\u8d85\u51fa\u5355\u6b21\u8f93\u5165\u9884\u7b97，\u8bf7\u63d0\u9ad8 SUBDFA_PROMPT_BYTES。")
     common = {k:payload[k] for k in ("query","original_request","revision_instruction","date","report_date")
               if k in payload}
     common["focus"] = [{k:s[k] for k in ("node_id","label","writing_focus","evidence_tiers","missing_direct_data") if k in s} for s in final["sections"]]
     limit = budget - _size(encode(common)) - 512
     if limit < 1000:
-        raise RuntimeError("查询超过分批阅读预算，请提高 SUBDFA_PROMPT_BYTES。")
+        raise RuntimeError("\u67e5\u8be2\u8d85\u8fc7\u5206\u6279\u9605\u8bfb\u9884\u7b97，\u8bf7\u63d0\u9ad8 SUBDFA_PROMPT_BYTES。")
     items = catalog
     for level in range(4):
         notes = []
         for group in _groups(items, limit):
             note = send(READ_SYSTEM, encode({**common, "evidence":group}), 0.1)
             if not isinstance(note,str) or not note.strip():
-                raise RuntimeError("模型未返回本批证据的阅读结果，未跳过此批继续写作。")
+                raise RuntimeError("\u6a21\u578b\u672a\u8fd4\u56de\u672c\u6279\u8bc1\u636e\u7684\u9605\u8bfb\u7ed3\u679c，\u672a\u8df3\u8fc7\u6b64\u6279\u7ee7\u7eed\u5199\u4f5c。")
             notes.append({"batch":len(notes)+1, "notes":note})
         if not level:
             stats["reading_batches"] = len(notes)
@@ -203,4 +203,4 @@ def read_and_write(payload, system, send, temperature):
         if _size(encode(notes)) >= _size(encode(items)):
             break
         items = notes
-    raise RuntimeError("分批阅读结果仍超出模型输入预算，未截断证据。请提高 SUBDFA_PROMPT_BYTES。")
+    raise RuntimeError("\u5206\u6279\u9605\u8bfb\u7ed3\u679c\u4ecd\u8d85\u51fa\u6a21\u578b\u8f93\u5165\u9884\u7b97，\u672a\u622a\u65ad\u8bc1\u636e。\u8bf7\u63d0\u9ad8 SUBDFA_PROMPT_BYTES。")

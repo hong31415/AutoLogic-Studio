@@ -40,12 +40,12 @@ GENERATION_PROVIDERS: dict[str, dict[str, Any]] = {
         "attrs": ("kimi_api_key", "kimi_model", "kimi_base_url"),
     },
     "doubao": {
-        "label": "豆包 / Volcengine",
+        "label": "\u8c46\u5305 / Volcengine",
         "env": ("DOUBAO_API_KEY", "DOUBAO_MODEL", "DOUBAO_BASE_URL"),
         "attrs": ("doubao_api_key", "doubao_model", "doubao_base_url"),
     },
     "custom": {
-        "label": "自定义兼容接口",
+        "label": "\u81ea\u5b9a\u4e49\u517c\u5bb9\u63a5\u53e3",
         "env": ("CUSTOM_GENERATION_API_KEY", "CUSTOM_GENERATION_MODEL", "CUSTOM_GENERATION_BASE_URL"),
         "attrs": (
             "custom_generation_api_key",
@@ -57,7 +57,7 @@ GENERATION_PROVIDERS: dict[str, dict[str, Any]] = {
 
 EMBEDDING_PROVIDERS: dict[str, dict[str, Any]] = {
     "dashscope": {
-        "label": "阿里云百炼 / DashScope",
+        "label": "\u963f\u91cc\u4e91\u767e\u70bc / DashScope",
         "env": (
             "DASHSCOPE_EMBEDDING_API_KEY",
             "DASHSCOPE_EMBEDDING_MODEL",
@@ -79,7 +79,7 @@ EMBEDDING_PROVIDERS: dict[str, dict[str, Any]] = {
         ),
     },
     "doubao": {
-        "label": "豆包 Embedding",
+        "label": "\u8c46\u5305 Embedding",
         "env": ("DOUBAO_EMBEDDING_API_KEY", "DOUBAO_EMBEDDING_MODEL", "DOUBAO_EMBEDDING_BASE_URL"),
         "attrs": (
             "doubao_embedding_api_key",
@@ -88,7 +88,7 @@ EMBEDDING_PROVIDERS: dict[str, dict[str, Any]] = {
         ),
     },
     "zhipu": {
-        "label": "智谱 Embedding",
+        "label": "\u667a\u8c31 Embedding",
         "env": ("ZHIPU_EMBEDDING_API_KEY", "ZHIPU_EMBEDDING_MODEL", "ZHIPU_EMBEDDING_BASE_URL"),
         "attrs": (
             "zhipu_embedding_api_key",
@@ -97,7 +97,7 @@ EMBEDDING_PROVIDERS: dict[str, dict[str, Any]] = {
         ),
     },
     "custom": {
-        "label": "自定义兼容接口",
+        "label": "\u81ea\u5b9a\u4e49\u517c\u5bb9\u63a5\u53e3",
         "env": ("CUSTOM_EMBEDDING_API_KEY", "CUSTOM_EMBEDDING_MODEL", "CUSTOM_EMBEDDING_BASE_URL"),
         "attrs": (
             "custom_embedding_api_key",

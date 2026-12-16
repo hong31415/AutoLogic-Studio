@@ -11,12 +11,12 @@ from app.services.weather_data import retrieve_weather_materials, select_cities,
 
 class HistoricalWeatherTests(unittest.TestCase):
     def test_weather_source_does_not_add_a_domain_or_override_original_detection(self) -> None:
-        query = "2023-11-01 至 2024-03-31 的皖北历史天气，关注亳州、阜阳"
+        query = "2023-11-01 \u81f3 2024-03-31 \u7684\u7696\u5317\u5386\u53f2\u5929\u6c14，\u5173\u6ce8\u4eb3\u5dde、\u961c\u9633"
         self.assertNotIn("weather", DOMAIN_SPECS)
         self.assertEqual(select_domain(query)[0], "general")
         self.assertEqual(select_domain(query, "agriculture")[0], "agriculture")
         self.assertEqual(extract_date_range(query), ("2023-11-01", "2024-03-31"))
-        self.assertEqual(select_cities(query), ["亳州", "阜阳"])
+        self.assertEqual(select_cities(query), ["\u4eb3\u5dde", "\u961c\u9633"])
 
     def test_monthly_summary_uses_available_daily_values(self) -> None:
         payload = {"daily": {
@@ -34,24 +34,24 @@ class HistoricalWeatherTests(unittest.TestCase):
         self.assertEqual(records[0]["minimum_date"], "2023-11-02")
 
     def test_unrelated_region_is_not_silently_mapped_to_north_anhui(self) -> None:
-        with self.assertRaisesRegex(ValueError, "仅覆盖皖北五市"):
-            select_cities("上海 2023 年历史天气")
+        with self.assertRaisesRegex(ValueError, "\u4ec5\u8986\u76d6\u7696\u5317\u4e94\u5e02"):
+            select_cities("\u4e0a\u6d77 2023 \u5e74\u5386\u53f2\u5929\u6c14")
 
     def test_weather_query_keeps_the_original_generation_task(self) -> None:
-        prompt = build_prompt("2023年天气预报", "2023-11-30", [], {})
+        prompt = build_prompt("2023\u5e74\u5929\u6c14\u9884\u62a5", "2023-11-30", [], {})
         self.assertIn("financial research report state by state", prompt)
         self.assertNotIn("historical weather review state by state", prompt)
 
     @patch("app.services.weather_data._fetch_city")
     def test_bindings_preserve_source_and_reanalysis_warning(self, fetch_city) -> None:
         fetch_city.return_value = {
-            "city": "亳州", "latitude": 33.88, "longitude": 115.77,
+            "city": "\u4eb3\u5dde", "latitude": 33.88, "longitude": 115.77,
             "source_url": "https://archive-api.open-meteo.com/v1/archive?test=1",
             "records": [{"month": "2023-11", "precipitation_mm": 2.5}], "days": 30,
         }
         result = retrieve_weather_materials(
-            query="亳州历史天气", start_date="2023-11-01", query_date="2023-11-30",
-            order=["S1"], frontend_node_by_id={"S1": {"label": "月度气温变化", "materials": []}},
+            query="\u4eb3\u5dde\u5386\u53f2\u5929\u6c14", start_date="2023-11-01", query_date="2023-11-30",
+            order=["S1"], frontend_node_by_id={"S1": {"label": "\u6708\u5ea6\u6c14\u6e29\u53d8\u5316", "materials": []}},
         )
         self.assertEqual(result["mode"], "historical-weather")
         self.assertEqual(result["summary"]["found"], 1)

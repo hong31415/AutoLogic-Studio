@@ -8,7 +8,7 @@ from app.services.deepseek import build_prompt
 
 class EvidencePromptWeightingTests(unittest.TestCase):
     def test_prompt_separates_primary_records_from_weighted_baseline(self) -> None:
-        sections = [{"node_id": "S1", "label": "行情回顾", "order": 1, "content": "draft"}]
+        sections = [{"node_id": "S1", "label": "\u884c\u60c5\u56de\u987e", "order": 1, "content": "draft"}]
         materials = {
             "S1": {
                 "required_materials": ["market.price"],

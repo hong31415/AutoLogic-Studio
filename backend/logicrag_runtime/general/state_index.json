@@ -9,9 +9,9 @@
     {
       "state_id": "1",
       "node_id": "1",
-      "label": "通用研究报告结构",
-      "desc": "组织 General Research 报告的整体写作逻辑。",
-      "embedding_text": "通用研究报告结构\n组织 General Research 报告的整体写作逻辑。",
+      "label": "\u901a\u7528\u7814\u7a76\u62a5\u544a\u7ed3\u6784",
+      "desc": "\u7ec4\u7ec7 General Research \u62a5\u544a\u7684\u6574\u4f53\u5199\u4f5c\u903b\u8f91。",
+      "embedding_text": "\u901a\u7528\u7814\u7a76\u62a5\u544a\u7ed3\u6784\n\u7ec4\u7ec7 General Research \u62a5\u544a\u7684\u6574\u4f53\u5199\u4f5c\u903b\u8f91。",
       "embedding": [
         0.0,
         0.0,
@@ -426,9 +426,9 @@
     {
       "state_id": "1.1",
       "node_id": "1.1",
-      "label": "背景回顾",
-      "desc": "围绕“背景回顾”生成 General Research 报告段落。可使用的状态别名和材料要求包括：背景回顾, background, context, facts, metrics, conclusion, risk。",
-      "embedding_text": "背景回顾\n围绕“背景回顾”生成 General Research 报告段落。可使用的状态别名和材料要求包括：背景回顾, background, context, facts, metrics, conclusion, risk。",
+      "label": "\u80cc\u666f\u56de\u987e",
+      "desc": "\u56f4\u7ed5“\u80cc\u666f\u56de\u987e”\u751f\u6210 General Research \u62a5\u544a\u6bb5\u843d。\u53ef\u4f7f\u7528\u7684\u72b6\u6001\u522b\u540d\u548c\u6750\u6599\u8981\u6c42\u5305\u62ec：\u80cc\u666f\u56de\u987e, background, context, facts, metrics, conclusion, risk。",
+      "embedding_text": "\u80cc\u666f\u56de\u987e\n\u56f4\u7ed5“\u80cc\u666f\u56de\u987e”\u751f\u6210 General Research \u62a5\u544a\u6bb5\u843d。\u53ef\u4f7f\u7528\u7684\u72b6\u6001\u522b\u540d\u548c\u6750\u6599\u8981\u6c42\u5305\u62ec：\u80cc\u666f\u56de\u987e, background, context, facts, metrics, conclusion, risk。",
       "embedding": [
         0.05109761,
         0.05109761,
@@ -821,7 +821,7 @@
         "parent": "1",
         "children": [],
         "required_materials": [
-          "背景回顾",
+          "\u80cc\u666f\u56de\u987e",
           "background",
           "context",
           "facts",
@@ -845,9 +845,9 @@
     {
       "state_id": "1.2",
       "node_id": "1.2",
-      "label": "关键事实",
-      "desc": "围绕“关键事实”生成 General Research 报告段落。可使用的状态别名和材料要求包括：关键事实, facts, evidence, background, metrics, conclusion, risk。",
-      "embedding_text": "关键事实\n围绕“关键事实”生成 General Research 报告段落。可使用的状态别名和材料要求包括：关键事实, facts, evidence, background, metrics, conclusion, risk。",
+      "label": "\u5173\u952e\u4e8b\u5b9e",
+      "desc": "\u56f4\u7ed5“\u5173\u952e\u4e8b\u5b9e”\u751f\u6210 General Research \u62a5\u544a\u6bb5\u843d。\u53ef\u4f7f\u7528\u7684\u72b6\u6001\u522b\u540d\u548c\u6750\u6599\u8981\u6c42\u5305\u62ec：\u5173\u952e\u4e8b\u5b9e, facts, evidence, background, metrics, conclusion, risk。",
+      "embedding_text": "\u5173\u952e\u4e8b\u5b9e\n\u56f4\u7ed5“\u5173\u952e\u4e8b\u5b9e”\u751f\u6210 General Research \u62a5\u544a\u6bb5\u843d。\u53ef\u4f7f\u7528\u7684\u72b6\u6001\u522b\u540d\u548c\u6750\u6599\u8981\u6c42\u5305\u62ec：\u5173\u952e\u4e8b\u5b9e, facts, evidence, background, metrics, conclusion, risk。",
       "embedding": [
         0.10206207,
         0.05103104,
@@ -1240,7 +1240,7 @@
         "parent": "1",
         "children": [],
         "required_materials": [
-          "关键事实",
+          "\u5173\u952e\u4e8b\u5b9e",
           "facts",
           "evidence",
           "background",
@@ -1264,9 +1264,9 @@
     {
       "state_id": "1.3",
       "node_id": "1.3",
-      "label": "指标分析",
-      "desc": "围绕“指标分析”生成 General Research 报告段落。可使用的状态别名和材料要求包括：指标分析, metrics, indicator, background, facts, conclusion, risk。",
-      "embedding_text": "指标分析\n围绕“指标分析”生成 General Research 报告段落。可使用的状态别名和材料要求包括：指标分析, metrics, indicator, background, facts, conclusion, risk。",
+      "label": "\u6307\u6807\u5206\u6790",
+      "desc": "\u56f4\u7ed5“\u6307\u6807\u5206\u6790”\u751f\u6210 General Research \u62a5\u544a\u6bb5\u843d。\u53ef\u4f7f\u7528\u7684\u72b6\u6001\u522b\u540d\u548c\u6750\u6599\u8981\u6c42\u5305\u62ec：\u6307\u6807\u5206\u6790, metrics, indicator, background, facts, conclusion, risk。",
+      "embedding_text": "\u6307\u6807\u5206\u6790\n\u56f4\u7ed5“\u6307\u6807\u5206\u6790”\u751f\u6210 General Research \u62a5\u544a\u6bb5\u843d。\u53ef\u4f7f\u7528\u7684\u72b6\u6001\u522b\u540d\u548c\u6750\u6599\u8981\u6c42\u5305\u62ec：\u6307\u6807\u5206\u6790, metrics, indicator, background, facts, conclusion, risk。",
       "embedding": [
         0.05479966,
         0.05479966,
@@ -1659,7 +1659,7 @@
         "parent": "1",
         "children": [],
         "required_materials": [
-          "指标分析",
+          "\u6307\u6807\u5206\u6790",
           "metrics",
           "indicator",
           "background",
@@ -1683,9 +1683,9 @@
     {
       "state_id": "1.4",
       "node_id": "1.4",
-      "label": "结论判断",
-      "desc": "围绕“结论判断”生成 General Research 报告段落。可使用的状态别名和材料要求包括：结论判断, conclusion, outlook, background, facts, metrics, risk。",
-      "embedding_text": "结论判断\n围绕“结论判断”生成 General Research 报告段落。可使用的状态别名和材料要求包括：结论判断, conclusion, outlook, background, facts, metrics, risk。",
+      "label": "\u7ed3\u8bba\u5224\u65ad",
+      "desc": "\u56f4\u7ed5“\u7ed3\u8bba\u5224\u65ad”\u751f\u6210 General Research \u62a5\u544a\u6bb5\u843d。\u53ef\u4f7f\u7528\u7684\u72b6\u6001\u522b\u540d\u548c\u6750\u6599\u8981\u6c42\u5305\u62ec：\u7ed3\u8bba\u5224\u65ad, conclusion, outlook, background, facts, metrics, risk。",
+      "embedding_text": "\u7ed3\u8bba\u5224\u65ad\n\u56f4\u7ed5“\u7ed3\u8bba\u5224\u65ad”\u751f\u6210 General Research \u62a5\u544a\u6bb5\u843d。\u53ef\u4f7f\u7528\u7684\u72b6\u6001\u522b\u540d\u548c\u6750\u6599\u8981\u6c42\u5305\u62ec：\u7ed3\u8bba\u5224\u65ad, conclusion, outlook, background, facts, metrics, risk。",
       "embedding": [
         0.05307449,
         0.05307449,
@@ -2078,7 +2078,7 @@
         "parent": "1",
         "children": [],
         "required_materials": [
-          "结论判断",
+          "\u7ed3\u8bba\u5224\u65ad",
           "conclusion",
           "outlook",
           "background",
@@ -2102,9 +2102,9 @@
     {
       "state_id": "1.5",
       "node_id": "1.5",
-      "label": "风险提示",
-      "desc": "围绕“风险提示”生成 General Research 报告段落。可使用的状态别名和材料要求包括：风险提示, risk warning, downside risk, 不及预期, background, facts, metrics, conclusion, risk。",
-      "embedding_text": "风险提示\n围绕“风险提示”生成 General Research 报告段落。可使用的状态别名和材料要求包括：风险提示, risk warning, downside risk, 不及预期, background, facts, metrics, conclusion, risk。",
+      "label": "\u98ce\u9669\u63d0\u793a",
+      "desc": "\u56f4\u7ed5“\u98ce\u9669\u63d0\u793a”\u751f\u6210 General Research \u62a5\u544a\u6bb5\u843d。\u53ef\u4f7f\u7528\u7684\u72b6\u6001\u522b\u540d\u548c\u6750\u6599\u8981\u6c42\u5305\u62ec：\u98ce\u9669\u63d0\u793a, risk warning, downside risk, \u4e0d\u53ca\u9884\u671f, background, facts, metrics, conclusion, risk。",
+      "embedding_text": "\u98ce\u9669\u63d0\u793a\n\u56f4\u7ed5“\u98ce\u9669\u63d0\u793a”\u751f\u6210 General Research \u62a5\u544a\u6bb5\u843d。\u53ef\u4f7f\u7528\u7684\u72b6\u6001\u522b\u540d\u548c\u6750\u6599\u8981\u6c42\u5305\u62ec：\u98ce\u9669\u63d0\u793a, risk warning, downside risk, \u4e0d\u53ca\u9884\u671f, background, facts, metrics, conclusion, risk。",
       "embedding": [
         0.04415108,
         0.08830216,
@@ -2497,10 +2497,10 @@
         "parent": "1",
         "children": [],
         "required_materials": [
-          "风险提示",
+          "\u98ce\u9669\u63d0\u793a",
           "risk warning",
           "downside risk",
-          "不及预期",
+          "\u4e0d\u53ca\u9884\u671f",
           "background",
           "facts",
           "metrics",

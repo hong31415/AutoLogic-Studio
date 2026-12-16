@@ -119,7 +119,7 @@ def test_gateway_and_model_cannot_be_mixed(bad):
 def test_write_and_revise(provider, model, path, revise):
     settings = profiles(provider)
     setattr(settings, provider + "_model", model)
-    text = "市场交易平稳，后续仍需观察。"
+    text = "\u5e02\u573a\u4ea4\u6613\u5e73\u7a33，\u540e\u7eed\u4ecd\u9700\u89c2\u5bdf。"
     content = json.dumps({"sections": [{"node_id": "s1", "content": text}]})
     response = {
         "messages": {"content": [{"type": "thinking"}, {"type": "text", "text": content}]},
@@ -128,15 +128,15 @@ def test_write_and_revise(provider, model, path, revise):
         ]}], "status": "completed"},
         "chat/completions": {"choices": [{"message": {"content": content}, "finish_reason": "stop"}]},
     }[path]
-    drafts = [{"label": "市场", "order": 1, "node_id": "s1", "content": "初稿", "evidence_verified": True}]
-    card = {"status": "found", "canonical_fact_text": "市场交易平稳"}
-    args = dict(settings=settings, query="市场周报", date="2026-12-14",
+    drafts = [{"label": "\u5e02\u573a", "order": 1, "node_id": "s1", "content": "\u521d\u7a3f", "evidence_verified": True}]
+    card = {"status": "found", "canonical_fact_text": "\u5e02\u573a\u4ea4\u6613\u5e73\u7a33"}
+    args = dict(settings=settings, query="\u5e02\u573a\u5468\u62a5", date="2026-12-14",
                 materials={"s1": {"evidence_bindings": [card]}})
     with patch("app.services.report_gateway.HTTPSConnection") as connection:
         conn = connection.return_value
         conn.getresponse.return_value.status = 200
         conn.getresponse.return_value.read.return_value = json.dumps(response).encode()
-        sections = (refine_sections(**args, sections=drafts, instruction="精简")
+        sections = (refine_sections(**args, sections=drafts, instruction="\u7cbe\u7b80")
                     if revise else generate_sections(**args, draft_sections=drafts))
         assert sections[0]["content"] == text
         assert sections[0]["generation_quality"] == ("ai_refined" if revise else "ai")
@@ -146,7 +146,7 @@ def test_write_and_revise(provider, model, path, revise):
         assert (verb, url) == ("POST", "/v1/" + path)
         body = json.loads(raw)
         assert body["model"] == model
-        assert "市场交易平稳" in raw.decode()
+        assert "\u5e02\u573a\u4ea4\u6613\u5e73\u7a33" in raw.decode()
         assert "test-" not in raw.decode()
         if path == "messages":
             assert headers["x-api-key"] == "test-claude-only" and "Authorization" not in headers

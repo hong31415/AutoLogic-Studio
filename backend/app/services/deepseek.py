@@ -225,7 +225,7 @@ def _report_text(profile: dict[str, str], system: str, prompt: str, timeout: int
         detail = exc.read().decode("utf-8", errors="replace").replace(profile["api_key"], "[redacted]")
         raise RuntimeError(f"{profile['provider']} HTTP {exc.code}" + (
             " context_length" if any(k in detail.lower() for k in ("context_length","context window","maximum context",
-                "too many tokens","input is too long","prompt is too long","上下文长度")) else "")) from exc
+                "too many tokens","input is too long","prompt is too long","\u4e0a\u4e0b\u6587\u957f\u5ea6")) else "")) from exc
     except URLError as exc:
         raise RuntimeError(f"Cannot reach {profile['provider']} API: {exc.reason}") from exc
 

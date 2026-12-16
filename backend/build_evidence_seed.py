@@ -22,14 +22,14 @@ def build(folder):
             groups["ak_quote",ticker] = [dict(date=r["date"][:10], currency="CNY",
                 **{k:r[k] for k in ("high","low","close","volume")}) for r in rows]
         elif p.name=="sw801050.data":
-            groups["ak_quote","801050"] = [dict(date=r["日期"][:10],currency="pts",high=r["最高"],
-                low=r["最低"],close=r["收盘"],volume=r["成交量"]) for r in json.loads(p.read_bytes())]
+            groups["ak_quote","801050"] = [dict(date=r["\u65e5\u671f"][:10],currency="pts",high=r["\u6700\u9ad8"],
+                low=r["\u6700\u4f4e"],close=r["\u6536\u76d8"],volume=r["\u6210\u4ea4\u91cf"]) for r in json.loads(p.read_bytes())]
         elif p.name.startswith("fund_etf_hist_em"):
-            groups["ak_quote",symbol[-6:]] = [dict(date=r["日期"][:10],currency="CNY",high=r["最高"],
-                low=r["最低"],close=r["收盘"],volume=r["成交量"]) for r in json.loads(p.read_bytes())]
+            groups["ak_quote",symbol[-6:]] = [dict(date=r["\u65e5\u671f"][:10],currency="CNY",high=r["\u6700\u9ad8"],
+                low=r["\u6700\u4f4e"],close=r["\u6536\u76d8"],volume=r["\u6210\u4ea4\u91cf"]) for r in json.loads(p.read_bytes())]
         elif p.name == "macro_usa_cpi_yoy.json":
-            groups["us_macro","CPI"] = [dict(date=r["发布日期"][:10],period=r["时间"][:7],value=r["现值"])
-                for r in json.loads(p.read_bytes()) if r["现值"] is not None and r["发布日期"]]
+            groups["us_macro","CPI"] = [dict(date=r["\u53d1\u5e03\u65e5\u671f"][:10],period=r["\u65f6\u95f4"][:7],value=r["\u73b0\u503c"])
+                for r in json.loads(p.read_bytes()) if r["\u73b0\u503c"] is not None and r["\u53d1\u5e03\u65e5\u671f"]]
         elif p.name == "em_nfp":
             current = date.today().isoformat()
             latest = max((r for r in feed.em_rows(p.read_bytes()) if r["date"]<=current),key=lambda r:r["date"])

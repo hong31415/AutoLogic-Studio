@@ -407,7 +407,7 @@ class Retrieval:
             sym = prices["instrument"]
             card["key_metrics"].update(same_date_change_pct=delta,comparison_symbol=sym,previous_close_date=prior[-2]["date"])
             card["price_source_url"] = prices["source_url"]
-            note = "same-date close vs prior session" if self.ctx["en"] else "同日收盘较上一交易日"
+            note = "same-date close vs prior session" if self.ctx["en"] else "\u540c\u65e5\u6536\u76d8\u8f83\u4e0a\u4e00\u4ea4\u6613\u65e5"
             card["raw_text"] = card["canonical_fact_text"] = card["canonical_fact_text"]+f" · {sym} {note} {delta:+.2f}%"
 
     def get(self,kind):
@@ -433,7 +433,7 @@ class Retrieval:
             return
         spread=round(a["pct_change"]-b["pct_change"],2)
         a.update(relative_return_pp=spread,comparison_symbol=second["endpoint"])
-        caption = "return less" if self.ctx["en"] else "区间涨跌幅减去"
-        unit = "pp" if self.ctx["en"] else "个百分点"
+        caption = "return less" if self.ctx["en"] else "\u533a\u95f4\u6da8\u8dcc\u5e45\u51cf\u53bb"
+        unit = "pp" if self.ctx["en"] else "\u4e2a\u767e\u5206\u70b9"
         first["raw_text"]=first["canonical_fact_text"]=(
             first["canonical_fact_text"]+f' · {first["endpoint"]} {caption} {second["endpoint"]} = {spread:+.2f} {unit}')

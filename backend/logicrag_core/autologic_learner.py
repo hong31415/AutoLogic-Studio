@@ -22,23 +22,23 @@ VIRTUAL_INITIAL_STATE = "S0"
 
 
 EVIDENCE_SCHEMA: Sequence[Tuple[str, str, Sequence[str]]] = (
-    ("market.price", "价格走势", ("价格", "金价", "银价", "铜价", "铝价", "指数", "期货", "现货", "涨", "跌")),
-    ("market.liquidity", "市场流动性", ("成交", "资金流", "申购", "赎回", "持仓", "融资", "融券")),
-    ("fundamentals.supply", "供给变化", ("供给", "供应", "产量", "产能", "进口", "出口", "减产", "停产", "开工")),
-    ("fundamentals.demand", "需求变化", ("需求", "消费", "下游", "订单", "销量", "采购")),
-    ("fundamentals.inventory", "库存变化", ("库存", "仓单", "去库", "累库")),
-    ("macro.rates_fx", "利率与汇率", ("利率", "降息", "加息", "美元", "汇率", "美债", "流动性")),
-    ("macro.growth", "宏观增长", ("GDP", "PMI", "工业", "地产", "内需", "外需", "就业", "通胀", "CPI", "PPI")),
-    ("policy.event", "政策与事件", ("政策", "关税", "制裁", "地缘", "冲突", "监管", "会议")),
-    ("risk.signal", "风险信号", ("风险", "不及预期", "波动", "不确定", "下行", "扰动")),
-    ("strategy.signal", "策略信号", ("建议", "配置", "评级", "目标价", "增持", "买入", "谨慎")),
+    ("market.price", "\u4ef7\u683c\u8d70\u52bf", ("\u4ef7\u683c", "\u91d1\u4ef7", "\u94f6\u4ef7", "\u94dc\u4ef7", "\u94dd\u4ef7", "\u6307\u6570", "\u671f\u8d27", "\u73b0\u8d27", "\u6da8", "\u8dcc")),
+    ("market.liquidity", "\u5e02\u573a\u6d41\u52a8\u6027", ("\u6210\u4ea4", "\u8d44\u91d1\u6d41", "\u7533\u8d2d", "\u8d4e\u56de", "\u6301\u4ed3", "\u878d\u8d44", "\u878d\u5238")),
+    ("fundamentals.supply", "\u4f9b\u7ed9\u53d8\u5316", ("\u4f9b\u7ed9", "\u4f9b\u5e94", "\u4ea7\u91cf", "\u4ea7\u80fd", "\u8fdb\u53e3", "\u51fa\u53e3", "\u51cf\u4ea7", "\u505c\u4ea7", "\u5f00\u5de5")),
+    ("fundamentals.demand", "\u9700\u6c42\u53d8\u5316", ("\u9700\u6c42", "\u6d88\u8d39", "\u4e0b\u6e38", "\u8ba2\u5355", "\u9500\u91cf", "\u91c7\u8d2d")),
+    ("fundamentals.inventory", "\u5e93\u5b58\u53d8\u5316", ("\u5e93\u5b58", "\u4ed3\u5355", "\u53bb\u5e93", "\u7d2f\u5e93")),
+    ("macro.rates_fx", "\u5229\u7387\u4e0e\u6c47\u7387", ("\u5229\u7387", "\u964d\u606f", "\u52a0\u606f", "\u7f8e\u5143", "\u6c47\u7387", "\u7f8e\u503a", "\u6d41\u52a8\u6027")),
+    ("macro.growth", "\u5b8f\u89c2\u589e\u957f", ("GDP", "PMI", "\u5de5\u4e1a", "\u5730\u4ea7", "\u5185\u9700", "\u5916\u9700", "\u5c31\u4e1a", "\u901a\u80c0", "CPI", "PPI")),
+    ("policy.event", "\u653f\u7b56\u4e0e\u4e8b\u4ef6", ("\u653f\u7b56", "\u5173\u7a0e", "\u5236\u88c1", "\u5730\u7f18", "\u51b2\u7a81", "\u76d1\u7ba1", "\u4f1a\u8bae")),
+    ("risk.signal", "\u98ce\u9669\u4fe1\u53f7", ("\u98ce\u9669", "\u4e0d\u53ca\u9884\u671f", "\u6ce2\u52a8", "\u4e0d\u786e\u5b9a", "\u4e0b\u884c", "\u6270\u52a8")),
+    ("strategy.signal", "\u7b56\u7565\u4fe1\u53f7", ("\u5efa\u8bae", "\u914d\u7f6e", "\u8bc4\u7ea7", "\u76ee\u6807\u4ef7", "\u589e\u6301", "\u4e70\u5165", "\u8c28\u614e")),
 )
 
 
 DIRECTION_RULES: Sequence[Tuple[str, str, str]] = (
-    ("up", "走强/增加", r"上涨|上升|增加|增长|改善|回升|走强|扩张|去库|增持|买入"),
-    ("down", "走弱/减少", r"下跌|下降|减少|回落|走弱|收缩|累库|减持|不及预期|下行"),
-    ("volatile", "波动/不确定", r"波动|震荡|不确定|扰动|分化|风险"),
+    ("up", "\u8d70\u5f3a/\u589e\u52a0", '\u4e0a\u6da8|\u4e0a\u5347|\u589e\u52a0|\u589e\u957f|\u6539\u5584|\u56de\u5347|\u8d70\u5f3a|\u6269\u5f20|\u53bb\u5e93|\u589e\u6301|\u4e70\u5165'),
+    ("down", "\u8d70\u5f31/\u51cf\u5c11", '\u4e0b\u8dcc|\u4e0b\u964d|\u51cf\u5c11|\u56de\u843d|\u8d70\u5f31|\u6536\u7f29|\u7d2f\u5e93|\u51cf\u6301|\u4e0d\u53ca\u9884\u671f|\u4e0b\u884c'),
+    ("volatile", "\u6ce2\u52a8/\u4e0d\u786e\u5b9a", '\u6ce2\u52a8|\u9707\u8361|\u4e0d\u786e\u5b9a|\u6270\u52a8|\u5206\u5316|\u98ce\u9669'),
 )
 
 
@@ -125,7 +125,7 @@ def _direction(text: str) -> Tuple[str, str]:
     for key, label, pattern in DIRECTION_RULES:
         if re.search(pattern, text, flags=re.I):
             return key, label
-    return "present", "出现"
+    return "present", "\u51fa\u73b0"
 
 
 def extract_evidence_events(text: str) -> Counter[str]:
@@ -149,7 +149,7 @@ def infer_materials(label: str, text: str) -> List[str]:
     for schema_key, display, aliases in EVIDENCE_SCHEMA:
         if any(alias.lower() in haystack.lower() for alias in aliases):
             found.append(f"{display} ({schema_key})")
-    return found[:6] or [f"{label}相关事实与数据"]
+    return found[:6] or [f"{label}\u76f8\u5173\u4e8b\u5b9e\u4e0e\u6570\u636e"]
 
 
 def _condition_display(event: str) -> Tuple[str, str, List[str]]:
@@ -157,7 +157,7 @@ def _condition_display(event: str) -> Tuple[str, str, List[str]]:
     schema_key = parts[0]
     direction = parts[1] if len(parts) == 2 else "present"
     schema_label = next((label for key, label, _ in EVIDENCE_SCHEMA if key == schema_key), schema_key)
-    direction_label = next((label for key, label, _ in DIRECTION_RULES if key == direction), "出现")
+    direction_label = next((label for key, label, _ in DIRECTION_RULES if key == direction), "\u51fa\u73b0")
     return f"{schema_label}{direction_label}", f"{schema_key}.{direction}", [schema_key]
 
 
@@ -190,8 +190,8 @@ def _pick_discriminative_event(
 
 def _state_guideline(label: str, aggregate: StateAggregate, domain: str) -> str:
     example = aggregate.examples[0] if aggregate.examples else ""
-    base = f"围绕“{label}”完成{domain}报告中的独立语义写作任务，引用可核验的状态级证据。"
-    return f"{base} 历史样例语义：{example}" if example else base
+    base = f"\u56f4\u7ed5“{label}”\u5b8c\u6210{domain}\u62a5\u544a\u4e2d\u7684\u72ec\u7acb\u8bed\u4e49\u5199\u4f5c\u4efb\u52a1，\u5f15\u7528\u53ef\u6838\u9a8c\u7684\u72b6\u6001\u7ea7\u8bc1\u636e。"
+    return f"{base} \u5386\u53f2\u6837\u4f8b\u8bed\u4e49：{example}" if example else base
 
 
 def induce_condition_labeled_dfa(
@@ -267,11 +267,11 @@ def induce_condition_labeled_dfa(
         {
             "node_id": VIRTUAL_INITIAL_STATE,
             "node_type": "root",
-            "template_description": f"{domain}报告任务入口",
+            "template_description": f"{domain}\u62a5\u544a\u4efb\u52a1\u5165\u53e3",
             "level": 0,
             "parent": None,
             "children": [state_ids[label] for label in ordered_labels],
-            "content_guideline": "根据用户意图和可用证据选择第一个可执行写作状态。",
+            "content_guideline": "\u6839\u636e\u7528\u6237\u610f\u56fe\u548c\u53ef\u7528\u8bc1\u636e\u9009\u62e9\u7b2c\u4e00\u4e2a\u53ef\u6267\u884c\u5199\u4f5c\u72b6\u6001。",
             "required_materials": [],
             "length": 0,
             "act": "route",
@@ -335,13 +335,13 @@ def induce_condition_labeled_dfa(
 
         if direct:
             event = "direct"
-            condition_label = "唯一稳定后继，直接转移"
+            condition_label = "\u552f\u4e00\u7a33\u5b9a\u540e\u7ee7，\u76f4\u63a5\u8f6c\u79fb"
             predicate = "TRUE"
             evidence_keys: List[str] = []
             mode = "direct"
         elif source_id == VIRTUAL_INITIAL_STATE:
             event = f"query.intent.{target_id.lower()}"
-            condition_label = f"用户意图要求“{target_label}”"
+            condition_label = f"\u7528\u6237\u610f\u56fe\u8981\u6c42“{target_label}”"
             predicate = f"query.intent == '{target_label}'"
             evidence_keys = ["query.intent"]
             mode = "query-intent"
@@ -350,11 +350,11 @@ def induce_condition_labeled_dfa(
             event = _pick_discriminative_event(historical_edge, siblings, transition_stats)
             if event:
                 event_label, predicate, evidence_keys = _condition_display(event)
-                condition_label = f"{event_label}，转入“{target_label}”"
+                condition_label = f"{event_label}，\u8f6c\u5165“{target_label}”"
                 mode = "historical-evidence"
             else:
                 event = f"evidence.section.{target_id.lower()}"
-                condition_label = f"证据支持“{target_label}”写作任务"
+                condition_label = f"\u8bc1\u636e\u652f\u6301“{target_label}”\u5199\u4f5c\u4efb\u52a1"
                 predicate = f"evidence.supports('{target_label}')"
                 evidence_keys = ["section.evidence"]
                 mode = "semantic-fallback"
@@ -404,7 +404,7 @@ def induce_condition_labeled_dfa(
         "language": "zh",
         "template_description": f"{domain} condition-labeled writing DFA",
         "structure_pattern": {
-            "reasoning_logic": "按历史稳定写作状态与证据条件动态选择后继状态。",
+            "reasoning_logic": "\u6309\u5386\u53f2\u7a33\u5b9a\u5199\u4f5c\u72b6\u6001\u4e0e\u8bc1\u636e\u6761\u4ef6\u52a8\u6001\u9009\u62e9\u540e\u7ee7\u72b6\u6001。",
             "node_types": ["root", "leaf"],
             "transitions": transitions,
         },

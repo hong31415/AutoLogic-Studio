@@ -1,8 +1,8 @@
-CODE,Name,Aliases
-@GC0Y.CMX,纽约金连一,COMEX黄金|COMEX金|纽约金|COMEX gold
-@GC0Y.LME,伦金连续,LME金|LME金|LME黄金|LME金|LME gold
-00AHD.LME,伦铝连续,LME铝|伦铝|LME aluminum|LME aluminium
-00CAD.LME,伦铜连续,LME铜|伦铜|LME copper
-AL00.SHF,沪铝连续,SHFE铝|沪铝|上海铝|SHFE aluminum|SHFE aluminium
-CU00.SHF,沪铜连续,SHFE铜|沪铜|上海铜|SHFE copper
-AU00.SHF,沪金连续,SHFE黄金|SHFE金|沪金|上海黄金|SHFE gold
+CODE,EnglishName,Name,Aliases
+@GC0Y.CMX,COMEX Gold Continuous,\u7ebd\u7ea6\u91d1\u8fde\u4e00,COMEX\u9ec4\u91d1|COMEX\u91d1|\u7ebd\u7ea6\u91d1|COMEX gold
+@GC0Y.LME,LME Gold Continuous,\u4f26\u91d1\u8fde\u7eed,LME\u91d1|LME\u91d1|LME\u9ec4\u91d1|LME\u91d1|LME gold
+00AHD.LME,LME Aluminum Continuous,\u4f26\u94dd\u8fde\u7eed,LME\u94dd|\u4f26\u94dd|LME aluminum|LME aluminium
+00CAD.LME,LME Copper Continuous,\u4f26\u94dc\u8fde\u7eed,LME\u94dc|\u4f26\u94dc|LME copper
+AL00.SHF,SHFE Aluminum Continuous,\u6caa\u94dd\u8fde\u7eed,SHFE\u94dd|\u6caa\u94dd|\u4e0a\u6d77\u94dd|SHFE aluminum|SHFE aluminium
+CU00.SHF,SHFE Copper Continuous,\u6caa\u94dc\u8fde\u7eed,SHFE\u94dc|\u6caa\u94dc|\u4e0a\u6d77\u94dc|SHFE copper
+AU00.SHF,SHFE Gold Continuous,\u6caa\u91d1\u8fde\u7eed,SHFE\u9ec4\u91d1|SHFE\u91d1|\u6caa\u91d1|\u4e0a\u6d77\u9ec4\u91d1|SHFE gold

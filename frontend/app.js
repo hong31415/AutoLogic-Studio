@@ -38,48 +38,48 @@ function safeStorageSet(key, value) {
 const { ui } = window.AutoLogicI18n;
 let IS_ENGLISH = window.AutoLogicI18n.language === "en";
 const EVIDENCE_TYPE_HINTS = Object.freeze({
-  get reference() { return ui("适合说明书、指南和研究登记。", "For labels, guidelines, and study registries."); },
-  get observed() { return ui("适合已发生的观测或统计数据。按报告时间范围筛选。", "For observations and statistics. Filters by the report date range."); },
-  get forecast() { return ui("适合天气预报等预测数据。按预测有效日期筛选。", "For forecasts. Filters by their valid dates."); },
-  get gold_price() { return ui("用于补充有日期和报价单位的黄金现货或期货价格。", "For dated gold spot or futures prices with a quoted unit."); }
+  get reference() { return ui("\u9002\u5408\u8bf4\u660e\u4e66、\u6307\u5357\u548c\u7814\u7a76\u767b\u8bb0。", "For labels, guidelines, and study registries."); },
+  get observed() { return ui("\u9002\u5408\u5df2\u53d1\u751f\u7684\u89c2\u6d4b\u6216\u7edf\u8ba1\u6570\u636e。\u6309\u62a5\u544a\u65f6\u95f4\u8303\u56f4\u7b5b\u9009。", "For observations and statistics. Filters by the report date range."); },
+  get forecast() { return ui("\u9002\u5408\u5929\u6c14\u9884\u62a5\u7b49\u9884\u6d4b\u6570\u636e。\u6309\u9884\u6d4b\u6709\u6548\u65e5\u671f\u7b5b\u9009。", "For forecasts. Filters by their valid dates."); },
+  get gold_price() { return ui("\u7528\u4e8e\u8865\u5145\u6709\u65e5\u671f\u548c\u62a5\u4ef7\u5355\u4f4d\u7684\u9ec4\u91d1\u73b0\u8d27\u6216\u671f\u8d27\u4ef7\u683c。", "For dated gold spot or futures prices with a quoted unit."); }
 });
 const THRESHOLD_PRESETS = Object.freeze({
-  core: { theta: 0.70, tau: 0.45, topK: 2, get summary() { return ui("核心 · 只保留关键状态", "Core · Key states only"); } },
-  balanced: { theta: 0.50, tau: 0.20, topK: 3, get summary() { return ui("均衡 · 兼顾核心与覆盖", "Balanced · Core and coverage"); } },
-  comprehensive: { theta: 0.30, tau: 0.10, topK: 8, get summary() { return ui("全面 · 扩大状态覆盖", "Comprehensive · Expanded coverage"); } }
+  core: { theta: 0.70, tau: 0.45, topK: 2, get summary() { return ui("\u6838\u5fc3 · \u53ea\u4fdd\u7559\u5173\u952e\u72b6\u6001", "Core · Key states only"); } },
+  balanced: { theta: 0.50, tau: 0.20, topK: 3, get summary() { return ui("\u5747\u8861 · \u517c\u987e\u6838\u5fc3\u4e0e\u8986\u76d6", "Balanced · Core and coverage"); } },
+  comprehensive: { theta: 0.30, tau: 0.10, topK: 8, get summary() { return ui("\u5168\u9762 · \u6269\u5927\u72b6\u6001\u8986\u76d6", "Comprehensive · Expanded coverage"); } }
 });
 const REPORT_LENGTH_PRESETS = Object.freeze({
   concise: {
-    get label() { return ui("精简", "Concise"); },
-    get range() { return ui("800–1200 字", "500–800 words"); },
-    get hint() { return ui("适合摘要、快评和快速阅读。", "Best for briefs, quick takes, and fast reading."); }
+    get label() { return ui("\u7cbe\u7b80", "Concise"); },
+    get range() { return ui("800–1200 \u5b57", "500–800 words"); },
+    get hint() { return ui("\u9002\u5408\u6458\u8981、\u5feb\u8bc4\u548c\u5feb\u901f\u9605\u8bfb。", "Best for briefs, quick takes, and fast reading."); }
   },
   standard: {
-    get label() { return ui("标准", "Standard"); },
-    get range() { return ui("1800–2500 字", "1000–1600 words"); },
-    get hint() { return ui("适合完整研究报告，兼顾分析深度与阅读效率。", "Balances analytical depth with reading efficiency."); }
+    get label() { return ui("\u6807\u51c6", "Standard"); },
+    get range() { return ui("1800–2500 \u5b57", "1000–1600 words"); },
+    get hint() { return ui("\u9002\u5408\u5b8c\u6574\u7814\u7a76\u62a5\u544a，\u517c\u987e\u5206\u6790\u6df1\u5ea6\u4e0e\u9605\u8bfb\u6548\u7387。", "Balances analytical depth with reading efficiency."); }
   },
   detailed: {
-    get label() { return ui("详细", "Detailed"); },
-    get range() { return ui("3500–5000 字", "2200–3200 words"); },
-    get hint() { return ui("适合需要充分展开证据、逻辑和风险讨论的深度报告。", "Best for deeper evidence, reasoning, and risk discussion."); }
+    get label() { return ui("\u8be6\u7ec6", "Detailed"); },
+    get range() { return ui("3500–5000 \u5b57", "2200–3200 words"); },
+    get hint() { return ui("\u9002\u5408\u9700\u8981\u5145\u5206\u5c55\u5f00\u8bc1\u636e、\u903b\u8f91\u548c\u98ce\u9669\u8ba8\u8bba\u7684\u6df1\u5ea6\u62a5\u544a。", "Best for deeper evidence, reasoning, and risk discussion."); }
   }
 });
 const GENERATION_PROVIDER_PRESETS = Object.freeze({
   deepseek: { label: "DeepSeek", model: "deepseek-flash", baseUrl: "https://api.deepseek.com" },
   gateway_claude: { label: "Claude / API" },
   gateway_gpt: { label: "GPT / API" },
-  openai: { get label() { return ui("GPT / OpenAI 直连", "GPT / OpenAI Direct"); }, model: "gpt-4.1-mini", baseUrl: "https://api.openai.com/v1" },
+  openai: { get label() { return ui("GPT / OpenAI \u76f4\u8fde", "GPT / OpenAI Direct"); }, model: "gpt-4.1-mini", baseUrl: "https://api.openai.com/v1" },
   kimi: { label: "Kimi / Moonshot", model: "moonshot-v1-32k", baseUrl: "https://api.moonshot.cn/v1" },
-  doubao: { get label() { return ui("豆包 / 火山引擎", "Doubao / Volcengine"); }, model: "doubao-seed-1-6-250615", baseUrl: "https://ark.cn-beijing.volces.com/api/v3" },
-  custom: { get label() { return ui("自定义兼容接口", "Custom Compatible API"); }, model: "custom-model", baseUrl: "https://example.com/v1" }
+  doubao: { get label() { return ui("\u8c46\u5305 / \u706b\u5c71\u5f15\u64ce", "Doubao / Volcengine"); }, model: "doubao-seed-1-6-250615", baseUrl: "https://ark.cn-beijing.volces.com/api/v3" },
+  custom: { get label() { return ui("\u81ea\u5b9a\u4e49\u517c\u5bb9\u63a5\u53e3", "Custom Compatible API"); }, model: "custom-model", baseUrl: "https://example.com/v1" }
 });
 const EMBEDDING_PROVIDER_PRESETS = Object.freeze({
-  dashscope: { get label() { return ui("阿里云百炼 / DashScope", "Alibaba Cloud / DashScope"); }, model: "text-embedding-v4", baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1" },
+  dashscope: { get label() { return ui("\u963f\u91cc\u4e91\u767e\u70bc / DashScope", "Alibaba Cloud / DashScope"); }, model: "text-embedding-v4", baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1" },
   openai: { label: "OpenAI Embedding", model: "text-embedding-3-large", baseUrl: "https://api.openai.com/v1" },
-  doubao: { get label() { return ui("豆包 Embedding", "Doubao Embedding"); }, model: "doubao-embedding-large-text-250515", baseUrl: "https://ark.cn-beijing.volces.com/api/v3" },
-  zhipu: { get label() { return ui("智谱 Embedding", "Zhipu Embedding"); }, model: "embedding-3", baseUrl: "https://open.bigmodel.cn/api/paas/v4" },
-  custom: { get label() { return ui("自定义兼容接口", "Custom Compatible API"); }, model: "embedding-model", baseUrl: "https://example.com/v1" }
+  doubao: { get label() { return ui("\u8c46\u5305 Embedding", "Doubao Embedding"); }, model: "doubao-embedding-large-text-250515", baseUrl: "https://ark.cn-beijing.volces.com/api/v3" },
+  zhipu: { get label() { return ui("\u667a\u8c31 Embedding", "Zhipu Embedding"); }, model: "embedding-3", baseUrl: "https://open.bigmodel.cn/api/paas/v4" },
+  custom: { get label() { return ui("\u81ea\u5b9a\u4e49\u517c\u5bb9\u63a5\u53e3", "Custom Compatible API"); }, model: "embedding-model", baseUrl: "https://example.com/v1" }
 });
 // Presentation only. Requests, settings and history keep the provider's exact API ID.
 // Versioned aliases follow https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
@@ -119,21 +119,21 @@ function modelDisplayName(id) {
 }
 
 const INTERNAL_DFA_STAGE_LABELS = Object.freeze({
-  get entry() { return ui("入口状态", "Entry State"); },
-  get material() { return ui("材料绑定", "Material Binding"); },
-  get evidence() { return ui("证据汇合", "Evidence Aggregation"); },
-  get event() { return ui("证据事件", "Evidence Event"); },
-  get condition() { return ui("条件决策", "Condition Decision"); },
-  get generation() { return ui("段落生成", "Section Generation"); },
-  get validation() { return ui("引用审查元数据", "Citation Review Metadata"); },
-  get output() { return ui("段落输出", "Section Output"); }
+  get entry() { return ui("\u5165\u53e3\u72b6\u6001", "Entry State"); },
+  get material() { return ui("\u6750\u6599\u7ed1\u5b9a", "Material Binding"); },
+  get evidence() { return ui("\u8bc1\u636e\u6c47\u5408", "Evidence Aggregation"); },
+  get event() { return ui("\u8bc1\u636e\u4e8b\u4ef6", "Evidence Event"); },
+  get condition() { return ui("\u6761\u4ef6\u51b3\u7b56", "Condition Decision"); },
+  get generation() { return ui("\u6bb5\u843d\u751f\u6210", "Section Generation"); },
+  get validation() { return ui("\u5f15\u7528\u5ba1\u67e5\u5143\u6570\u636e", "Citation Review Metadata"); },
+  get output() { return ui("\u6bb5\u843d\u8f93\u51fa", "Section Output"); }
 });
 const DFA_SYSTEM_DOMAINS = {
-  precious_metals: ["贵金属 / 有色", "Precious & Base Metals"],
+  precious_metals: ["\u8d35\u91d1\u5c5e / \u6709\u8272", "Precious & Base Metals"],
   etf: ["ETF", "ETF"],
-  macro: ["宏观", "Macro"],
-  cotton: ["棉花", "Cotton"],
-  agriculture: ["农产品", "Agriculture"]
+  macro: ["\u5b8f\u89c2", "Macro"],
+  cotton: ["\u68c9\u82b1", "Cotton"],
+  agriculture: ["\u519c\u4ea7\u54c1", "Agriculture"]
 };
 const DFA_DOMAIN_LABELS = Object.freeze({
   get precious_metals() { return ui(...DFA_SYSTEM_DOMAINS.precious_metals); },
@@ -141,7 +141,7 @@ const DFA_DOMAIN_LABELS = Object.freeze({
   get macro() { return ui(...DFA_SYSTEM_DOMAINS.macro); },
   get cotton() { return ui(...DFA_SYSTEM_DOMAINS.cotton); },
   get agriculture() { return ui(...DFA_SYSTEM_DOMAINS.agriculture); },
-  get general() { return ui("通用","General"); }, get medical() { return ui("医疗","Health"); }, get legal() { return ui("法律","Law"); }, get weather() { return ui("气象","Weather"); }
+  get general() { return ui("\u901a\u7528","General"); }, get medical() { return ui("\u533b\u7597","Health"); }, get legal() { return ui("\u6cd5\u5f8b","Law"); }, get weather() { return ui("\u6c14\u8c61","Weather"); }
 });
 const myDfaText = createMyDfaText(apiGet, DFA_SYSTEM_DOMAINS);
 
@@ -337,20 +337,20 @@ function buildTimeRangeChoices() {
   const english = state.language === "en";
   return {
     presets: {
-      "complete-week": english ? "2025-06-02 to 2025-06-08" : "2025-06-02 至 2025-06-08",
+      "complete-week": english ? "2025-06-02 to 2025-06-08" : "2025-06-02 \u81f3 2025-06-08",
       "earlier-week": "2025/11/24-2025/11/30",
-      "chinese-week": english ? "Dec 1–7, 2025" : "2025年12月1日至12月7日",
-      "complete-data-month": english ? "January 2026" : "2026年1月",
-      "complete-quarter": english ? "Q1 2026" : "2026年第一季度",
-      cutoff: english ? "As of 2026-03-31" : "截至 2026-03-31"
+      "chinese-week": english ? "Dec 1–7, 2025" : "2025\u5e7412\u67081\u65e5\u81f312\u67087\u65e5",
+      "complete-data-month": english ? "January 2026" : "2026\u5e741\u6708",
+      "complete-quarter": english ? "Q1 2026" : "2026\u5e74\u7b2c\u4e00\u5b63\u5ea6",
+      cutoff: english ? "As of 2026-03-31" : "\u622a\u81f3 2026-03-31"
     },
     recommendations: [
-      { preset: "complete-week", label: english ? "2025-06-02 to 2025-06-08" : "2025-06-02 至 2025-06-08", title: english ? "Historical week in hyphenated format" : "2025 年历史周区间，横线日期格式", recommended: true },
-      { preset: "earlier-week", label: "2025/11/24-2025/11/30", title: english ? "Historical week in slash format" : "2025 年历史周区间，斜杠日期格式" },
-      { preset: "chinese-week", label: english ? "Dec 1–7, 2025" : "2025年12月1日至12月7日", title: english ? "Historical week in written-date format" : "2025 年历史周区间，中文日期格式" },
-      { preset: "complete-data-month", label: english ? "January 2026" : "2026年1月", title: english ? "An earlier month in 2026" : "2026 年较早月份" },
-      { preset: "complete-quarter", label: english ? "Q1 2026" : "2026年第一季度", title: english ? "A complete quarter in 2026" : "2026 年完整季度" },
-      { preset: "cutoff", label: english ? "As of 2026-03-31" : "截至 2026-03-31", title: english ? "Explicit historical cutoff date" : "明确历史截止日期" }
+      { preset: "complete-week", label: english ? "2025-06-02 to 2025-06-08" : "2025-06-02 \u81f3 2025-06-08", title: english ? "Historical week in hyphenated format" : "2025 \u5e74\u5386\u53f2\u5468\u533a\u95f4，\u6a2a\u7ebf\u65e5\u671f\u683c\u5f0f", recommended: true },
+      { preset: "earlier-week", label: "2025/11/24-2025/11/30", title: english ? "Historical week in slash format" : "2025 \u5e74\u5386\u53f2\u5468\u533a\u95f4，\u659c\u6760\u65e5\u671f\u683c\u5f0f" },
+      { preset: "chinese-week", label: english ? "Dec 1–7, 2025" : "2025\u5e7412\u67081\u65e5\u81f312\u67087\u65e5", title: english ? "Historical week in written-date format" : "2025 \u5e74\u5386\u53f2\u5468\u533a\u95f4，\u4e2d\u6587\u65e5\u671f\u683c\u5f0f" },
+      { preset: "complete-data-month", label: english ? "January 2026" : "2026\u5e741\u6708", title: english ? "An earlier month in 2026" : "2026 \u5e74\u8f83\u65e9\u6708\u4efd" },
+      { preset: "complete-quarter", label: english ? "Q1 2026" : "2026\u5e74\u7b2c\u4e00\u5b63\u5ea6", title: english ? "A complete quarter in 2026" : "2026 \u5e74\u5b8c\u6574\u5b63\u5ea6" },
+      { preset: "cutoff", label: english ? "As of 2026-03-31" : "\u622a\u81f3 2026-03-31", title: english ? "Explicit historical cutoff date" : "\u660e\u786e\u5386\u53f2\u622a\u6b62\u65e5\u671f" }
     ]
   };
 }
@@ -358,11 +358,11 @@ function buildTimeRangeChoices() {
 function initializeTimeRangeChoices() {
   const selected = els.timeRangePreset.value;
   const choices = buildTimeRangeChoices();
-  els.timeRangePreset.innerHTML = `<option value="">${state.language === "en" ? "Select Example" : "选择示例"}</option>`;
+  els.timeRangePreset.innerHTML = `<option value="">${state.language === "en" ? "Select Example" : "\u9009\u62e9\u793a\u4f8b"}</option>`;
   choices.recommendations.forEach((item) => {
     const option = document.createElement("option");
     option.value = item.preset;
-    option.textContent = item.recommended ? `${state.language === "en" ? "Recommended" : "推荐"} · ${item.label}` : item.label;
+    option.textContent = item.recommended ? `${state.language === "en" ? "Recommended" : "\u63a8\u8350"} · ${item.label}` : item.label;
     option.title = item.title;
     els.timeRangePreset.appendChild(option);
   });
@@ -385,8 +385,8 @@ function updateThresholdPresetUi() {
   });
   els.thresholdPresetSummary.textContent = matched
     ? `${matched[1].summary} · θ ${theta.toFixed(2)} / τ ${tau.toFixed(2)} / Top-${topK}`
-    : `${ui("自定义", "Custom")} · θ ${theta.toFixed(2)} / τ ${tau.toFixed(2)} / Top-${topK}`;
-  els.thresholdPresetButtonLabel.textContent = matched ? matched[1].summary.split(" · ")[0] : ui("自定义", "Custom");
+    : `${ui("\u81ea\u5b9a\u4e49", "Custom")} · θ ${theta.toFixed(2)} / τ ${tau.toFixed(2)} / Top-${topK}`;
+  els.thresholdPresetButtonLabel.textContent = matched ? matched[1].summary.split(" · ")[0] : ui("\u81ea\u5b9a\u4e49", "Custom");
   els.thresholdPresetButtonMeta.textContent = `θ ${theta.toFixed(2)} · τ ${tau.toFixed(2)} · Top-${topK}`;
   els.composerTheta.value = String(theta);
   els.composerThetaValue.textContent = theta.toFixed(2);
@@ -527,7 +527,7 @@ function escapeHtml(value) {
 
 function formatTime(value) {
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "刚刚";
+  if (Number.isNaN(date.getTime())) return "\u521a\u521a";
   return new Intl.DateTimeFormat("zh-CN", {
     month: "2-digit",
     day: "2-digit",
@@ -540,7 +540,7 @@ function renderHistory() {
   els.historyCount.textContent = String(state.history.length);
   els.historyList.innerHTML = "";
   if (!state.history.length) {
-    els.historyList.innerHTML = '<div class="history-empty">生成过的报告会保留在这里。</div>';
+    els.historyList.innerHTML = '<div class="history-empty">\u751f\u6210\u8fc7\u7684\u62a5\u544a\u4f1a\u4fdd\u7559\u5728\u8fd9\u91cc。</div>';
     return;
   }
 
@@ -549,14 +549,14 @@ function renderHistory() {
     button.type = "button";
     button.className = `history-item ${item.id === state.activeHistoryId ? "active" : ""}`;
     const status = {
-      complete: ui(`已绑定证据 · ${item.sectionCount || 0} 段`, `Evidence linked · ${item.sectionCount || 0} sections`),
-      partial: ui("部分绑定", "Partially linked"),
-      blocked: ui("证据受阻", "Missing evidence"),
-      failed: ui("失败", "Failed")
-    }[item.status] || ui("运行中","Running");
+      complete: ui(`\u5df2\u7ed1\u5b9a\u8bc1\u636e · ${item.sectionCount || 0} \u6bb5`, `Evidence linked · ${item.sectionCount || 0} sections`),
+      partial: ui("\u90e8\u5206\u7ed1\u5b9a", "Partially linked"),
+      blocked: ui("\u8bc1\u636e\u53d7\u963b", "Missing evidence"),
+      failed: ui("\u5931\u8d25", "Failed")
+    }[item.status] || ui("\u8fd0\u884c\u4e2d","Running");
     button.innerHTML = `
       <span class="history-query">${escapeHtml(item.query)}</span>
-      <span class="history-meta"><span data-i18n-skip>${escapeHtml(item.domain || ui("自动识别","Automatic"))}</span><span>${status} · ${formatTime(item.createdAt)}</span></span>
+      <span class="history-meta"><span data-i18n-skip>${escapeHtml(item.domain || ui("\u81ea\u52a8\u8bc6\u522b","Automatic"))}</span><span>${status} · ${formatTime(item.createdAt)}</span></span>
     `;
     button.addEventListener("click", () => showHistoryItem(item));
     els.historyList.appendChild(button);
@@ -571,20 +571,20 @@ function renderHistoryFallback(item, message = "") {
       <header class="history-report-header">
         <div>
           <span>Archived Report</span>
-          <h2>${escapeHtml(item.domain || "AutoLogic 报告")}</h2>
+          <h2>${escapeHtml(item.domain || "AutoLogic \u62a5\u544a")}</h2>
         </div>
-        <span>${sections.length} 个状态片段</span>
+        <span>${sections.length} \u4e2a\u72b6\u6001\u7247\u6bb5</span>
       </header>
       <div class="history-report-query">${escapeHtml(item.query)}</div>
       ${message ? `<p class="history-report-notice">${escapeHtml(message)}</p>` : ""}
       <div class="history-report-sections">
         ${sections.length ? sections.map((section, index) => `
           <article class="report-section">
-            <h4><span>S${String(index + 1).padStart(2, "0")}</span>${escapeHtml(section.order || index + 1)}. ${escapeHtml(section.label || "报告片段")}</h4>
+            <h4><span>S${String(index + 1).padStart(2, "0")}</span>${escapeHtml(section.order || index + 1)}. ${escapeHtml(section.label || "\u62a5\u544a\u7247\u6bb5")}</h4>
             <p>${escapeHtml(section.content || "")}</p>
             ${reviewNotes(section)}
           </article>
-        `).join("") : '<div class="report-empty">该历史任务没有保存可恢复的报告内容。</div>'}
+        `).join("") : '<div class="report-empty">\u8be5\u5386\u53f2\u4efb\u52a1\u6ca1\u6709\u4fdd\u5b58\u53ef\u6062\u590d\u7684\u62a5\u544a\u5185\u5bb9。</div>'}
       </div>
     </section>
   `;
@@ -594,7 +594,7 @@ function renderHistoryFallback(item, message = "") {
 function restoreHistoryRun(item, run) {
   const analysis = run?.analysis;
   if (!analysis || !Array.isArray(analysis.report_sections)) {
-    renderHistoryFallback(item, "该任务来自早期版本，已展示当时保存的报告正文。完整执行轨迹不可用。");
+    renderHistoryFallback(item, "\u8be5\u4efb\u52a1\u6765\u81ea\u65e9\u671f\u7248\u672c，\u5df2\u5c55\u793a\u5f53\u65f6\u4fdd\u5b58\u7684\u62a5\u544a\u6b63\u6587。\u5b8c\u6574\u6267\u884c\u8f68\u8ff9\u4e0d\u53ef\u7528。");
     return;
   }
 
@@ -644,7 +644,7 @@ async function showHistoryItem(item) {
   els.pastMessages.innerHTML = `
     <section class="history-loading" aria-live="polite">
       <img class="history-loading-mark" src="./assets/autologic-studio-mark-light.png?v=20260802a" alt="" aria-hidden="true" />
-      <div><strong>正在恢复历史任务</strong><p>加载子 DFA、证据和完整报告</p></div>
+      <div><strong>\u6b63\u5728\u6062\u590d\u5386\u53f2\u4efb\u52a1</strong><p>\u52a0\u8f7d\u5b50 DFA、\u8bc1\u636e\u548c\u5b8c\u6574\u62a5\u544a</p></div>
     </section>
   `;
   renderHistory();
@@ -654,7 +654,7 @@ async function showHistoryItem(item) {
     if (item.analysisSnapshot) {
       restoreHistoryRun(item, { analysis: item.analysisSnapshot, model: "Local snapshot", run_id: null });
     } else {
-      renderHistoryFallback(item, "该任务来自早期版本，未保存完整执行轨迹。已展示可用的报告正文。");
+      renderHistoryFallback(item, "\u8be5\u4efb\u52a1\u6765\u81ea\u65e9\u671f\u7248\u672c，\u672a\u4fdd\u5b58\u5b8c\u6574\u6267\u884c\u8f68\u8ff9。\u5df2\u5c55\u793a\u53ef\u7528\u7684\u62a5\u544a\u6b63\u6587。");
     }
     return;
   }
@@ -668,7 +668,7 @@ async function showHistoryItem(item) {
     if (item.analysisSnapshot) {
       restoreHistoryRun(item, { analysis: item.analysisSnapshot, model: "Local snapshot", run_id: item.runId });
     } else {
-      renderHistoryFallback(item, `完整运行轨迹加载失败：${error.message}`);
+      renderHistoryFallback(item, `\u5b8c\u6574\u8fd0\u884c\u8f68\u8ff9\u52a0\u8f7d\u5931\u8d25：${error.message}`);
     }
   }
 }
@@ -679,7 +679,7 @@ function createHistoryRun(query) {
     query,
     status: "running",
     createdAt: new Date().toISOString(),
-    domain: "自动识别",
+    domain: "\u81ea\u52a8\u8bc6\u522b",
     sectionCount: 0,
     sections: [],
     revisions: []
@@ -701,7 +701,7 @@ function updateHistoryRun(patch) {
 
 async function apiPost(path, payload, extraHeaders = {}) {
   if (IS_GITHUB_PAGES) {
-    if (!window.AutoLogicPagesDemo) throw new Error(ui("在线演示引擎加载失败，请刷新页面", "The online demo engine failed to load. Refresh the page."));
+    if (!window.AutoLogicPagesDemo) throw new Error(ui("\u5728\u7ebf\u6f14\u793a\u5f15\u64ce\u52a0\u8f7d\u5931\u8d25，\u8bf7\u5237\u65b0\u9875\u9762", "The online demo engine failed to load. Refresh the page."));
     return window.AutoLogicPagesDemo.apiPost(path, payload);
   }
   const response = await fetch(`${API_BASE}${path}`, {
@@ -711,20 +711,20 @@ async function apiPost(path, payload, extraHeaders = {}) {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.error || ui(`请求失败 (${response.status})`, `Request failed (${response.status})`));
+    throw new Error(data.error || ui(`\u8bf7\u6c42\u5931\u8d25 (${response.status})`, `Request failed (${response.status})`));
   }
   return data;
 }
 
 async function apiGet(path) {
   if (IS_GITHUB_PAGES) {
-    if (!window.AutoLogicPagesDemo) throw new Error(ui("在线演示引擎加载失败，请刷新页面", "The online demo engine failed to load. Refresh the page."));
+    if (!window.AutoLogicPagesDemo) throw new Error(ui("\u5728\u7ebf\u6f14\u793a\u5f15\u64ce\u52a0\u8f7d\u5931\u8d25，\u8bf7\u5237\u65b0\u9875\u9762", "The online demo engine failed to load. Refresh the page."));
     return window.AutoLogicPagesDemo.apiGet(path);
   }
   const response = await fetch(`${API_BASE}${path}`);
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.error || ui(`请求失败 (${response.status})`, `Request failed (${response.status})`));
+    throw new Error(data.error || ui(`\u8bf7\u6c42\u5931\u8d25 (${response.status})`, `Request failed (${response.status})`));
   }
   return data;
 }
@@ -740,10 +740,10 @@ function updateApiSettingsIndicator(settingsData) {
   const configuredCount = [generationReady, embeddingReady, akshareReady, tushareReady, ifindReady].filter(Boolean).length;
   els.apiSettingsIndicator.className = generationReady ? "ready" : configuredCount ? "partial" : "";
   els.apiSettingsIndicator.title = generationReady
-    ? ui("正文模型 API 已配置", "Report model API configured")
+    ? ui("\u6b63\u6587\u6a21\u578b API \u5df2\u914d\u7f6e", "Report model API configured")
     : configuredCount
-      ? ui("部分 API 已配置", "Some APIs configured")
-      : ui("尚未配置 API", "No APIs configured");
+      ? ui("\u90e8\u5206 API \u5df2\u914d\u7f6e", "Some APIs configured")
+      : ui("\u5c1a\u672a\u914d\u7f6e API", "No APIs configured");
 }
 
 function collectProviderProfiles(container) {
@@ -776,28 +776,28 @@ function renderApiSettings(data, applyDefault = false) {
     const input = document.getElementById(id+"Key");
     const info = evidence[id];
     input.value = "";
-    input.placeholder = info?.configured ? info.masked + ui(" · 留空保持不变"," · leave blank to keep") : ui("可留空","Optional");
+    input.placeholder = info?.configured ? info.masked + ui(" · \u7559\u7a7a\u4fdd\u6301\u4e0d\u53d8"," · leave blank to keep") : ui("\u53ef\u7559\u7a7a","Optional");
     document.getElementById(id+"Clear").checked = false;
   }
   els.akshareEnabled.checked = akshare.enabled !== false;
   els.akshareStatus.textContent = akshare.installed
-    ? ui("AkShare 已安装，无需 API Key，可直接使用。", "AkShare is installed and requires no API key.")
-    : ui("AkShare 无需 API Key，但当前后端尚未安装依赖。", "AkShare needs no API key, but the backend package is not installed.");
+    ? ui("AkShare \u5df2\u5b89\u88c5，\u65e0\u9700 API Key，\u53ef\u76f4\u63a5\u4f7f\u7528。", "AkShare is installed and requires no API key.")
+    : ui("AkShare \u65e0\u9700 API Key，\u4f46\u5f53\u524d\u540e\u7aef\u5c1a\u672a\u5b89\u88c5\u4f9d\u8d56。", "AkShare needs no API key, but the backend package is not installed.");
 
   els.tushareToken.value = "";
   els.tushareToken.placeholder = tushare.configured
-    ? `${ui("已保存", "Saved")} ${tushare.masked || ""} · ${ui("留空保持不变", "leave blank to keep")}`
-    : ui("输入自己的 Tushare Token", "Enter your Tushare token");
+    ? `${ui("\u5df2\u4fdd\u5b58", "Saved")} ${tushare.masked || ""} · ${ui("\u7559\u7a7a\u4fdd\u6301\u4e0d\u53d8", "leave blank to keep")}`
+    : ui("\u8f93\u5165\u81ea\u5df1\u7684 Tushare Token", "Enter your Tushare token");
   els.clearTushareToken.checked = false;
   els.ifindEnabled.checked = Boolean(ifind.enabled);
   els.ifindUsername.value = "";
   els.ifindUsername.placeholder = ifind.username_masked
-    ? `${ui("已保存", "Saved")} ${ifind.username_masked} · ${ui("留空保持不变", "leave blank to keep")}`
-    : ui("输入自己的 iFinD 用户名", "Enter your iFinD username");
+    ? `${ui("\u5df2\u4fdd\u5b58", "Saved")} ${ifind.username_masked} · ${ui("\u7559\u7a7a\u4fdd\u6301\u4e0d\u53d8", "leave blank to keep")}`
+    : ui("\u8f93\u5165\u81ea\u5df1\u7684 iFinD \u7528\u6237\u540d", "Enter your iFinD username");
   els.ifindPassword.value = "";
   els.ifindPassword.placeholder = ifind.password_masked
-    ? `${ui("已保存", "Saved")} ${ifind.password_masked} · ${ui("留空保持不变", "leave blank to keep")}`
-    : ui("输入自己的 iFinD 密码", "Enter your iFinD password");
+    ? `${ui("\u5df2\u4fdd\u5b58", "Saved")} ${ifind.password_masked} · ${ui("\u7559\u7a7a\u4fdd\u6301\u4e0d\u53d8", "leave blank to keep")}`
+    : ui("\u8f93\u5165\u81ea\u5df1\u7684 iFinD \u5bc6\u7801", "Enter your iFinD password");
   els.clearIfindCredentials.checked = false;
   els.apiAdminToken.value = "";
   apiEditor.populate(generation, embedding, evidence);
@@ -814,7 +814,7 @@ async function loadApiSettings() {
   const retry = document.getElementById("retryApiSettings");
   retry.hidden = true;
   els.apiSettingsMessage.className = "api-settings-message";
-  els.apiSettingsMessage.textContent = ui("正在读取当前配置……", "Loading current configuration…");
+  els.apiSettingsMessage.textContent = ui("\u6b63\u5728\u8bfb\u53d6\u5f53\u524d\u914d\u7f6e……", "Loading current configuration…");
   els.saveApiSettings.disabled = true;
   try {
     const data = await apiGet("/settings/api");
@@ -825,14 +825,14 @@ async function loadApiSettings() {
   } catch (error) {
     if (!apiEditor.current(request)) return;
     els.apiSettingsMessage.className = "api-settings-message error";
-    els.apiSettingsMessage.textContent = `${ui("读取失败", "Load failed")}: ${error.message}`;
+    els.apiSettingsMessage.textContent = `${ui("\u8bfb\u53d6\u5931\u8d25", "Load failed")}: ${error.message}`;
     retry.hidden = false;
   }
 }
 
 function openApiSettings(focusEvidence = false, sourceId = "") {
   if (IS_GITHUB_PAGES) {
-    window.alert(ui("在线演示版不保存 API 密钥，请在本地或服务器部署版中配置。", "The online demo does not store API keys. Configure them in a local or server deployment."));
+    window.alert(ui("\u5728\u7ebf\u6f14\u793a\u7248\u4e0d\u4fdd\u5b58 API \u5bc6\u94a5，\u8bf7\u5728\u672c\u5730\u6216\u670d\u52a1\u5668\u90e8\u7f72\u7248\u4e2d\u914d\u7f6e。", "The online demo does not store API keys. Configure them in a local or server deployment."));
     return;
   }
   servicePages.navigate(focusEvidence ? "api/evidence" + (sourceId ? "/" + sourceId : "") : "api");
@@ -844,7 +844,7 @@ async function submitApiSettings(event) {
   const request = apiEditor.startSave();
   els.saveApiSettings.disabled = true;
   els.apiSettingsMessage.className = "api-settings-message";
-  els.apiSettingsMessage.textContent = ui("正在保存并应用配置……", "Saving and applying configuration…");
+  els.apiSettingsMessage.textContent = ui("\u6b63\u5728\u4fdd\u5b58\u5e76\u5e94\u7528\u914d\u7f6e……", "Saving and applying configuration…");
   const payload = {
     generation: {
       active_provider: apiEditor.active("generation"),
@@ -881,12 +881,12 @@ async function submitApiSettings(event) {
     if (!apiEditor.current(request)) { await checkApi(); return; }
     renderApiSettings(result.settings || {}, true);
     els.apiSettingsMessage.className = "api-settings-message success";
-    els.apiSettingsMessage.textContent = ui("已保存并应用配置。", "Settings saved and applied.");
+    els.apiSettingsMessage.textContent = ui("\u5df2\u4fdd\u5b58\u5e76\u5e94\u7528\u914d\u7f6e。", "Settings saved and applied.");
     await checkApi();
   } catch (error) {
     if (!apiEditor.current(request)) return;
     els.apiSettingsMessage.className = "api-settings-message error";
-    els.apiSettingsMessage.textContent = `${ui("保存失败", "Save failed")}: ${error.message}`;
+    els.apiSettingsMessage.textContent = `${ui("\u4fdd\u5b58\u5931\u8d25", "Save failed")}: ${error.message}`;
   } finally {
     if (apiEditor.current(request)) apiEditor.finishSave();
   }
@@ -903,7 +903,7 @@ function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result || "").split(",", 2)[1] || "");
-    reader.onerror = () => reject(new Error(`无法读取文件：${file.name}`));
+    reader.onerror = () => reject(new Error(`\u65e0\u6cd5\u8bfb\u53d6\u6587\u4ef6：${file.name}`));
     reader.readAsDataURL(file);
   });
 }
@@ -912,10 +912,10 @@ function renderUploadFileList() {
   els.uploadDfaFileList.innerHTML = state.uploadFiles.length ? state.uploadFiles.map((file, index) => `
     <article>
       <span>${escapeHtml((file.name.split(".").pop() || "file").slice(0, 5))}</span>
-      <div><strong>${escapeHtml(file.name)}</strong><small>${formatBytes(file.size)} · ${escapeHtml(file.type || "模板文件")}</small></div>
-      <button type="button" data-upload-file-remove="${index}" title="移除文件" aria-label="移除 ${escapeHtml(file.name)}">×</button>
+      <div><strong>${escapeHtml(file.name)}</strong><small>${formatBytes(file.size)} · ${escapeHtml(file.type || "\u6a21\u677f\u6587\u4ef6")}</small></div>
+      <button type="button" data-upload-file-remove="${index}" title="\u79fb\u9664\u6587\u4ef6" aria-label="\u79fb\u9664 ${escapeHtml(file.name)}">×</button>
     </article>
-  `).join("") : `<div class="upload-file-empty">${ui("尚未选择模板文件", "No template files selected")}</div>`;
+  `).join("") : `<div class="upload-file-empty">${ui("\u5c1a\u672a\u9009\u62e9\u6a21\u677f\u6587\u4ef6", "No template files selected")}</div>`;
   els.startUploadDfaBuild.disabled = !state.uploadFiles.length || Boolean(state.uploadBuildJobId);
 }
 
@@ -926,15 +926,15 @@ function addUploadFiles(fileList) {
   for (const file of Array.from(fileList || [])) {
     const suffix = (file.name.split(".").pop() || "").toLowerCase();
     const key = `${file.name}:${file.size}:${file.lastModified}`;
-    if (!supported.has(suffix)) { errors.push(`${file.name} 格式不支持`); continue; }
-    if (file.size > 10 * 1024 * 1024) { errors.push(`${file.name} 超过 10 MB`); continue; }
+    if (!supported.has(suffix)) { errors.push(`${file.name} \u683c\u5f0f\u4e0d\u652f\u6301`); continue; }
+    if (file.size > 10 * 1024 * 1024) { errors.push(`${file.name} \u8d85\u8fc7 10 MB`); continue; }
     if (!existing.has(key) && state.uploadFiles.length < 20) {
       state.uploadFiles.push(file);
       existing.add(key);
     }
   }
   if (errors.length) els.uploadDfaSummary.textContent = errors.slice(0, 3).join("；");
-  else if (state.uploadFiles.length) els.uploadDfaSummary.textContent = `已选择 ${state.uploadFiles.length} 个文件；同类样本越多，稳定状态与转移越容易被识别。`;
+  else if (state.uploadFiles.length) els.uploadDfaSummary.textContent = `\u5df2\u9009\u62e9 ${state.uploadFiles.length} \u4e2a\u6587\u4ef6；\u540c\u7c7b\u6837\u672c\u8d8a\u591a，\u7a33\u5b9a\u72b6\u6001\u4e0e\u8f6c\u79fb\u8d8a\u5bb9\u6613\u88ab\u8bc6\u522b。`;
   renderUploadFileList();
 }
 
@@ -942,9 +942,9 @@ function uploadedDfaFromItem(item) {
   const graph = cloneJson(item?.graph || item || {});
   graph.id = String(graph.id || item?.id || "");
   graph.serverId = String(item?.id || graph.serverId || graph.id);
-  graph.name = String(graph.name || item?.name || "上传模板 DFA");
+  graph.name = String(graph.name || item?.name || "\u4e0a\u4f20\u6a21\u677f DFA");
   graph.baseDomain = String(graph.baseDomain || item?.domain || "macro");
-  graph.category = String(graph.category || item?.category || "未分类模板");
+  graph.category = String(graph.category || item?.category || "\u672a\u5206\u7c7b\u6a21\u677f");
   graph.origin = "uploaded-template";
   graph.quality = item?.quality || graph.quality || {};
   graph.files = item?.files || graph.files || [];
@@ -959,7 +959,7 @@ async function loadUploadedDfaLibrary() {
     renderComposerDfaOptions();
     renderUploadedDfaLibrary();
   } catch (error) {
-    if (els.uploadDfaLibrary) els.uploadDfaLibrary.innerHTML = `<div class="upload-library-empty">${ui("无法读取模板库", "Unable to load the template library")}: ${escapeHtml(error.message)}</div>`;
+    if (els.uploadDfaLibrary) els.uploadDfaLibrary.innerHTML = `<div class="upload-library-empty">${ui("\u65e0\u6cd5\u8bfb\u53d6\u6a21\u677f\u5e93", "Unable to load the template library")}: ${escapeHtml(error.message)}</div>`;
   }
 }
 
@@ -970,9 +970,9 @@ function renderUploadedDfaLibrary() {
     (domain === "all" || dfa.baseDomain === domain)
     && (!search || `${dfa.name} ${dfa.category} ${dfa.subjectName||""}`.toLowerCase().includes(search))
   ));
-  els.uploadDfaLibraryCount.textContent = ui(`${state.uploadedDfas.length} 个已构建 DFA`, `${state.uploadedDfas.length} built DFAs`);
+  els.uploadDfaLibraryCount.textContent = ui(`${state.uploadedDfas.length} \u4e2a\u5df2\u6784\u5efa DFA`, `${state.uploadedDfas.length} built DFAs`);
   if (!items.length) {
-    els.uploadDfaLibrary.innerHTML = '<div class="upload-library-empty">没有符合当前筛选条件的模板 DFA。</div>';
+    els.uploadDfaLibrary.innerHTML = '<div class="upload-library-empty">\u6ca1\u6709\u7b26\u5408\u5f53\u524d\u7b5b\u9009\u6761\u4ef6\u7684\u6a21\u677f DFA。</div>';
     return;
   }
   const groups = new Map();
@@ -984,24 +984,24 @@ function renderUploadedDfaLibrary() {
   els.uploadDfaLibrary.innerHTML = [...groups.entries()].map(([key, group]) => {
     const [domainKey, category] = key.split("::");
     return `<section class="upload-library-group">
-      <header><strong>${escapeHtml(DFA_DOMAIN_LABELS[domainKey] || domainKey)} · ${escapeHtml(category)}</strong><span>${group.length} 个结构</span></header>
+      <header><strong>${escapeHtml(DFA_DOMAIN_LABELS[domainKey] || domainKey)} · ${escapeHtml(category)}</strong><span>${group.length} \u4e2a\u7ed3\u6784</span></header>
       ${group.map((dfa) => {
         const quality = dfa.quality || {};
-        const confidence = ({high: "高置信度", medium: "需复核", low: "低置信度"})[quality.confidence] || "已构建";
+        const confidence = ({high: "\u9ad8\u7f6e\u4fe1\u5ea6", medium: "\u9700\u590d\u6838", low: "\u4f4e\u7f6e\u4fe1\u5ea6"})[quality.confidence] || "\u5df2\u6784\u5efa";
         return `<article class="upload-library-card">
           <header><div><span>Uploaded Template DFA</span><strong>${escapeHtml(dfa.name)}</strong></div><em>${escapeHtml(confidence)}</em></header>
-          <p>${escapeHtml((dfa.sourceFiles || dfa.files?.map((file) => file.name) || []).slice(0, 4).join(" · ") || "已归档模板样本")}</p>
+          <p>${escapeHtml((dfa.sourceFiles || dfa.files?.map((file) => file.name) || []).slice(0, 4).join(" · ") || "\u5df2\u5f52\u6863\u6a21\u677f\u6837\u672c")}</p>
           <div class="upload-card-metrics">
-            <div><span>样本</span><strong>${Number(quality.document_count || dfa.files?.length || 0)}</strong></div>
-            <div><span>状态</span><strong>${Math.max(0, (dfa.nodes || []).length - 1)}</strong></div>
-            <div><span>转移</span><strong>${(dfa.edges || []).length}</strong></div>
+            <div><span>\u6837\u672c</span><strong>${Number(quality.document_count || dfa.files?.length || 0)}</strong></div>
+            <div><span>\u72b6\u6001</span><strong>${Math.max(0, (dfa.nodes || []).length - 1)}</strong></div>
+            <div><span>\u8f6c\u79fb</span><strong>${(dfa.edges || []).length}</strong></div>
             <div><span>θ</span><strong>${Number(quality.frequency_threshold || 0).toFixed(2)}</strong></div>
           </div>
           <div class="upload-card-actions">
-            <button type="button" data-upload-dfa-action="preview" data-upload-dfa-id="${escapeHtml(dfa.id)}">预览结构</button>
-            <button type="button" class="primary" data-upload-dfa-action="use" data-upload-dfa-id="${escapeHtml(dfa.id)}">用于报告生成</button>
-            <button type="button" data-upload-dfa-action="edit" data-upload-dfa-id="${escapeHtml(dfa.id)}">复制后编辑</button>
-            <button type="button" class="danger" data-upload-dfa-action="archive" data-upload-dfa-id="${escapeHtml(dfa.id)}">归档</button>
+            <button type="button" data-upload-dfa-action="preview" data-upload-dfa-id="${escapeHtml(dfa.id)}">\u9884\u89c8\u7ed3\u6784</button>
+            <button type="button" class="primary" data-upload-dfa-action="use" data-upload-dfa-id="${escapeHtml(dfa.id)}">\u7528\u4e8e\u62a5\u544a\u751f\u6210</button>
+            <button type="button" data-upload-dfa-action="edit" data-upload-dfa-id="${escapeHtml(dfa.id)}">\u590d\u5236\u540e\u7f16\u8f91</button>
+            <button type="button" class="danger" data-upload-dfa-action="archive" data-upload-dfa-id="${escapeHtml(dfa.id)}">\u5f52\u6863</button>
           </div>
         </article>`;
       }).join("")}
@@ -1032,7 +1032,7 @@ function selectMyDfaSource(id) {
 
 function syncMyDfaSource() {
   const id = state.myDfaSelectedNodeId;
-  els.addMyDfaNode.textContent = ui(`＋ 在 ${id} 后添加段落`, `+ Add Section after ${id}`);
+  els.addMyDfaNode.textContent = ui(`＋ \u5728 ${id} \u540e\u6dfb\u52a0\u6bb5\u843d`, `+ Add Section after ${id}`);
   els.myDfaEdgeSource.value = id;
   const target = els.myDfaEdgeTarget;
   if (!target.value || target.value === id) {
@@ -1068,10 +1068,10 @@ function previewUploadedDfa(id) {
   els.uploadDfaPreviewName.textContent = dfa.name;
   const quality = dfa.quality || {};
   els.uploadDfaPreviewMetrics.innerHTML = [
-    ["源文件", `${quality.document_count || dfa.files?.length || 0} 个`],
-    ["写作状态", `${Math.max(0, (dfa.nodes || []).length - 1)} 个`],
-    ["稳定转移", `${(dfa.edges || []).length} 条`],
-    ["质量提示", ({high: "高置信度", medium: "建议人工复核", low: "建议补充样本"})[quality.confidence] || "已通过结构检查"]
+    ["\u6e90\u6587\u4ef6", `${quality.document_count || dfa.files?.length || 0} \u4e2a`],
+    ["\u5199\u4f5c\u72b6\u6001", `${Math.max(0, (dfa.nodes || []).length - 1)} \u4e2a`],
+    ["\u7a33\u5b9a\u8f6c\u79fb", `${(dfa.edges || []).length} \u6761`],
+    ["\u8d28\u91cf\u63d0\u793a", ({high: "\u9ad8\u7f6e\u4fe1\u5ea6", medium: "\u5efa\u8bae\u4eba\u5de5\u590d\u6838", low: "\u5efa\u8bae\u8865\u5145\u6837\u672c"})[quality.confidence] || "\u5df2\u901a\u8fc7\u7ed3\u6784\u68c0\u67e5"]
   ].map(([label, value]) => `<div><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join("");
   els.uploadDfaPreviewFiles.innerHTML = (dfa.files || dfa.sourceFiles || []).map((file) => `<span>${escapeHtml(file.name || file)}</span>`).join("");
   drawUploadedDfaPreview(dfa);
@@ -1096,7 +1096,7 @@ function copyUploadedDfaToEditor(id) {
     delete copy.samples;
   }
   copy.id = `my-dfa-${Date.now()}`;
-  copy.name = `${source.name} · 编辑副本`;
+  copy.name = `${source.name} · \u7f16\u8f91\u526f\u672c`;
   copy.origin = "uploaded-template-copy";
   copy.createdAt = new Date().toISOString();
   copy.updatedAt = copy.createdAt;
@@ -1110,22 +1110,22 @@ function copyUploadedDfaToEditor(id) {
 function updateUploadBuildProgress(job) {
   const progress = Math.max(0, Math.min(100, Number(job.progress || 0)));
   const stageLabels = {
-    queued: ui("等待处理", "Queued"),
-    validating: ui("检查文件", "Validating files"),
-    extracting: ui("解析文件", "Extracting content"),
-    classifying: ui("识别领域", "Classifying domain"),
-    aligning: ui("对齐状态", "Aligning states"),
-    inducing: ui("归纳转移", "Inducing transitions"),
-    validating_graph: ui("检查结构", "Validating DFA"),
-    saving: ui("分类保存", "Saving by category"),
-    complete: ui("构建完成", "DFA constructed"),
-    error: ui("构建失败", "Build failed")
+    queued: ui("\u7b49\u5f85\u5904\u7406", "Queued"),
+    validating: ui("\u68c0\u67e5\u6587\u4ef6", "Validating files"),
+    extracting: ui("\u89e3\u6790\u6587\u4ef6", "Extracting content"),
+    classifying: ui("\u8bc6\u522b\u9886\u57df", "Classifying domain"),
+    aligning: ui("\u5bf9\u9f50\u72b6\u6001", "Aligning states"),
+    inducing: ui("\u5f52\u7eb3\u8f6c\u79fb", "Inducing transitions"),
+    validating_graph: ui("\u68c0\u67e5\u7ed3\u6784", "Validating DFA"),
+    saving: ui("\u5206\u7c7b\u4fdd\u5b58", "Saving by category"),
+    complete: ui("\u6784\u5efa\u5b8c\u6210", "DFA constructed"),
+    error: ui("\u6784\u5efa\u5931\u8d25", "Build failed")
   };
   els.uploadDfaProgress.hidden = false;
-  els.uploadDfaProgressStage.textContent = stageLabels[job.stage] || job.stage || ui("正在构建", "Building DFA");
+  els.uploadDfaProgressStage.textContent = stageLabels[job.stage] || job.stage || ui("\u6b63\u5728\u6784\u5efa", "Building DFA");
   stageTiming.show(job.timing, document.getElementById("uploadTiming"));
   els.uploadDfaProgressPercent.textContent = `${progress}%`;
-  els.uploadDfaProgressMessage.textContent = job.error || job.message || ui("正在处理上传模板。", "Processing uploaded templates.");
+  els.uploadDfaProgressMessage.textContent = job.error || job.message || ui("\u6b63\u5728\u5904\u7406\u4e0a\u4f20\u6a21\u677f。", "Processing uploaded templates.");
   els.uploadDfaProgressBar.style.width = `${progress}%`;
   const order = ["extracting", "classifying", "aligning", "inducing", "saving"];
   const current = job.stage === "validating_graph" ? 3 : job.stage === "complete" ? 5 : order.indexOf(job.stage);
@@ -1145,10 +1145,10 @@ async function pollUploadDfaBuild() {
     if (job.status === "complete") {
       state.uploadBuildJobId = null;
       els.startUploadDfaBuild.disabled = false;
-      els.startUploadDfaBuild.textContent = ui("开始构建下一个 DFA", "Build another DFA");
+      els.startUploadDfaBuild.textContent = ui("\u5f00\u59cb\u6784\u5efa\u4e0b\u4e00\u4e2a DFA", "Build another DFA");
       const skipped = job.quality?.file_errors?.length || 0;
       els.uploadDfaSummary.textContent = ui(
-        `构建完成：${job.quality?.state_count || 0} 个状态、${job.quality?.transition_count || 0} 条转移，已按分类保存${skipped ? `；${skipped} 个文件解析失败，可在构建日志中查看原因` : ""}。`,
+        `\u6784\u5efa\u5b8c\u6210：${job.quality?.state_count || 0} \u4e2a\u72b6\u6001、${job.quality?.transition_count || 0} \u6761\u8f6c\u79fb，\u5df2\u6309\u5206\u7c7b\u4fdd\u5b58${skipped ? `；${skipped} \u4e2a\u6587\u4ef6\u89e3\u6790\u5931\u8d25，\u53ef\u5728\u6784\u5efa\u65e5\u5fd7\u4e2d\u67e5\u770b\u539f\u56e0` : ""}。`,
         `DFA constructed with ${job.quality?.state_count || 0} states and ${job.quality?.transition_count || 0} transitions and saved by category${skipped ? `; ${skipped} file(s) could not be parsed—see the build log` : ""}.`
       );
       await loadUploadedDfaLibrary();
@@ -1158,12 +1158,12 @@ async function pollUploadDfaBuild() {
     if (job.status === "error") {
       state.uploadBuildJobId = null;
       els.startUploadDfaBuild.disabled = false;
-      els.startUploadDfaBuild.textContent = ui("修正后重新构建", "Fix and rebuild");
+      els.startUploadDfaBuild.textContent = ui("\u4fee\u6b63\u540e\u91cd\u65b0\u6784\u5efa", "Fix and rebuild");
       return;
     }
     state.uploadBuildPollTimer = window.setTimeout(pollUploadDfaBuild, 650);
   } catch (error) {
-    els.uploadDfaProgressMessage.textContent = ui(`进度读取暂时失败：${error.message}`, `Unable to read progress: ${error.message}`);
+    els.uploadDfaProgressMessage.textContent = ui(`\u8fdb\u5ea6\u8bfb\u53d6\u6682\u65f6\u5931\u8d25：${error.message}`, `Unable to read progress: ${error.message}`);
     state.uploadBuildPollTimer = window.setTimeout(pollUploadDfaBuild, 1400);
   }
 }
@@ -1174,42 +1174,42 @@ async function startUploadDfaBuild() {
   const subjectName = document.getElementById("uploadDfaOwner").value.trim();
   if (subjectKind !== "domain" && !subjectName) {
     document.getElementById("uploadDfaOwner").focus();
-    els.uploadDfaSummary.textContent = ui("请填写这批样本所属的作者或机构。","Enter the author or institution for this batch.");
+    els.uploadDfaSummary.textContent = ui("\u8bf7\u586b\u5199\u8fd9\u6279\u6837\u672c\u6240\u5c5e\u7684\u4f5c\u8005\u6216\u673a\u6784。","Enter the author or institution for this batch.");
     return;
   }
   const totalSize = state.uploadFiles.reduce((sum, file) => sum + file.size, 0);
   if (totalSize > 40 * 1024 * 1024) {
-    els.uploadDfaSummary.textContent = ui("本次文件总大小超过 40 MB，请分批构建。", "The selected files exceed 40 MB; build them in smaller batches.");
+    els.uploadDfaSummary.textContent = ui("\u672c\u6b21\u6587\u4ef6\u603b\u5927\u5c0f\u8d85\u8fc7 40 MB，\u8bf7\u5206\u6279\u6784\u5efa。", "The selected files exceed 40 MB; build them in smaller batches.");
     return;
   }
   els.startUploadDfaBuild.disabled = true;
-  els.startUploadDfaBuild.textContent = ui("正在准备上传…", "Preparing upload…");
+  els.startUploadDfaBuild.textContent = ui("\u6b63\u5728\u51c6\u5907\u4e0a\u4f20…", "Preparing upload…");
   els.uploadDfaProgress.hidden = false;
-  updateUploadBuildProgress({status: "queued", stage: "queued", progress: 1, message: ui("正在读取本地文件并创建构建任务。", "Reading local files and creating the DFA build job."), logs: []});
+  updateUploadBuildProgress({status: "queued", stage: "queued", progress: 1, message: ui("\u6b63\u5728\u8bfb\u53d6\u672c\u5730\u6587\u4ef6\u5e76\u521b\u5efa\u6784\u5efa\u4efb\u52a1。", "Reading local files and creating the DFA build job."), logs: []});
   try {
     const files = [];
     for (let index = 0; index < state.uploadFiles.length; index += 1) {
       const file = state.uploadFiles[index];
-      els.uploadDfaProgressMessage.textContent = ui(`正在读取 ${index + 1} / ${state.uploadFiles.length}：${file.name}`, `Reading ${index + 1} / ${state.uploadFiles.length}: ${file.name}`);
+      els.uploadDfaProgressMessage.textContent = ui(`\u6b63\u5728\u8bfb\u53d6 ${index + 1} / ${state.uploadFiles.length}：${file.name}`, `Reading ${index + 1} / ${state.uploadFiles.length}: ${file.name}`);
       files.push({name: file.name, type: file.type, size: file.size, content_base64: await fileToBase64(file)});
     }
     const job = await apiPost("/template-dfa-jobs", {
       subject_kind: subjectKind, subject_name: subjectName,
-      name: els.uploadDfaName.value.trim() || `${subjectName || DFA_DOMAIN_LABELS[els.uploadDfaDomain.value] || "自动识别"} · 上传模板 DFA`,
-      category: els.uploadDfaCategory.value.trim() || "未分类模板",
+      name: els.uploadDfaName.value.trim() || `${subjectName || DFA_DOMAIN_LABELS[els.uploadDfaDomain.value] || "\u81ea\u52a8\u8bc6\u522b"} · \u4e0a\u4f20\u6a21\u677f DFA`,
+      category: els.uploadDfaCategory.value.trim() || "\u672a\u5206\u7c7b\u6a21\u677f",
       domain: els.uploadDfaDomain.value,
       language: state.language,
       frequency_threshold: Number(els.uploadDfaTheta.value || 0.3),
       files
     });
     state.uploadBuildJobId = job.job_id;
-    els.startUploadDfaBuild.textContent = ui("构建进行中…", "Building DFA…");
+    els.startUploadDfaBuild.textContent = ui("\u6784\u5efa\u8fdb\u884c\u4e2d…", "Building DFA…");
     updateUploadBuildProgress(job);
     pollUploadDfaBuild();
   } catch (error) {
     state.uploadBuildJobId = null;
     els.startUploadDfaBuild.disabled = false;
-    els.startUploadDfaBuild.textContent = ui("重新开始构建", "Restart build");
+    els.startUploadDfaBuild.textContent = ui("\u91cd\u65b0\u5f00\u59cb\u6784\u5efa", "Restart build");
     updateUploadBuildProgress({status: "error", stage: "error", progress: 0, error: error.message, logs: [{time: new Date().toLocaleTimeString(), message: error.message}]});
   }
 }
@@ -1217,9 +1217,9 @@ async function startUploadDfaBuild() {
 async function archiveUploadedDfa(id) {
   const dfa = state.uploadedDfas.find((item) => item.id === id);
   const storageNote = IS_GITHUB_PAGES
-    ? "派生 DFA 与文件元数据将从当前列表中归档。"
-    : "已上传的源文件仍保留在本机数据目录中。";
-  if (!dfa || !window.confirm(`确定归档“${dfa.name}”吗？${storageNote}`)) return;
+    ? "\u6d3e\u751f DFA \u4e0e\u6587\u4ef6\u5143\u6570\u636e\u5c06\u4ece\u5f53\u524d\u5217\u8868\u4e2d\u5f52\u6863。"
+    : "\u5df2\u4e0a\u4f20\u7684\u6e90\u6587\u4ef6\u4ecd\u4fdd\u7559\u5728\u672c\u673a\u6570\u636e\u76ee\u5f55\u4e2d。";
+  if (!dfa || !window.confirm(`\u786e\u5b9a\u5f52\u6863“${dfa.name}”\u5417？${storageNote}`)) return;
   await apiPost("/template-dfas/archive", {id: dfa.serverId || dfa.id});
   if (state.composerDfaId === id) state.composerDfaId = "system";
   if (state.uploadPreviewDfaId === id) els.uploadDfaPreview.hidden = true;
@@ -1234,7 +1234,7 @@ function openUploadDfaBuilder() {
 
 function closeUploadDfaBuilder() {
   if (state.uploadBuildJobId) {
-    els.uploadDfaSummary.textContent = "构建任务正在后台运行。可以关闭窗口，稍后重新打开查看进度与结果。";
+    els.uploadDfaSummary.textContent = "\u6784\u5efa\u4efb\u52a1\u6b63\u5728\u540e\u53f0\u8fd0\u884c。\u53ef\u4ee5\u5173\u95ed\u7a97\u53e3，\u7a0d\u540e\u91cd\u65b0\u6253\u5f00\u67e5\u770b\u8fdb\u5ea6\u4e0e\u7ed3\u679c。";
   }
   if (els.uploadDfaModal.open) els.uploadDfaModal.close();
 }
@@ -1248,11 +1248,11 @@ async function checkApi() {
   if (IS_GITHUB_PAGES) {
     state.health = null;
     els.runtimeDot.className = "runtime-dot ready";
-    els.runtimeStatus.textContent = ui("在线演示已就绪", "Online Demo Ready");
-    if (!state.analysis) els.dfaRuntime.textContent = ui("等待任务", "Waiting for Task");
-    els.evidenceRuntime.textContent = ui("内置演示证据", "Built-in Demo Evidence");
+    els.runtimeStatus.textContent = ui("\u5728\u7ebf\u6f14\u793a\u5df2\u5c31\u7eea", "Online Demo Ready");
+    if (!state.analysis) els.dfaRuntime.textContent = ui("\u7b49\u5f85\u4efb\u52a1", "Waiting for Task");
+    els.evidenceRuntime.textContent = ui("\u5185\u7f6e\u6f14\u793a\u8bc1\u636e", "Built-in Demo Evidence");
     els.modelRuntime.textContent = "Browser Demo";
-    els.apiStatus.textContent = ui("在线演示引擎 · 浏览器数据库", "Online Demo · Browser Database");
+    els.apiStatus.textContent = ui("\u5728\u7ebf\u6f14\u793a\u5f15\u64ce · \u6d4f\u89c8\u5668\u6570\u636e\u5e93", "Online Demo · Browser Database");
     els.apiStatus.classList.remove("error");
     if (els.apiSettingsIndicator) els.apiSettingsIndicator.className = "";
     return;
@@ -1285,19 +1285,19 @@ async function checkApi() {
     akshareOption.disabled = !akshareReady;
     tushareOption.disabled = !tushareReady;
     tushareOption.textContent = tushareReady ? "Tushare" : !sources.tushare?.installed
-      ? ui("Tushare（缺少依赖）", "Tushare (package missing)") : ui("Tushare（需配置 Token）", "Tushare (token required)");
+      ? ui("Tushare（\u7f3a\u5c11\u4f9d\u8d56）", "Tushare (package missing)") : ui("Tushare（\u9700\u914d\u7f6e Token）", "Tushare (token required)");
     ifindOption.disabled = !ifindReady;
     ifindOption.textContent = ifindReady ? "iFinD" : data.ifind?.enabled
-      ? ui("iFinD（未配置）", "iFinD (not configured)") : ui("iFinD（已停用）", "iFinD (disabled)");
+      ? ui("iFinD（\u672a\u914d\u7f6e）", "iFinD (not configured)") : ui("iFinD（\u5df2\u505c\u7528）", "iFinD (disabled)");
     demoOption.disabled = false;
     if (els.dataSource.selectedOptions[0]?.disabled) els.dataSource.value = "auto";
     if (demoMode && !akshareReady && els.dataSource.value === "auto") els.dataSource.value = "demo";
     els.runtimeDot.className = "runtime-dot ready";
-    els.runtimeStatus.textContent = "服务已连接";
-    if (!state.analysis) els.dfaRuntime.textContent = "等待任务";
+    els.runtimeStatus.textContent = "\u670d\u52a1\u5df2\u8fde\u63a5";
+    if (!state.analysis) els.dfaRuntime.textContent = "\u7b49\u5f85\u4efb\u52a1";
     const liveModel = modelDisplayName(data.model);
     els.modelRuntime.textContent = modelDisplayName(state.response?.model)
-      || (data.has_api_key ? liveModel : ui("本地回退", "Local fallback"));
+      || (data.has_api_key ? liveModel : ui("\u672c\u5730\u56de\u9000", "Local fallback"));
     evidenceSources.syncSource();
     const parts = [data.has_api_key ? liveModel : "Fallback"];
     parts.push(embeddingReady ? "Semantic" : "Local embedding");
@@ -1310,10 +1310,10 @@ async function checkApi() {
   } catch (_error) {
     state.health = null;
     els.runtimeDot.className = "runtime-dot error";
-    els.runtimeStatus.textContent = ui("后端未连接", "Backend Disconnected");
-    if (!state.analysis) els.dfaRuntime.textContent = ui("等待连接", "Waiting for Connection");
+    els.runtimeStatus.textContent = ui("\u540e\u7aef\u672a\u8fde\u63a5", "Backend Disconnected");
+    if (!state.analysis) els.dfaRuntime.textContent = ui("\u7b49\u5f85\u8fde\u63a5", "Waiting for Connection");
     els.modelRuntime.textContent = "-";
-    els.apiStatus.textContent = ui("API 离线", "API Offline");
+    els.apiStatus.textContent = ui("API \u79bb\u7ebf", "API Offline");
     els.apiStatus.classList.add("error");
     if (els.apiSettingsIndicator) els.apiSettingsIndicator.className = "";
   } finally {
@@ -1356,10 +1356,10 @@ function composeQuery() {
   const stateConstraints = els.stateConstraints.value.trim();
   return [
     request,
-    scope ? `${state.language === "en" ? "Research scope" : "需求范围"}：${scope}` : "",
-    timeRange ? `${state.language === "en" ? "Time range" : "时间范围"}：${timeRange}` : "",
+    scope ? `${state.language === "en" ? "Research scope" : "\u9700\u6c42\u8303\u56f4"}：${scope}` : "",
+    timeRange ? `${state.language === "en" ? "Time range" : "\u65f6\u95f4\u8303\u56f4"}：${timeRange}` : "",
     stateConstraints
-      ? `${state.language === "en" ? "Optional writing-state constraints" : "可选写作状态约束"}：${stateConstraints}`
+      ? `${state.language === "en" ? "Optional writing-state constraints" : "\u53ef\u9009\u5199\u4f5c\u72b6\u6001\u7ea6\u675f"}：${stateConstraints}`
       : ""
   ].filter(Boolean).join("\n");
 }
@@ -1377,14 +1377,14 @@ function updateComposerMode() {
   els.composer.classList.toggle("revision-mode", revisionMode);
   els.composerFields.hidden = revisionMode;
   els.query.placeholder = revisionMode
-    ? ui("继续调整报告，例如：缩短结论，并加强风险提示", "Refine the report, e.g. shorten the conclusion and strengthen risk factors")
-    : ui("输入报告主题、目标读者和关注重点", "Enter the report topic, target audience, and key focus");
+    ? ui("\u7ee7\u7eed\u8c03\u6574\u62a5\u544a，\u4f8b\u5982：\u7f29\u77ed\u7ed3\u8bba，\u5e76\u52a0\u5f3a\u98ce\u9669\u63d0\u793a", "Refine the report, e.g. shorten the conclusion and strengthen risk factors")
+    : ui("\u8f93\u5165\u62a5\u544a\u4e3b\u9898、\u76ee\u6807\u8bfb\u8005\u548c\u5173\u6ce8\u91cd\u70b9", "Enter the report topic, target audience, and key focus");
   els.modeButton.innerHTML = revisionMode
-    ? `<span></span> ${ui("继续调整报告", "Refine Report")}`
-    : `<span></span> ${ui("证据驱动", "Evidence Driven")}`;
+    ? `<span></span> ${ui("\u7ee7\u7eed\u8c03\u6574\u62a5\u544a", "Refine Report")}`
+    : `<span></span> ${ui("\u8bc1\u636e\u9a71\u52a8", "Evidence Driven")}`;
   els.composerRun.title = revisionMode
-    ? ui("发送修改要求", "Send Revision Request")
-    : ui("发送并生成报告", "Send and Generate Report");
+    ? ui("\u53d1\u9001\u4fee\u6539\u8981\u6c42", "Send Revision Request")
+    : ui("\u53d1\u9001\u5e76\u751f\u6210\u62a5\u544a", "Send and Generate Report");
   els.composerRun.setAttribute("aria-label", els.composerRun.title);
 }
 
@@ -1396,10 +1396,10 @@ function renderRevisionThread() {
     const sections = Array.isArray(revision.sections) ? revision.sections : [];
     const hasReport = revision.status === "complete" && sections.length > 0;
     const replyTitle = pending
-      ? ui("正在调整报告", "Revising Report")
+      ? ui("\u6b63\u5728\u8c03\u6574\u62a5\u544a", "Revising Report")
       : failed
-        ? ui("调整失败", "Revision Failed")
-        : ui("报告已更新", "Report Updated");
+        ? ui("\u8c03\u6574\u5931\u8d25", "Revision Failed")
+        : ui("\u62a5\u544a\u5df2\u66f4\u65b0", "Report Updated");
     const revisionModel = modelDisplayName(revision.model || state.response?.model);
     const message = String(revision.message || "");
     const storedRevisionMessage = hasReport && revision.model
@@ -1412,23 +1412,23 @@ function renderRevisionThread() {
       : storedRevisionMessage;
     const replyText = pending
       ? ui(
-        "正在根据你的要求重写报告，并保留当前证据与时间边界。",
+        "\u6b63\u5728\u6839\u636e\u4f60\u7684\u8981\u6c42\u91cd\u5199\u62a5\u544a，\u5e76\u4fdd\u7559\u5f53\u524d\u8bc1\u636e\u4e0e\u65f6\u95f4\u8fb9\u754c。",
         "The report is being revised while preserving the current evidence and time boundaries."
       )
       : failed
         ? localizedRevisionMessage
         : localizedRevisionMessage || ui(
-          "已按要求生成完整的新版本，上一版本继续保留。",
+          "\u5df2\u6309\u8981\u6c42\u751f\u6210\u5b8c\u6574\u7684\u65b0\u7248\u672c，\u4e0a\u4e00\u7248\u672c\u7ee7\u7eed\u4fdd\u7559。",
           "A complete revised version has been generated; the previous version is preserved."
         );
     const trace=hasReport && links ? evidenceTrace.build(links,revision.version) : null;
     const reportContent = hasReport ? `
       <header class="revision-report-header">
-        <div><span>Revised Report · V${Number(revision.version || 2)}</span><h3>${ui("完整修订报告", "Complete Revised Report")}</h3></div>
+        <div><span>Revised Report · V${Number(revision.version || 2)}</span><h3>${ui("\u5b8c\u6574\u4fee\u8ba2\u62a5\u544a", "Complete Revised Report")}</h3></div>
         <div class="revision-report-tools">
           <small>${escapeHtml(revisionModel || "AutoLogic")}</small>
-          <button type="button" class="icon-button" data-revision-action="copy" data-revision-id="${escapeHtml(revision.id)}" title="${ui(`复制 V${Number(revision.version || 2)} 报告`, `Copy V${Number(revision.version || 2)} Report`)}" aria-label="${ui(`复制 V${Number(revision.version || 2)} 报告`, `Copy V${Number(revision.version || 2)} Report`)}">⧉</button>
-          <button type="button" class="icon-button" data-revision-action="download" data-revision-id="${escapeHtml(revision.id)}" title="${ui(`下载 V${Number(revision.version || 2)} Markdown 报告`, `Download V${Number(revision.version || 2)} Markdown Report`)}" aria-label="${ui(`下载 V${Number(revision.version || 2)} Markdown 报告`, `Download V${Number(revision.version || 2)} Markdown Report`)}">⇩</button>
+          <button type="button" class="icon-button" data-revision-action="copy" data-revision-id="${escapeHtml(revision.id)}" title="${ui(`\u590d\u5236 V${Number(revision.version || 2)} \u62a5\u544a`, `Copy V${Number(revision.version || 2)} Report`)}" aria-label="${ui(`\u590d\u5236 V${Number(revision.version || 2)} \u62a5\u544a`, `Copy V${Number(revision.version || 2)} Report`)}">⧉</button>
+          <button type="button" class="icon-button" data-revision-action="download" data-revision-id="${escapeHtml(revision.id)}" title="${ui(`\u4e0b\u8f7d V${Number(revision.version || 2)} Markdown \u62a5\u544a`, `Download V${Number(revision.version || 2)} Markdown Report`)}" aria-label="${ui(`\u4e0b\u8f7d V${Number(revision.version || 2)} Markdown \u62a5\u544a`, `Download V${Number(revision.version || 2)} Markdown Report`)}">⇩</button>
         </div>
       </header>
       <div class="revision-report-note">${escapeHtml(replyText)}</div>
@@ -1442,8 +1442,8 @@ function renderRevisionThread() {
     return `
       <section class="revision-exchange">
         <div class="user-message-row revision-user-row">
-          <div class="user-bubble"><span>${ui("你的调整", "Your Revision")}</span><p>${escapeHtml(revision.instruction)}</p></div>
-          <div class="user-avatar" aria-hidden="true">${ui("你", "You")}</div>
+          <div class="user-bubble"><span>${ui("\u4f60\u7684\u8c03\u6574", "Your Revision")}</span><p>${escapeHtml(revision.instruction)}</p></div>
+          <div class="user-avatar" aria-hidden="true">${ui("\u4f60", "You")}</div>
         </div>
         <div class="assistant-message-row revision-assistant-row">
           <img class="assistant-avatar" src="./assets/autologic-studio-mark-light.png?v=20260802a" alt="" aria-hidden="true" />
@@ -1491,18 +1491,18 @@ function startPendingClock() {
   state.pendingStartedAt = Date.now();
   const customDfa = selectedComposerDfa();
   const phases = [
-    customDfa ? [`载入写作 DFA · ${customDfa.name || "自定义结构"}`, `Loading writing DFA · ${customDfa.name || "Custom structure"}`]
-      : ["载入系统全局写作 DFA", "Loading the global writing DFA"],
-    ["解析对话并匹配语义状态", "Matching the request to writing states"],
-    ["构建本次 Query-Specific Sub-DFA", "Building the Sub-DFA for this request"],
-    ["等待模型返回状态片段", "Waiting for report sections"]
+    customDfa ? [`\u8f7d\u5165\u5199\u4f5c DFA · ${customDfa.name || "\u81ea\u5b9a\u4e49\u7ed3\u6784"}`, `Loading writing DFA · ${customDfa.name || "Custom structure"}`]
+      : ["\u8f7d\u5165\u7cfb\u7edf\u5168\u5c40\u5199\u4f5c DFA", "Loading the global writing DFA"],
+    ["\u89e3\u6790\u5bf9\u8bdd\u5e76\u5339\u914d\u8bed\u4e49\u72b6\u6001", "Matching the request to writing states"],
+    ["\u6784\u5efa\u672c\u6b21 Query-Specific Sub-DFA", "Building the Sub-DFA for this request"],
+    ["\u7b49\u5f85\u6a21\u578b\u8fd4\u56de\u72b6\u6001\u7247\u6bb5", "Waiting for report sections"]
   ];
   let phaseIndex = 0;
   const update = () => {
     const seconds = Math.max(1, Math.round((Date.now() - state.pendingStartedAt) / 1000));
     const [zh,en] = phases[phaseIndex % phases.length];
     els.runSubtitle.textContent = ui(`${zh} · ${seconds}s`, `${en} · ${seconds}s`);
-    els.apiStatus.textContent = ui(`AutoLogic 运行中 · ${seconds}s`,`AutoLogic running · ${seconds}s`);
+    els.apiStatus.textContent = ui(`AutoLogic \u8fd0\u884c\u4e2d · ${seconds}s`,`AutoLogic running · ${seconds}s`);
     phaseIndex += 1;
   };
   update();
@@ -1521,11 +1521,11 @@ function startReportGenerationClock() {
   state.reportGenerationStartedAt = Date.now();
   const update = () => {
     const seconds = Math.max(1, Math.round((Date.now() - state.reportGenerationStartedAt) / 1000));
-    els.runTitle.textContent = ui("正在调用模型生成报告", "Generating the report with the model");
-    els.runSubtitle.textContent = ui(`报告生成中 · 已等待 ${seconds}s`, `Generating report · elapsed ${seconds}s`);
-    els.runBadge.textContent = ui("生成中", "Generating");
+    els.runTitle.textContent = ui("\u6b63\u5728\u8c03\u7528\u6a21\u578b\u751f\u6210\u62a5\u544a", "Generating the report with the model");
+    els.runSubtitle.textContent = ui(`\u62a5\u544a\u751f\u6210\u4e2d · \u5df2\u7b49\u5f85 ${seconds}s`, `Generating report · elapsed ${seconds}s`);
+    els.runBadge.textContent = ui("\u751f\u6210\u4e2d", "Generating");
     els.runBadge.className = "run-badge running";
-    els.apiStatus.textContent = ui(`正在调用模型生成报告 · ${seconds}s`, `Calling the model to generate the report · ${seconds}s`);
+    els.apiStatus.textContent = ui(`\u6b63\u5728\u8c03\u7528\u6a21\u578b\u751f\u6210\u62a5\u544a · ${seconds}s`, `Calling the model to generate the report · ${seconds}s`);
     els.apiStatus.classList.remove("error");
   };
   update();
@@ -1562,12 +1562,12 @@ function beginRun(query) {
   autoResizeComposer();
   renderRevisionThread();
   updateComposerMode();
-  els.runTitle.textContent = ui("正在启动 AutoLogic", "Starting AutoLogic");
+  els.runTitle.textContent = ui("\u6b63\u5728\u542f\u52a8 AutoLogic", "Starting AutoLogic");
   const customDfa = selectedComposerDfa();
   els.runSubtitle.textContent = customDfa
-    ? ui(`载入写作 DFA · ${customDfa.name || "自定义结构"}`, `Loading writing DFA · ${customDfa.name || "Custom Structure"}`)
-    : ui("载入系统全局写作 DFA", "Loading the system Global Writing DFA");
-  els.runBadge.textContent = ui("运行中", "Running");
+    ? ui(`\u8f7d\u5165\u5199\u4f5c DFA · ${customDfa.name || "\u81ea\u5b9a\u4e49\u7ed3\u6784"}`, `Loading writing DFA · ${customDfa.name || "Custom Structure"}`)
+    : ui("\u8f7d\u5165\u7cfb\u7edf\u5168\u5c40\u5199\u4f5c DFA", "Loading the system Global Writing DFA");
+  els.runBadge.textContent = ui("\u8fd0\u884c\u4e2d", "Running");
   els.runBadge.className = "run-badge running";
   renderPending();
   startPendingClock();
@@ -1581,7 +1581,7 @@ function renderPending() {
 
 const EVIDENCE_PERIOD_KEYS = new Set([
   "date", "trade_date", "month", "quarter", "DATE", "TRADE_DATE", "MONTH", "QUARTER",
-  "日期", "月份", "季度", "报告期", "统计时间"
+  "\u65e5\u671f", "\u6708\u4efd", "\u5b63\u5ea6", "\u62a5\u544a\u671f", "\u7edf\u8ba1\u65f6\u95f4"
 ]);
 
 function periodSortKey(value) {
@@ -1670,16 +1670,16 @@ function evidenceInventory(analysis = state.analysis) {
 
 function signalLabel(key) {
   const labels = {
-    month: ui("月份", "Month"), mean_temperature_c: ui("月平均气温", "Monthly mean temperature"),
-    minimum_temperature_c: ui("月最低气温", "Monthly minimum"), maximum_temperature_c: ui("月最高气温", "Monthly maximum"),
-    precipitation_mm: ui("月累计降水", "Monthly precipitation"), snowfall_cm: ui("月累计降雪", "Monthly snowfall"),
-    wettest_day_mm: ui("最湿日降水", "Wettest day precipitation"),
-    close: ui("收盘", "Close"), open: ui("开盘", "Open"), high: ui("最高", "High"), low: ui("最低", "Low"), volume: ui("成交量", "Volume"), vol: ui("成交量", "Volume"),
-    pct_chg: ui("涨跌幅", "Change"), change: ui("变动", "Change"), oi: ui("持仓量", "Open interest"), gdp_yoy: ui("GDP同比", "GDP YoY"), cpi_yoy: ui("CPI同比", "CPI YoY"),
-    ppi_yoy: ui("PPI同比", "PPI YoY"), PMI010000: ui("制造业PMI", "Manufacturing PMI"), "制造业-指数": ui("制造业PMI", "Manufacturing PMI"),
-    "非制造业-指数": ui("非制造业PMI", "Non-manufacturing PMI"), "全国-同比增长": ui("CPI同比", "CPI YoY"), "全国-环比增长": ui("CPI环比", "CPI MoM"),
-    "当月同比增长": ui("PPI同比", "PPI YoY"), "国内生产总值-同比增长": ui("GDP同比", "GDP YoY"),
-    dxy: "DXY", usd_cny: "USD/CNY", real_yield: ui("实际利率", "Real yield"), inventory: ui("库存", "Inventory"), holdings: ui("持仓", "Holdings")
+    month: ui("\u6708\u4efd", "Month"), mean_temperature_c: ui("\u6708\u5e73\u5747\u6c14\u6e29", "Monthly mean temperature"),
+    minimum_temperature_c: ui("\u6708\u6700\u4f4e\u6c14\u6e29", "Monthly minimum"), maximum_temperature_c: ui("\u6708\u6700\u9ad8\u6c14\u6e29", "Monthly maximum"),
+    precipitation_mm: ui("\u6708\u7d2f\u8ba1\u964d\u6c34", "Monthly precipitation"), snowfall_cm: ui("\u6708\u7d2f\u8ba1\u964d\u96ea", "Monthly snowfall"),
+    wettest_day_mm: ui("\u6700\u6e7f\u65e5\u964d\u6c34", "Wettest day precipitation"),
+    close: ui("\u6536\u76d8", "Close"), open: ui("\u5f00\u76d8", "Open"), high: ui("\u6700\u9ad8", "High"), low: ui("\u6700\u4f4e", "Low"), volume: ui("\u6210\u4ea4\u91cf", "Volume"), vol: ui("\u6210\u4ea4\u91cf", "Volume"),
+    pct_chg: ui("\u6da8\u8dcc\u5e45", "Change"), change: ui("\u53d8\u52a8", "Change"), oi: ui("\u6301\u4ed3\u91cf", "Open interest"), gdp_yoy: ui("GDP\u540c\u6bd4", "GDP YoY"), cpi_yoy: ui("CPI\u540c\u6bd4", "CPI YoY"),
+    ppi_yoy: ui("PPI\u540c\u6bd4", "PPI YoY"), PMI010000: ui("\u5236\u9020\u4e1aPMI", "Manufacturing PMI"), "\u5236\u9020\u4e1a-\u6307\u6570": ui("\u5236\u9020\u4e1aPMI", "Manufacturing PMI"),
+    "\u975e\u5236\u9020\u4e1a-\u6307\u6570": ui("\u975e\u5236\u9020\u4e1aPMI", "Non-manufacturing PMI"), "\u5168\u56fd-\u540c\u6bd4\u589e\u957f": ui("CPI\u540c\u6bd4", "CPI YoY"), "\u5168\u56fd-\u73af\u6bd4\u589e\u957f": ui("CPI\u73af\u6bd4", "CPI MoM"),
+    "\u5f53\u6708\u540c\u6bd4\u589e\u957f": ui("PPI\u540c\u6bd4", "PPI YoY"), "\u56fd\u5185\u751f\u4ea7\u603b\u503c-\u540c\u6bd4\u589e\u957f": ui("GDP\u540c\u6bd4", "GDP YoY"),
+    dxy: "DXY", usd_cny: "USD/CNY", real_yield: ui("\u5b9e\u9645\u5229\u7387", "Real yield"), inventory: ui("\u5e93\u5b58", "Inventory"), holdings: ui("\u6301\u4ed3", "Holdings")
   };
   return Object.hasOwn(labels, key) ? labels[key] : key;
 }
@@ -1690,17 +1690,17 @@ function formatSignalValue(key, value) {
   if (/_temperature_c$/.test(key)) return `${formatted} °C`;
   if (/_mm$/.test(key)) return `${formatted} mm`;
   if (/_cm$/.test(key)) return `${formatted} cm`;
-  return /(yoy|mom|pct|chg|同比|环比|涨跌|增长)/i.test(key) ? `${formatted}%` : formatted;
+  return /(yoy|mom|pct|chg|\u540c\u6bd4|\u73af\u6bd4|\u6da8\u8dcc|\u589e\u957f)/i.test(key) ? `${formatted}%` : formatted;
 }
 
 function bindingSignals(binding) {
   if (binding.fact) return binding.fact;
   const record = latestEvidenceRecord(binding.records);
-  if (!record) return ui("未保留记录明细，请核对来源。", "No records retained. Check the original source.");
+  if (!record) return ui("\u672a\u4fdd\u7559\u8bb0\u5f55\u660e\u7ec6，\u8bf7\u6838\u5bf9\u6765\u6e90。", "No records retained. Check the original source.");
   const preferred = [
     "mean_temperature_c", "precipitation_mm", "minimum_temperature_c", "snowfall_cm",
-    "全国-同比增长", "全国-环比增长", "当月同比增长", "制造业-指数",
-    "非制造业-指数", "国内生产总值-同比增长", "gdp_yoy", "cpi_yoy", "ppi_yoy",
+    "\u5168\u56fd-\u540c\u6bd4\u589e\u957f", "\u5168\u56fd-\u73af\u6bd4\u589e\u957f", "\u5f53\u6708\u540c\u6bd4\u589e\u957f", "\u5236\u9020\u4e1a-\u6307\u6570",
+    "\u975e\u5236\u9020\u4e1a-\u6307\u6570", "\u56fd\u5185\u751f\u4ea7\u603b\u503c-\u540c\u6bd4\u589e\u957f", "gdp_yoy", "cpi_yoy", "ppi_yoy",
     "pct_chg", "close", "change", "volume", "vol", "oi", "high", "low"
   ];
   const usable = Object.entries(record).filter(([key, value]) => (
@@ -1711,78 +1711,83 @@ function bindingSignals(binding) {
     const rightRank = preferred.indexOf(right);
     return (leftRank < 0 ? 999 : leftRank) - (rightRank < 0 ? 999 : rightRank);
   });
-  return usable.slice(0, 2).map(([key, value]) => `${signalLabel(key)} ${formatSignalValue(key, value)}`).join(" · ") || ui("提供方记录可用", "Provider record available");
+  return usable.slice(0, 2).map(([key, value]) => `${signalLabel(key)} ${formatSignalValue(key, value)}`).join(" · ") || ui("\u63d0\u4f9b\u65b9\u8bb0\u5f55\u53ef\u7528", "Provider record available");
 }
 
 function evidenceSourceLabel(analysis = state.analysis) {
   const runtime = analysis?.runtime?.evidence || analysis?.runtime?.ifind || {};
-  if (runtime.mode === "global-evidence") return ui("全球市场与新闻","Global markets & news") + " · " + evidenceInventory(analysis).length;
-  if (runtime.mode === "public-reference") return runtime.providers_used?.join(" + ") || ui("公开文献","Public references");
+  if (runtime.mode === "global-evidence") return ui("\u5168\u7403\u5e02\u573a\u4e0e\u65b0\u95fb","Global markets & news") + " · " + evidenceInventory(analysis).length;
+  if (runtime.mode === "public-reference") return runtime.providers_used?.join(" + ") || ui("\u516c\u5f00\u6587\u732e","Public references");
   if (runtime.mode === "historical-weather") return runtime.status === "found"
-    ? ui("Open-Meteo ERA5 · 历史天气网格数据", "Open-Meteo ERA5 · Historical gridded weather")
-    : runtime.status === "partial" ? ui("Open-Meteo ERA5 · 部分城市数据可用", "Open-Meteo ERA5 · Partial city coverage")
-    : ui("历史天气数据未取得", "Historical weather unavailable");
-  if (runtime.mode === "demo-snapshot") return ui("内置演示证据", "Built-in Historical Demo Evidence");
+    ? ui("Open-Meteo ERA5 · \u5386\u53f2\u5929\u6c14\u7f51\u683c\u6570\u636e", "Open-Meteo ERA5 · Historical gridded weather")
+    : runtime.status === "partial" ? ui("Open-Meteo ERA5 · \u90e8\u5206\u57ce\u5e02\u6570\u636e\u53ef\u7528", "Open-Meteo ERA5 · Partial city coverage")
+    : ui("\u5386\u53f2\u5929\u6c14\u6570\u636e\u672a\u53d6\u5f97", "Historical weather unavailable");
+  if (runtime.mode === "demo-snapshot") return ui("\u5185\u7f6e\u6f14\u793a\u8bc1\u636e", "Built-in Historical Demo Evidence");
   const providers = Array.isArray(runtime.providers_used) ? runtime.providers_used : [];
   if (runtime.status === "found" && Number(runtime.summary?.found || 0) > 0) {
-    return `${providers.join(" + ") || analysis?.evidence_summary?.provider || "市场数据"} · 提供方证据可用`;
+    return `${providers.join(" + ") || analysis?.evidence_summary?.provider || "\u5e02\u573a\u6570\u636e"} · \u63d0\u4f9b\u65b9\u8bc1\u636e\u53ef\u7528`;
   }
-  if (runtime.status === "error") return "市场数据接口异常";
-  if (runtime.status === "unresolved") return "指标未映射";
-  if (runtime.status === "no_data") return "市场数据无记录";
-  if (runtime.status === "not_configured") return "数据源未配置";
-  if (runtime.status === "disabled") return "真实证据未启用";
-  return runtime.enabled ? "市场数据待绑定" : "无真实证据";
+  if (runtime.status === "error") return "\u5e02\u573a\u6570\u636e\u63a5\u53e3\u5f02\u5e38";
+  if (runtime.status === "unresolved") return "\u6307\u6807\u672a\u6620\u5c04";
+  if (runtime.status === "no_data") return "\u5e02\u573a\u6570\u636e\u65e0\u8bb0\u5f55";
+  if (runtime.status === "not_configured") return "\u6570\u636e\u6e90\u672a\u914d\u7f6e";
+  if (runtime.status === "disabled") return "\u771f\u5b9e\u8bc1\u636e\u672a\u542f\u7528";
+  return runtime.enabled ? "\u5e02\u573a\u6570\u636e\u5f85\u7ed1\u5b9a" : "\u65e0\u771f\u5b9e\u8bc1\u636e";
 }
 
 function evidenceBindingStatusLabel(analysis = state.analysis) {
-  if (analysis?.report_status === "blocked") return ui("证据受阻","Evidence blocked");
-  if (analysis?.runtime?.evidence?.mode === "demo-snapshot") return ui("离线示例","Demo snapshot");
-  if (analysis?.generation_summary?.interrupted) return ui("仅显示预览","Preview only");
-  if (analysis?.generation_summary?.failed) return ui("模型请求失败 · 本地摘要","Model request failed · Local summary");
-  if (analysis?.generation_summary?.skip_reason==="missing_key") return ui("未配置模型密钥 · 本地摘要","Model key missing · Local summary");
-  if (analysis?.generation_summary?.attempted && analysis.generation_summary.local_sections) return ui("使用本地摘要","Local summaries used");
-  if (analysis?.evidence_summary?.gaps?.length) return ui("有证据待补充", "Evidence gaps");
-  if (analysis?.report_status === "complete") return ui("已绑定证据","Evidence linked");
-  if (analysis?.report_status === "partial") return "部分绑定";
-  if (analysis?.report_status === "ready") return ui("证据已就绪","Evidence ready");
-  return "等待证据绑定";
+  if (analysis?.report_status === "blocked") return ui("\u8bc1\u636e\u53d7\u963b","Evidence blocked");
+  if (analysis?.runtime?.evidence?.mode === "demo-snapshot") return ui("\u79bb\u7ebf\u793a\u4f8b","Demo snapshot");
+  if (analysis?.generation_summary?.interrupted) return ui("\u4ec5\u663e\u793a\u9884\u89c8","Preview only");
+  if (analysis?.generation_summary?.failed) return ui("\u6a21\u578b\u8bf7\u6c42\u5931\u8d25 · \u672c\u5730\u6458\u8981","Model request failed · Local summary");
+  if (analysis?.generation_summary?.skip_reason==="missing_key") return ui("\u672a\u914d\u7f6e\u6a21\u578b\u5bc6\u94a5 · \u672c\u5730\u6458\u8981","Model key missing · Local summary");
+  if (analysis?.generation_summary?.attempted && analysis.generation_summary.local_sections) return ui("\u4f7f\u7528\u672c\u5730\u6458\u8981","Local summaries used");
+  if (analysis?.evidence_summary?.gaps?.length) return ui("\u6709\u8bc1\u636e\u5f85\u8865\u5145", "Evidence gaps");
+  if (analysis?.report_status === "complete") return ui("\u5df2\u7ed1\u5b9a\u8bc1\u636e","Evidence linked");
+  if (analysis?.report_status === "partial") return "\u90e8\u5206\u7ed1\u5b9a";
+  if (analysis?.report_status === "ready") return ui("\u8bc1\u636e\u5df2\u5c31\u7eea","Evidence ready");
+  return "\u7b49\u5f85\u8bc1\u636e\u7ed1\u5b9a";
 }
 
 function evidenceProblem(analysis = state.analysis) {
   if (analysis?.routing?.stop) return analysis.routing.stop.label;
-  if (analysis?.run_status === "STOPPED_UNSUPPORTED_CONDITION") return analysis.evidence_summary.gaps.at(-1)?.label || ui("缺少有效证据","Insufficient evidence");
+  if (analysis?.run_status === "STOPPED_UNSUPPORTED_CONDITION") return analysis.evidence_summary.gaps.at(-1)?.label || ui("\u7f3a\u5c11\u6709\u6548\u8bc1\u636e","Insufficient evidence");
   const runtime = analysis?.runtime?.evidence || analysis?.runtime?.ifind || {};
   const error = String(runtime.error || analysis?.evidence_summary?.error || "");
-  if (runtime.mode === "historical-weather") return error || ui("所选城市和日期未取得完整历史天气数据。", "No complete historical weather data for the selected cities and dates.");
-  if (error.includes("code -9")) return "iFinD 登录失败（错误码 -9），当前账号凭据或数据权限不可用。";
-  if (error.includes("TUSHARE_TOKEN")) return "尚未配置 Tushare Token，请切换为 AkShare 或在后端环境变量中配置 Token。";
-  if (error.includes("No futures CODES resolved")) return "当前领域的状态材料尚未映射到可查询的 iFinD 代码与指标。";
-  if (error) return `市场数据接口返回错误：${error}`;
-  if (runtime.status === "disabled") return "本次运行没有启用真实数据源，报告生成器没有可引用的市场证据。";
-  if (runtime.status === "not_configured") return "所选数据源尚未配置访问凭据。";
-  if (runtime.status === "no_data") return "数据源已执行检索，但目标日期和指标没有返回可用记录。";
-  return "所选写作状态均未取得可用的提供方证据。";
+  if (runtime.mode === "historical-weather") return error || ui("\u6240\u9009\u57ce\u5e02\u548c\u65e5\u671f\u672a\u53d6\u5f97\u5b8c\u6574\u5386\u53f2\u5929\u6c14\u6570\u636e。", "No complete historical weather data for the selected cities and dates.");
+  if (error.includes("code -9")) return "iFinD \u767b\u5f55\u5931\u8d25（\u9519\u8bef\u7801 -9），\u5f53\u524d\u8d26\u53f7\u51ed\u636e\u6216\u6570\u636e\u6743\u9650\u4e0d\u53ef\u7528。";
+  if (error.includes("TUSHARE_TOKEN")) return "\u5c1a\u672a\u914d\u7f6e Tushare Token，\u8bf7\u5207\u6362\u4e3a AkShare \u6216\u5728\u540e\u7aef\u73af\u5883\u53d8\u91cf\u4e2d\u914d\u7f6e Token。";
+  if (error.includes("No futures CODES resolved")) return "\u5f53\u524d\u9886\u57df\u7684\u72b6\u6001\u6750\u6599\u5c1a\u672a\u6620\u5c04\u5230\u53ef\u67e5\u8be2\u7684 iFinD \u4ee3\u7801\u4e0e\u6307\u6807。";
+  if (error) return `\u5e02\u573a\u6570\u636e\u63a5\u53e3\u8fd4\u56de\u9519\u8bef：${error}`;
+  if (runtime.status === "disabled") return "\u672c\u6b21\u8fd0\u884c\u6ca1\u6709\u542f\u7528\u771f\u5b9e\u6570\u636e\u6e90，\u62a5\u544a\u751f\u6210\u5668\u6ca1\u6709\u53ef\u5f15\u7528\u7684\u5e02\u573a\u8bc1\u636e。";
+  if (runtime.status === "not_configured") return "\u6240\u9009\u6570\u636e\u6e90\u5c1a\u672a\u914d\u7f6e\u8bbf\u95ee\u51ed\u636e。";
+  if (runtime.status === "no_data") return "\u6570\u636e\u6e90\u5df2\u6267\u884c\u68c0\u7d22，\u4f46\u76ee\u6807\u65e5\u671f\u548c\u6307\u6807\u6ca1\u6709\u8fd4\u56de\u53ef\u7528\u8bb0\u5f55。";
+  return "\u6240\u9009\u5199\u4f5c\u72b6\u6001\u5747\u672a\u53d6\u5f97\u53ef\u7528\u7684\u63d0\u4f9b\u65b9\u8bc1\u636e。";
 }
 
 function blockedLabel(a) {
-  if(a.routing?.stop?.code==="unsupported_transition") return ui("转移中止","Transition stopped");
-  if(a.routing?.stop?.code==="out_of_scope" || a.routing?.stop?.code==="weather_scope") return ui("超出数据范围","Outside data coverage");
-  if(a.run_status==="STOPPED_ROUTING") return ui("未匹配可用结构","No usable structure");
-  return ui("证据受阻","Evidence missing");
+  if(a.routing?.stop?.code==="unsupported_transition") return ui("\u8f6c\u79fb\u4e2d\u6b62","Transition stopped");
+  if(a.routing?.stop?.code==="out_of_scope" || a.routing?.stop?.code==="weather_scope") return ui("\u8d85\u51fa\u6570\u636e\u8303\u56f4","Outside data coverage");
+  if(a.run_status==="STOPPED_ROUTING") return ui("\u672a\u5339\u914d\u53ef\u7528\u7ed3\u6784","No usable structure");
+  return ui("\u8bc1\u636e\u53d7\u963b","Evidence missing");
 }
 
 function renderCompletedRun() {
   const a = state.analysis;
   stageTiming.show(a.timing);
   const blocked = a.report_status === "blocked";
-  els.runTitle.textContent = blocked ? ui("报告未生成","Report unavailable") : ui("报告已生成","Report ready");
+  els.runTitle.textContent = blocked ? ui("\u62a5\u544a\u672a\u751f\u6210","Report unavailable") : ui("\u62a5\u544a\u5df2\u751f\u6210","Report ready");
   els.runSubtitle.textContent = blocked ? evidenceProblem(a)
     : [a.runtime?.user_dfa?.name || a.domain, a.constraints?.time_range?.replace(" to "," — ") || a.date].filter(Boolean).join("  ·  ");
   els.runBadge.textContent = blocked ? blockedLabel(a) : evidenceBindingStatusLabel(a);
   els.runBadge.className = "run-badge " + (blocked ? "error" : a.report_status === "partial" ? "running" : "complete");
   resultViews.sync(true);
   renderRuntimeDetail();
+  if (IS_GITHUB_PAGES) {
+    const sample = studioExamples.match(state.activeQuery || "");
+    studioExamples.update(sample);
+    if (a.replay) els.runBadge.textContent = "Video transcript";
+  }
 }
 
 function templateNodeForReportSection(section) {
@@ -1803,12 +1808,12 @@ function reportInternalDfaHtml(node) {
     .map((stage) => ({ stage, states: states.filter((item) => item.stage === stage) }))
     .filter((group) => group.states.length);
   return `
-    <section class="report-internal-dfa" aria-label="${escapeHtml(ui(`${node.label || node.id}段落执行轨迹`, `${node.label || node.id} section execution trace`))}">
+    <section class="report-internal-dfa" aria-label="${escapeHtml(ui(`${node.label || node.id}\u6bb5\u843d\u6267\u884c\u8f68\u8ff9`, `${node.label || node.id} section execution trace`))}">
       <header>
-        <div><span>Section Trace</span><strong>${escapeHtml(node.label || node.id)} · ${ui("段落执行轨迹", "Section Execution Trace")}</strong></div>
-        <small>${ui(`${states.length} 个状态 · ${transitions.length} 条转移`, `${states.length} states · ${transitions.length} transitions`)}${internalDfa.source_case_files ? ` · ${Number(internalDfa.source_case_files).toLocaleString()} ${ui("个 Case", "Cases")}` : ""}</small>
+        <div><span>Section Trace</span><strong>${escapeHtml(node.label || node.id)} · ${ui("\u6bb5\u843d\u6267\u884c\u8f68\u8ff9", "Section Execution Trace")}</strong></div>
+        <small>${ui(`${states.length} \u4e2a\u72b6\u6001 · ${transitions.length} \u6761\u8f6c\u79fb`, `${states.length} states · ${transitions.length} transitions`)}${internalDfa.source_case_files ? ` · ${Number(internalDfa.source_case_files).toLocaleString()} ${ui("\u4e2a Case", "Cases")}` : ""}</small>
       </header>
-      <div class="report-dfa-flow" aria-label="${ui("段落执行阶段顺序", "Section execution stage order")}">
+      <div class="report-dfa-flow" aria-label="${ui("\u6bb5\u843d\u6267\u884c\u9636\u6bb5\u987a\u5e8f", "Section execution stage order")}">
         ${groups.map((group, index) => `
           <span><b>${escapeHtml(INTERNAL_DFA_STAGE_LABELS[group.stage])}</b><small>${group.states.length}</small></span>
           ${index < groups.length - 1 ? '<i aria-hidden="true">→</i>' : ""}
@@ -1820,7 +1825,7 @@ function reportInternalDfaHtml(node) {
             <header><strong>${escapeHtml(INTERNAL_DFA_STAGE_LABELS[group.stage])}</strong><small>${group.states.length} states</small></header>
             <div>${group.states.map((item) => `
               <article>
-                <div><span>${escapeHtml(item.id)}</span>${item.support_documents ? `<small>${ui(`${Number(item.support_documents).toLocaleString()} 篇支持`, `${Number(item.support_documents).toLocaleString()} supporting documents`)}</small>` : ""}</div>
+                <div><span>${escapeHtml(item.id)}</span>${item.support_documents ? `<small>${ui(`${Number(item.support_documents).toLocaleString()} \u7bc7\u652f\u6301`, `${Number(item.support_documents).toLocaleString()} supporting documents`)}</small>` : ""}</div>
                 <strong>${escapeHtml(item.label || item.id)}</strong>
                 <p>${escapeHtml(item.detail || "")}</p>
               </article>
@@ -1829,16 +1834,16 @@ function reportInternalDfaHtml(node) {
         `).join("")}
       </div>
       <details class="report-dfa-transitions">
-        <summary>${ui(`查看全部 ${transitions.length} 条内部转移`, `View all ${transitions.length} internal transitions`)}</summary>
+        <summary>${ui(`\u67e5\u770b\u5168\u90e8 ${transitions.length} \u6761\u5185\u90e8\u8f6c\u79fb`, `View all ${transitions.length} internal transitions`)}</summary>
         <div>${transitions.map((item) => `
-          <article><strong>${escapeHtml(item.source)} → ${escapeHtml(item.target)}</strong><span>${escapeHtml(item.condition || "TRUE")}</span>${item.support_documents ? `<small>${ui(`${Number(item.support_documents).toLocaleString()} 篇关联支持`, `${Number(item.support_documents).toLocaleString()} linked supporting documents`)}</small>` : ""}</article>
+          <article><strong>${escapeHtml(item.source)} → ${escapeHtml(item.target)}</strong><span>${escapeHtml(item.condition || "TRUE")}</span>${item.support_documents ? `<small>${ui(`${Number(item.support_documents).toLocaleString()} \u7bc7\u5173\u8054\u652f\u6301`, `${Number(item.support_documents).toLocaleString()} linked supporting documents`)}</small>` : ""}</article>
         `).join("")}</div>
       </details>
       ${patterns.length ? `
         <details class="report-dfa-patterns">
-          <summary>${ui(`查看 ${patterns.length} 种关联训练序列`, `View ${patterns.length} associated training sequences`)}</summary>
+          <summary>${ui(`\u67e5\u770b ${patterns.length} \u79cd\u5173\u8054\u8bad\u7ec3\u5e8f\u5217`, `View ${patterns.length} associated training sequences`)}</summary>
           <div>${patterns.map((pattern, index) => `
-            <article><span>P${String(index + 1).padStart(2, "0")}</span><strong>${(pattern.states || []).map((item) => escapeHtml(item)).join(" → ")}</strong><small>${Number(pattern.documents || 0).toLocaleString()} ${ui("篇", "documents")} · ${(Number(pattern.frequency || 0) * 100).toFixed(2)}%</small></article>
+            <article><span>P${String(index + 1).padStart(2, "0")}</span><strong>${(pattern.states || []).map((item) => escapeHtml(item)).join(" → ")}</strong><small>${Number(pattern.documents || 0).toLocaleString()} ${ui("\u7bc7", "documents")} · ${(Number(pattern.frequency || 0) * 100).toFixed(2)}%</small></article>
           `).join("")}</div>
         </details>
       ` : ""}
@@ -1848,10 +1853,10 @@ function reportInternalDfaHtml(node) {
 
 function modelEvidenceLabel(stats) {
   if (!stats) return "";
-  const msg = [ui(`模型已接收 ${stats.cards} 份证据`, `${stats.cards} evidence items sent to the model`)];
-  if (stats.news) msg.push(ui(`区间新闻 ${stats.news} 条`, `${stats.news} in-period news items`));
-  if (stats.prior_news) msg.push(ui(`期前新闻 ${stats.prior_news} 条`, `${stats.prior_news} earlier news items`));
-  if (stats.reading_batches) msg.push(ui(`分 ${stats.reading_batches} 批阅读后汇总`, `${stats.reading_batches} batches synthesized`));
+  const msg = [ui(`\u6a21\u578b\u5df2\u63a5\u6536 ${stats.cards} \u4efd\u8bc1\u636e`, `${stats.cards} evidence items sent to the model`)];
+  if (stats.news) msg.push(ui(`\u533a\u95f4\u65b0\u95fb ${stats.news} \u6761`, `${stats.news} in-period news items`));
+  if (stats.prior_news) msg.push(ui(`\u671f\u524d\u65b0\u95fb ${stats.prior_news} \u6761`, `${stats.prior_news} earlier news items`));
+  if (stats.reading_batches) msg.push(ui(`\u5206 ${stats.reading_batches} \u6279\u9605\u8bfb\u540e\u6c47\u603b`, `${stats.reading_batches} batches synthesized`));
   return msg.join(" · ");
 }
 
@@ -1859,35 +1864,35 @@ function reviewNotes(section) {
   const flags = section.validation?.warnings || [];
   if (!flags.length) return "";
   const labels = {
-    unsupported_number: ui("数值或单位需核对","Check figure or unit"),
-    unknown_date: ui("日期需核对","Check date"),
-    unknown_month: ui("月份需核对","Check month"),
-    direction_conflict: ui("涨跌方向需核对","Check direction"),
-    unverified_personnel: ui("人事变动可对照公司公告","Check personnel changes against issuer announcements"),
-    unsupported_causality: ui("请区分时间先后与因果关系","Check the causal interpretation"),
-    unverified_absence: ui("请核对持仓披露范围","Check holdings coverage"),
-    unsupported_supply_trend: ui("供需变化需核对基期","Check the comparison period"),
-    missing_evidence: ui("本节没有直接绑定的证据","No evidence bound directly to this section"),
-    review_unavailable: ui("自动核对未完成","Automated review unavailable")
+    unsupported_number: ui("\u6570\u503c\u6216\u5355\u4f4d\u9700\u6838\u5bf9","Check figure or unit"),
+    unknown_date: ui("\u65e5\u671f\u9700\u6838\u5bf9","Check date"),
+    unknown_month: ui("\u6708\u4efd\u9700\u6838\u5bf9","Check month"),
+    direction_conflict: ui("\u6da8\u8dcc\u65b9\u5411\u9700\u6838\u5bf9","Check direction"),
+    unverified_personnel: ui("\u4eba\u4e8b\u53d8\u52a8\u53ef\u5bf9\u7167\u516c\u53f8\u516c\u544a","Check personnel changes against issuer announcements"),
+    unsupported_causality: ui("\u8bf7\u533a\u5206\u65f6\u95f4\u5148\u540e\u4e0e\u56e0\u679c\u5173\u7cfb","Check the causal interpretation"),
+    unverified_absence: ui("\u8bf7\u6838\u5bf9\u6301\u4ed3\u62ab\u9732\u8303\u56f4","Check holdings coverage"),
+    unsupported_supply_trend: ui("\u4f9b\u9700\u53d8\u5316\u9700\u6838\u5bf9\u57fa\u671f","Check the comparison period"),
+    missing_evidence: ui("\u672c\u8282\u6ca1\u6709\u76f4\u63a5\u7ed1\u5b9a\u7684\u8bc1\u636e","No evidence bound directly to this section"),
+    review_unavailable: ui("\u81ea\u52a8\u6838\u5bf9\u672a\u5b8c\u6210","Automated review unavailable")
   };
-  return `<details class="source-review"><summary>${ui(`${flags.length} 处待复核 · 原文已保留`, `${flags.length} review notes · Original text retained`)}</summary>
-    <ol>${flags.map(flag => `<li><b>${escapeHtml(labels[flag.reason] || ui("请核对原始证据","Check source"))}</b>
+  return `<details class="source-review"><summary>${ui(`${flags.length} \u5904\u5f85\u590d\u6838 · \u539f\u6587\u5df2\u4fdd\u7559`, `${flags.length} review notes · Original text retained`)}</summary>
+    <ol>${flags.map(flag => `<li><b>${escapeHtml(labels[flag.reason] || ui("\u8bf7\u6838\u5bf9\u539f\u59cb\u8bc1\u636e","Check source"))}</b>
     ${flag.text ? `<span>${escapeHtml(flag.text)}</span>` : ""}</li>`).join("")}</ol></details>`;
 }
 
 function validationLabel(section) {
   const reason = section.validation?.fallback_reason;
-  if (reason==="revision_missing") return ui("模型未返回本节修订，保留上一版正文","No revised text returned. Previous version retained.");
-  if (reason==="revision_rejected") return ui("修订未通过核验，保留上一版正文","Revision failed validation. Previous text retained.");
+  if (reason==="revision_missing") return ui("\u6a21\u578b\u672a\u8fd4\u56de\u672c\u8282\u4fee\u8ba2，\u4fdd\u7559\u4e0a\u4e00\u7248\u6b63\u6587","No revised text returned. Previous version retained.");
+  if (reason==="revision_rejected") return ui("\u4fee\u8ba2\u672a\u901a\u8fc7\u6838\u9a8c，\u4fdd\u7559\u4e0a\u4e00\u7248\u6b63\u6587","Revision failed validation. Previous text retained.");
   const labels = {
-    missing_section:ui("模型未返回该节","Section missing from model output"),
-    missing_evidence:ui("缺少本节证据","Missing section evidence"),
-    no_valid_sentences:ui("正文未通过证据核验","No usable sentences after validation"),
-    invalid_content:ui("模型未返回可用正文","Unusable model output")
+    missing_section:ui("\u6a21\u578b\u672a\u8fd4\u56de\u8be5\u8282","Section missing from model output"),
+    missing_evidence:ui("\u7f3a\u5c11\u672c\u8282\u8bc1\u636e","Missing section evidence"),
+    no_valid_sentences:ui("\u6b63\u6587\u672a\u901a\u8fc7\u8bc1\u636e\u6838\u9a8c","No usable sentences after validation"),
+    invalid_content:ui("\u6a21\u578b\u672a\u8fd4\u56de\u53ef\u7528\u6b63\u6587","Unusable model output")
   };
-  if (reason) return ui("本节使用本地证据摘要","Local evidence summary")+" · "+(labels[reason] || labels.invalid_content);
+  if (reason) return ui("\u672c\u8282\u4f7f\u7528\u672c\u5730\u8bc1\u636e\u6458\u8981","Local evidence summary")+" · "+(labels[reason] || labels.invalid_content);
   const count = section.validation?.rejected?.length;
-  return count ? ui(`已滤除 ${count} 句缺少依据的内容`, `Unsupported sentences removed · ${count}`) : "";
+  return count ? ui(`\u5df2\u6ee4\u9664 ${count} \u53e5\u7f3a\u5c11\u4f9d\u636e\u7684\u5185\u5bb9`, `Unsupported sentences removed · ${count}`) : "";
 }
 
 function reportSectionHtml(section, index, versionKey = "v1", links = null, trace = null) {
@@ -1905,8 +1910,8 @@ function reportSectionHtml(section, index, versionKey = "v1", links = null, trac
     <article data-trace-row="${item?.row.i ?? ""}" data-version="${trace?.version || 1}" class="report-section${hasInternalDfa ? " has-internal-dfa" : ""}${expanded ? " dfa-expanded" : ""}">
       <div class="report-section-main"${linked?"":traceAttrs}>
         <h4${linked?traceAttrs:""}>
-          ${escapeHtml(section.order || index + 1)}. ${escapeHtml(section.label || ui("报告片段", "Report Section"))}
-          ${hasInternalDfa ? `<small class="report-dfa-hint">◇ ${ui(expanded ? "收起段落执行轨迹" : "查看段落执行轨迹", expanded ? "Collapse Section Trace" : "View Section Trace")}</small>` : ""}
+          ${escapeHtml(section.order || index + 1)}. ${escapeHtml(section.label || ui("\u62a5\u544a\u7247\u6bb5", "Report Section"))}
+          ${hasInternalDfa ? `<small class="report-dfa-hint">◇ ${ui(expanded ? "\u6536\u8d77\u6bb5\u843d\u6267\u884c\u8f68\u8ff9" : "\u67e5\u770b\u6bb5\u843d\u6267\u884c\u8f68\u8ff9", expanded ? "Collapse Section Trace" : "View Section Trace")}</small>` : ""}
         </h4>
         <p>${linked?evidenceTrace.prose(item,text,trace.version):escapeHtml(text)}</p>
         ${validation ? `<small class="section-review">${escapeHtml(validation)}</small>` : ""}
@@ -1933,39 +1938,44 @@ function renderReport() {
   const gaps = analysis.evidence_summary?.gaps || [];
   const sections = analysis.report_sections || [];
   const hasCompleteRevision = state.revisions.some((revision) => revision.status === "complete");
-  els.primaryKicker.textContent = hasCompleteRevision ? ui("原始版本 · V1","Original · V1") : ui("研究报告","Research report");
-  els.primaryTitle.textContent = analysis.domain || ui("报告正文","Report");
+  els.primaryKicker.textContent = hasCompleteRevision ? ui("\u539f\u59cb\u7248\u672c · V1","Original · V1") : ui("\u7814\u7a76\u62a5\u544a","Research report");
+  els.primaryTitle.textContent = analysis.domain || ui("\u62a5\u544a\u6b63\u6587","Report");
   const blocked = analysis.report_status==="blocked";
   els.copyReport.hidden = els.downloadReport.hidden = blocked;
   document.getElementById("reportOutline").innerHTML = blocked ? "" : sections.map((s,i)=>
     `<button type="button" data-paragraph="${i}"><b>${String(i+1).padStart(2,"0")}</b>${escapeHtml(s.label)}</button>`).join("");
   els.reportMeta.innerHTML = [
     analysis.constraints?.time_range?.replace(" to "," — ") || analysis.date,
-    ui(`${sections.length} 个章节`,`${sections.length} sections`),
+    ui(`${sections.length} \u4e2a\u7ae0\u8282`,`${sections.length} sections`),
     analysis.constraints?.report_length && !analysis.query_context?.offline && analysis.runtime?.data_source !== "demo"
-      ? `${analysis.constraints.report_length.label} · ${analysis.constraints.report_length.min}–${analysis.constraints.report_length.max} ${analysis.constraints.report_length.unit === "words" ? "words" : "字"}`
+      ? `${analysis.constraints.report_length.label} · ${analysis.constraints.report_length.min}–${analysis.constraints.report_length.max} ${analysis.constraints.report_length.unit === "words" ? "words" : "\u5b57"}`
       : "",
-    analysis.generation_summary?.attempted ? ui(`模型正文 ${analysis.generation_summary.model_sections}/${sections.length} 节`,`Model text ${analysis.generation_summary.model_sections}/${sections.length}`)
-      : analysis.query_context && analysis.query_context.offline ? ui("离线演示 · 本地摘要","Offline demo · Local summary") : ""
+    analysis.generation_summary?.attempted ? ui(`\u6a21\u578b\u6b63\u6587 ${analysis.generation_summary.model_sections}/${sections.length} \u8282`,`Model text ${analysis.generation_summary.model_sections}/${sections.length}`)
+      : analysis.query_context && analysis.query_context.offline ? ui("\u79bb\u7ebf\u6f14\u793a · \u672c\u5730\u6458\u8981","Offline demo · Local summary") : ""
   ].filter(Boolean).map((item) => `<span>${escapeHtml(item)}</span>`).join("");
   els.reportProgress.textContent = analysis.report_status==="partial" || analysis.generation_summary?.failed
-    ? evidenceBindingStatusLabel(analysis) : gaps.length ? ui("证据待补充","Evidence needed")
-    : analysis.query_context && !analysis.generation_summary?.model_sections ? ui("本地证据摘要","Local evidence summary") : ui("完整报告","Complete report");
+    ? evidenceBindingStatusLabel(analysis) : gaps.length ? ui("\u8bc1\u636e\u5f85\u8865\u5145","Evidence needed")
+    : analysis.query_context && !analysis.generation_summary?.model_sections ? ui("\u672c\u5730\u8bc1\u636e\u6458\u8981","Local evidence summary") : ui("\u5b8c\u6574\u62a5\u544a","Complete report");
 
+  if (analysis.replay) {
+    els.primaryTitle.textContent = "NVIDIA vs. Nasdaq";
+    els.reportProgress.textContent = "Video transcript";
+    els.primaryKicker.textContent = "Macro DFA · Recorded report";
+  }
   const links = bindingView.model(analysis);
   if (analysis.report_status === "blocked") {
     const labels = sections.map((section) => section.label).filter(Boolean);
-    els.reportProgress.textContent = "未生成";
+    els.reportProgress.textContent = "\u672a\u751f\u6210";
     els.reportPreview.className = "report-preview";
     els.reportPreview.innerHTML = `
       <section class="report-blocked" role="alert">
         <span class="report-blocked-code">${escapeHtml(blockedLabel(analysis))}</span>
-        <h4>报告正文未生成</h4>
+        <h4>\u62a5\u544a\u6b63\u6587\u672a\u751f\u6210</h4>
         <p>${escapeHtml(evidenceProblem(analysis))}</p>
         ${analysis.routing?.stop?.detail?`<p>${escapeHtml(analysis.routing.stop.detail)}</p>`:""}
         <dl>
-          <div><dt>提供方证据可用</dt><dd>${links.cards.length} 条</dd></div>
-          <div><dt>计划章节</dt><dd>${sections.length} 个</dd></div>
+          <div><dt>\u63d0\u4f9b\u65b9\u8bc1\u636e\u53ef\u7528</dt><dd>${links.cards.length} \u6761</dd></div>
+          <div><dt>\u8ba1\u5212\u7ae0\u8282</dt><dd>${sections.length} \u4e2a</dd></div>
         </dl>
         <div class="report-blocked-sections">${labels.map((label) => `<span>${escapeHtml(label)}</span>`).join("")}</div>
       </section>`;
@@ -1976,12 +1986,15 @@ function renderReport() {
   els.reportPreview.className = "report-preview";
   const failure = analysis.generation_summary?.failure_code;
   const modelNotice = failure ? `<aside class="model-request-notice" role="status">
-    <span>${ui("正文模型请求失败，以下为本地证据摘要。","Model request failed. Showing local evidence summaries.")}
+    <span>${ui("\u6b63\u6587\u6a21\u578b\u8bf7\u6c42\u5931\u8d25，\u4ee5\u4e0b\u4e3a\u672c\u5730\u8bc1\u636e\u6458\u8981。","Model request failed. Showing local evidence summaries.")}
     ${/^\d{3}$/.test(failure) ? "HTTP "+failure : ""}</span>
-    <button class="trace-chip" type="button" data-switch-writer>${ui("检查正文模型","Check writing model")}</button>
+    <button class="trace-chip" type="button" data-switch-writer>${ui("\u68c0\u67e5\u6b63\u6587\u6a21\u578b","Check writing model")}</button>
   </aside>` : "";
   const trace=evidenceTrace.build(links);
-  els.reportPreview.innerHTML = modelNotice + evidenceTrace.reportBanner(trace) +
+  const replayNote = analysis.replay
+    ? '<aside class="record-note"><b>From the <a href="https://www.youtube.com/watch?v=7jqls7QMEUM&amp;t=106s" target="_blank" rel="noopener noreferrer">recorded report</a></b> · GPT-6.3 Astra · 117.98 s total · 109.70 s for model calls. The seven sections below were transcribed from the video. The public evidence set was rebuilt separately for Nov 1 – Dec 11. Section 2 also discusses the original Nov 11 – Dec 11 series. News claims require independent verification.</aside>'
+    : "";
+  els.reportPreview.innerHTML = replayNote + modelNotice + evidenceTrace.reportBanner(trace) +
     sections.map((section, index) => reportSectionHtml(section, index, "v1", links,trace)).join("");
 }
 
@@ -1989,29 +2002,29 @@ function markdownForSections(sections, { title, version = "", instruction = "" }
   if (!Array.isArray(sections) || !sections.length) return "";
   const versionLabel = version ? ` · V${version}` : "";
   const lines = [
-    `# ${title || `${state.analysis?.domain || "AutoLogic"}研究报告`}${versionLabel}`,
+    `# ${title || `${state.analysis?.domain || "AutoLogic"}\u7814\u7a76\u62a5\u544a`}${versionLabel}`,
     "",
-    `- 生成日期：${state.analysis?.date || new Date().toISOString().slice(0, 10)}`,
-    `- 报告需求：${state.analysis?.query || state.activeQuery}`
+    `- \u751f\u6210\u65e5\u671f：${state.analysis?.date || new Date().toISOString().slice(0, 10)}`,
+    `- \u62a5\u544a\u9700\u6c42：${state.analysis?.query || state.activeQuery}`
   ];
-  if (instruction) lines.push(`- 调整要求：${instruction}`);
+  if (instruction) lines.push(`- \u8c03\u6574\u8981\u6c42：${instruction}`);
   const gaps = state.analysis?.evidence_summary?.gaps || [];
   if (gaps.length) {
-    lines.push("", "## 待补充证据", "", ...gaps.map((gap) => `- ${gap.label}。${gap.detail}`));
+    lines.push("", "## \u5f85\u8865\u5145\u8bc1\u636e", "", ...gaps.map((gap) => `- ${gap.label}。${gap.detail}`));
   }
   lines.push("", "---", "");
   const trace=evidenceTrace.build(bindingView.model(state.analysis),version || 1);
   const byNode=new Map(trace.rows.map(item=>[item.row.id,item]));
   sections.forEach((section, index) => {
-    lines.push(`## ${section.order || index + 1}. ${section.label || "报告章节"}`, "", section.content || "", "");
+    lines.push(`## ${section.order || index + 1}. ${section.label || "\u62a5\u544a\u7ae0\u8282"}`, "", section.content || "", "");
     const item=byNode.get(String(section.node_id));
-    if(item?.cited.length) lines.push(ui("正文引用","Cited sources")+"　"+item.cited.map(c=>c.ref).join(" · "),"");
-    if(item?.matched.length) lines.push(ui("文本匹配（无原始引用记录）","Text matches (no original citation log)")+"　"+item.matched.map(c=>c.ref).join(" · "),"");
+    if(item?.cited.length) lines.push(ui("\u6b63\u6587\u5f15\u7528","Cited sources")+"　"+item.cited.map(c=>c.ref).join(" · "),"");
+    if(item?.matched.length) lines.push(ui("\u6587\u672c\u5339\u914d（\u65e0\u539f\u59cb\u5f15\u7528\u8bb0\u5f55）","Text matches (no original citation log)")+"　"+item.matched.map(c=>c.ref).join(" · "),"");
   });
   const sources=trace.sources;
-  if (sources.length) lines.push("## " + ui("证据来源","Sources"),"");
+  if (sources.length) lines.push("## " + ui("\u8bc1\u636e\u6765\u6e90","Sources"),"");
   // Keep one entry per catalog ID. Per-section pointers never duplicate the source list.
-  for(const [group,heading] of [[trace.cited,ui("正文引用","Cited sources")],[trace.matched,ui("文本匹配","Text matches")],[trace.rest,evidenceTrace.restLabel(trace)]]) {
+  for(const [group,heading] of [[trace.cited,ui("\u6b63\u6587\u5f15\u7528","Cited sources")],[trace.matched,ui("\u6587\u672c\u5339\u914d","Text matches")],[trace.rest,evidenceTrace.restLabel(trace)]]) {
     if(!group.length) continue;
     if(trace.mentioned.size) lines.push("### "+heading+" · "+group.length,"");
     for(const item of group) {
@@ -2024,7 +2037,7 @@ function markdownForSections(sections, { title, version = "", instruction = "" }
     lines.push("");
   }
   const earlier = sources.filter(item=>item.kind==="POLICY_RISK_NEWS").flatMap(item=>item.contextRecords);
-  if (earlier.length) lines.push("", "## "+ui("期前新闻（背景）","Earlier news (context)"),"",
+  if (earlier.length) lines.push("", "## "+ui("\u671f\u524d\u65b0\u95fb（\u80cc\u666f）","Earlier news (context)"),"",
     ...earlier.map(r=>`- ${r.date} [${r.publisher}](${r.url}) · ${r.title}`));
   return lines.join("\n");
 }
@@ -2066,12 +2079,12 @@ function downloadReport() {
   const slug = String(state.analysis?.domain || "report").replace(/[^a-zA-Z0-9\u4e00-\u9fff_-]+/g, "-");
   const date = state.analysis?.date || new Date().toISOString().slice(0, 10);
   downloadMarkdown(markdown, `${slug}-${date}.md`);
-  showReportFeedback(ui("已下载","Downloaded"));
+  showReportFeedback(ui("\u5df2\u4e0b\u8f7d","Downloaded"));
 }
 
 function revisionMarkdown(revision) {
   return markdownForSections(revision.sections, {
-    title: `${state.analysis?.domain || "AutoLogic"}修订报告`,
+    title: `${state.analysis?.domain || "AutoLogic"}\u4fee\u8ba2\u62a5\u544a`,
     version: Number(revision.version || 2),
     instruction: revision.instruction || ""
   });
@@ -2102,7 +2115,7 @@ async function refineReport() {
   autoResizeComposer();
   setBusy(true);
   renderRevisionThread();
-  els.apiStatus.textContent = ui("正在按要求调整报告", "Revising Report as Requested");
+  els.apiStatus.textContent = ui("\u6b63\u5728\u6309\u8981\u6c42\u8c03\u6574\u62a5\u544a", "Revising Report as Requested");
   els.apiStatus.classList.remove("error");
   scrollToBottom();
   try {
@@ -2116,21 +2129,21 @@ async function refineReport() {
       report_length: state.analysis.constraints?.report_length || "standard"
     });
     if (!Array.isArray(data.report_sections) || data.report_sections.length === 0) {
-      throw new Error("模型未返回完整报告，请重新发送调整要求");
+      throw new Error("\u6a21\u578b\u672a\u8fd4\u56de\u5b8c\u6574\u62a5\u544a，\u8bf7\u91cd\u65b0\u53d1\u9001\u8c03\u6574\u8981\u6c42");
     }
     state.response = { ...state.response, ai_used: data.ai_used, model: data.model };
     revision.status = "complete";
     revision.sections = data.report_sections;
     revision.model = data.model;
-    const displayModel = modelDisplayName(data.model) || ui("当前模型", "The current model");
+    const displayModel = modelDisplayName(data.model) || ui("\u5f53\u524d\u6a21\u578b", "The current model");
     els.modelRuntime.textContent = displayModel;
     revision.message = data.ai_used
       ? ui(
-        `已使用 ${displayModel} 生成完整 V${revision.version}，V${revision.version - 1} 继续保留。`,
+        `\u5df2\u4f7f\u7528 ${displayModel} \u751f\u6210\u5b8c\u6574 V${revision.version}，V${revision.version - 1} \u7ee7\u7eed\u4fdd\u7559。`,
         `${displayModel} generated V${revision.version}. V${revision.version - 1} is preserved.`
       )
       : ui(
-        `本次未采用模型修订文字，保留 V${revision.version - 1} 的原文。`,
+        `\u672c\u6b21\u672a\u91c7\u7528\u6a21\u578b\u4fee\u8ba2\u6587\u5b57，\u4fdd\u7559 V${revision.version - 1} \u7684\u539f\u6587。`,
         `No new model text was accepted. The prose from V${revision.version - 1} was retained.`
       );
     if (data.ai_used && data.report_sections[0]?.model_input) {
@@ -2139,10 +2152,10 @@ async function refineReport() {
     renderRevisionThread();
     renderReport();
     resultViews.live();
-    els.reportProgress.textContent = ui("原始版本 · 已保留", "Original Version · Preserved");
+    els.reportProgress.textContent = ui("\u539f\u59cb\u7248\u672c · \u5df2\u4fdd\u7559", "Original Version · Preserved");
     els.apiStatus.textContent = data.ai_used
-      ? ui(`调整完成 · ${displayModel}`, `Revision Complete · ${displayModel}`)
-      : ui("模型未返回修订 · 保留原文", "No revision returned · Previous text retained");
+      ? ui(`\u8c03\u6574\u5b8c\u6210 · ${displayModel}`, `Revision Complete · ${displayModel}`)
+      : ui("\u6a21\u578b\u672a\u8fd4\u56de\u4fee\u8ba2 · \u4fdd\u7559\u539f\u6587", "No revision returned · Previous text retained");
     updateHistoryRun({
       sections: state.analysis.report_sections,
       analysisSnapshot: compactAnalysisForHistory(state.analysis),
@@ -2159,8 +2172,8 @@ async function refineReport() {
   } catch (error) {
     revision.status = "error";
     revision.message = error.message;
-    els.reportProgress.textContent = ui(`重写失败：${error.message}`, `Revision failed: ${error.message}`);
-    els.apiStatus.textContent = ui("调整失败", "Revision Failed");
+    els.reportProgress.textContent = ui(`\u91cd\u5199\u5931\u8d25：${error.message}`, `Revision failed: ${error.message}`);
+    els.apiStatus.textContent = ui("\u8c03\u6574\u5931\u8d25", "Revision Failed");
     els.apiStatus.classList.add("error");
   } finally {
     setBusy(false);
@@ -2195,7 +2208,7 @@ function userDfaFromTemplate(template, domain) {
       id: String(edge.id || `E${index + 1}`),
       source: String(edge.source || ""),
       target: String(edge.target || ""),
-      condition_label: String(edge.condition_label || edge.label || "稳定转移"),
+      condition_label: String(edge.condition_label || edge.label || "\u7a33\u5b9a\u8f6c\u79fb"),
       predicate: String(edge.predicate || (edge.direct ? "TRUE" : "user.condition")),
       support_documents: Number(edge.support_documents || 0),
       origin: "system"
@@ -2204,7 +2217,7 @@ function userDfaFromTemplate(template, domain) {
 }
 
 function defaultMyDfaName(domain) {
-  return (DFA_DOMAIN_LABELS[domain] || domain) + " · " + ui("我的 DFA","My DFA");
+  return (DFA_DOMAIN_LABELS[domain] || domain) + " · " + ui("\u6211\u7684 DFA","My DFA");
 }
 
 // Older copies only have the source text. Reuse the bilingual system templates
@@ -2219,18 +2232,18 @@ function loadMyDfaLabels() {
 
 function markMyDfaDirty() {
   state.myDfaDirty = true;
-  els.saveMyDfa.textContent = ui("保存结构 · 未保存","Save structure · Unsaved");
-  els.myDfaSummary.textContent = ui("正在编辑用户副本；修改尚未保存到本机。","You have unsaved changes to your copy.");
+  els.saveMyDfa.textContent = ui("\u4fdd\u5b58\u7ed3\u6784 · \u672a\u4fdd\u5b58","Save structure · Unsaved");
+  els.myDfaSummary.textContent = ui("\u6b63\u5728\u7f16\u8f91\u7528\u6237\u526f\u672c；\u4fee\u6539\u5c1a\u672a\u4fdd\u5b58\u5230\u672c\u673a。","You have unsaved changes to your copy.");
 }
 
 function renderMyDfaLibrary() {
   els.myDfaCount.textContent = String(state.myDfas.length);
   els.myDfaList.innerHTML = state.myDfas.length ? state.myDfas.map((dfa) => `
     <button type="button" data-my-dfa-id="${escapeHtml(dfa.id)}" class="${dfa.id === state.activeMyDfaId ? "active" : ""}">
-      <strong>${escapeHtml(myDfaText.name(dfa) || ui("未命名 DFA","Untitled DFA"))}</strong>
-      <span>${escapeHtml(DFA_DOMAIN_LABELS[dfa.baseDomain] || dfa.baseDomain || ui("自定义","Custom"))} · ${ui("已保存","Saved")} · ${(dfa.nodes || []).length} ${ui("状态","states")} · ${(dfa.edges || []).length} ${ui("转移","transitions")}</span>
+      <strong>${escapeHtml(myDfaText.name(dfa) || ui("\u672a\u547d\u540d DFA","Untitled DFA"))}</strong>
+      <span>${escapeHtml(DFA_DOMAIN_LABELS[dfa.baseDomain] || dfa.baseDomain || ui("\u81ea\u5b9a\u4e49","Custom"))} · ${ui("\u5df2\u4fdd\u5b58","Saved")} · ${(dfa.nodes || []).length} ${ui("\u72b6\u6001","states")} · ${(dfa.edges || []).length} ${ui("\u8f6c\u79fb","transitions")}</span>
     </button>
-  `).join("") : '<div class="my-dfa-list-empty">尚未导入垂类结构</div>';
+  `).join("") : '<div class="my-dfa-list-empty">\u5c1a\u672a\u5bfc\u5165\u5782\u7c7b\u7ed3\u6784</div>';
 }
 
 function selectMyDfa(id) {
@@ -2250,7 +2263,7 @@ function selectMyDfa(id) {
 function renderMyDfaNodeEditor(draft = myDfaText.view(state.myDfaDraft), relabel = false) {
   const node = draft?.nodes?.find((item) => item.id === state.myDfaSelectedNodeId);
   if (!node) {
-    els.myDfaNodeEditor.innerHTML = '<div class="my-dfa-inspector-empty">点击结构图中的节点开始编辑</div>';
+    els.myDfaNodeEditor.innerHTML = '<div class="my-dfa-inspector-empty">\u70b9\u51fb\u7ed3\u6784\u56fe\u4e2d\u7684\u8282\u70b9\u5f00\u59cb\u7f16\u8f91</div>';
     return;
   }
   syncMyDfaSource();
@@ -2281,27 +2294,27 @@ function renderMyDfaNodeEditor(draft = myDfaText.view(state.myDfaDraft), relabel
   }
   const root = node.type === "root" || Number(node.level || 0) === 0;
   els.myDfaNodeEditor.innerHTML = `
-    <header><div><span>${escapeHtml(node.id)}</span><strong>${escapeHtml(node.label || node.id)}</strong></div><small>${root ? "入口节点" : "段落节点"}</small></header>
-    <label><span>节点名称</span><input data-my-dfa-node-field="label" type="text" maxlength="60" value="${escapeHtml(node.label || "")}" /></label>
-    ${link ? `<label class="my-dfa-section-source"><span>${ui("连接起点","Connect from")}</span><select id="myDfaSectionSource" data-i18n-skip>${sourceOptions}</select></label>` : ""}
-    <label><span>写作规则</span><textarea data-my-dfa-node-field="guideline" rows="5" placeholder="描述该段落应该如何生成">${escapeHtml(node.guideline || "")}</textarea></label>
-    <label><span>材料要求 <small>每行一项</small></span><textarea data-my-dfa-node-field="materials" rows="6" placeholder="价格走势 (market.price)">${escapeHtml((node.materials || []).join("\n"))}</textarea></label>
-    <button data-my-dfa-node-action="delete" type="button" ${root ? "disabled" : ""}>删除该段落节点</button>
+    <header><div><span>${escapeHtml(node.id)}</span><strong>${escapeHtml(node.label || node.id)}</strong></div><small>${root ? "\u5165\u53e3\u8282\u70b9" : "\u6bb5\u843d\u8282\u70b9"}</small></header>
+    <label><span>\u8282\u70b9\u540d\u79f0</span><input data-my-dfa-node-field="label" type="text" maxlength="60" value="${escapeHtml(node.label || "")}" /></label>
+    ${link ? `<label class="my-dfa-section-source"><span>${ui("\u8fde\u63a5\u8d77\u70b9","Connect from")}</span><select id="myDfaSectionSource" data-i18n-skip>${sourceOptions}</select></label>` : ""}
+    <label><span>\u5199\u4f5c\u89c4\u5219</span><textarea data-my-dfa-node-field="guideline" rows="5" placeholder="\u63cf\u8ff0\u8be5\u6bb5\u843d\u5e94\u8be5\u5982\u4f55\u751f\u6210">${escapeHtml(node.guideline || "")}</textarea></label>
+    <label><span>\u6750\u6599\u8981\u6c42 <small>\u6bcf\u884c\u4e00\u9879</small></span><textarea data-my-dfa-node-field="materials" rows="6" placeholder="\u4ef7\u683c\u8d70\u52bf (market.price)">${escapeHtml((node.materials || []).join("\n"))}</textarea></label>
+    <button data-my-dfa-node-action="delete" type="button" ${root ? "disabled" : ""}>\u5220\u9664\u8be5\u6bb5\u843d\u8282\u70b9</button>
   `;
 }
 
 function renderMyDfaEdges(draft = myDfaText.view(state.myDfaDraft)) {
   if (!draft) return;
   const labelById = Object.fromEntries(draft.nodes.map((node) => [node.id, node.label || node.id]));
-  els.myDfaEdgeCount.textContent = ui(`${draft.edges.length} 条`, `${draft.edges.length} ${draft.edges.length === 1 ? "transition" : "transitions"}`);
+  els.myDfaEdgeCount.textContent = ui(`${draft.edges.length} \u6761`, `${draft.edges.length} ${draft.edges.length === 1 ? "transition" : "transitions"}`);
   els.myDfaEdgeList.innerHTML = draft.edges.length ? draft.edges.map((edge,index) => `
     <article>
       <div><strong>${escapeHtml(edge.source)} → ${escapeHtml(edge.target)}</strong><span>${escapeHtml(labelById[edge.source] || edge.source)} → ${escapeHtml(labelById[edge.target] || edge.target)}</span></div>
-      <p>${escapeHtml(edge.condition_label || ui("稳定转移","Stable transition"))}</p>
-      <label class="dfa-priority">${ui("优先级","Priority")} <input type="number" min="1" max="9999" step="1" data-edge-priority="${index}" value="${Number(edge.priority)||index+1}"></label>
-      <button type="button" data-my-dfa-edge-remove="${escapeHtml(edge.id)}" title="${ui("删除这条转移","Remove transition")}" aria-label="${ui("删除转移","Remove transition")} ${escapeHtml(edge.source)} → ${escapeHtml(edge.target)}">×</button>
+      <p>${escapeHtml(edge.condition_label || ui("\u7a33\u5b9a\u8f6c\u79fb","Stable transition"))}</p>
+      <label class="dfa-priority">${ui("\u4f18\u5148\u7ea7","Priority")} <input type="number" min="1" max="9999" step="1" data-edge-priority="${index}" value="${Number(edge.priority)||index+1}"></label>
+      <button type="button" data-my-dfa-edge-remove="${escapeHtml(edge.id)}" title="${ui("\u5220\u9664\u8fd9\u6761\u8f6c\u79fb","Remove transition")}" aria-label="${ui("\u5220\u9664\u8f6c\u79fb","Remove transition")} ${escapeHtml(edge.source)} → ${escapeHtml(edge.target)}">×</button>
     </article>
-  `).join("") : '<div class="my-dfa-edge-empty">暂无状态转移</div>';
+  `).join("") : '<div class="my-dfa-edge-empty">\u6682\u65e0\u72b6\u6001\u8f6c\u79fb</div>';
   const options = draft.nodes.map((node) => `<option value="${escapeHtml(node.id)}">${escapeHtml(node.id)} · ${escapeHtml(node.label || node.id)}</option>`).join("");
   const previousTarget = els.myDfaEdgeTarget.value;
   els.myDfaEdgeSource.innerHTML = options;
@@ -2313,21 +2326,21 @@ function renderMyDfaEdges(draft = myDfaText.view(state.myDfaDraft)) {
 function renderMyDfaStudio(relabel = false) {
   renderMyDfaLibrary();
   const draft = myDfaText.view(state.myDfaDraft);
-  els.myDfaSvg.setAttribute("aria-label", ui("用户 DFA","My DFA graph"));
+  els.myDfaSvg.setAttribute("aria-label", ui("\u7528\u6237 DFA","My DFA graph"));
   els.myDfaEmpty.hidden = Boolean(draft);
   els.myDfaEditor.hidden = !draft;
   if (!draft) {
-    els.myDfaSummary.textContent = "从系统垂类导入副本，自主调整段落状态与转移结构。";
+    els.myDfaSummary.textContent = "\u4ece\u7cfb\u7edf\u5782\u7c7b\u5bfc\u5165\u526f\u672c，\u81ea\u4e3b\u8c03\u6574\u6bb5\u843d\u72b6\u6001\u4e0e\u8f6c\u79fb\u7ed3\u6784。";
     return;
   }
   if (!draft.nodes.some(node => node.id===state.myDfaSelectedNodeId)) state.myDfaSelectedNodeId=draft.nodes[0]?.id;
   const name = myDfaText.name(draft);
   if (els.myDfaName.value !== name) els.myDfaName.value = name;
-  els.saveMyDfa.textContent = state.myDfaDirty ? ui("保存结构 · 未保存","Save structure · Unsaved") : ui("保存结构","Save Structure");
-  const counts = ui(`用户副本 · ${draft.nodes.length} 个状态 · ${draft.edges.length} 条转移`,
+  els.saveMyDfa.textContent = state.myDfaDirty ? ui("\u4fdd\u5b58\u7ed3\u6784 · \u672a\u4fdd\u5b58","Save structure · Unsaved") : ui("\u4fdd\u5b58\u7ed3\u6784","Save Structure");
+  const counts = ui(`\u7528\u6237\u526f\u672c · ${draft.nodes.length} \u4e2a\u72b6\u6001 · ${draft.edges.length} \u6761\u8f6c\u79fb`,
     `User Copy · ${draft.nodes.length} states · ${draft.edges.length} transitions`);
   els.myDfaSummary.textContent = [DFA_DOMAIN_LABELS[draft.baseDomain] || draft.baseDomain, counts,
-    state.myDfaDirty && ui("有未保存修改","Unsaved changes")].filter(Boolean).join(" · ");
+    state.myDfaDirty && ui("\u6709\u672a\u4fdd\u5b58\u4fee\u6539","Unsaved changes")].filter(Boolean).join(" · ");
   renderMyDfaMetrics(draft);
   drawMyDfa(draft);
   renderMyDfaNodeEditor(draft, relabel);
@@ -2338,23 +2351,23 @@ function renderMyDfaMetrics(draft) {
   const count = draft.nodes.filter(node => node.type !== "root").length;
   const materials = draft.nodes.reduce((sum, node) => sum + (node.materials || []).length, 0);
   els.myDfaMetrics.innerHTML = [
-    [ui("基础垂类","Base domain"), DFA_DOMAIN_LABELS[draft.baseDomain] || draft.baseDomain],
-    [ui("段落状态","Sections"), ui(`${count} 个`, String(count))],
-    [ui("状态转移","Transitions"), ui(`${draft.edges.length} 条`, String(draft.edges.length))],
-    [ui("材料规则","Material rules"), ui(`${materials} 项`, String(materials))]
+    [ui("\u57fa\u7840\u5782\u7c7b","Base domain"), DFA_DOMAIN_LABELS[draft.baseDomain] || draft.baseDomain],
+    [ui("\u6bb5\u843d\u72b6\u6001","Sections"), ui(`${count} \u4e2a`, String(count))],
+    [ui("\u72b6\u6001\u8f6c\u79fb","Transitions"), ui(`${draft.edges.length} \u6761`, String(draft.edges.length))],
+    [ui("\u6750\u6599\u89c4\u5219","Material rules"), ui(`${materials} \u9879`, String(materials))]
   ].map(([label, value]) => `<div><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join("");
 }
 
 async function importMyDfaDomain() {
-  if (state.myDfaDirty && !window.confirm(ui("导入会放弃当前未保存的修改，是否继续？","Importing will discard unsaved changes. Continue?"))) return;
+  if (state.myDfaDirty && !window.confirm(ui("\u5bfc\u5165\u4f1a\u653e\u5f03\u5f53\u524d\u672a\u4fdd\u5b58\u7684\u4fee\u6539，\u662f\u5426\u7ee7\u7eed？","Importing will discard unsaved changes. Continue?"))) return;
   const domain = els.myDfaDomain.value;
   els.importMyDfa.disabled = true;
-  els.importMyDfa.textContent = ui("正在导入…","Importing…");
+  els.importMyDfa.textContent = ui("\u6b63\u5728\u5bfc\u5165…","Importing…");
   const title = DFA_DOMAIN_LABELS[domain] || domain;
-  els.myDfaSummary.textContent = ui(`正在读取${title}系统模板。`, `Loading the ${title} template…`);
+  els.myDfaSummary.textContent = ui(`\u6b63\u5728\u8bfb\u53d6${title}\u7cfb\u7edf\u6a21\u677f。`, `Loading the ${title} template…`);
   try {
     const preview = await apiPost("/pipeline/preview", {
-      query: "用户 DFA 工作区垂类模板导入",
+      query: "\u7528\u6237 DFA \u5de5\u4f5c\u533a\u5782\u7c7b\u6a21\u677f\u5bfc\u5165",
       domain,
       language: "zh", // Preserve source rules and examples. The editor applies a separate display language.
       data_source: "none",
@@ -2370,10 +2383,10 @@ async function importMyDfaDomain() {
     persistMyDfas();
     selectMyDfa(dfa.id);
   } catch (error) {
-    els.myDfaSummary.textContent = ui("导入失败：","Import failed: ") + error.message;
+    els.myDfaSummary.textContent = ui("\u5bfc\u5165\u5931\u8d25：","Import failed: ") + error.message;
   } finally {
     els.importMyDfa.disabled = false;
-    els.importMyDfa.textContent = "导入为我的 DFA";
+    els.importMyDfa.textContent = "\u5bfc\u5165\u4e3a\u6211\u7684 DFA";
   }
 }
 
@@ -2423,17 +2436,17 @@ function addMyDfaEdge() {
   const source = els.myDfaEdgeSource.value;
   const target = els.myDfaEdgeTarget.value;
   if (!source || !target || source === target) {
-    els.myDfaSummary.textContent = ui("转移起点和终点必须是两个不同节点。","Choose different source and target nodes.");
+    els.myDfaSummary.textContent = ui("\u8f6c\u79fb\u8d77\u70b9\u548c\u7ec8\u70b9\u5fc5\u987b\u662f\u4e24\u4e2a\u4e0d\u540c\u8282\u70b9。","Choose different source and target nodes.");
     return;
   }
-  const condition = els.myDfaEdgeCondition.value.trim() || "稳定直接转移";
+  const condition = els.myDfaEdgeCondition.value.trim() || "\u7a33\u5b9a\u76f4\u63a5\u8f6c\u79fb";
   draft.edges.push({
     id: `U${Date.now()}`,
     priority:draft.edges.length+1,
     source,
     target,
     condition_label: condition,
-    predicate: condition === "稳定直接转移" ? "TRUE" : "user.condition",
+    predicate: condition === "\u7a33\u5b9a\u76f4\u63a5\u8f6c\u79fb" ? "TRUE" : "user.condition",
     support_documents: 0,
     origin: "user"
   });
@@ -2460,7 +2473,7 @@ function removeMyDfaEdge(edgeId) {
 
 function deleteActiveMyDfa() {
   const draft = state.myDfaDraft;
-  if (!draft || !window.confirm(ui(`确定删除“${draft.name}”吗？系统原始模板不会受影响。`, `Delete “${myDfaText.name(draft)}”? The system template will be kept.`))) return;
+  if (!draft || !window.confirm(ui(`\u786e\u5b9a\u5220\u9664“${draft.name}”\u5417？\u7cfb\u7edf\u539f\u59cb\u6a21\u677f\u4e0d\u4f1a\u53d7\u5f71\u54cd。`, `Delete “${myDfaText.name(draft)}”? The system template will be kept.`))) return;
   state.myDfas = state.myDfas.filter((dfa) => dfa.id !== draft.id);
   persistMyDfas();
   state.activeMyDfaId = null;
@@ -2481,7 +2494,7 @@ function openMyDfaStudio() {
 }
 
 function closeMyDfaStudio() {
-  if (state.myDfaDirty && !window.confirm(ui("当前 DFA 有未保存修改，确定放弃并关闭吗？","Discard unsaved changes and close My DFA?"))) return;
+  if (state.myDfaDirty && !window.confirm(ui("\u5f53\u524d DFA \u6709\u672a\u4fdd\u5b58\u4fee\u6539，\u786e\u5b9a\u653e\u5f03\u5e76\u5173\u95ed\u5417？","Discard unsaved changes and close My DFA?"))) return;
   if (state.activeMyDfaId) {
     const saved = state.myDfas.find((dfa) => dfa.id === state.activeMyDfaId);
     state.myDfaDraft = saved ? cloneJson(saved) : null;
@@ -2494,7 +2507,7 @@ function renderRuntimeDetail() {
   const analysis = state.analysis;
   if (!analysis) return;
   const runtime = analysis.runtime || {};
-  els.dfaRuntime.textContent = runtime.library?.name || (runtime.dfa_source === "user" ? ui("我的 DFA", "My DFA") : (runtime.rebuilt ? ui("本次重建", "Rebuilt for this run") : ui("复用缓存", "Cache reused")));
+  els.dfaRuntime.textContent = runtime.library?.name || (runtime.dfa_source === "user" ? ui("\u6211\u7684 DFA", "My DFA") : (runtime.rebuilt ? ui("\u672c\u6b21\u91cd\u5efa", "Rebuilt for this run") : ui("\u590d\u7528\u7f13\u5b58", "Cache reused")));
   els.evidenceRuntime.textContent = evidenceSourceLabel(analysis);
   els.evidenceRuntime.title = els.evidenceRuntime.textContent;
   els.modelRuntime.textContent = modelDisplayName(state.response?.model || state.health?.model) || "Fallback";
@@ -2515,28 +2528,32 @@ function finishRun() {
   const blocked = state.analysis.report_status === "blocked";
   const partial = state.analysis.report_status === "partial";
   if (blocked) {
-    els.runTitle.textContent = "报告未生成";
+    els.runTitle.textContent = "\u62a5\u544a\u672a\u751f\u6210";
     els.runSubtitle.textContent = evidenceProblem(state.analysis);
     els.runBadge.textContent = blockedLabel(state.analysis);
     els.runBadge.className = "run-badge error";
-    els.apiStatus.textContent = blockedLabel(state.analysis)+" · "+ui("查看处理建议","Review guidance");
+    els.apiStatus.textContent = blockedLabel(state.analysis)+" · "+ui("\u67e5\u770b\u5904\u7406\u5efa\u8bae","Review guidance");
     els.apiStatus.classList.add("error");
   } else {
     const demoEvidence = (state.analysis.runtime?.evidence || state.analysis.runtime?.ifind)?.mode === "demo-snapshot";
     els.runBadge.textContent = evidenceBindingStatusLabel(state.analysis);
     els.runBadge.className = `run-badge ${partial ? "running" : "complete"}`;
     const generation = state.analysis.generation_summary;
-    els.apiStatus.textContent = generation?.interrupted ? ui("生成连接中断 · 仅显示预览","Stream interrupted · preview only")
+    els.apiStatus.textContent = generation?.interrupted ? ui("\u751f\u6210\u8fde\u63a5\u4e2d\u65ad · \u4ec5\u663e\u793a\u9884\u89c8","Stream interrupted · preview only")
       : generation?.failed || generation?.skip_reason==="missing_key" ? evidenceBindingStatusLabel(state.analysis)
-      : generation?.attempted && generation.local_sections ? ui(`模型正文 ${generation.model_sections} 节 · 本地摘要 ${generation.local_sections} 节`,`Model text ${generation.model_sections} · Local summaries ${generation.local_sections}`)
+      : generation?.attempted && generation.local_sections ? ui(`\u6a21\u578b\u6b63\u6587 ${generation.model_sections} \u8282 · \u672c\u5730\u6458\u8981 ${generation.local_sections} \u8282`,`Model text ${generation.model_sections} · Local summaries ${generation.local_sections}`)
       : state.analysis?.query_context && !state.response?.ai_used
-      ? ui("本地证据摘要","Local evidence summary") + (partial ? ui(" · 部分证据缺失"," · Evidence gaps") : "")
+      ? ui("\u672c\u5730\u8bc1\u636e\u6458\u8981","Local evidence summary") + (partial ? ui(" · \u90e8\u5206\u8bc1\u636e\u7f3a\u5931"," · Evidence gaps") : "")
       : partial
-      ? "报告已生成 · 有证据待补充"
+      ? "\u62a5\u544a\u5df2\u751f\u6210 · \u6709\u8bc1\u636e\u5f85\u8865\u5145"
       : state.response?.ai_used
-      ? `${ui("生成完成","Generation complete")} · ${modelDisplayName(state.response.model)}`
-      : state.analysis?.query_context ? ui("生成完成 · 依据检索结果整理","Complete · Based on retrieved evidence") : demoEvidence ? "生成完成 · 离线演示证据" : "生成完成 · 本地回退";
+      ? `${ui("\u751f\u6210\u5b8c\u6210","Generation complete")} · ${modelDisplayName(state.response.model)}`
+      : state.analysis?.query_context ? ui("\u751f\u6210\u5b8c\u6210 · \u4f9d\u636e\u68c0\u7d22\u7ed3\u679c\u6574\u7406","Complete · Based on retrieved evidence") : demoEvidence ? "\u751f\u6210\u5b8c\u6210 · \u79bb\u7ebf\u6f14\u793a\u8bc1\u636e" : "\u751f\u6210\u5b8c\u6210 · \u672c\u5730\u56de\u9000";
     els.apiStatus.classList.remove("error");
+  }
+  if (IS_GITHUB_PAGES && state.analysis.replay) {
+    els.apiStatus.textContent = "Recorded example";
+    els.runBadge.textContent = "Video transcript";
   }
   updateHistoryRun({
     status: blocked ? "blocked" : partial ? "partial" : "complete",
@@ -2548,18 +2565,20 @@ function finishRun() {
   });
 }
 
-async function generateReport(savedQuery = "") {
-  if (state.busy || !writingLibrary.ready()) return;
+async function generateReport(savedQuery = "", sample = false) {
+  if (state.busy || (!sample && !writingLibrary.ready())) return;
   const query = savedQuery || composeQuery();
   if (!query) {
     els.query.focus();
-    els.apiStatus.textContent = "请先输入报告需求";
+    els.apiStatus.textContent = "\u8bf7\u5148\u8f93\u5165\u62a5\u544a\u9700\u6c42";
     return;
   }
 
   beginRun(query);
   const token = state.playToken;
-  const payload = requestPayload(query);
+  const payload = sample && IS_GITHUB_PAGES
+    ? {query, language:"en", data_source:"demo", use_ai:false}
+    : requestPayload(query);
   try {
     const stream = !IS_GITHUB_PAGES && window.ReadableStream ? globalEvidence.start(payload,token) : null;
     const preview = await (stream ? stream.preview : apiPost("/pipeline/preview", { ...payload, use_ai: false, use_ifind: false }));
@@ -2584,7 +2603,7 @@ async function generateReport(savedQuery = "") {
       analysis: {...preview.analysis, report_status:preview.analysis.report_status==="blocked"?"blocked":"partial", generation_summary:{interrupted:true}},
       report_sections: preview.analysis.report_sections,
       ai_used: false,
-      ai_error: reportResult.error?.message || "报告模型暂不可用"
+      ai_error: reportResult.error?.message || "\u62a5\u544a\u6a21\u578b\u6682\u4e0d\u53ef\u7528"
     };
     state.analysis = data.analysis;
     state.response = data;
@@ -2597,14 +2616,14 @@ async function generateReport(savedQuery = "") {
     state.reportReady = false;
     updateComposerMode();
     stageTiming.fail();
-    els.runTitle.textContent = "生成失败";
+    els.runTitle.textContent = "\u751f\u6210\u5931\u8d25";
     els.runSubtitle.textContent = error.message;
-    els.runBadge.textContent = "失败";
+    els.runBadge.textContent = "\u5931\u8d25";
     els.runBadge.className = "run-badge error";
     els.reportPreview.className = "report-preview";
     els.reportPreview.innerHTML = `<div class="report-empty">${escapeHtml(error.message)}</div>`;
     resultViews.failed(error.message);
-    els.apiStatus.textContent = "运行失败";
+    els.apiStatus.textContent = "\u8fd0\u884c\u5931\u8d25";
     els.apiStatus.classList.add("error");
     updateHistoryRun({ status: "failed", error: error.message });
   }
@@ -2612,6 +2631,7 @@ async function generateReport(savedQuery = "") {
 
 function resetWorkspace() {
   if (state.busy) return;
+  if (IS_GITHUB_PAGES) studioExamples.reset();
   stageTiming.show(null);
   stopPendingClock();
   stopReportGenerationClock();
@@ -2678,7 +2698,7 @@ function updateEvidenceTypeFields() {
   const isSeries = mode !== "reference";
   const isGold = mode === "gold_price";
   const keyByQuery = field("Auth").value === "query";
-  field("DateLabel").textContent = isSeries ? ui("日期字段（必填）", "Date field (required)") : ui("日期字段（可选）", "Date field (optional)");
+  field("DateLabel").textContent = isSeries ? ui("\u65e5\u671f\u5b57\u6bb5（\u5fc5\u586b）", "Date field (required)") : ui("\u65e5\u671f\u5b57\u6bb5（\u53ef\u9009）", "Date field (optional)");
   field("Date").required = useEndpoint && isSeries;
   field("PriceRow").hidden = !isGold;
   field("Price").required = useEndpoint && isGold;
@@ -2686,14 +2706,14 @@ function updateEvidenceTypeFields() {
   field("KeyParamRow").hidden = !keyByQuery;
   field("KeyParam").required = useEndpoint && keyByQuery && Boolean(field("Key").value.trim());
   const builtIn = els.externalEvidenceKind.querySelector(`option[value="${mode}"]`).textContent.trim();
-  field("TypeHint").textContent = (name ? ui(`按「${builtIn}」处理。`, `Processed as ${builtIn}. `) : "") + EVIDENCE_TYPE_HINTS[mode];
+  field("TypeHint").textContent = (name ? ui(`\u6309「${builtIn}」\u5904\u7406。`, `Processed as ${builtIn}. `) : "") + EVIDENCE_TYPE_HINTS[mode];
   evidenceSources.showExample(mode);
   updateEvidenceRetry();
 }
 
 function bindCustomEvidenceTypes() {
   const group = document.getElementById("externalEvidenceCustomTypes");
-  group.label = ui("我的类型", "My types");
+  group.label = ui("\u6211\u7684\u7c7b\u578b", "My types");
   const editor = document.getElementById("externalEvidenceTypeEditor");
   const toggle = document.getElementById("addExternalEvidenceType");
   const nameInput = document.getElementById("externalEvidenceTypeName");
@@ -2724,7 +2744,7 @@ function bindCustomEvidenceTypes() {
       nameInput.value = "";
       modeSelect.value = selectedEvidenceType().mode;
       message.classList.remove("error");
-      message.textContent = ui("此浏览器只记住类型名称和处理方式。", "Only the type name and handling mode are saved in this browser.");
+      message.textContent = ui("\u6b64\u6d4f\u89c8\u5668\u53ea\u8bb0\u4f4f\u7c7b\u578b\u540d\u79f0\u548c\u5904\u7406\u65b9\u5f0f。", "Only the type name and handling mode are saved in this browser.");
       nameInput.focus();
     }
   }
@@ -2732,10 +2752,10 @@ function bindCustomEvidenceTypes() {
   function saveType() {
     const name = nameInput.value.trim();
     let error = "";
-    if (!name || /[\u0000-\u001f\u007f]/.test(name)) error = ui("请输入类型名称。", "Enter a type name.");
+    if (!name || /[\u0000-\u001f\u007f]/.test(name)) error = ui("\u8bf7\u8f93\u5165\u7c7b\u578b\u540d\u79f0。", "Enter a type name.");
     else if ([...els.externalEvidenceKind.options].some((option) => normalise(option.textContent) === normalise(name))) {
-      error = ui("已有同名类型，请直接选用或换一个名称。", "That name already exists. Select it or choose another name.");
-    } else if (types.length >= 50) error = ui("最多可自定义 50 种类型。", "You can add up to 50 types.");
+      error = ui("\u5df2\u6709\u540c\u540d\u7c7b\u578b，\u8bf7\u76f4\u63a5\u9009\u7528\u6216\u6362\u4e00\u4e2a\u540d\u79f0。", "That name already exists. Select it or choose another name.");
+    } else if (types.length >= 50) error = ui("\u6700\u591a\u53ef\u81ea\u5b9a\u4e49 50 \u79cd\u7c7b\u578b。", "You can add up to 50 types.");
     if (error) {
       message.classList.add("error");
       message.textContent = error;
@@ -2749,7 +2769,7 @@ function bindCustomEvidenceTypes() {
     els.externalEvidenceKind.value = `custom:${name}`;
     setEditor(false);
     updateEvidenceTypeFields();
-    if (!saved) document.getElementById("externalEvidenceTypeHint").textContent += ui(" 当前浏览器无法保存，本次仍可使用。", " Browser storage is unavailable. This type is usable on this page.");
+    if (!saved) document.getElementById("externalEvidenceTypeHint").textContent += ui(" \u5f53\u524d\u6d4f\u89c8\u5668\u65e0\u6cd5\u4fdd\u5b58，\u672c\u6b21\u4ecd\u53ef\u4f7f\u7528。", " Browser storage is unavailable. This type is usable on this page.");
     els.externalEvidenceKind.focus();
   }
 
@@ -2859,7 +2879,7 @@ function bindEvents() {
     const text = reportText();
     if (!text) return;
     await navigator.clipboard.writeText(text);
-    showReportFeedback(ui("已复制","Copied"));
+    showReportFeedback(ui("\u5df2\u590d\u5236","Copied"));
   });
   els.downloadReport.addEventListener("click", downloadReport);
   els.revisionThread.addEventListener("click", async (event) => {
@@ -2873,16 +2893,16 @@ function bindEvents() {
     }
     if (button.dataset.revisionAction === "copy") {
       const text = revision.sections
-        .map((section, index) => `${section.order || index + 1}. ${section.label || "报告章节"}\n${section.content || ""}`)
+        .map((section, index) => `${section.order || index + 1}. ${section.label || "\u62a5\u544a\u7ae0\u8282"}\n${section.content || ""}`)
         .join("\n\n");
       await navigator.clipboard.writeText(text);
       const previousText = button.textContent;
       button.textContent = "✓";
-      button.title = `V${Number(revision.version || 2)} 已复制`;
+      button.title = `V${Number(revision.version || 2)} \u5df2\u590d\u5236`;
       window.setTimeout(() => {
         if (!button.isConnected) return;
         button.textContent = previousText;
-        button.title = `复制 V${Number(revision.version || 2)} 报告`;
+        button.title = `\u590d\u5236 V${Number(revision.version || 2)} \u62a5\u544a`;
       }, 900);
     }
   });
@@ -2925,9 +2945,9 @@ function bindEvents() {
   });
   document.getElementById("uploadDfaKind").addEventListener("change",event=>{
     const [label,example]={
-      domain:[ui("领域名称（可选）","Field (optional)"),ui("半导体行业研究","Semiconductors")],
-      author:[ui("作者姓名","Author"),ui("鲍威尔","Jerome Powell")],
-      institution:[ui("机构名称","Institution"),ui("欧洲央行","European Central Bank")]
+      domain:[ui("\u9886\u57df\u540d\u79f0（\u53ef\u9009）","Field (optional)"),ui("\u534a\u5bfc\u4f53\u884c\u4e1a\u7814\u7a76","Semiconductors")],
+      author:[ui("\u4f5c\u8005\u59d3\u540d","Author"),ui("\u9c8d\u5a01\u5c14","Jerome Powell")],
+      institution:[ui("\u673a\u6784\u540d\u79f0","Institution"),ui("\u6b27\u6d32\u592e\u884c","European Central Bank")]
     }[event.target.value];
     document.getElementById("uploadDfaOwnerLabel").textContent=label;
     const input=document.getElementById("uploadDfaOwner");
@@ -2947,7 +2967,7 @@ function bindEvents() {
     if (button.dataset.uploadDfaAction === "edit") copyUploadedDfaToEditor(id);
     if (button.dataset.uploadDfaAction === "archive") {
       try { await archiveUploadedDfa(id); }
-      catch (error) { els.uploadDfaSummary.textContent = `归档失败：${error.message}`; }
+      catch (error) { els.uploadDfaSummary.textContent = `\u5f52\u6863\u5931\u8d25：${error.message}`; }
     }
   });
   els.closeUploadDfaPreview.addEventListener("click", () => {
@@ -2961,14 +2981,14 @@ function bindEvents() {
     event.preventDefault();
     closeMyDfaStudio();
   });
-  document.querySelector('.dfa-inspector-nav [data-view="node"]').textContent=ui("段落设置","Section settings");
+  document.querySelector('.dfa-inspector-nav [data-view="node"]').textContent=ui("\u6bb5\u843d\u8bbe\u7f6e","Section settings");
   els.myDfa.addEventListener("click", openMyDfaStudio);
   els.closeMyDfa.addEventListener("click", closeMyDfaStudio);
   els.importMyDfa.addEventListener("click", importMyDfaDomain);
   els.myDfaList.addEventListener("click", (event) => {
     const button = event.target.closest?.("[data-my-dfa-id]");
     if (!button || button.dataset.myDfaId === state.activeMyDfaId) return;
-    if (state.myDfaDirty && !window.confirm(ui("切换会放弃当前未保存修改，是否继续？","Discard unsaved changes and switch DFAs?"))) return;
+    if (state.myDfaDirty && !window.confirm(ui("\u5207\u6362\u4f1a\u653e\u5f03\u5f53\u524d\u672a\u4fdd\u5b58\u4fee\u6539，\u662f\u5426\u7ee7\u7eed？","Discard unsaved changes and switch DFAs?"))) return;
     selectMyDfa(button.dataset.myDfaId);
   });
   els.myDfaName.addEventListener("input", () => {
@@ -3069,26 +3089,6 @@ initializeTimeRangeChoices();
 updateThresholdPresetUi();
 applyReportLengthPreset("standard");
 renderComposerDfaOptions();
-if (IS_GITHUB_PAGES) {
-  document.querySelector(".workspace")?.classList.add("pages-demo-mode");
-  const snapshots = document.createElement("div");
-  snapshots.className = "hub-examples";
-  snapshots.innerHTML = `<strong>${ui("全球市场快照","Market snapshots")}</strong>`;
-  hubExamples.forEach(([zh,en,zhQuery,enQuery])=>{
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = ui(zh,en);
-    button.onclick = ()=>{
-      resetWorkspace();
-      els.query.value = ui(zhQuery,enQuery);
-      autoResizeComposer();
-      els.query.focus();
-    };
-    snapshots.appendChild(button);
-  });
-  els.emptyState.querySelector(".example-grid").before(snapshots);
-  if (els.pagesDemoBanner) els.pagesDemoBanner.hidden = false;
-}
 bindEvents();
 writingLibrary.bind();
 loadUploadedDfaLibrary();
@@ -3121,6 +3121,7 @@ window.addEventListener("autologic:language", ({detail:language}) => {
   if (state.analysis) renderRuntimeDetail();
   autoResizeComposer();
 });
+if (IS_GITHUB_PAGES) studioExamples.init();
 // A local recording link loads a saved run without creating a new task or calling a model.
 const replayId=new URLSearchParams(location.search).get("run");
 if(!IS_GITHUB_PAGES && ["localhost","127.0.0.1","[::1]"].includes(location.hostname) && /^[1-9]\d{0,11}$/.test(replayId||"")) {
@@ -3134,7 +3135,7 @@ if(!IS_GITHUB_PAGES && ["localhost","127.0.0.1","[::1]"].includes(location.hostn
       restoreHistoryRun(item,run);
       requestAnimationFrame(()=>resultViews.show("evidence",true,true));
     } catch {
-      els.apiStatus.textContent=ui("当前服务未找到该历史任务","This saved run is unavailable.");
+      els.apiStatus.textContent=ui("\u5f53\u524d\u670d\u52a1\u672a\u627e\u5230\u8be5\u5386\u53f2\u4efb\u52a1","This saved run is unavailable.");
     }
   },{once:true});
 }

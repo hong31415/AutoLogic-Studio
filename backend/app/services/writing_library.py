@@ -13,14 +13,14 @@ def library():
 def lookup(key):
     graph = next((g for g in library()["graphs"] if g["id"] == key), None)
     if graph is None:
-        raise ValueError("写作结构不存在，请刷新后重新选择。")
+        raise ValueError("\u5199\u4f5c\u7ed3\u6784\u4e0d\u5b58\u5728，\u8bf7\u5237\u65b0\u540e\u91cd\u65b0\u9009\u62e9。")
     return graph
 
 
 SPECIALTIES = {"medical", "legal", "weather"}
 SCOPE = {
-    "medical": "请指定高血压、哮喘、糖尿病或慢阻肺中的一种。其他主题请补充相应的医学资料接口。",
-    "legal": "请指定美国版权判例 Google v. Oracle、Warhol v. Goldsmith、Fourth Estate 或 Public.Resource.Org。其他案件或法域需另接法律资料。",
+    "medical": "\u8bf7\u6307\u5b9a\u9ad8\u8840\u538b、\u54ee\u5598、\u7cd6\u5c3f\u75c5\u6216\u6162\u963b\u80ba\u4e2d\u7684\u4e00\u79cd。\u5176\u4ed6\u4e3b\u9898\u8bf7\u8865\u5145\u76f8\u5e94\u7684\u533b\u5b66\u8d44\u6599\u63a5\u53e3。",
+    "legal": "\u8bf7\u6307\u5b9a\u7f8e\u56fd\u7248\u6743\u5224\u4f8b Google v. Oracle、Warhol v. Goldsmith、Fourth Estate \u6216 Public.Resource.Org。\u5176\u4ed6\u6848\u4ef6\u6216\u6cd5\u57df\u9700\u53e6\u63a5\u6cd5\u5f8b\u8d44\u6599。",
 }
 
 
@@ -28,7 +28,7 @@ def find_reference(graph, query, end):
     kind = graph["id"].split(":")[-1]
     if kind not in SCOPE:
         return None, ""
-    if kind == "legal" and re.search("中国法|中国著作权|中国版权法|民法典|中华人民共和国",query):
+    if kind == "legal" and re.search("\u4e2d\u56fd\u6cd5|\u4e2d\u56fd\u8457\u4f5c\u6743|\u4e2d\u56fd\u7248\u6743\u6cd5|\u6c11\u6cd5\u5178|\u4e2d\u534e\u4eba\u6c11\u5171\u548c\u56fd",query):
         return None, SCOPE[kind]
     refs = library()["references"]
     hits = [s for s in graph["samples"] if re.search(refs[s["key"]]["pattern"],query,re.I)]
@@ -37,7 +37,7 @@ def find_reference(graph, query, end):
     doc = hits[0]
     data = refs[doc["key"]]
     if data["date"] > end:
-        return None, f"所选资料发表于 {data['date']}，晚于本次截止日。请补充当时可用的资料。"
+        return None, f"\u6240\u9009\u8d44\u6599\u53d1\u8868\u4e8e {data['date']}，\u665a\u4e8e\u672c\u6b21\u622a\u6b62\u65e5。\u8bf7\u8865\u5145\u5f53\u65f6\u53ef\u7528\u7684\u8d44\u6599。"
     return {**doc, **data}, ""
 
 
@@ -46,14 +46,14 @@ def match_plan(graph, template, query, ref, archive):
     kind = graph["id"].split(":")[-1]
     path = ref["path"] if ref else None
     if archive:
-        path = ["区域与时段概览","气温变化","降水与降雪","显著天气过程"]
+        path = ["\u533a\u57df\u4e0e\u65f6\u6bb5\u6982\u89c8","\u6c14\u6e29\u53d8\u5316","\u964d\u6c34\u4e0e\u964d\u96ea","\u663e\u8457\u5929\u6c14\u8fc7\u7a0b"]
     if kind == "powell":
         # Do not combine mutually reversed subsequences into an invented speech.
         def relevance(s):
             explicit = int(s["key"][-4:] in query)
-            terms = sum(any(word in query for word in re.split("与|及",label)) for label in s["path"])
-            jobs = bool(re.search(r"就业|非农|失业|劳动力|payroll|employment",query,re.I))
-            return explicit, ("劳动力市场" in s["path"]) == jobs, terms, len(s["path"])
+            terms = sum(any(word in query for word in re.split("\u4e0e|\u53ca",label)) for label in s["path"])
+            jobs = bool(re.search('\u5c31\u4e1a|\u975e\u519c|\u5931\u4e1a|\u52b3\u52a8\u529b|payroll|employment',query,re.I))
+            return explicit, ("\u52b3\u52a8\u529b\u5e02\u573a" in s["path"]) == jobs, terms, len(s["path"])
         path = max(graph["samples"],key=relevance)["path"]
     if path:
         nodes = template["node_template"]["nodes"]
@@ -66,7 +66,7 @@ def match_plan(graph, template, query, ref, archive):
                     "structure_pattern": {**structure,"transitions":[e for e in structure["transitions"]
                                          if (e["source"],e["target"]) in pairs]}}
     # Deliberate selection supplies a structural prior, not a fabricated semantic similarity.
-    constrained = re.search(r"(?:可选写作状态约束|Optional writing-state constraints)[：:]\s*\S",query)
+    constrained = re.search('(?:\u53ef\u9009\u5199\u4f5c\u72b6\u6001\u7ea6\u675f|Optional writing-state constraints)[：:]\\s*\\S',query)
     scores = {} if constrained else {n["label"]: round(.44+.20*n["frequency"],4)
                                      for n in graph["nodes"] if n["type"]!="root" and (not path or n["label"] in path)}
     return template,scores
@@ -77,10 +77,10 @@ def public_materials(ref, order, nodes, graph, start, selected):
     # Look up by the original label even when the UI localizes the heading.
     labels = {n["id"]:n["label"] for n in selected["nodes"]}
     aliases = {
-        "概述":"疾病概述","重要事实":"疾病负担","症状":"常见表现","病因":"风险因素",
-        "治疗":"诊疗原则","诊断和治疗":"诊疗原则","预防":"预防与自我管理","自我保健":"预防与自我管理",
-        "案情":"案情与程序","案件背景":"案情与程序","裁判结果":"裁判要旨","法律依据":"适用规则",
-        "法院说理":"争点与论证","判决理由":"争点与论证","不同意见":"反对意见"
+        "\u6982\u8ff0":"\u75be\u75c5\u6982\u8ff0","\u91cd\u8981\u4e8b\u5b9e":"\u75be\u75c5\u8d1f\u62c5","\u75c7\u72b6":"\u5e38\u89c1\u8868\u73b0","\u75c5\u56e0":"\u98ce\u9669\u56e0\u7d20",
+        "\u6cbb\u7597":"\u8bca\u7597\u539f\u5219","\u8bca\u65ad\u548c\u6cbb\u7597":"\u8bca\u7597\u539f\u5219","\u9884\u9632":"\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406","\u81ea\u6211\u4fdd\u5065":"\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406",
+        "\u6848\u60c5":"\u6848\u60c5\u4e0e\u7a0b\u5e8f","\u6848\u4ef6\u80cc\u666f":"\u6848\u60c5\u4e0e\u7a0b\u5e8f","\u88c1\u5224\u7ed3\u679c":"\u88c1\u5224\u8981\u65e8","\u6cd5\u5f8b\u4f9d\u636e":"\u9002\u7528\u89c4\u5219",
+        "\u6cd5\u9662\u8bf4\u7406":"\u4e89\u70b9\u4e0e\u8bba\u8bc1","\u5224\u51b3\u7406\u7531":"\u4e89\u70b9\u4e0e\u8bba\u8bc1","\u4e0d\u540c\u610f\u89c1":"\u53cd\u5bf9\u610f\u89c1"
     }
     by_node = {i:[] for i in order}
     for i in order:
@@ -137,36 +137,36 @@ def market_summary(sections, materials, language):
             diff = round(change(nv),2)-round(change(idx),2)
             text = (f"NVDA {change(nv):+.2f}% (USD {nv[0]['close']:.2f} to {nv[-1]['close']:.2f}). "
                     f"The Nasdaq Composite returned {change(idx):+.2f}%. The gap was {diff:+.2f} percentage points." if en else
-                    f"英伟达从 {nv[0]['close']:.2f} 美元收至 {nv[-1]['close']:.2f} 美元，区间涨跌幅 {change(nv):+.2f}%。纳斯达克综合指数同期为 {change(idx):+.2f}%，两者相差 {diff:+.2f} 个百分点。")
+                    f"\u82f1\u4f1f\u8fbe\u4ece {nv[0]['close']:.2f} \u7f8e\u5143\u6536\u81f3 {nv[-1]['close']:.2f} \u7f8e\u5143，\u533a\u95f4\u6da8\u8dcc\u5e45 {change(nv):+.2f}%。\u7eb3\u65af\u8fbe\u514b\u7efc\u5408\u6307\u6570\u540c\u671f\u4e3a {change(idx):+.2f}%，\u4e24\u8005\u76f8\u5dee {diff:+.2f} \u4e2a\u767e\u5206\u70b9。")
         if state in ("S2","S3") and valid(nv):
             moves=[(100*(b["close"]/a["close"]-1),a,b) for a,b in zip(nv,nv[1:]) if a["close"]]
             if moves:
                 extreme = min if state=="S2" else max
                 move,a,b=extreme(moves,key=lambda pair:pair[0])
-                term = ("lowest" if state=="S2" else "highest") if en else ("最低" if state=="S2" else "最高")
+                term = ("lowest" if state=="S2" else "highest") if en else ("\u6700\u4f4e" if state=="S2" else "\u6700\u9ad8")
                 text = (f"The {term} close-to-close return was {move:+.2f}% on {b['date']}. NVDA closed at USD {a['close']:.2f} on {a['date']} and USD {b['close']:.2f} the next session." if en else
-                        f"区间内相邻交易日收益率{term}的一次为 {move:+.2f}%，收盘价从 {a['date']} 的 {a['close']:.2f} 美元变为 {b['date']} 的 {b['close']:.2f} 美元。")
+                        f"\u533a\u95f4\u5185\u76f8\u90bb\u4ea4\u6613\u65e5\u6536\u76ca\u7387{term}\u7684\u4e00\u6b21\u4e3a {move:+.2f}%，\u6536\u76d8\u4ef7\u4ece {a['date']} \u7684 {a['close']:.2f} \u7f8e\u5143\u53d8\u4e3a {b['date']} \u7684 {b['close']:.2f} \u7f8e\u5143。")
         if state=="S4" and valid(yields,"value"):
             first,last=yields[0],yields[-1]
             delta=(last["value"]-first["value"])*100
             text = (f"The US 10-year yield moved from {first['value']:.2f}% on {first['date']} to {last['value']:.2f}% on {last['date']} ({delta:+.0f} basis points)." if en else
-                    f"美国十年期国债收益率从 {first['date']} 的 {first['value']:.2f}% 变为 {last['date']} 的 {last['value']:.2f}%，相差 {delta:+.0f} 个基点。")
+                    f"\u7f8e\u56fd\u5341\u5e74\u671f\u56fd\u503a\u6536\u76ca\u7387\u4ece {first['date']} \u7684 {first['value']:.2f}% \u53d8\u4e3a {last['date']} \u7684 {last['value']:.2f}%，\u76f8\u5dee {delta:+.0f} \u4e2a\u57fa\u70b9。")
         if state=="S5" and valid(oil) and oil[0]["close"]:
             text = (f"WTI crude futures moved from USD {oil[0]['close']:.2f} to {oil[-1]['close']:.2f} per barrel ({change(oil):+.2f}%)." if en else
-                    f"WTI 原油期货从每桶 {oil[0]['close']:.2f} 美元变为 {oil[-1]['close']:.2f} 美元，涨跌幅 {change(oil):+.2f}%。")
+                    f"WTI \u539f\u6cb9\u671f\u8d27\u4ece\u6bcf\u6876 {oil[0]['close']:.2f} \u7f8e\u5143\u53d8\u4e3a {oil[-1]['close']:.2f} \u7f8e\u5143，\u6da8\u8dcc\u5e45 {change(oil):+.2f}%。")
         if state=="S6":
             filings=[b for b in cards if b.get("evidence_kind")=="SEC_FILING" and b.get("endpoint")=="NVDA"]
             if filings:
                 newest=max(filings,key=lambda b:b.get("date",""))
                 form=newest.get("key_metrics",{}).get("form","")
                 text = (f"NVDA filed Form {form} on {newest['date']}. Check the filing text and release time before linking a headline to a trading session." if en else
-                        f"英伟达在 {newest['date']} 提交了 {form} 文件。要判断报道与股价变化的先后，还需查阅文件原文和发布时间。")
+                        f"\u82f1\u4f1f\u8fbe\u5728 {newest['date']} \u63d0\u4ea4\u4e86 {form} \u6587\u4ef6。\u8981\u5224\u65ad\u62a5\u9053\u4e0e\u80a1\u4ef7\u53d8\u5316\u7684\u5148\u540e，\u8fd8\u9700\u67e5\u9605\u6587\u4ef6\u539f\u6587\u548c\u53d1\u5e03\u65f6\u95f4。")
         if state=="S7" and valid(yields,"value") and valid(oil) and valid(nv) and dates(nv)==dates(oil)==dates(yields):
             rises = int(yields[-1]["value"]>yields[0]["value"])+int(oil[-1]["close"]>oil[0]["close"])
             text = (["Neither yields nor oil rose","Only one of the two indicators rose","Both yields and oil rose"][rises]+
                     " between the two closes. Intraperiod shocks and company-specific events require a separate timing check." if en else
-                    ["对比首尾两个交易日，收益率和油价均未上升。","两个指标中只有一个在首尾交易日之间上升。","收益率和油价在首尾交易日之间均上升。"][rises]+
-                    "要判断期间冲击和公司事件的影响，还需逐日核对消息发布与交易时间。")
+                    ["\u5bf9\u6bd4\u9996\u5c3e\u4e24\u4e2a\u4ea4\u6613\u65e5，\u6536\u76ca\u7387\u548c\u6cb9\u4ef7\u5747\u672a\u4e0a\u5347。","\u4e24\u4e2a\u6307\u6807\u4e2d\u53ea\u6709\u4e00\u4e2a\u5728\u9996\u5c3e\u4ea4\u6613\u65e5\u4e4b\u95f4\u4e0a\u5347。","\u6536\u76ca\u7387\u548c\u6cb9\u4ef7\u5728\u9996\u5c3e\u4ea4\u6613\u65e5\u4e4b\u95f4\u5747\u4e0a\u5347。"][rises]+
+                    "\u8981\u5224\u65ad\u671f\u95f4\u51b2\u51fb\u548c\u516c\u53f8\u4e8b\u4ef6\u7684\u5f71\u54cd，\u8fd8\u9700\u9010\u65e5\u6838\u5bf9\u6d88\u606f\u53d1\u5e03\u4e0e\u4ea4\u6613\u65f6\u95f4。")
         if text:
             section["content"] = text
             section["citations"] = []

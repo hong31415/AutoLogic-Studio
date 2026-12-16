@@ -104,7 +104,7 @@ def request_text(profile: dict[str, str], system: str, prompt: str, timeout: int
             detail = response.read(8192).lower()
             if response.status == 413 or any(token in detail for token in (
                     b"context_length", b"context window", b"maximum context", b"too many tokens",
-                    b"prompt is too long", b"input is too long", "上下文长度".encode())):
+                    b"prompt is too long", b"input is too long", "\u4e0a\u4e0b\u6587\u957f\u5ea6".encode())):
                 raise RuntimeError("Model context window exceeded.")
         if response.status != 200:
             raise RuntimeError(f"API / {model} HTTP {response.status}")

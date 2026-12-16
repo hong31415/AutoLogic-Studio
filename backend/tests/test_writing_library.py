@@ -89,7 +89,7 @@ def test_nvda_replay_is_local_even_with_an_active_supplement(monkeypatch):
 
 
 def test_explicit_macro_does_not_lose_the_stock():
-    a=pipeline.build_analysis("2026-11-13 至 2026-12-11 英伟达 NVDA 股价和美国 CPI",.2,
+    a=pipeline.build_analysis("2026-11-13 \u81f3 2026-12-11 \u82f1\u4f1f\u8fbe NVDA \u80a1\u4ef7\u548c\u7f8e\u56fd CPI",.2,
         {"domain":"macro","data_source":"demo","remote_embedding":False})
     assert a["runtime"]["domain_key"]=="macro"
     assert "NVDA" in a["query_context"]["quotes"]
@@ -98,7 +98,7 @@ def test_explicit_macro_does_not_lose_the_stock():
 
 @pytest.mark.parametrize("case",["18-956","21-869","17-571","18-1150"])
 def test_case_branches(case):
-    a=analyze("legal","美国最高法院 "+case+" 版权案")
+    a=analyze("legal","\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662 "+case+" \u7248\u6743\u6848")
     assert a["report_status"]=="ready"
     sample=next(s for s in lib.lookup("library:legal")["samples"] if s["url"].endswith(case))
     assert [s["label"] for s in a["report_sections"]]==sample["path"]
@@ -106,8 +106,8 @@ def test_case_branches(case):
         assert m["evidence_bindings"][0]["source_url"]==sample["url"]
 
 
-@pytest.mark.parametrize("kind,query",[("medical","高血压报告截至 2024-05-01"),("medical","肿瘤综述"),
-    ("legal","分析中国著作权法下的合同争议"),("weather","2024-01-01 至 2024-02-01 广州气温")])
+@pytest.mark.parametrize("kind,query",[("medical","\u9ad8\u8840\u538b\u62a5\u544a\u622a\u81f3 2024-05-01"),("medical","\u80bf\u7624\u7efc\u8ff0"),
+    ("legal","\u5206\u6790\u4e2d\u56fd\u8457\u4f5c\u6743\u6cd5\u4e0b\u7684\u5408\u540c\u4e89\u8bae"),("weather","2024-01-01 \u81f3 2024-02-01 \u5e7f\u5dde\u6c14\u6e29")])
 def test_missing_material_blocks(kind,query):
     a=analyze(kind,query)
     assert a["report_status"]=="blocked"
@@ -115,7 +115,7 @@ def test_missing_material_blocks(kind,query):
 
 
 def test_no_guess_when_strict():
-    a=analyze("medical","分析高血压",tau=.85,fallback_top_k=0)
+    a=analyze("medical","\u5206\u6790\u9ad8\u8840\u538b",tau=.85,fallback_top_k=0)
     assert a["routing"]["stop"]["code"]=="no_match"
     with pytest.raises(ValueError):
         pipeline.build_analysis("test",.2,{"dfa_source":"library","library_id":"missing"})
@@ -123,13 +123,13 @@ def test_no_guess_when_strict():
 
 def test_upload_authorship_and_timings(tmp_path,monkeypatch):
     monkeypatch.setattr(builder,"_JOBS",{"test":{"status":"queued"}})
-    encoded=base64.b64encode("# 症状\n若干症状在不同阶段可能出现。\n# 治疗\n一般管理原则由医护人员解释。\n# 预防\n介绍个人可以采取的日常行动。".encode()).decode()
-    payload={"subject_kind":"author","subject_name":"测试作者","domain":"medical",
+    encoded=base64.b64encode("# \u75c7\u72b6\n\u82e5\u5e72\u75c7\u72b6\u5728\u4e0d\u540c\u9636\u6bb5\u53ef\u80fd\u51fa\u73b0。\n# \u6cbb\u7597\n\u4e00\u822c\u7ba1\u7406\u539f\u5219\u7531\u533b\u62a4\u4eba\u5458\u89e3\u91ca。\n# \u9884\u9632\n\u4ecb\u7ecd\u4e2a\u4eba\u53ef\u4ee5\u91c7\u53d6\u7684\u65e5\u5e38\u884c\u52a8。".encode()).decode()
+    payload={"subject_kind":"author","subject_name":"\u6d4b\u8bd5\u4f5c\u8005","domain":"medical",
              "files":[dict(name=f"sample{i}.md",content_base64=encoded) for i in range(2)]}
     builder._run_build("test",payload)
     record=json.loads((tmp_path/"test"/"dfa_record.json").read_text(encoding="utf8"))
     g=record["graph"]
-    assert g["subjectKind"]=="author" and g["subjectName"]=="测试作者"
+    assert g["subjectKind"]=="author" and g["subjectName"]=="\u6d4b\u8bd5\u4f5c\u8005"
     assert len(g["documentPaths"])==2 and g["libraryOrigin"]=="library:medical"
     assert set(builder._JOBS["test"]["timing"]["stages_ms"])=={"parse","induction","save"}
     assert all(e["support_documents"]<=2 for e in g["edges"])

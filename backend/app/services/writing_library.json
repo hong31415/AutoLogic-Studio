@@ -2,118 +2,118 @@
   "graphs": [
     {
       "id": "library:equity",
-      "name": "个股研究",
+      "name": "\u4e2a\u80a1\u7814\u7a76",
       "baseDomain": "general",
-      "category": "领域",
+      "category": "\u9886\u57df",
       "origin": "library",
-      "description": "从股价表现进入公司经营和财报，结合行业事件与估值条件判断风险。适合研究英伟达等单一公司。",
-      "example": "分析 2026-11-13 至 2026-12-11 英伟达 NVDA 的股价表现、基本面、业务变化和重大新闻，说明估值风险。",
-      "method": "人工设计的个股研究框架，没有样本频率。",
+      "description": "\u4ece\u80a1\u4ef7\u8868\u73b0\u8fdb\u5165\u516c\u53f8\u7ecf\u8425\u548c\u8d22\u62a5，\u7ed3\u5408\u884c\u4e1a\u4e8b\u4ef6\u4e0e\u4f30\u503c\u6761\u4ef6\u5224\u65ad\u98ce\u9669。\u9002\u5408\u7814\u7a76\u82f1\u4f1f\u8fbe\u7b49\u5355\u4e00\u516c\u53f8。",
+      "example": "\u5206\u6790 2026-11-13 \u81f3 2026-12-11 \u82f1\u4f1f\u8fbe NVDA \u7684\u80a1\u4ef7\u8868\u73b0、\u57fa\u672c\u9762、\u4e1a\u52a1\u53d8\u5316\u548c\u91cd\u5927\u65b0\u95fb，\u8bf4\u660e\u4f30\u503c\u98ce\u9669。",
+      "method": "\u4eba\u5de5\u8bbe\u8ba1\u7684\u4e2a\u80a1\u7814\u7a76\u6846\u67b6，\u6ca1\u6709\u6837\u672c\u9891\u7387。",
       "nodes": [
         {
           "id": "S0",
-          "label": "个股研究入口",
+          "label": "\u4e2a\u80a1\u7814\u7a76\u5165\u53e3",
           "type": "root",
           "level": 0,
           "parent": null,
           "children": [
             "S1"
           ],
-          "guideline": "从股价表现进入公司经营和财报，结合行业事件与估值条件判断风险。适合研究英伟达等单一公司。",
+          "guideline": "\u4ece\u80a1\u4ef7\u8868\u73b0\u8fdb\u5165\u516c\u53f8\u7ecf\u8425\u548c\u8d22\u62a5，\u7ed3\u5408\u884c\u4e1a\u4e8b\u4ef6\u4e0e\u4f30\u503c\u6761\u4ef6\u5224\u65ad\u98ce\u9669。\u9002\u5408\u7814\u7a76\u82f1\u4f1f\u8fbe\u7b49\u5355\u4e00\u516c\u53f8。",
           "materials": [],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S1",
-          "label": "行情回顾",
+          "label": "\u884c\u60c5\u56de\u987e",
           "type": "leaf",
           "level": 1,
           "parent": "S0",
           "children": [
             "S2"
           ],
-          "guideline": "比较区间价格、成交量和波动，注明交易日期与币种。",
+          "guideline": "\u6bd4\u8f83\u533a\u95f4\u4ef7\u683c、\u6210\u4ea4\u91cf\u548c\u6ce2\u52a8，\u6ce8\u660e\u4ea4\u6613\u65e5\u671f\u4e0e\u5e01\u79cd。",
           "materials": [
-            "比较区间价格、成交量和波动，注明交易日期与币种。"
+            "\u6bd4\u8f83\u533a\u95f4\u4ef7\u683c、\u6210\u4ea4\u91cf\u548c\u6ce2\u52a8，\u6ce8\u660e\u4ea4\u6613\u65e5\u671f\u4e0e\u5e01\u79cd。"
           ],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S2",
-          "label": "经营与业务驱动",
+          "label": "\u7ecf\u8425\u4e0e\u4e1a\u52a1\u9a71\u52a8",
           "type": "leaf",
           "level": 2,
           "parent": "S0",
           "children": [
             "S3"
           ],
-          "guideline": "根据公司披露和新闻梳理产品需求、业务驱动和竞争格局。",
+          "guideline": "\u6839\u636e\u516c\u53f8\u62ab\u9732\u548c\u65b0\u95fb\u68b3\u7406\u4ea7\u54c1\u9700\u6c42、\u4e1a\u52a1\u9a71\u52a8\u548c\u7ade\u4e89\u683c\u5c40。",
           "materials": [
-            "根据公司披露和新闻梳理产品需求、业务驱动和竞争格局。"
+            "\u6839\u636e\u516c\u53f8\u62ab\u9732\u548c\u65b0\u95fb\u68b3\u7406\u4ea7\u54c1\u9700\u6c42、\u4e1a\u52a1\u9a71\u52a8\u548c\u7ade\u4e89\u683c\u5c40。"
           ],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S3",
-          "label": "财报与盈利质量",
+          "label": "\u8d22\u62a5\u4e0e\u76c8\u5229\u8d28\u91cf",
           "type": "leaf",
           "level": 3,
           "parent": "S0",
           "children": [
             "S4"
           ],
-          "guideline": "区分财报披露日和所属财季，核对营收、净利润和可比口径。",
+          "guideline": "\u533a\u5206\u8d22\u62a5\u62ab\u9732\u65e5\u548c\u6240\u5c5e\u8d22\u5b63，\u6838\u5bf9\u8425\u6536、\u51c0\u5229\u6da6\u548c\u53ef\u6bd4\u53e3\u5f84。",
           "materials": [
-            "区分财报披露日和所属财季，核对营收、净利润和可比口径。"
+            "\u533a\u5206\u8d22\u62a5\u62ab\u9732\u65e5\u548c\u6240\u5c5e\u8d22\u5b63，\u6838\u5bf9\u8425\u6536、\u51c0\u5229\u6da6\u548c\u53ef\u6bd4\u53e3\u5f84。"
           ],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S4",
-          "label": "事件与催化因素",
+          "label": "\u4e8b\u4ef6\u4e0e\u50ac\u5316\u56e0\u7d20",
           "type": "leaf",
           "level": 4,
           "parent": "S0",
           "children": [
             "S5"
           ],
-          "guideline": "按时间核实重大新闻和公司公告，区分相关性与因果关系。",
+          "guideline": "\u6309\u65f6\u95f4\u6838\u5b9e\u91cd\u5927\u65b0\u95fb\u548c\u516c\u53f8\u516c\u544a，\u533a\u5206\u76f8\u5173\u6027\u4e0e\u56e0\u679c\u5173\u7cfb。",
           "materials": [
-            "按时间核实重大新闻和公司公告，区分相关性与因果关系。"
+            "\u6309\u65f6\u95f4\u6838\u5b9e\u91cd\u5927\u65b0\u95fb\u548c\u516c\u53f8\u516c\u544a，\u533a\u5206\u76f8\u5173\u6027\u4e0e\u56e0\u679c\u5173\u7cfb。"
           ],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S5",
-          "label": "估值与利率敏感性",
+          "label": "\u4f30\u503c\u4e0e\u5229\u7387\u654f\u611f\u6027",
           "type": "leaf",
           "level": 5,
           "parent": "S0",
           "children": [
             "S6"
           ],
-          "guideline": "分析利率与股价关系。缺少每股盈利等输入时不得给出估值倍数或目标价。",
+          "guideline": "\u5206\u6790\u5229\u7387\u4e0e\u80a1\u4ef7\u5173\u7cfb。\u7f3a\u5c11\u6bcf\u80a1\u76c8\u5229\u7b49\u8f93\u5165\u65f6\u4e0d\u5f97\u7ed9\u51fa\u4f30\u503c\u500d\u6570\u6216\u76ee\u6807\u4ef7。",
           "materials": [
-            "分析利率与股价关系。缺少每股盈利等输入时不得给出估值倍数或目标价。"
+            "\u5206\u6790\u5229\u7387\u4e0e\u80a1\u4ef7\u5173\u7cfb。\u7f3a\u5c11\u6bcf\u80a1\u76c8\u5229\u7b49\u8f93\u5165\u65f6\u4e0d\u5f97\u7ed9\u51fa\u4f30\u503c\u500d\u6570\u6216\u76ee\u6807\u4ef7。"
           ],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S6",
-          "label": "风险与跟踪指标",
+          "label": "\u98ce\u9669\u4e0e\u8ddf\u8e2a\u6307\u6807",
           "type": "leaf",
           "level": 6,
           "parent": "S0",
           "children": [],
-          "guideline": "列出可能使判断失效的条件和下一次需要关注的披露。",
+          "guideline": "\u5217\u51fa\u53ef\u80fd\u4f7f\u5224\u65ad\u5931\u6548\u7684\u6761\u4ef6\u548c\u4e0b\u4e00\u6b21\u9700\u8981\u5173\u6ce8\u7684\u62ab\u9732。",
           "materials": [
-            "列出可能使判断失效的条件和下一次需要关注的披露。"
+            "\u5217\u51fa\u53ef\u80fd\u4f7f\u5224\u65ad\u5931\u6548\u7684\u6761\u4ef6\u548c\u4e0b\u4e00\u6b21\u9700\u8981\u5173\u6ce8\u7684\u62ab\u9732。"
           ],
           "support_documents": 0,
           "frequency": 0
@@ -126,7 +126,7 @@
           "target": "S1",
           "priority": 1,
           "predicate": "TRUE",
-          "condition_label": "转入行情回顾",
+          "condition_label": "\u8f6c\u5165\u884c\u60c5\u56de\u987e",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -137,7 +137,7 @@
           "target": "S2",
           "priority": 2,
           "predicate": "TRUE",
-          "condition_label": "转入经营与业务驱动",
+          "condition_label": "\u8f6c\u5165\u7ecf\u8425\u4e0e\u4e1a\u52a1\u9a71\u52a8",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -148,7 +148,7 @@
           "target": "S3",
           "priority": 3,
           "predicate": "TRUE",
-          "condition_label": "转入财报与盈利质量",
+          "condition_label": "\u8f6c\u5165\u8d22\u62a5\u4e0e\u76c8\u5229\u8d28\u91cf",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -159,7 +159,7 @@
           "target": "S4",
           "priority": 4,
           "predicate": "TRUE",
-          "condition_label": "转入事件与催化因素",
+          "condition_label": "\u8f6c\u5165\u4e8b\u4ef6\u4e0e\u50ac\u5316\u56e0\u7d20",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -170,7 +170,7 @@
           "target": "S5",
           "priority": 5,
           "predicate": "TRUE",
-          "condition_label": "转入估值与利率敏感性",
+          "condition_label": "\u8f6c\u5165\u4f30\u503c\u4e0e\u5229\u7387\u654f\u611f\u6027",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -181,7 +181,7 @@
           "target": "S6",
           "priority": 6,
           "predicate": "TRUE",
-          "condition_label": "转入风险与跟踪指标",
+          "condition_label": "\u8f6c\u5165\u98ce\u9669\u4e0e\u8ddf\u8e2a\u6307\u6807",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -191,118 +191,118 @@
     },
     {
       "id": "library:transmission",
-      "name": "宏观因素与个股",
+      "name": "\u5b8f\u89c2\u56e0\u7d20\u4e0e\u4e2a\u80a1",
       "baseDomain": "macro",
-      "category": "领域",
+      "category": "\u9886\u57df",
       "origin": "library",
-      "description": "围绕利率、通胀和政策如何传导到股价展开。适合研究宏观变量与 NVDA 的联动。",
-      "example": "对照 2026-11-13 至 2026-12-11 美国 CPI、十年期美债收益率和英伟达 NVDA 股价，分析利率变化可能通过哪些渠道影响估值。",
-      "method": "为宏观视角的公司研究人工设计，保留原有宏观 DFA。",
+      "description": "\u56f4\u7ed5\u5229\u7387、\u901a\u80c0\u548c\u653f\u7b56\u5982\u4f55\u4f20\u5bfc\u5230\u80a1\u4ef7\u5c55\u5f00。\u9002\u5408\u7814\u7a76\u5b8f\u89c2\u53d8\u91cf\u4e0e NVDA \u7684\u8054\u52a8。",
+      "example": "\u5bf9\u7167 2026-11-13 \u81f3 2026-12-11 \u7f8e\u56fd CPI、\u5341\u5e74\u671f\u7f8e\u503a\u6536\u76ca\u7387\u548c\u82f1\u4f1f\u8fbe NVDA \u80a1\u4ef7，\u5206\u6790\u5229\u7387\u53d8\u5316\u53ef\u80fd\u901a\u8fc7\u54ea\u4e9b\u6e20\u9053\u5f71\u54cd\u4f30\u503c。",
+      "method": "\u4e3a\u5b8f\u89c2\u89c6\u89d2\u7684\u516c\u53f8\u7814\u7a76\u4eba\u5de5\u8bbe\u8ba1，\u4fdd\u7559\u539f\u6709\u5b8f\u89c2 DFA。",
       "nodes": [
         {
           "id": "S0",
-          "label": "宏观因素与个股入口",
+          "label": "\u5b8f\u89c2\u56e0\u7d20\u4e0e\u4e2a\u80a1\u5165\u53e3",
           "type": "root",
           "level": 0,
           "parent": null,
           "children": [
             "S1"
           ],
-          "guideline": "围绕利率、通胀和政策如何传导到股价展开。适合研究宏观变量与 NVDA 的联动。",
+          "guideline": "\u56f4\u7ed5\u5229\u7387、\u901a\u80c0\u548c\u653f\u7b56\u5982\u4f55\u4f20\u5bfc\u5230\u80a1\u4ef7\u5c55\u5f00。\u9002\u5408\u7814\u7a76\u5b8f\u89c2\u53d8\u91cf\u4e0e NVDA \u7684\u8054\u52a8。",
           "materials": [],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S1",
-          "label": "宏观环境",
+          "label": "\u5b8f\u89c2\u73af\u5883",
           "type": "leaf",
           "level": 1,
           "parent": "S0",
           "children": [
             "S2"
           ],
-          "guideline": "核对宏观统计的所属月份与实际公布日。",
+          "guideline": "\u6838\u5bf9\u5b8f\u89c2\u7edf\u8ba1\u7684\u6240\u5c5e\u6708\u4efd\u4e0e\u5b9e\u9645\u516c\u5e03\u65e5。",
           "materials": [
-            "核对宏观统计的所属月份与实际公布日。"
+            "\u6838\u5bf9\u5b8f\u89c2\u7edf\u8ba1\u7684\u6240\u5c5e\u6708\u4efd\u4e0e\u5b9e\u9645\u516c\u5e03\u65e5。"
           ],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S2",
-          "label": "通胀与利率",
+          "label": "\u901a\u80c0\u4e0e\u5229\u7387",
           "type": "leaf",
           "level": 2,
           "parent": "S0",
           "children": [
             "S3"
           ],
-          "guideline": "比较 CPI、就业和美债收益率，区分基点和百分比。",
+          "guideline": "\u6bd4\u8f83 CPI、\u5c31\u4e1a\u548c\u7f8e\u503a\u6536\u76ca\u7387，\u533a\u5206\u57fa\u70b9\u548c\u767e\u5206\u6bd4。",
           "materials": [
-            "比较 CPI、就业和美债收益率，区分基点和百分比。"
+            "\u6bd4\u8f83 CPI、\u5c31\u4e1a\u548c\u7f8e\u503a\u6536\u76ca\u7387，\u533a\u5206\u57fa\u70b9\u548c\u767e\u5206\u6bd4。"
           ],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S3",
-          "label": "政策事件",
+          "label": "\u653f\u7b56\u4e8b\u4ef6",
           "type": "leaf",
           "level": 3,
           "parent": "S0",
           "children": [
             "S4"
           ],
-          "guideline": "核对政策发布时点和新闻来源，区分政策预期与正式决定。",
+          "guideline": "\u6838\u5bf9\u653f\u7b56\u53d1\u5e03\u65f6\u70b9\u548c\u65b0\u95fb\u6765\u6e90，\u533a\u5206\u653f\u7b56\u9884\u671f\u4e0e\u6b63\u5f0f\u51b3\u5b9a。",
           "materials": [
-            "核对政策发布时点和新闻来源，区分政策预期与正式决定。"
+            "\u6838\u5bf9\u653f\u7b56\u53d1\u5e03\u65f6\u70b9\u548c\u65b0\u95fb\u6765\u6e90，\u533a\u5206\u653f\u7b56\u9884\u671f\u4e0e\u6b63\u5f0f\u51b3\u5b9a。"
           ],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S4",
-          "label": "个股行情对照",
+          "label": "\u4e2a\u80a1\u884c\u60c5\u5bf9\u7167",
           "type": "leaf",
           "level": 4,
           "parent": "S0",
           "children": [
             "S5"
           ],
-          "guideline": "用个股价格与宏观利率对齐交易日期，区分同步变化与先后关系。",
+          "guideline": "\u7528\u4e2a\u80a1\u4ef7\u683c\u4e0e\u5b8f\u89c2\u5229\u7387\u5bf9\u9f50\u4ea4\u6613\u65e5\u671f，\u533a\u5206\u540c\u6b65\u53d8\u5316\u4e0e\u5148\u540e\u5173\u7cfb。",
           "materials": [
-            "用个股价格与宏观利率对齐交易日期，区分同步变化与先后关系。"
+            "\u7528\u4e2a\u80a1\u4ef7\u683c\u4e0e\u5b8f\u89c2\u5229\u7387\u5bf9\u9f50\u4ea4\u6613\u65e5\u671f，\u533a\u5206\u540c\u6b65\u53d8\u5316\u4e0e\u5148\u540e\u5173\u7cfb。"
           ],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S5",
-          "label": "传导机制与风险",
+          "label": "\u4f20\u5bfc\u673a\u5236\u4e0e\u98ce\u9669",
           "type": "leaf",
           "level": 5,
           "parent": "S0",
           "children": [
             "S6"
           ],
-          "guideline": "分析利率如何影响折现与需求，列出公司消息等替代解释。",
+          "guideline": "\u5206\u6790\u5229\u7387\u5982\u4f55\u5f71\u54cd\u6298\u73b0\u4e0e\u9700\u6c42，\u5217\u51fa\u516c\u53f8\u6d88\u606f\u7b49\u66ff\u4ee3\u89e3\u91ca。",
           "materials": [
-            "分析利率如何影响折现与需求，列出公司消息等替代解释。"
+            "\u5206\u6790\u5229\u7387\u5982\u4f55\u5f71\u54cd\u6298\u73b0\u4e0e\u9700\u6c42，\u5217\u51fa\u516c\u53f8\u6d88\u606f\u7b49\u66ff\u4ee3\u89e3\u91ca。"
           ],
           "support_documents": 0,
           "frequency": 0
         },
         {
           "id": "S6",
-          "label": "结论与观察条件",
+          "label": "\u7ed3\u8bba\u4e0e\u89c2\u5bdf\u6761\u4ef6",
           "type": "leaf",
           "level": 6,
           "parent": "S0",
           "children": [],
-          "guideline": "总结证据支持的判断，给出可复核的条件。",
+          "guideline": "\u603b\u7ed3\u8bc1\u636e\u652f\u6301\u7684\u5224\u65ad，\u7ed9\u51fa\u53ef\u590d\u6838\u7684\u6761\u4ef6。",
           "materials": [
-            "总结证据支持的判断，给出可复核的条件。"
+            "\u603b\u7ed3\u8bc1\u636e\u652f\u6301\u7684\u5224\u65ad，\u7ed9\u51fa\u53ef\u590d\u6838\u7684\u6761\u4ef6。"
           ],
           "support_documents": 0,
           "frequency": 0
@@ -315,7 +315,7 @@
           "target": "S1",
           "priority": 1,
           "predicate": "TRUE",
-          "condition_label": "转入宏观环境",
+          "condition_label": "\u8f6c\u5165\u5b8f\u89c2\u73af\u5883",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -326,7 +326,7 @@
           "target": "S2",
           "priority": 2,
           "predicate": "TRUE",
-          "condition_label": "转入通胀与利率",
+          "condition_label": "\u8f6c\u5165\u901a\u80c0\u4e0e\u5229\u7387",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -337,7 +337,7 @@
           "target": "S3",
           "priority": 3,
           "predicate": "TRUE",
-          "condition_label": "转入政策事件",
+          "condition_label": "\u8f6c\u5165\u653f\u7b56\u4e8b\u4ef6",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -348,7 +348,7 @@
           "target": "S4",
           "priority": 4,
           "predicate": "TRUE",
-          "condition_label": "转入个股行情对照",
+          "condition_label": "\u8f6c\u5165\u4e2a\u80a1\u884c\u60c5\u5bf9\u7167",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -359,7 +359,7 @@
           "target": "S5",
           "priority": 5,
           "predicate": "TRUE",
-          "condition_label": "转入传导机制与风险",
+          "condition_label": "\u8f6c\u5165\u4f20\u5bfc\u673a\u5236\u4e0e\u98ce\u9669",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -370,7 +370,7 @@
           "target": "S6",
           "priority": 6,
           "predicate": "TRUE",
-          "condition_label": "转入结论与观察条件",
+          "condition_label": "\u8f6c\u5165\u7ed3\u8bba\u4e0e\u89c2\u5bdf\u6761\u4ef6",
           "support_documents": 0,
           "frequency": 1,
           "origin": "editorial"
@@ -380,13 +380,13 @@
     },
     {
       "id": "library:nvda",
-      "name": "NVDA · 波动归因核查",
+      "name": "NVDA · \u6ce2\u52a8\u5f52\u56e0\u6838\u67e5",
       "baseDomain": "general",
-      "category": "领域",
+      "category": "\u9886\u57df",
       "origin": "library",
-      "description": "对照纳斯达克综合指数，按 NVDA 区间涨跌选择分析方向，再核查利率、油价和公司披露。演示可选离线快照。",
+      "description": "\u5bf9\u7167\u7eb3\u65af\u8fbe\u514b\u7efc\u5408\u6307\u6570，\u6309 NVDA \u533a\u95f4\u6da8\u8dcc\u9009\u62e9\u5206\u6790\u65b9\u5411，\u518d\u6838\u67e5\u5229\u7387、\u6cb9\u4ef7\u548c\u516c\u53f8\u62ab\u9732。\u6f14\u793a\u53ef\u9009\u79bb\u7ebf\u5feb\u7167。",
       "example": "Compare NVDA with the Nasdaq Composite from 2026-11-13 to 2026-12-11. Did rising US 10-year Treasury yields or higher WTI crude prices coincide with the move? Check company news and SEC filings. Separate observations from possible causes.",
-      "method": "为演示人工设置两条互斥规则。NVDA 区间收益率为负时检查下跌，否则检查上行。未取得该指标时停止。",
+      "method": "\u4e3a\u6f14\u793a\u4eba\u5de5\u8bbe\u7f6e\u4e24\u6761\u4e92\u65a5\u89c4\u5219。NVDA \u533a\u95f4\u6536\u76ca\u7387\u4e3a\u8d1f\u65f6\u68c0\u67e5\u4e0b\u8dcc，\u5426\u5219\u68c0\u67e5\u4e0a\u884c。\u672a\u53d6\u5f97\u8be5\u6307\u6807\u65f6\u505c\u6b62。",
       "nodes": [
         {
           "id": "S0",
@@ -397,7 +397,7 @@
           "children": [
             "S1"
           ],
-          "guideline": "对照纳斯达克综合指数，按 NVDA 区间涨跌选择分析方向，再核查利率、油价和公司披露。演示可选离线快照。",
+          "guideline": "\u5bf9\u7167\u7eb3\u65af\u8fbe\u514b\u7efc\u5408\u6307\u6570，\u6309 NVDA \u533a\u95f4\u6da8\u8dcc\u9009\u62e9\u5206\u6790\u65b9\u5411，\u518d\u6838\u67e5\u5229\u7387、\u6cb9\u4ef7\u548c\u516c\u53f8\u62ab\u9732。\u6f14\u793a\u53ef\u9009\u79bb\u7ebf\u5feb\u7167。",
           "materials": [],
           "support_documents": 0,
           "frequency": 0
@@ -611,47 +611,47 @@
     },
     {
       "id": "library:medical",
-      "name": "医疗 · 疾病综述",
+      "name": "\u533b\u7597 · \u75be\u75c5\u7efc\u8ff0",
       "baseDomain": "general",
-      "category": "领域",
+      "category": "\u9886\u57df",
       "origin": "library",
-      "description": "面向健康科普和疾病研究。内置 WHO 中文资料覆盖高血压、糖尿病、哮喘和慢阻肺。不能用于个人诊断或开具处方。",
-      "example": "依据 WHO 资料撰写高血压综述，说明疾病负担、风险因素、症状和日常管理。",
-      "method": "提取原文标题，按写作目的合并同义章节。",
+      "description": "\u9762\u5411\u5065\u5eb7\u79d1\u666e\u548c\u75be\u75c5\u7814\u7a76。\u5185\u7f6e WHO \u4e2d\u6587\u8d44\u6599\u8986\u76d6\u9ad8\u8840\u538b、\u7cd6\u5c3f\u75c5、\u54ee\u5598\u548c\u6162\u963b\u80ba。\u4e0d\u80fd\u7528\u4e8e\u4e2a\u4eba\u8bca\u65ad\u6216\u5f00\u5177\u5904\u65b9。",
+      "example": "\u4f9d\u636e WHO \u8d44\u6599\u64b0\u5199\u9ad8\u8840\u538b\u7efc\u8ff0，\u8bf4\u660e\u75be\u75c5\u8d1f\u62c5、\u98ce\u9669\u56e0\u7d20、\u75c7\u72b6\u548c\u65e5\u5e38\u7ba1\u7406。",
+      "method": "\u63d0\u53d6\u539f\u6587\u6807\u9898，\u6309\u5199\u4f5c\u76ee\u7684\u5408\u5e76\u540c\u4e49\u7ae0\u8282。",
       "nodes": [
         {
           "id": "S0",
-          "label": "医疗 · 疾病综述入口",
+          "label": "\u533b\u7597 · \u75be\u75c5\u7efc\u8ff0\u5165\u53e3",
           "type": "root",
           "level": 0,
           "parent": null,
           "children": [
             "S1"
           ],
-          "guideline": "面向健康科普和疾病研究。内置 WHO 中文资料覆盖高血压、糖尿病、哮喘和慢阻肺。不能用于个人诊断或开具处方。",
+          "guideline": "\u9762\u5411\u5065\u5eb7\u79d1\u666e\u548c\u75be\u75c5\u7814\u7a76。\u5185\u7f6e WHO \u4e2d\u6587\u8d44\u6599\u8986\u76d6\u9ad8\u8840\u538b、\u7cd6\u5c3f\u75c5、\u54ee\u5598\u548c\u6162\u963b\u80ba。\u4e0d\u80fd\u7528\u4e8e\u4e2a\u4eba\u8bca\u65ad\u6216\u5f00\u5177\u5904\u65b9。",
           "materials": [],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S1",
-          "label": "疾病负担",
+          "label": "\u75be\u75c5\u8d1f\u62c5",
           "type": "leaf",
           "level": 1,
           "parent": "S0",
           "children": [
             "S2"
           ],
-          "guideline": "用有年份和人群口径的资料说明疾病负担。",
+          "guideline": "\u7528\u6709\u5e74\u4efd\u548c\u4eba\u7fa4\u53e3\u5f84\u7684\u8d44\u6599\u8bf4\u660e\u75be\u75c5\u8d1f\u62c5。",
           "materials": [
-            "用有年份和人群口径的资料说明疾病负担。"
+            "\u7528\u6709\u5e74\u4efd\u548c\u4eba\u7fa4\u53e3\u5f84\u7684\u8d44\u6599\u8bf4\u660e\u75be\u75c5\u8d1f\u62c5。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S2",
-          "label": "疾病概述",
+          "label": "\u75be\u75c5\u6982\u8ff0",
           "type": "leaf",
           "level": 2,
           "parent": "S0",
@@ -660,32 +660,32 @@
             "S4",
             "S3"
           ],
-          "guideline": "解释疾病定义和基本机制，不推断个人诊断。",
+          "guideline": "\u89e3\u91ca\u75be\u75c5\u5b9a\u4e49\u548c\u57fa\u672c\u673a\u5236，\u4e0d\u63a8\u65ad\u4e2a\u4eba\u8bca\u65ad。",
           "materials": [
-            "解释疾病定义和基本机制，不推断个人诊断。"
+            "\u89e3\u91ca\u75be\u75c5\u5b9a\u4e49\u548c\u57fa\u672c\u673a\u5236，\u4e0d\u63a8\u65ad\u4e2a\u4eba\u8bca\u65ad。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S3",
-          "label": "人群影响",
+          "label": "\u4eba\u7fa4\u5f71\u54cd",
           "type": "leaf",
           "level": 3,
           "parent": "S0",
           "children": [
             "S5"
           ],
-          "guideline": "解释疾病对日常生活或服务可及性的影响。",
+          "guideline": "\u89e3\u91ca\u75be\u75c5\u5bf9\u65e5\u5e38\u751f\u6d3b\u6216\u670d\u52a1\u53ef\u53ca\u6027\u7684\u5f71\u54cd。",
           "materials": [
-            "解释疾病对日常生活或服务可及性的影响。"
+            "\u89e3\u91ca\u75be\u75c5\u5bf9\u65e5\u5e38\u751f\u6d3b\u6216\u670d\u52a1\u53ef\u53ca\u6027\u7684\u5f71\u54cd。"
           ],
           "support_documents": 1,
           "frequency": 0.25
         },
         {
           "id": "S4",
-          "label": "风险因素",
+          "label": "\u98ce\u9669\u56e0\u7d20",
           "type": "leaf",
           "level": 4,
           "parent": "S0",
@@ -693,16 +693,16 @@
             "S7",
             "S5"
           ],
-          "guideline": "区分风险关联和直接病因。",
+          "guideline": "\u533a\u5206\u98ce\u9669\u5173\u8054\u548c\u76f4\u63a5\u75c5\u56e0。",
           "materials": [
-            "区分风险关联和直接病因。"
+            "\u533a\u5206\u98ce\u9669\u5173\u8054\u548c\u76f4\u63a5\u75c5\u56e0。"
           ],
           "support_documents": 3,
           "frequency": 0.75
         },
         {
           "id": "S5",
-          "label": "常见表现",
+          "label": "\u5e38\u89c1\u8868\u73b0",
           "type": "leaf",
           "level": 5,
           "parent": "S0",
@@ -711,32 +711,32 @@
             "S7",
             "S6"
           ],
-          "guideline": "概括典型表现，说明仅凭症状判断的局限。",
+          "guideline": "\u6982\u62ec\u5178\u578b\u8868\u73b0，\u8bf4\u660e\u4ec5\u51ed\u75c7\u72b6\u5224\u65ad\u7684\u5c40\u9650。",
           "materials": [
-            "概括典型表现，说明仅凭症状判断的局限。"
+            "\u6982\u62ec\u5178\u578b\u8868\u73b0，\u8bf4\u660e\u4ec5\u51ed\u75c7\u72b6\u5224\u65ad\u7684\u5c40\u9650。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S6",
-          "label": "疾病分型",
+          "label": "\u75be\u75c5\u5206\u578b",
           "type": "leaf",
           "level": 6,
           "parent": "S0",
           "children": [
             "S8"
           ],
-          "guideline": "说明主要分型及差异。",
+          "guideline": "\u8bf4\u660e\u4e3b\u8981\u5206\u578b\u53ca\u5dee\u5f02。",
           "materials": [
-            "说明主要分型及差异。"
+            "\u8bf4\u660e\u4e3b\u8981\u5206\u578b\u53ca\u5dee\u5f02。"
           ],
           "support_documents": 1,
           "frequency": 0.25
         },
         {
           "id": "S7",
-          "label": "诊疗原则",
+          "label": "\u8bca\u7597\u539f\u5219",
           "type": "leaf",
           "level": 7,
           "parent": "S0",
@@ -744,16 +744,16 @@
             "S8",
             "S10"
           ],
-          "guideline": "仅讨论公共卫生资料中的一般管理原则，不给出个体处方或剂量。",
+          "guideline": "\u4ec5\u8ba8\u8bba\u516c\u5171\u536b\u751f\u8d44\u6599\u4e2d\u7684\u4e00\u822c\u7ba1\u7406\u539f\u5219，\u4e0d\u7ed9\u51fa\u4e2a\u4f53\u5904\u65b9\u6216\u5242\u91cf。",
           "materials": [
-            "仅讨论公共卫生资料中的一般管理原则，不给出个体处方或剂量。"
+            "\u4ec5\u8ba8\u8bba\u516c\u5171\u536b\u751f\u8d44\u6599\u4e2d\u7684\u4e00\u822c\u7ba1\u7406\u539f\u5219，\u4e0d\u7ed9\u51fa\u4e2a\u4f53\u5904\u65b9\u6216\u5242\u91cf。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S8",
-          "label": "预防与自我管理",
+          "label": "\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406",
           "type": "leaf",
           "level": 8,
           "parent": "S0",
@@ -762,39 +762,39 @@
             "S9",
             "S7"
           ],
-          "guideline": "说明可调整因素与长期管理方式。",
+          "guideline": "\u8bf4\u660e\u53ef\u8c03\u6574\u56e0\u7d20\u4e0e\u957f\u671f\u7ba1\u7406\u65b9\u5f0f。",
           "materials": [
-            "说明可调整因素与长期管理方式。"
+            "\u8bf4\u660e\u53ef\u8c03\u6574\u56e0\u7d20\u4e0e\u957f\u671f\u7ba1\u7406\u65b9\u5f0f。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S9",
-          "label": "并发症",
+          "label": "\u5e76\u53d1\u75c7",
           "type": "leaf",
           "level": 9,
           "parent": "S0",
           "children": [
             "S10"
           ],
-          "guideline": "说明疾病控制不佳可能影响哪些器官。",
+          "guideline": "\u8bf4\u660e\u75be\u75c5\u63a7\u5236\u4e0d\u4f73\u53ef\u80fd\u5f71\u54cd\u54ea\u4e9b\u5668\u5b98。",
           "materials": [
-            "说明疾病控制不佳可能影响哪些器官。"
+            "\u8bf4\u660e\u75be\u75c5\u63a7\u5236\u4e0d\u4f73\u53ef\u80fd\u5f71\u54cd\u54ea\u4e9b\u5668\u5b98。"
           ],
           "support_documents": 1,
           "frequency": 0.25
         },
         {
           "id": "S10",
-          "label": "公共卫生措施",
+          "label": "\u516c\u5171\u536b\u751f\u63aa\u65bd",
           "type": "leaf",
           "level": 10,
           "parent": "S0",
           "children": [],
-          "guideline": "概括公共卫生机构的行动和适用对象。",
+          "guideline": "\u6982\u62ec\u516c\u5171\u536b\u751f\u673a\u6784\u7684\u884c\u52a8\u548c\u9002\u7528\u5bf9\u8c61。",
           "materials": [
-            "概括公共卫生机构的行动和适用对象。"
+            "\u6982\u62ec\u516c\u5171\u536b\u751f\u673a\u6784\u7684\u884c\u52a8\u548c\u9002\u7528\u5bf9\u8c61。"
           ],
           "support_documents": 4,
           "frequency": 1.0
@@ -807,7 +807,7 @@
           "target": "S1",
           "priority": 1,
           "predicate": "TRUE",
-          "condition_label": "转入疾病负担",
+          "condition_label": "\u8f6c\u5165\u75be\u75c5\u8d1f\u62c5",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -818,7 +818,7 @@
           "target": "S2",
           "priority": 2,
           "predicate": "TRUE",
-          "condition_label": "转入疾病概述",
+          "condition_label": "\u8f6c\u5165\u75be\u75c5\u6982\u8ff0",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -829,7 +829,7 @@
           "target": "S8",
           "priority": 3,
           "predicate": "TRUE",
-          "condition_label": "转入预防与自我管理",
+          "condition_label": "\u8f6c\u5165\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406",
           "support_documents": 3,
           "frequency": 0.75,
           "origin": "sample"
@@ -840,7 +840,7 @@
           "target": "S5",
           "priority": 4,
           "predicate": "TRUE",
-          "condition_label": "转入常见表现",
+          "condition_label": "\u8f6c\u5165\u5e38\u89c1\u8868\u73b0",
           "support_documents": 2,
           "frequency": 0.5,
           "origin": "sample"
@@ -851,7 +851,7 @@
           "target": "S4",
           "priority": 5,
           "predicate": "TRUE",
-          "condition_label": "转入风险因素",
+          "condition_label": "\u8f6c\u5165\u98ce\u9669\u56e0\u7d20",
           "support_documents": 2,
           "frequency": 0.5,
           "origin": "sample"
@@ -862,7 +862,7 @@
           "target": "S7",
           "priority": 6,
           "predicate": "TRUE",
-          "condition_label": "转入诊疗原则",
+          "condition_label": "\u8f6c\u5165\u8bca\u7597\u539f\u5219",
           "support_documents": 2,
           "frequency": 0.5,
           "origin": "sample"
@@ -873,7 +873,7 @@
           "target": "S10",
           "priority": 7,
           "predicate": "TRUE",
-          "condition_label": "转入公共卫生措施",
+          "condition_label": "\u8f6c\u5165\u516c\u5171\u536b\u751f\u63aa\u65bd",
           "support_documents": 2,
           "frequency": 0.5,
           "origin": "sample"
@@ -884,7 +884,7 @@
           "target": "S4",
           "priority": 8,
           "predicate": "TRUE",
-          "condition_label": "转入风险因素",
+          "condition_label": "\u8f6c\u5165\u98ce\u9669\u56e0\u7d20",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -895,7 +895,7 @@
           "target": "S5",
           "priority": 9,
           "predicate": "TRUE",
-          "condition_label": "转入常见表现",
+          "condition_label": "\u8f6c\u5165\u5e38\u89c1\u8868\u73b0",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -906,7 +906,7 @@
           "target": "S7",
           "priority": 10,
           "predicate": "TRUE",
-          "condition_label": "转入诊疗原则",
+          "condition_label": "\u8f6c\u5165\u8bca\u7597\u539f\u5219",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -917,7 +917,7 @@
           "target": "S9",
           "priority": 11,
           "predicate": "TRUE",
-          "condition_label": "转入并发症",
+          "condition_label": "\u8f6c\u5165\u5e76\u53d1\u75c7",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -928,7 +928,7 @@
           "target": "S10",
           "priority": 12,
           "predicate": "TRUE",
-          "condition_label": "转入公共卫生措施",
+          "condition_label": "\u8f6c\u5165\u516c\u5171\u536b\u751f\u63aa\u65bd",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -939,7 +939,7 @@
           "target": "S6",
           "priority": 13,
           "predicate": "TRUE",
-          "condition_label": "转入疾病分型",
+          "condition_label": "\u8f6c\u5165\u75be\u75c5\u5206\u578b",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -950,7 +950,7 @@
           "target": "S8",
           "priority": 14,
           "predicate": "TRUE",
-          "condition_label": "转入预防与自我管理",
+          "condition_label": "\u8f6c\u5165\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -961,7 +961,7 @@
           "target": "S7",
           "priority": 15,
           "predicate": "TRUE",
-          "condition_label": "转入诊疗原则",
+          "condition_label": "\u8f6c\u5165\u8bca\u7597\u539f\u5219",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -972,7 +972,7 @@
           "target": "S10",
           "priority": 16,
           "predicate": "TRUE",
-          "condition_label": "转入公共卫生措施",
+          "condition_label": "\u8f6c\u5165\u516c\u5171\u536b\u751f\u63aa\u65bd",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -983,7 +983,7 @@
           "target": "S3",
           "priority": 17,
           "predicate": "TRUE",
-          "condition_label": "转入人群影响",
+          "condition_label": "\u8f6c\u5165\u4eba\u7fa4\u5f71\u54cd",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -994,7 +994,7 @@
           "target": "S5",
           "priority": 18,
           "predicate": "TRUE",
-          "condition_label": "转入常见表现",
+          "condition_label": "\u8f6c\u5165\u5e38\u89c1\u8868\u73b0",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -1003,177 +1003,177 @@
       "samples": [
         {
           "key": "whohypertension",
-          "title": "高血压",
+          "title": "\u9ad8\u8840\u538b",
           "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
           "path": [
-            "疾病负担",
-            "疾病概述",
-            "风险因素",
-            "常见表现",
-            "诊疗原则",
-            "预防与自我管理",
-            "并发症",
-            "公共卫生措施"
+            "\u75be\u75c5\u8d1f\u62c5",
+            "\u75be\u75c5\u6982\u8ff0",
+            "\u98ce\u9669\u56e0\u7d20",
+            "\u5e38\u89c1\u8868\u73b0",
+            "\u8bca\u7597\u539f\u5219",
+            "\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406",
+            "\u5e76\u53d1\u75c7",
+            "\u516c\u5171\u536b\u751f\u63aa\u65bd"
           ],
           "anchors": [
-            "重要事实",
-            "概述",
-            "风险因素",
-            "症状",
-            "治疗",
-            "预防",
-            "不控制高血压可能会带来的并发症",
-            "世卫组织的反应"
+            "\u91cd\u8981\u4e8b\u5b9e",
+            "\u6982\u8ff0",
+            "\u98ce\u9669\u56e0\u7d20",
+            "\u75c7\u72b6",
+            "\u6cbb\u7597",
+            "\u9884\u9632",
+            "\u4e0d\u63a7\u5236\u9ad8\u8840\u538b\u53ef\u80fd\u4f1a\u5e26\u6765\u7684\u5e76\u53d1\u75c7",
+            "\u4e16\u536b\u7ec4\u7ec7\u7684\u53cd\u5e94"
           ]
         },
         {
           "key": "whodiabetes",
-          "title": "糖尿病",
+          "title": "\u7cd6\u5c3f\u75c5",
           "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
           "path": [
-            "疾病负担",
-            "疾病概述",
-            "常见表现",
-            "疾病分型",
-            "预防与自我管理",
-            "诊疗原则",
-            "公共卫生措施"
+            "\u75be\u75c5\u8d1f\u62c5",
+            "\u75be\u75c5\u6982\u8ff0",
+            "\u5e38\u89c1\u8868\u73b0",
+            "\u75be\u75c5\u5206\u578b",
+            "\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406",
+            "\u8bca\u7597\u539f\u5219",
+            "\u516c\u5171\u536b\u751f\u63aa\u65bd"
           ],
           "anchors": [
-            "重要事实",
-            "概述",
-            "症状",
-            "1型糖尿病",
-            "预防",
-            "诊断和治疗",
-            "世卫组织的应对"
+            "\u91cd\u8981\u4e8b\u5b9e",
+            "\u6982\u8ff0",
+            "\u75c7\u72b6",
+            "1\u578b\u7cd6\u5c3f\u75c5",
+            "\u9884\u9632",
+            "\u8bca\u65ad\u548c\u6cbb\u7597",
+            "\u4e16\u536b\u7ec4\u7ec7\u7684\u5e94\u5bf9"
           ]
         },
         {
           "key": "whoasthma",
-          "title": "哮喘",
+          "title": "\u54ee\u5598",
           "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
           "path": [
-            "疾病负担",
-            "疾病概述",
-            "人群影响",
-            "常见表现",
-            "风险因素",
-            "诊疗原则",
-            "预防与自我管理",
-            "公共卫生措施"
+            "\u75be\u75c5\u8d1f\u62c5",
+            "\u75be\u75c5\u6982\u8ff0",
+            "\u4eba\u7fa4\u5f71\u54cd",
+            "\u5e38\u89c1\u8868\u73b0",
+            "\u98ce\u9669\u56e0\u7d20",
+            "\u8bca\u7597\u539f\u5219",
+            "\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406",
+            "\u516c\u5171\u536b\u751f\u63aa\u65bd"
           ],
           "anchors": [
-            "重要事实",
-            "概述",
-            "影响",
-            "症状",
-            "病因",
-            "治疗",
-            "自我保健",
-            "世卫组织的应对"
+            "\u91cd\u8981\u4e8b\u5b9e",
+            "\u6982\u8ff0",
+            "\u5f71\u54cd",
+            "\u75c7\u72b6",
+            "\u75c5\u56e0",
+            "\u6cbb\u7597",
+            "\u81ea\u6211\u4fdd\u5065",
+            "\u4e16\u536b\u7ec4\u7ec7\u7684\u5e94\u5bf9"
           ]
         },
         {
           "key": "whochronic-obstructive-pulmonary-disease-(copd)",
-          "title": "慢性阻塞性肺病",
+          "title": "\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5",
           "url": "https://www.who.int/zh/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
           "path": [
-            "疾病负担",
-            "疾病概述",
-            "常见表现",
-            "风险因素",
-            "诊疗原则",
-            "预防与自我管理",
-            "公共卫生措施"
+            "\u75be\u75c5\u8d1f\u62c5",
+            "\u75be\u75c5\u6982\u8ff0",
+            "\u5e38\u89c1\u8868\u73b0",
+            "\u98ce\u9669\u56e0\u7d20",
+            "\u8bca\u7597\u539f\u5219",
+            "\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406",
+            "\u516c\u5171\u536b\u751f\u63aa\u65bd"
           ],
           "anchors": [
-            "重要事实",
-            "概述",
-            "症状",
-            "起因",
-            "治疗",
-            "与慢性阻塞性肺病共处",
-            "世卫组织的反应"
+            "\u91cd\u8981\u4e8b\u5b9e",
+            "\u6982\u8ff0",
+            "\u75c7\u72b6",
+            "\u8d77\u56e0",
+            "\u6cbb\u7597",
+            "\u4e0e\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5\u5171\u5904",
+            "\u4e16\u536b\u7ec4\u7ec7\u7684\u53cd\u5e94"
           ]
         }
       ]
     },
     {
       "id": "library:legal",
-      "name": "法律 · 版权判例分析",
+      "name": "\u6cd5\u5f8b · \u7248\u6743\u5224\u4f8b\u5206\u6790",
       "baseDomain": "general",
-      "category": "领域",
+      "category": "\u9886\u57df",
       "origin": "library",
-      "description": "分析美国最高法院版权判例，区分裁判理由和其他意见。内置四案，可用双方名称或案号检索。不可直接套用中国法。",
-      "example": "分析美国最高法院 Google v. Oracle 案中 Java API 的合理使用争议，比较多数意见与反对意见。",
-      "method": "识别判例摘要、Held、法院意见及单独意见，人工校对各段法律功能。",
+      "description": "\u5206\u6790\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662\u7248\u6743\u5224\u4f8b，\u533a\u5206\u88c1\u5224\u7406\u7531\u548c\u5176\u4ed6\u610f\u89c1。\u5185\u7f6e\u56db\u6848，\u53ef\u7528\u53cc\u65b9\u540d\u79f0\u6216\u6848\u53f7\u68c0\u7d22。\u4e0d\u53ef\u76f4\u63a5\u5957\u7528\u4e2d\u56fd\u6cd5。",
+      "example": "\u5206\u6790\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662 Google v. Oracle \u6848\u4e2d Java API \u7684\u5408\u7406\u4f7f\u7528\u4e89\u8bae，\u6bd4\u8f83\u591a\u6570\u610f\u89c1\u4e0e\u53cd\u5bf9\u610f\u89c1。",
+      "method": "\u8bc6\u522b\u5224\u4f8b\u6458\u8981、Held、\u6cd5\u9662\u610f\u89c1\u53ca\u5355\u72ec\u610f\u89c1，\u4eba\u5de5\u6821\u5bf9\u5404\u6bb5\u6cd5\u5f8b\u529f\u80fd。",
       "nodes": [
         {
           "id": "S0",
-          "label": "法律 · 版权判例分析入口",
+          "label": "\u6cd5\u5f8b · \u7248\u6743\u5224\u4f8b\u5206\u6790\u5165\u53e3",
           "type": "root",
           "level": 0,
           "parent": null,
           "children": [
             "S1"
           ],
-          "guideline": "分析美国最高法院版权判例，区分裁判理由和其他意见。内置四案，可用双方名称或案号检索。不可直接套用中国法。",
+          "guideline": "\u5206\u6790\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662\u7248\u6743\u5224\u4f8b，\u533a\u5206\u88c1\u5224\u7406\u7531\u548c\u5176\u4ed6\u610f\u89c1。\u5185\u7f6e\u56db\u6848，\u53ef\u7528\u53cc\u65b9\u540d\u79f0\u6216\u6848\u53f7\u68c0\u7d22。\u4e0d\u53ef\u76f4\u63a5\u5957\u7528\u4e2d\u56fd\u6cd5。",
           "materials": [],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S1",
-          "label": "案情与程序",
+          "label": "\u6848\u60c5\u4e0e\u7a0b\u5e8f",
           "type": "leaf",
           "level": 1,
           "parent": "S0",
           "children": [
             "S2"
           ],
-          "guideline": "注明法域、案号和程序背景，区分当事人主张与法院认定。",
+          "guideline": "\u6ce8\u660e\u6cd5\u57df、\u6848\u53f7\u548c\u7a0b\u5e8f\u80cc\u666f，\u533a\u5206\u5f53\u4e8b\u4eba\u4e3b\u5f20\u4e0e\u6cd5\u9662\u8ba4\u5b9a。",
           "materials": [
-            "注明法域、案号和程序背景，区分当事人主张与法院认定。"
+            "\u6ce8\u660e\u6cd5\u57df、\u6848\u53f7\u548c\u7a0b\u5e8f\u80cc\u666f，\u533a\u5206\u5f53\u4e8b\u4eba\u4e3b\u5f20\u4e0e\u6cd5\u9662\u8ba4\u5b9a。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S2",
-          "label": "裁判要旨",
+          "label": "\u88c1\u5224\u8981\u65e8",
           "type": "leaf",
           "level": 2,
           "parent": "S0",
           "children": [
             "S3"
           ],
-          "guideline": "说明裁判结论的适用范围，区分案情摘要和判决原文。",
+          "guideline": "\u8bf4\u660e\u88c1\u5224\u7ed3\u8bba\u7684\u9002\u7528\u8303\u56f4，\u533a\u5206\u6848\u60c5\u6458\u8981\u548c\u5224\u51b3\u539f\u6587。",
           "materials": [
-            "说明裁判结论的适用范围，区分案情摘要和判决原文。"
+            "\u8bf4\u660e\u88c1\u5224\u7ed3\u8bba\u7684\u9002\u7528\u8303\u56f4，\u533a\u5206\u6848\u60c5\u6458\u8981\u548c\u5224\u51b3\u539f\u6587。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S3",
-          "label": "适用规则",
+          "label": "\u9002\u7528\u89c4\u5219",
           "type": "leaf",
           "level": 3,
           "parent": "S0",
           "children": [
             "S4"
           ],
-          "guideline": "说明法院采用的版权法规则及适用条件。",
+          "guideline": "\u8bf4\u660e\u6cd5\u9662\u91c7\u7528\u7684\u7248\u6743\u6cd5\u89c4\u5219\u53ca\u9002\u7528\u6761\u4ef6。",
           "materials": [
-            "说明法院采用的版权法规则及适用条件。"
+            "\u8bf4\u660e\u6cd5\u9662\u91c7\u7528\u7684\u7248\u6743\u6cd5\u89c4\u5219\u53ca\u9002\u7528\u6761\u4ef6。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S4",
-          "label": "争点与论证",
+          "label": "\u4e89\u70b9\u4e0e\u8bba\u8bc1",
           "type": "leaf",
           "level": 4,
           "parent": "S0",
@@ -1181,39 +1181,39 @@
             "S6",
             "S5"
           ],
-          "guideline": "将关键事实与规则逐项对应，解释多数意见的理由。",
+          "guideline": "\u5c06\u5173\u952e\u4e8b\u5b9e\u4e0e\u89c4\u5219\u9010\u9879\u5bf9\u5e94，\u89e3\u91ca\u591a\u6570\u610f\u89c1\u7684\u7406\u7531。",
           "materials": [
-            "将关键事实与规则逐项对应，解释多数意见的理由。"
+            "\u5c06\u5173\u952e\u4e8b\u5b9e\u4e0e\u89c4\u5219\u9010\u9879\u5bf9\u5e94，\u89e3\u91ca\u591a\u6570\u610f\u89c1\u7684\u7406\u7531。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S5",
-          "label": "协同意见",
+          "label": "\u534f\u540c\u610f\u89c1",
           "type": "leaf",
           "level": 5,
           "parent": "S0",
           "children": [
             "S6"
           ],
-          "guideline": "单列赞同结论但另行阐述理由的意见。",
+          "guideline": "\u5355\u5217\u8d5e\u540c\u7ed3\u8bba\u4f46\u53e6\u884c\u9610\u8ff0\u7406\u7531\u7684\u610f\u89c1。",
           "materials": [
-            "单列赞同结论但另行阐述理由的意见。"
+            "\u5355\u5217\u8d5e\u540c\u7ed3\u8bba\u4f46\u53e6\u884c\u9610\u8ff0\u7406\u7531\u7684\u610f\u89c1。"
           ],
           "support_documents": 1,
           "frequency": 0.25
         },
         {
           "id": "S6",
-          "label": "反对意见",
+          "label": "\u53cd\u5bf9\u610f\u89c1",
           "type": "leaf",
           "level": 6,
           "parent": "S0",
           "children": [],
-          "guideline": "解释分歧点，不把反对意见写成法院裁判。",
+          "guideline": "\u89e3\u91ca\u5206\u6b67\u70b9，\u4e0d\u628a\u53cd\u5bf9\u610f\u89c1\u5199\u6210\u6cd5\u9662\u88c1\u5224。",
           "materials": [
-            "解释分歧点，不把反对意见写成法院裁判。"
+            "\u89e3\u91ca\u5206\u6b67\u70b9，\u4e0d\u628a\u53cd\u5bf9\u610f\u89c1\u5199\u6210\u6cd5\u9662\u88c1\u5224。"
           ],
           "support_documents": 3,
           "frequency": 0.75
@@ -1226,7 +1226,7 @@
           "target": "S1",
           "priority": 1,
           "predicate": "TRUE",
-          "condition_label": "转入案情与程序",
+          "condition_label": "\u8f6c\u5165\u6848\u60c5\u4e0e\u7a0b\u5e8f",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1237,7 +1237,7 @@
           "target": "S2",
           "priority": 2,
           "predicate": "TRUE",
-          "condition_label": "转入裁判要旨",
+          "condition_label": "\u8f6c\u5165\u88c1\u5224\u8981\u65e8",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1248,7 +1248,7 @@
           "target": "S3",
           "priority": 3,
           "predicate": "TRUE",
-          "condition_label": "转入适用规则",
+          "condition_label": "\u8f6c\u5165\u9002\u7528\u89c4\u5219",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1259,7 +1259,7 @@
           "target": "S4",
           "priority": 4,
           "predicate": "TRUE",
-          "condition_label": "转入争点与论证",
+          "condition_label": "\u8f6c\u5165\u4e89\u70b9\u4e0e\u8bba\u8bc1",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1270,7 +1270,7 @@
           "target": "S6",
           "priority": 5,
           "predicate": "TRUE",
-          "condition_label": "转入反对意见",
+          "condition_label": "\u8f6c\u5165\u53cd\u5bf9\u610f\u89c1",
           "support_documents": 2,
           "frequency": 0.5,
           "origin": "sample"
@@ -1281,7 +1281,7 @@
           "target": "S5",
           "priority": 6,
           "predicate": "TRUE",
-          "condition_label": "转入协同意见",
+          "condition_label": "\u8f6c\u5165\u534f\u540c\u610f\u89c1",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -1292,7 +1292,7 @@
           "target": "S6",
           "priority": 7,
           "predicate": "TRUE",
-          "condition_label": "转入反对意见",
+          "condition_label": "\u8f6c\u5165\u53cd\u5bf9\u610f\u89c1",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -1304,11 +1304,11 @@
           "title": "GOOGLE LLC v. ORACLE AMERICA, INC.",
           "url": "https://www.law.cornell.edu/supremecourt/text/18-956",
           "path": [
-            "案情与程序",
-            "裁判要旨",
-            "适用规则",
-            "争点与论证",
-            "反对意见"
+            "\u6848\u60c5\u4e0e\u7a0b\u5e8f",
+            "\u88c1\u5224\u8981\u65e8",
+            "\u9002\u7528\u89c4\u5219",
+            "\u4e89\u70b9\u4e0e\u8bba\u8bc1",
+            "\u53cd\u5bf9\u610f\u89c1"
           ],
           "anchors": [
             "Syllabus · Facts",
@@ -1323,12 +1323,12 @@
           "title": "ANDY WARHOL FOUNDATION FOR VISUAL ARTS, INC. v. GOLDSMITH",
           "url": "https://www.law.cornell.edu/supremecourt/text/21-869",
           "path": [
-            "案情与程序",
-            "裁判要旨",
-            "适用规则",
-            "争点与论证",
-            "协同意见",
-            "反对意见"
+            "\u6848\u60c5\u4e0e\u7a0b\u5e8f",
+            "\u88c1\u5224\u8981\u65e8",
+            "\u9002\u7528\u89c4\u5219",
+            "\u4e89\u70b9\u4e0e\u8bba\u8bc1",
+            "\u534f\u540c\u610f\u89c1",
+            "\u53cd\u5bf9\u610f\u89c1"
           ],
           "anchors": [
             "Syllabus · Facts",
@@ -1344,10 +1344,10 @@
           "title": "FOURTH ESTATE PUB. BENEFIT CORP. v. WALL-STREET.COM, LLC",
           "url": "https://www.law.cornell.edu/supremecourt/text/17-571",
           "path": [
-            "案情与程序",
-            "裁判要旨",
-            "适用规则",
-            "争点与论证"
+            "\u6848\u60c5\u4e0e\u7a0b\u5e8f",
+            "\u88c1\u5224\u8981\u65e8",
+            "\u9002\u7528\u89c4\u5219",
+            "\u4e89\u70b9\u4e0e\u8bba\u8bc1"
           ],
           "anchors": [
             "Syllabus · Facts",
@@ -1361,11 +1361,11 @@
           "title": "GEORGIA v. PUBLIC.RESOURCE.ORG, INC.",
           "url": "https://www.law.cornell.edu/supremecourt/text/18-1150",
           "path": [
-            "案情与程序",
-            "裁判要旨",
-            "适用规则",
-            "争点与论证",
-            "反对意见"
+            "\u6848\u60c5\u4e0e\u7a0b\u5e8f",
+            "\u88c1\u5224\u8981\u65e8",
+            "\u9002\u7528\u89c4\u5219",
+            "\u4e89\u70b9\u4e0e\u8bba\u8bc1",
+            "\u53cd\u5bf9\u610f\u89c1"
           ],
           "anchors": [
             "Syllabus · Facts",
@@ -1379,63 +1379,63 @@
     },
     {
       "id": "library:weather",
-      "name": "天气 · 区域气候回顾",
+      "name": "\u5929\u6c14 · \u533a\u57df\u6c14\u5019\u56de\u987e",
       "baseDomain": "general",
-      "category": "领域",
+      "category": "\u9886\u57df",
       "origin": "library",
-      "description": "按气候月报组织历史数据。接入皖北五市 ERA5，按资料覆盖范围选取章节。历史再分析不能用作未来预报。",
-      "example": "请回顾 2023-11-01 至 2024-03-31 安徽皖北五市的气温、降水、降雪与显著天气过程。",
-      "method": "提取原文标题，按写作目的合并同义章节。",
+      "description": "\u6309\u6c14\u5019\u6708\u62a5\u7ec4\u7ec7\u5386\u53f2\u6570\u636e。\u63a5\u5165\u7696\u5317\u4e94\u5e02 ERA5，\u6309\u8d44\u6599\u8986\u76d6\u8303\u56f4\u9009\u53d6\u7ae0\u8282。\u5386\u53f2\u518d\u5206\u6790\u4e0d\u80fd\u7528\u4f5c\u672a\u6765\u9884\u62a5。",
+      "example": "\u8bf7\u56de\u987e 2023-11-01 \u81f3 2024-03-31 \u5b89\u5fbd\u7696\u5317\u4e94\u5e02\u7684\u6c14\u6e29、\u964d\u6c34、\u964d\u96ea\u4e0e\u663e\u8457\u5929\u6c14\u8fc7\u7a0b。",
+      "method": "\u63d0\u53d6\u539f\u6587\u6807\u9898，\u6309\u5199\u4f5c\u76ee\u7684\u5408\u5e76\u540c\u4e49\u7ae0\u8282。",
       "nodes": [
         {
           "id": "S0",
-          "label": "天气 · 区域气候回顾入口",
+          "label": "\u5929\u6c14 · \u533a\u57df\u6c14\u5019\u56de\u987e\u5165\u53e3",
           "type": "root",
           "level": 0,
           "parent": null,
           "children": [
             "S1"
           ],
-          "guideline": "按气候月报组织历史数据。接入皖北五市 ERA5，按资料覆盖范围选取章节。历史再分析不能用作未来预报。",
+          "guideline": "\u6309\u6c14\u5019\u6708\u62a5\u7ec4\u7ec7\u5386\u53f2\u6570\u636e。\u63a5\u5165\u7696\u5317\u4e94\u5e02 ERA5，\u6309\u8d44\u6599\u8986\u76d6\u8303\u56f4\u9009\u53d6\u7ae0\u8282。\u5386\u53f2\u518d\u5206\u6790\u4e0d\u80fd\u7528\u4f5c\u672a\u6765\u9884\u62a5。",
           "materials": [],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S1",
-          "label": "区域与时段概览",
+          "label": "\u533a\u57df\u4e0e\u65f6\u6bb5\u6982\u89c8",
           "type": "leaf",
           "level": 1,
           "parent": "S0",
           "children": [
             "S2"
           ],
-          "guideline": "说明城市范围、统计时间和资料性质。",
+          "guideline": "\u8bf4\u660e\u57ce\u5e02\u8303\u56f4、\u7edf\u8ba1\u65f6\u95f4\u548c\u8d44\u6599\u6027\u8d28。",
           "materials": [
-            "说明城市范围、统计时间和资料性质。"
+            "\u8bf4\u660e\u57ce\u5e02\u8303\u56f4、\u7edf\u8ba1\u65f6\u95f4\u548c\u8d44\u6599\u6027\u8d28。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S2",
-          "label": "气温变化",
+          "label": "\u6c14\u6e29\u53d8\u5316",
           "type": "leaf",
           "level": 2,
           "parent": "S0",
           "children": [
             "S3"
           ],
-          "guideline": "按城市和月份比较平均气温，注明摄氏度。",
+          "guideline": "\u6309\u57ce\u5e02\u548c\u6708\u4efd\u6bd4\u8f83\u5e73\u5747\u6c14\u6e29，\u6ce8\u660e\u6444\u6c0f\u5ea6。",
           "materials": [
-            "按城市和月份比较平均气温，注明摄氏度。"
+            "\u6309\u57ce\u5e02\u548c\u6708\u4efd\u6bd4\u8f83\u5e73\u5747\u6c14\u6e29，\u6ce8\u660e\u6444\u6c0f\u5ea6。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S3",
-          "label": "降水与降雪",
+          "label": "\u964d\u6c34\u4e0e\u964d\u96ea",
           "type": "leaf",
           "level": 3,
           "parent": "S0",
@@ -1443,71 +1443,71 @@
             "S5",
             "S4"
           ],
-          "guideline": "对照累计降水毫米数和降雪厘米数。",
+          "guideline": "\u5bf9\u7167\u7d2f\u8ba1\u964d\u6c34\u6beb\u7c73\u6570\u548c\u964d\u96ea\u5398\u7c73\u6570。",
           "materials": [
-            "对照累计降水毫米数和降雪厘米数。"
+            "\u5bf9\u7167\u7d2f\u8ba1\u964d\u6c34\u6beb\u7c73\u6570\u548c\u964d\u96ea\u5398\u7c73\u6570。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S4",
-          "label": "灾害损失",
+          "label": "\u707e\u5bb3\u635f\u5931",
           "type": "leaf",
           "level": 4,
           "parent": "S0",
           "children": [
             "S5"
           ],
-          "guideline": "需要独立的灾害损失统计。",
+          "guideline": "\u9700\u8981\u72ec\u7acb\u7684\u707e\u5bb3\u635f\u5931\u7edf\u8ba1。",
           "materials": [
-            "需要独立的灾害损失统计。"
+            "\u9700\u8981\u72ec\u7acb\u7684\u707e\u5bb3\u635f\u5931\u7edf\u8ba1。"
           ],
           "support_documents": 2,
           "frequency": 0.5
         },
         {
           "id": "S5",
-          "label": "显著天气过程",
+          "label": "\u663e\u8457\u5929\u6c14\u8fc7\u7a0b",
           "type": "leaf",
           "level": 5,
           "parent": "S0",
           "children": [
             "S6"
           ],
-          "guideline": "比较单日降水峰值与对应日期。",
+          "guideline": "\u6bd4\u8f83\u5355\u65e5\u964d\u6c34\u5cf0\u503c\u4e0e\u5bf9\u5e94\u65e5\u671f。",
           "materials": [
-            "比较单日降水峰值与对应日期。"
+            "\u6bd4\u8f83\u5355\u65e5\u964d\u6c34\u5cf0\u503c\u4e0e\u5bf9\u5e94\u65e5\u671f。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S6",
-          "label": "干旱状况",
+          "label": "\u5e72\u65f1\u72b6\u51b5",
           "type": "leaf",
           "level": 6,
           "parent": "S0",
           "children": [
             "S7"
           ],
-          "guideline": "仅使用独立的干旱监测结果。",
+          "guideline": "\u4ec5\u4f7f\u7528\u72ec\u7acb\u7684\u5e72\u65f1\u76d1\u6d4b\u7ed3\u679c。",
           "materials": [
-            "仅使用独立的干旱监测结果。"
+            "\u4ec5\u4f7f\u7528\u72ec\u7acb\u7684\u5e72\u65f1\u76d1\u6d4b\u7ed3\u679c。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S7",
-          "label": "后期展望",
+          "label": "\u540e\u671f\u5c55\u671b",
           "type": "leaf",
           "level": 7,
           "parent": "S0",
           "children": [],
-          "guideline": "只采用有明确发布日期和预报时效的预报资料。",
+          "guideline": "\u53ea\u91c7\u7528\u6709\u660e\u786e\u53d1\u5e03\u65e5\u671f\u548c\u9884\u62a5\u65f6\u6548\u7684\u9884\u62a5\u8d44\u6599。",
           "materials": [
-            "只采用有明确发布日期和预报时效的预报资料。"
+            "\u53ea\u91c7\u7528\u6709\u660e\u786e\u53d1\u5e03\u65e5\u671f\u548c\u9884\u62a5\u65f6\u6548\u7684\u9884\u62a5\u8d44\u6599。"
           ],
           "support_documents": 4,
           "frequency": 1.0
@@ -1520,7 +1520,7 @@
           "target": "S1",
           "priority": 1,
           "predicate": "TRUE",
-          "condition_label": "转入区域与时段概览",
+          "condition_label": "\u8f6c\u5165\u533a\u57df\u4e0e\u65f6\u6bb5\u6982\u89c8",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1531,7 +1531,7 @@
           "target": "S2",
           "priority": 2,
           "predicate": "TRUE",
-          "condition_label": "转入气温变化",
+          "condition_label": "\u8f6c\u5165\u6c14\u6e29\u53d8\u5316",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1542,7 +1542,7 @@
           "target": "S3",
           "priority": 3,
           "predicate": "TRUE",
-          "condition_label": "转入降水与降雪",
+          "condition_label": "\u8f6c\u5165\u964d\u6c34\u4e0e\u964d\u96ea",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1553,7 +1553,7 @@
           "target": "S6",
           "priority": 4,
           "predicate": "TRUE",
-          "condition_label": "转入干旱状况",
+          "condition_label": "\u8f6c\u5165\u5e72\u65f1\u72b6\u51b5",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1564,7 +1564,7 @@
           "target": "S7",
           "priority": 5,
           "predicate": "TRUE",
-          "condition_label": "转入后期展望",
+          "condition_label": "\u8f6c\u5165\u540e\u671f\u5c55\u671b",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1575,7 +1575,7 @@
           "target": "S5",
           "priority": 6,
           "predicate": "TRUE",
-          "condition_label": "转入显著天气过程",
+          "condition_label": "\u8f6c\u5165\u663e\u8457\u5929\u6c14\u8fc7\u7a0b",
           "support_documents": 2,
           "frequency": 0.5,
           "origin": "sample"
@@ -1586,7 +1586,7 @@
           "target": "S4",
           "priority": 7,
           "predicate": "TRUE",
-          "condition_label": "转入灾害损失",
+          "condition_label": "\u8f6c\u5165\u707e\u5bb3\u635f\u5931",
           "support_documents": 2,
           "frequency": 0.5,
           "origin": "sample"
@@ -1597,7 +1597,7 @@
           "target": "S5",
           "priority": 8,
           "predicate": "TRUE",
-          "condition_label": "转入显著天气过程",
+          "condition_label": "\u8f6c\u5165\u663e\u8457\u5929\u6c14\u8fc7\u7a0b",
           "support_documents": 2,
           "frequency": 0.5,
           "origin": "sample"
@@ -1609,12 +1609,12 @@
           "title": "Assessing the U.S. Climate in January 2024",
           "url": "https://www.ncei.noaa.gov/news/national-climate-202401",
           "path": [
-            "区域与时段概览",
-            "气温变化",
-            "降水与降雪",
-            "显著天气过程",
-            "干旱状况",
-            "后期展望"
+            "\u533a\u57df\u4e0e\u65f6\u6bb5\u6982\u89c8",
+            "\u6c14\u6e29\u53d8\u5316",
+            "\u964d\u6c34\u4e0e\u964d\u96ea",
+            "\u663e\u8457\u5929\u6c14\u8fc7\u7a0b",
+            "\u5e72\u65f1\u72b6\u51b5",
+            "\u540e\u671f\u5c55\u671b"
           ],
           "anchors": [
             "Key Points",
@@ -1630,13 +1630,13 @@
           "title": "Assessing the U.S. Climate in March 2024",
           "url": "https://www.ncei.noaa.gov/news/national-climate-202403",
           "path": [
-            "区域与时段概览",
-            "气温变化",
-            "降水与降雪",
-            "灾害损失",
-            "显著天气过程",
-            "干旱状况",
-            "后期展望"
+            "\u533a\u57df\u4e0e\u65f6\u6bb5\u6982\u89c8",
+            "\u6c14\u6e29\u53d8\u5316",
+            "\u964d\u6c34\u4e0e\u964d\u96ea",
+            "\u707e\u5bb3\u635f\u5931",
+            "\u663e\u8457\u5929\u6c14\u8fc7\u7a0b",
+            "\u5e72\u65f1\u72b6\u51b5",
+            "\u540e\u671f\u5c55\u671b"
           ],
           "anchors": [
             "Key Points",
@@ -1653,13 +1653,13 @@
           "title": "Assessing the U.S. Climate in June 2024",
           "url": "https://www.ncei.noaa.gov/news/national-climate-202406",
           "path": [
-            "区域与时段概览",
-            "气温变化",
-            "降水与降雪",
-            "灾害损失",
-            "显著天气过程",
-            "干旱状况",
-            "后期展望"
+            "\u533a\u57df\u4e0e\u65f6\u6bb5\u6982\u89c8",
+            "\u6c14\u6e29\u53d8\u5316",
+            "\u964d\u6c34\u4e0e\u964d\u96ea",
+            "\u707e\u5bb3\u635f\u5931",
+            "\u663e\u8457\u5929\u6c14\u8fc7\u7a0b",
+            "\u5e72\u65f1\u72b6\u51b5",
+            "\u540e\u671f\u5c55\u671b"
           ],
           "anchors": [
             "Key Points",
@@ -1676,12 +1676,12 @@
           "title": "Assessing the U.S. Climate in October 2024",
           "url": "https://www.ncei.noaa.gov/news/national-climate-202410",
           "path": [
-            "区域与时段概览",
-            "气温变化",
-            "降水与降雪",
-            "显著天气过程",
-            "干旱状况",
-            "后期展望"
+            "\u533a\u57df\u4e0e\u65f6\u6bb5\u6982\u89c8",
+            "\u6c14\u6e29\u53d8\u5316",
+            "\u964d\u6c34\u4e0e\u964d\u96ea",
+            "\u663e\u8457\u5929\u6c14\u8fc7\u7a0b",
+            "\u5e72\u65f1\u72b6\u51b5",
+            "\u540e\u671f\u5c55\u671b"
           ],
           "anchors": [
             "Key Points",
@@ -1696,134 +1696,134 @@
     },
     {
       "id": "library:ecb",
-      "name": "欧洲央行 · 经济公报",
+      "name": "\u6b27\u6d32\u592e\u884c · \u7ecf\u6d4e\u516c\u62a5",
       "baseDomain": "macro",
-      "category": "机构",
+      "category": "\u673a\u6784",
       "origin": "library",
-      "description": "从经济活动和物价进入风险评估，再看金融条件和政策决定。归纳自欧洲央行 2025 年四期经济公报的综述部分。",
-      "example": "分析 2026-11-13 至 2026-12-11 美国宏观经济，比较就业、CPI、利率与货币政策风险。",
-      "method": "提取原文标题，按写作目的合并同义章节。",
+      "description": "\u4ece\u7ecf\u6d4e\u6d3b\u52a8\u548c\u7269\u4ef7\u8fdb\u5165\u98ce\u9669\u8bc4\u4f30，\u518d\u770b\u91d1\u878d\u6761\u4ef6\u548c\u653f\u7b56\u51b3\u5b9a。\u5f52\u7eb3\u81ea\u6b27\u6d32\u592e\u884c 2025 \u5e74\u56db\u671f\u7ecf\u6d4e\u516c\u62a5\u7684\u7efc\u8ff0\u90e8\u5206。",
+      "example": "\u5206\u6790 2026-11-13 \u81f3 2026-12-11 \u7f8e\u56fd\u5b8f\u89c2\u7ecf\u6d4e，\u6bd4\u8f83\u5c31\u4e1a、CPI、\u5229\u7387\u4e0e\u8d27\u5e01\u653f\u7b56\u98ce\u9669。",
+      "method": "\u63d0\u53d6\u539f\u6587\u6807\u9898，\u6309\u5199\u4f5c\u76ee\u7684\u5408\u5e76\u540c\u4e49\u7ae0\u8282。",
       "nodes": [
         {
           "id": "S0",
-          "label": "欧洲央行 · 经济公报入口",
+          "label": "\u6b27\u6d32\u592e\u884c · \u7ecf\u6d4e\u516c\u62a5\u5165\u53e3",
           "type": "root",
           "level": 0,
           "parent": null,
           "children": [
             "S1"
           ],
-          "guideline": "从经济活动和物价进入风险评估，再看金融条件和政策决定。归纳自欧洲央行 2025 年四期经济公报的综述部分。",
+          "guideline": "\u4ece\u7ecf\u6d4e\u6d3b\u52a8\u548c\u7269\u4ef7\u8fdb\u5165\u98ce\u9669\u8bc4\u4f30，\u518d\u770b\u91d1\u878d\u6761\u4ef6\u548c\u653f\u7b56\u51b3\u5b9a。\u5f52\u7eb3\u81ea\u6b27\u6d32\u592e\u884c 2025 \u5e74\u56db\u671f\u7ecf\u6d4e\u516c\u62a5\u7684\u7efc\u8ff0\u90e8\u5206。",
           "materials": [],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S1",
-          "label": "形势概览",
+          "label": "\u5f62\u52bf\u6982\u89c8",
           "type": "leaf",
           "level": 1,
           "parent": "S0",
           "children": [
             "S2"
           ],
-          "guideline": "概述宏观环境和评估时点。",
+          "guideline": "\u6982\u8ff0\u5b8f\u89c2\u73af\u5883\u548c\u8bc4\u4f30\u65f6\u70b9。",
           "materials": [
-            "概述宏观环境和评估时点。"
+            "\u6982\u8ff0\u5b8f\u89c2\u73af\u5883\u548c\u8bc4\u4f30\u65f6\u70b9。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S2",
-          "label": "经济活动",
+          "label": "\u7ecf\u6d4e\u6d3b\u52a8",
           "type": "leaf",
           "level": 2,
           "parent": "S0",
           "children": [
             "S3"
           ],
-          "guideline": "依据宏观增长与就业指标讨论需求变化。",
+          "guideline": "\u4f9d\u636e\u5b8f\u89c2\u589e\u957f\u4e0e\u5c31\u4e1a\u6307\u6807\u8ba8\u8bba\u9700\u6c42\u53d8\u5316。",
           "materials": [
-            "依据宏观增长与就业指标讨论需求变化。"
+            "\u4f9d\u636e\u5b8f\u89c2\u589e\u957f\u4e0e\u5c31\u4e1a\u6307\u6807\u8ba8\u8bba\u9700\u6c42\u53d8\u5316。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S3",
-          "label": "通胀走势",
+          "label": "\u901a\u80c0\u8d70\u52bf",
           "type": "leaf",
           "level": 3,
           "parent": "S0",
           "children": [
             "S4"
           ],
-          "guideline": "区分总体 CPI 与核心指标，标明月份。",
+          "guideline": "\u533a\u5206\u603b\u4f53 CPI \u4e0e\u6838\u5fc3\u6307\u6807，\u6807\u660e\u6708\u4efd。",
           "materials": [
-            "区分总体 CPI 与核心指标，标明月份。"
+            "\u533a\u5206\u603b\u4f53 CPI \u4e0e\u6838\u5fc3\u6307\u6807，\u6807\u660e\u6708\u4efd。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S4",
-          "label": "风险评估",
+          "label": "\u98ce\u9669\u8bc4\u4f30",
           "type": "leaf",
           "level": 4,
           "parent": "S0",
           "children": [
             "S5"
           ],
-          "guideline": "讨论增长与通胀分别面临的风险。",
+          "guideline": "\u8ba8\u8bba\u589e\u957f\u4e0e\u901a\u80c0\u5206\u522b\u9762\u4e34\u7684\u98ce\u9669。",
           "materials": [
-            "讨论增长与通胀分别面临的风险。"
+            "\u8ba8\u8bba\u589e\u957f\u4e0e\u901a\u80c0\u5206\u522b\u9762\u4e34\u7684\u98ce\u9669。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S5",
-          "label": "金融与货币条件",
+          "label": "\u91d1\u878d\u4e0e\u8d27\u5e01\u6761\u4ef6",
           "type": "leaf",
           "level": 5,
           "parent": "S0",
           "children": [
             "S6"
           ],
-          "guideline": "根据利率和信贷数据梳理融资条件。",
+          "guideline": "\u6839\u636e\u5229\u7387\u548c\u4fe1\u8d37\u6570\u636e\u68b3\u7406\u878d\u8d44\u6761\u4ef6。",
           "materials": [
-            "根据利率和信贷数据梳理融资条件。"
+            "\u6839\u636e\u5229\u7387\u548c\u4fe1\u8d37\u6570\u636e\u68b3\u7406\u878d\u8d44\u6761\u4ef6。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S6",
-          "label": "货币政策决定",
+          "label": "\u8d27\u5e01\u653f\u7b56\u51b3\u5b9a",
           "type": "leaf",
           "level": 6,
           "parent": "S0",
           "children": [
             "S7"
           ],
-          "guideline": "区分已发布的政策和市场预期。",
+          "guideline": "\u533a\u5206\u5df2\u53d1\u5e03\u7684\u653f\u7b56\u548c\u5e02\u573a\u9884\u671f。",
           "materials": [
-            "区分已发布的政策和市场预期。"
+            "\u533a\u5206\u5df2\u53d1\u5e03\u7684\u653f\u7b56\u548c\u5e02\u573a\u9884\u671f。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S7",
-          "label": "综合结论",
+          "label": "\u7efc\u5408\u7ed3\u8bba",
           "type": "leaf",
           "level": 7,
           "parent": "S0",
           "children": [],
-          "guideline": "综合宏观数据和风险条件，不代表任何机构发言。",
+          "guideline": "\u7efc\u5408\u5b8f\u89c2\u6570\u636e\u548c\u98ce\u9669\u6761\u4ef6，\u4e0d\u4ee3\u8868\u4efb\u4f55\u673a\u6784\u53d1\u8a00。",
           "materials": [
-            "综合宏观数据和风险条件，不代表任何机构发言。"
+            "\u7efc\u5408\u5b8f\u89c2\u6570\u636e\u548c\u98ce\u9669\u6761\u4ef6，\u4e0d\u4ee3\u8868\u4efb\u4f55\u673a\u6784\u53d1\u8a00。"
           ],
           "support_documents": 4,
           "frequency": 1.0
@@ -1836,7 +1836,7 @@
           "target": "S1",
           "priority": 1,
           "predicate": "TRUE",
-          "condition_label": "转入形势概览",
+          "condition_label": "\u8f6c\u5165\u5f62\u52bf\u6982\u89c8",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1847,7 +1847,7 @@
           "target": "S2",
           "priority": 2,
           "predicate": "TRUE",
-          "condition_label": "转入经济活动",
+          "condition_label": "\u8f6c\u5165\u7ecf\u6d4e\u6d3b\u52a8",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1858,7 +1858,7 @@
           "target": "S3",
           "priority": 3,
           "predicate": "TRUE",
-          "condition_label": "转入通胀走势",
+          "condition_label": "\u8f6c\u5165\u901a\u80c0\u8d70\u52bf",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1869,7 +1869,7 @@
           "target": "S4",
           "priority": 4,
           "predicate": "TRUE",
-          "condition_label": "转入风险评估",
+          "condition_label": "\u8f6c\u5165\u98ce\u9669\u8bc4\u4f30",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1880,7 +1880,7 @@
           "target": "S5",
           "priority": 5,
           "predicate": "TRUE",
-          "condition_label": "转入金融与货币条件",
+          "condition_label": "\u8f6c\u5165\u91d1\u878d\u4e0e\u8d27\u5e01\u6761\u4ef6",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1891,7 +1891,7 @@
           "target": "S6",
           "priority": 6,
           "predicate": "TRUE",
-          "condition_label": "转入货币政策决定",
+          "condition_label": "\u8f6c\u5165\u8d27\u5e01\u653f\u7b56\u51b3\u5b9a",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1902,7 +1902,7 @@
           "target": "S7",
           "priority": 7,
           "predicate": "TRUE",
-          "condition_label": "转入综合结论",
+          "condition_label": "\u8f6c\u5165\u7efc\u5408\u7ed3\u8bba",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -1914,13 +1914,13 @@
           "title": "Economic Bulletin Issue 2, 2025",
           "url": "https://www.ecb.europa.eu/press/economic-bulletin/html/eb202502.en.html",
           "path": [
-            "形势概览",
-            "经济活动",
-            "通胀走势",
-            "风险评估",
-            "金融与货币条件",
-            "货币政策决定",
-            "综合结论"
+            "\u5f62\u52bf\u6982\u89c8",
+            "\u7ecf\u6d4e\u6d3b\u52a8",
+            "\u901a\u80c0\u8d70\u52bf",
+            "\u98ce\u9669\u8bc4\u4f30",
+            "\u91d1\u878d\u4e0e\u8d27\u5e01\u6761\u4ef6",
+            "\u8d27\u5e01\u653f\u7b56\u51b3\u5b9a",
+            "\u7efc\u5408\u7ed3\u8bba"
           ],
           "anchors": [
             "Overview",
@@ -1937,13 +1937,13 @@
           "title": "Economic Bulletin Issue 4, 2025",
           "url": "https://www.ecb.europa.eu/press/economic-bulletin/html/eb202504.en.html",
           "path": [
-            "形势概览",
-            "经济活动",
-            "通胀走势",
-            "风险评估",
-            "金融与货币条件",
-            "货币政策决定",
-            "综合结论"
+            "\u5f62\u52bf\u6982\u89c8",
+            "\u7ecf\u6d4e\u6d3b\u52a8",
+            "\u901a\u80c0\u8d70\u52bf",
+            "\u98ce\u9669\u8bc4\u4f30",
+            "\u91d1\u878d\u4e0e\u8d27\u5e01\u6761\u4ef6",
+            "\u8d27\u5e01\u653f\u7b56\u51b3\u5b9a",
+            "\u7efc\u5408\u7ed3\u8bba"
           ],
           "anchors": [
             "Overview",
@@ -1960,13 +1960,13 @@
           "title": "Economic Bulletin Issue 6, 2025",
           "url": "https://www.ecb.europa.eu/press/economic-bulletin/html/eb202506.en.html",
           "path": [
-            "形势概览",
-            "经济活动",
-            "通胀走势",
-            "风险评估",
-            "金融与货币条件",
-            "货币政策决定",
-            "综合结论"
+            "\u5f62\u52bf\u6982\u89c8",
+            "\u7ecf\u6d4e\u6d3b\u52a8",
+            "\u901a\u80c0\u8d70\u52bf",
+            "\u98ce\u9669\u8bc4\u4f30",
+            "\u91d1\u878d\u4e0e\u8d27\u5e01\u6761\u4ef6",
+            "\u8d27\u5e01\u653f\u7b56\u51b3\u5b9a",
+            "\u7efc\u5408\u7ed3\u8bba"
           ],
           "anchors": [
             "Overview",
@@ -1983,13 +1983,13 @@
           "title": "Economic Bulletin Issue 8, 2025",
           "url": "https://www.ecb.europa.eu/press/economic-bulletin/html/eb202508.en.html",
           "path": [
-            "形势概览",
-            "经济活动",
-            "通胀走势",
-            "风险评估",
-            "金融与货币条件",
-            "货币政策决定",
-            "综合结论"
+            "\u5f62\u52bf\u6982\u89c8",
+            "\u7ecf\u6d4e\u6d3b\u52a8",
+            "\u901a\u80c0\u8d70\u52bf",
+            "\u98ce\u9669\u8bc4\u4f30",
+            "\u91d1\u878d\u4e0e\u8d27\u5e01\u6761\u4ef6",
+            "\u8d27\u5e01\u653f\u7b56\u51b3\u5b9a",
+            "\u7efc\u5408\u7ed3\u8bba"
           ],
           "anchors": [
             "Overview",
@@ -2005,150 +2005,150 @@
     },
     {
       "id": "library:nvidia",
-      "name": "NVIDIA · 季度业绩公告",
+      "name": "NVIDIA · \u5b63\u5ea6\u4e1a\u7ee9\u516c\u544a",
       "baseDomain": "general",
-      "category": "机构",
+      "category": "\u673a\u6784",
       "origin": "library",
-      "description": "先列业绩，再谈指引与业务进展，最后交代财务口径。归纳自英伟达 2025 财年第四季度至 2026 财年第三季度公告。",
-      "example": "回顾 2025-11-01 至 2025-11-30 英伟达 NVDA 发布的季度财报与业务进展，区分实际业绩和公司指引。",
-      "method": "提取原文标题，按写作目的合并同义章节。",
+      "description": "\u5148\u5217\u4e1a\u7ee9，\u518d\u8c08\u6307\u5f15\u4e0e\u4e1a\u52a1\u8fdb\u5c55，\u6700\u540e\u4ea4\u4ee3\u8d22\u52a1\u53e3\u5f84。\u5f52\u7eb3\u81ea\u82f1\u4f1f\u8fbe 2025 \u8d22\u5e74\u7b2c\u56db\u5b63\u5ea6\u81f3 2026 \u8d22\u5e74\u7b2c\u4e09\u5b63\u5ea6\u516c\u544a。",
+      "example": "\u56de\u987e 2025-11-01 \u81f3 2025-11-30 \u82f1\u4f1f\u8fbe NVDA \u53d1\u5e03\u7684\u5b63\u5ea6\u8d22\u62a5\u4e0e\u4e1a\u52a1\u8fdb\u5c55，\u533a\u5206\u5b9e\u9645\u4e1a\u7ee9\u548c\u516c\u53f8\u6307\u5f15。",
+      "method": "\u63d0\u53d6\u539f\u6587\u6807\u9898，\u6309\u5199\u4f5c\u76ee\u7684\u5408\u5e76\u540c\u4e49\u7ae0\u8282。",
       "nodes": [
         {
           "id": "S0",
-          "label": "NVIDIA · 季度业绩公告入口",
+          "label": "NVIDIA · \u5b63\u5ea6\u4e1a\u7ee9\u516c\u544a\u5165\u53e3",
           "type": "root",
           "level": 0,
           "parent": null,
           "children": [
             "S1"
           ],
-          "guideline": "先列业绩，再谈指引与业务进展，最后交代财务口径。归纳自英伟达 2025 财年第四季度至 2026 财年第三季度公告。",
+          "guideline": "\u5148\u5217\u4e1a\u7ee9，\u518d\u8c08\u6307\u5f15\u4e0e\u4e1a\u52a1\u8fdb\u5c55，\u6700\u540e\u4ea4\u4ee3\u8d22\u52a1\u53e3\u5f84。\u5f52\u7eb3\u81ea\u82f1\u4f1f\u8fbe 2025 \u8d22\u5e74\u7b2c\u56db\u5b63\u5ea6\u81f3 2026 \u8d22\u5e74\u7b2c\u4e09\u5b63\u5ea6\u516c\u544a。",
           "materials": [],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S1",
-          "label": "季度业绩摘要",
+          "label": "\u5b63\u5ea6\u4e1a\u7ee9\u6458\u8981",
           "type": "leaf",
           "level": 1,
           "parent": "S0",
           "children": [
             "S2"
           ],
-          "guideline": "按所属财季说明财报营收和净利润。",
+          "guideline": "\u6309\u6240\u5c5e\u8d22\u5b63\u8bf4\u660e\u8d22\u62a5\u8425\u6536\u548c\u51c0\u5229\u6da6。",
           "materials": [
-            "按所属财季说明财报营收和净利润。"
+            "\u6309\u6240\u5c5e\u8d22\u5b63\u8bf4\u660e\u8d22\u62a5\u8425\u6536\u548c\u51c0\u5229\u6da6。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S2",
-          "label": "财务指标对照",
+          "label": "\u8d22\u52a1\u6307\u6807\u5bf9\u7167",
           "type": "leaf",
           "level": 2,
           "parent": "S0",
           "children": [
             "S3"
           ],
-          "guideline": "按公司披露区分 GAAP 与非 GAAP，不跨口径比较。",
+          "guideline": "\u6309\u516c\u53f8\u62ab\u9732\u533a\u5206 GAAP \u4e0e\u975e GAAP，\u4e0d\u8de8\u53e3\u5f84\u6bd4\u8f83。",
           "materials": [
-            "按公司披露区分 GAAP 与非 GAAP，不跨口径比较。"
+            "\u6309\u516c\u53f8\u62ab\u9732\u533a\u5206 GAAP \u4e0e\u975e GAAP，\u4e0d\u8de8\u53e3\u5f84\u6bd4\u8f83。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S3",
-          "label": "业绩指引",
+          "label": "\u4e1a\u7ee9\u6307\u5f15",
           "type": "leaf",
           "level": 3,
           "parent": "S0",
           "children": [
             "S4"
           ],
-          "guideline": "只用公司公告中的前瞻信息，注明对应财季。",
+          "guideline": "\u53ea\u7528\u516c\u53f8\u516c\u544a\u4e2d\u7684\u524d\u77bb\u4fe1\u606f，\u6ce8\u660e\u5bf9\u5e94\u8d22\u5b63。",
           "materials": [
-            "只用公司公告中的前瞻信息，注明对应财季。"
+            "\u53ea\u7528\u516c\u53f8\u516c\u544a\u4e2d\u7684\u524d\u77bb\u4fe1\u606f，\u6ce8\u660e\u5bf9\u5e94\u8d22\u5b63。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S4",
-          "label": "业务进展",
+          "label": "\u4e1a\u52a1\u8fdb\u5c55",
           "type": "leaf",
           "level": 4,
           "parent": "S0",
           "children": [
             "S5"
           ],
-          "guideline": "依据新闻和公告说明产品及合作变化。",
+          "guideline": "\u4f9d\u636e\u65b0\u95fb\u548c\u516c\u544a\u8bf4\u660e\u4ea7\u54c1\u53ca\u5408\u4f5c\u53d8\u5316。",
           "materials": [
-            "依据新闻和公告说明产品及合作变化。"
+            "\u4f9d\u636e\u65b0\u95fb\u548c\u516c\u544a\u8bf4\u660e\u4ea7\u54c1\u53ca\u5408\u4f5c\u53d8\u5316。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S5",
-          "label": "数据中心业务",
+          "label": "\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1",
           "type": "leaf",
           "level": 5,
           "parent": "S0",
           "children": [
             "S6"
           ],
-          "guideline": "核对财报中数据中心业务的表现。",
+          "guideline": "\u6838\u5bf9\u8d22\u62a5\u4e2d\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1\u7684\u8868\u73b0。",
           "materials": [
-            "核对财报中数据中心业务的表现。"
+            "\u6838\u5bf9\u8d22\u62a5\u4e2d\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1\u7684\u8868\u73b0。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S6",
-          "label": "游戏与专业可视化",
+          "label": "\u6e38\u620f\u4e0e\u4e13\u4e1a\u53ef\u89c6\u5316",
           "type": "leaf",
           "level": 6,
           "parent": "S0",
           "children": [
             "S7"
           ],
-          "guideline": "分别说明相关业务的公司披露，不用总营收代替分部数字。",
+          "guideline": "\u5206\u522b\u8bf4\u660e\u76f8\u5173\u4e1a\u52a1\u7684\u516c\u53f8\u62ab\u9732，\u4e0d\u7528\u603b\u8425\u6536\u4ee3\u66ff\u5206\u90e8\u6570\u5b57。",
           "materials": [
-            "分别说明相关业务的公司披露，不用总营收代替分部数字。"
+            "\u5206\u522b\u8bf4\u660e\u76f8\u5173\u4e1a\u52a1\u7684\u516c\u53f8\u62ab\u9732，\u4e0d\u7528\u603b\u8425\u6536\u4ee3\u66ff\u5206\u90e8\u6570\u5b57。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S7",
-          "label": "汽车与机器人",
+          "label": "\u6c7d\u8f66\u4e0e\u673a\u5668\u4eba",
           "type": "leaf",
           "level": 7,
           "parent": "S0",
           "children": [
             "S8"
           ],
-          "guideline": "核对公司披露的汽车和机器人业务进展。",
+          "guideline": "\u6838\u5bf9\u516c\u53f8\u62ab\u9732\u7684\u6c7d\u8f66\u548c\u673a\u5668\u4eba\u4e1a\u52a1\u8fdb\u5c55。",
           "materials": [
-            "核对公司披露的汽车和机器人业务进展。"
+            "\u6838\u5bf9\u516c\u53f8\u62ab\u9732\u7684\u6c7d\u8f66\u548c\u673a\u5668\u4eba\u4e1a\u52a1\u8fdb\u5c55。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S8",
-          "label": "财务口径说明",
+          "label": "\u8d22\u52a1\u53e3\u5f84\u8bf4\u660e",
           "type": "leaf",
           "level": 8,
           "parent": "S0",
           "children": [],
-          "guideline": "说明财报数据调整与可比性。",
+          "guideline": "\u8bf4\u660e\u8d22\u62a5\u6570\u636e\u8c03\u6574\u4e0e\u53ef\u6bd4\u6027。",
           "materials": [
-            "说明财报数据调整与可比性。"
+            "\u8bf4\u660e\u8d22\u62a5\u6570\u636e\u8c03\u6574\u4e0e\u53ef\u6bd4\u6027。"
           ],
           "support_documents": 4,
           "frequency": 1.0
@@ -2161,7 +2161,7 @@
           "target": "S1",
           "priority": 1,
           "predicate": "TRUE",
-          "condition_label": "转入季度业绩摘要",
+          "condition_label": "\u8f6c\u5165\u5b63\u5ea6\u4e1a\u7ee9\u6458\u8981",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -2172,7 +2172,7 @@
           "target": "S2",
           "priority": 2,
           "predicate": "TRUE",
-          "condition_label": "转入财务指标对照",
+          "condition_label": "\u8f6c\u5165\u8d22\u52a1\u6307\u6807\u5bf9\u7167",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -2183,7 +2183,7 @@
           "target": "S3",
           "priority": 3,
           "predicate": "TRUE",
-          "condition_label": "转入业绩指引",
+          "condition_label": "\u8f6c\u5165\u4e1a\u7ee9\u6307\u5f15",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -2194,7 +2194,7 @@
           "target": "S4",
           "priority": 4,
           "predicate": "TRUE",
-          "condition_label": "转入业务进展",
+          "condition_label": "\u8f6c\u5165\u4e1a\u52a1\u8fdb\u5c55",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -2205,7 +2205,7 @@
           "target": "S5",
           "priority": 5,
           "predicate": "TRUE",
-          "condition_label": "转入数据中心业务",
+          "condition_label": "\u8f6c\u5165\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -2216,7 +2216,7 @@
           "target": "S6",
           "priority": 6,
           "predicate": "TRUE",
-          "condition_label": "转入游戏与专业可视化",
+          "condition_label": "\u8f6c\u5165\u6e38\u620f\u4e0e\u4e13\u4e1a\u53ef\u89c6\u5316",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -2227,7 +2227,7 @@
           "target": "S7",
           "priority": 7,
           "predicate": "TRUE",
-          "condition_label": "转入汽车与机器人",
+          "condition_label": "\u8f6c\u5165\u6c7d\u8f66\u4e0e\u673a\u5668\u4eba",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -2238,7 +2238,7 @@
           "target": "S8",
           "priority": 8,
           "predicate": "TRUE",
-          "condition_label": "转入财务口径说明",
+          "condition_label": "\u8f6c\u5165\u8d22\u52a1\u53e3\u5f84\u8bf4\u660e",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -2250,14 +2250,14 @@
           "title": "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2025",
           "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025",
           "path": [
-            "季度业绩摘要",
-            "财务指标对照",
-            "业绩指引",
-            "业务进展",
-            "数据中心业务",
-            "游戏与专业可视化",
-            "汽车与机器人",
-            "财务口径说明"
+            "\u5b63\u5ea6\u4e1a\u7ee9\u6458\u8981",
+            "\u8d22\u52a1\u6307\u6807\u5bf9\u7167",
+            "\u4e1a\u7ee9\u6307\u5f15",
+            "\u4e1a\u52a1\u8fdb\u5c55",
+            "\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1",
+            "\u6e38\u620f\u4e0e\u4e13\u4e1a\u53ef\u89c6\u5316",
+            "\u6c7d\u8f66\u4e0e\u673a\u5668\u4eba",
+            "\u8d22\u52a1\u53e3\u5f84\u8bf4\u660e"
           ],
           "anchors": [
             "Q4 Fiscal 2025 Summary",
@@ -2275,14 +2275,14 @@
           "title": "NVIDIA Announces Financial Results for First Quarter Fiscal 2026",
           "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026",
           "path": [
-            "季度业绩摘要",
-            "财务指标对照",
-            "业绩指引",
-            "业务进展",
-            "数据中心业务",
-            "游戏与专业可视化",
-            "汽车与机器人",
-            "财务口径说明"
+            "\u5b63\u5ea6\u4e1a\u7ee9\u6458\u8981",
+            "\u8d22\u52a1\u6307\u6807\u5bf9\u7167",
+            "\u4e1a\u7ee9\u6307\u5f15",
+            "\u4e1a\u52a1\u8fdb\u5c55",
+            "\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1",
+            "\u6e38\u620f\u4e0e\u4e13\u4e1a\u53ef\u89c6\u5316",
+            "\u6c7d\u8f66\u4e0e\u673a\u5668\u4eba",
+            "\u8d22\u52a1\u53e3\u5f84\u8bf4\u660e"
           ],
           "anchors": [
             "Q1 Fiscal 2026 Summary",
@@ -2300,14 +2300,14 @@
           "title": "NVIDIA Announces Financial Results for Second Quarter Fiscal 2026",
           "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026",
           "path": [
-            "季度业绩摘要",
-            "财务指标对照",
-            "业绩指引",
-            "业务进展",
-            "数据中心业务",
-            "游戏与专业可视化",
-            "汽车与机器人",
-            "财务口径说明"
+            "\u5b63\u5ea6\u4e1a\u7ee9\u6458\u8981",
+            "\u8d22\u52a1\u6307\u6807\u5bf9\u7167",
+            "\u4e1a\u7ee9\u6307\u5f15",
+            "\u4e1a\u52a1\u8fdb\u5c55",
+            "\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1",
+            "\u6e38\u620f\u4e0e\u4e13\u4e1a\u53ef\u89c6\u5316",
+            "\u6c7d\u8f66\u4e0e\u673a\u5668\u4eba",
+            "\u8d22\u52a1\u53e3\u5f84\u8bf4\u660e"
           ],
           "anchors": [
             "Q2 Fiscal 2026 Summary",
@@ -2325,14 +2325,14 @@
           "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2026",
           "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026",
           "path": [
-            "季度业绩摘要",
-            "财务指标对照",
-            "业绩指引",
-            "业务进展",
-            "数据中心业务",
-            "游戏与专业可视化",
-            "汽车与机器人",
-            "财务口径说明"
+            "\u5b63\u5ea6\u4e1a\u7ee9\u6458\u8981",
+            "\u8d22\u52a1\u6307\u6807\u5bf9\u7167",
+            "\u4e1a\u7ee9\u6307\u5f15",
+            "\u4e1a\u52a1\u8fdb\u5c55",
+            "\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1",
+            "\u6e38\u620f\u4e0e\u4e13\u4e1a\u53ef\u89c6\u5316",
+            "\u6c7d\u8f66\u4e0e\u673a\u5668\u4eba",
+            "\u8d22\u52a1\u53e3\u5f84\u8bf4\u660e"
           ],
           "anchors": [
             "Q3 Fiscal 2026 Summary",
@@ -2349,47 +2349,47 @@
     },
     {
       "id": "library:powell",
-      "name": "鲍威尔 · 政策讲话",
+      "name": "\u9c8d\u5a01\u5c14 · \u653f\u7b56\u8bb2\u8bdd",
       "baseDomain": "macro",
-      "category": "作者",
+      "category": "\u4f5c\u8005",
       "origin": "library",
-      "description": "从政策目标出发，权衡就业与通胀，再讨论政策条件。样本限于 2022—2025 年四次杰克逊霍尔讲话，只借鉴论证顺序。",
-      "example": "根据 2026-11-13 至 2026-12-11 美国非农就业、CPI 和利率数据，分析美联储如何权衡就业与通胀风险。",
-      "method": "定位讲话正文并人工标注论证功能，按自然段顺序统计相邻转移。段号从讲话正文首段起算。",
+      "description": "\u4ece\u653f\u7b56\u76ee\u6807\u51fa\u53d1，\u6743\u8861\u5c31\u4e1a\u4e0e\u901a\u80c0，\u518d\u8ba8\u8bba\u653f\u7b56\u6761\u4ef6。\u6837\u672c\u9650\u4e8e 2022—2025 \u5e74\u56db\u6b21\u6770\u514b\u900a\u970d\u5c14\u8bb2\u8bdd，\u53ea\u501f\u9274\u8bba\u8bc1\u987a\u5e8f。",
+      "example": "\u6839\u636e 2026-11-13 \u81f3 2026-12-11 \u7f8e\u56fd\u975e\u519c\u5c31\u4e1a、CPI \u548c\u5229\u7387\u6570\u636e，\u5206\u6790\u7f8e\u8054\u50a8\u5982\u4f55\u6743\u8861\u5c31\u4e1a\u4e0e\u901a\u80c0\u98ce\u9669。",
+      "method": "\u5b9a\u4f4d\u8bb2\u8bdd\u6b63\u6587\u5e76\u4eba\u5de5\u6807\u6ce8\u8bba\u8bc1\u529f\u80fd，\u6309\u81ea\u7136\u6bb5\u987a\u5e8f\u7edf\u8ba1\u76f8\u90bb\u8f6c\u79fb。\u6bb5\u53f7\u4ece\u8bb2\u8bdd\u6b63\u6587\u9996\u6bb5\u8d77\u7b97。",
       "nodes": [
         {
           "id": "S0",
-          "label": "鲍威尔 · 政策讲话入口",
+          "label": "\u9c8d\u5a01\u5c14 · \u653f\u7b56\u8bb2\u8bdd\u5165\u53e3",
           "type": "root",
           "level": 0,
           "parent": null,
           "children": [
             "S1"
           ],
-          "guideline": "从政策目标出发，权衡就业与通胀，再讨论政策条件。样本限于 2022—2025 年四次杰克逊霍尔讲话，只借鉴论证顺序。",
+          "guideline": "\u4ece\u653f\u7b56\u76ee\u6807\u51fa\u53d1，\u6743\u8861\u5c31\u4e1a\u4e0e\u901a\u80c0，\u518d\u8ba8\u8bba\u653f\u7b56\u6761\u4ef6。\u6837\u672c\u9650\u4e8e 2022—2025 \u5e74\u56db\u6b21\u6770\u514b\u900a\u970d\u5c14\u8bb2\u8bdd，\u53ea\u501f\u9274\u8bba\u8bc1\u987a\u5e8f。",
           "materials": [],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S1",
-          "label": "政策目标与问题",
+          "label": "\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898",
           "type": "leaf",
           "level": 1,
           "parent": "S0",
           "children": [
             "S2"
           ],
-          "guideline": "从宏观就业和价格稳定目标切入，不冒用作者身份。",
+          "guideline": "\u4ece\u5b8f\u89c2\u5c31\u4e1a\u548c\u4ef7\u683c\u7a33\u5b9a\u76ee\u6807\u5207\u5165，\u4e0d\u5192\u7528\u4f5c\u8005\u8eab\u4efd。",
           "materials": [
-            "从宏观就业和价格稳定目标切入，不冒用作者身份。"
+            "\u4ece\u5b8f\u89c2\u5c31\u4e1a\u548c\u4ef7\u683c\u7a33\u5b9a\u76ee\u6807\u5207\u5165，\u4e0d\u5192\u7528\u4f5c\u8005\u8eab\u4efd。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S2",
-          "label": "经济现状",
+          "label": "\u7ecf\u6d4e\u73b0\u72b6",
           "type": "leaf",
           "level": 2,
           "parent": "S0",
@@ -2398,16 +2398,16 @@
             "S6",
             "S4"
           ],
-          "guideline": "用已公布的宏观数据说明当前经济活动。",
+          "guideline": "\u7528\u5df2\u516c\u5e03\u7684\u5b8f\u89c2\u6570\u636e\u8bf4\u660e\u5f53\u524d\u7ecf\u6d4e\u6d3b\u52a8。",
           "materials": [
-            "用已公布的宏观数据说明当前经济活动。"
+            "\u7528\u5df2\u516c\u5e03\u7684\u5b8f\u89c2\u6570\u636e\u8bf4\u660e\u5f53\u524d\u7ecf\u6d4e\u6d3b\u52a8。"
           ],
           "support_documents": 4,
           "frequency": 1.0
         },
         {
           "id": "S3",
-          "label": "劳动力市场",
+          "label": "\u52b3\u52a8\u529b\u5e02\u573a",
           "type": "leaf",
           "level": 3,
           "parent": "S0",
@@ -2416,16 +2416,16 @@
             "S6",
             "S4"
           ],
-          "guideline": "结合非农就业与失业率讨论供需状况。",
+          "guideline": "\u7ed3\u5408\u975e\u519c\u5c31\u4e1a\u4e0e\u5931\u4e1a\u7387\u8ba8\u8bba\u4f9b\u9700\u72b6\u51b5。",
           "materials": [
-            "结合非农就业与失业率讨论供需状况。"
+            "\u7ed3\u5408\u975e\u519c\u5c31\u4e1a\u4e0e\u5931\u4e1a\u7387\u8ba8\u8bba\u4f9b\u9700\u72b6\u51b5。"
           ],
           "support_documents": 3,
           "frequency": 0.75
         },
         {
           "id": "S4",
-          "label": "通胀机制",
+          "label": "\u901a\u80c0\u673a\u5236",
           "type": "leaf",
           "level": 4,
           "parent": "S0",
@@ -2434,16 +2434,16 @@
             "S8",
             "S5"
           ],
-          "guideline": "比较 CPI 和核心通胀，分析价格压力来源。",
+          "guideline": "\u6bd4\u8f83 CPI \u548c\u6838\u5fc3\u901a\u80c0，\u5206\u6790\u4ef7\u683c\u538b\u529b\u6765\u6e90。",
           "materials": [
-            "比较 CPI 和核心通胀，分析价格压力来源。"
+            "\u6bd4\u8f83 CPI \u548c\u6838\u5fc3\u901a\u80c0，\u5206\u6790\u4ef7\u683c\u538b\u529b\u6765\u6e90。"
           ],
           "support_documents": 3,
           "frequency": 0.75
         },
         {
           "id": "S5",
-          "label": "风险权衡",
+          "label": "\u98ce\u9669\u6743\u8861",
           "type": "leaf",
           "level": 5,
           "parent": "S0",
@@ -2451,16 +2451,16 @@
             "S8",
             "S6"
           ],
-          "guideline": "分析操作过早与过晚的双向风险。",
+          "guideline": "\u5206\u6790\u64cd\u4f5c\u8fc7\u65e9\u4e0e\u8fc7\u665a\u7684\u53cc\u5411\u98ce\u9669。",
           "materials": [
-            "分析操作过早与过晚的双向风险。"
+            "\u5206\u6790\u64cd\u4f5c\u8fc7\u65e9\u4e0e\u8fc7\u665a\u7684\u53cc\u5411\u98ce\u9669。"
           ],
           "support_documents": 2,
           "frequency": 0.5
         },
         {
           "id": "S6",
-          "label": "政策取向",
+          "label": "\u653f\u7b56\u53d6\u5411",
           "type": "leaf",
           "level": 6,
           "parent": "S0",
@@ -2468,39 +2468,39 @@
             "S7",
             "S4"
           ],
-          "guideline": "区分正式政策决定和基于数据的情景分析。",
+          "guideline": "\u533a\u5206\u6b63\u5f0f\u653f\u7b56\u51b3\u5b9a\u548c\u57fa\u4e8e\u6570\u636e\u7684\u60c5\u666f\u5206\u6790。",
           "materials": [
-            "区分正式政策决定和基于数据的情景分析。"
+            "\u533a\u5206\u6b63\u5f0f\u653f\u7b56\u51b3\u5b9a\u548c\u57fa\u4e8e\u6570\u636e\u7684\u60c5\u666f\u5206\u6790。"
           ],
           "support_documents": 3,
           "frequency": 0.75
         },
         {
           "id": "S7",
-          "label": "历史经验与框架",
+          "label": "\u5386\u53f2\u7ecf\u9a8c\u4e0e\u6846\u67b6",
           "type": "leaf",
           "level": 7,
           "parent": "S0",
           "children": [
             "S8"
           ],
-          "guideline": "仅在宏观证据支持时讨论历史参照和政策框架。",
+          "guideline": "\u4ec5\u5728\u5b8f\u89c2\u8bc1\u636e\u652f\u6301\u65f6\u8ba8\u8bba\u5386\u53f2\u53c2\u7167\u548c\u653f\u7b56\u6846\u67b6。",
           "materials": [
-            "仅在宏观证据支持时讨论历史参照和政策框架。"
+            "\u4ec5\u5728\u5b8f\u89c2\u8bc1\u636e\u652f\u6301\u65f6\u8ba8\u8bba\u5386\u53f2\u53c2\u7167\u548c\u653f\u7b56\u6846\u67b6。"
           ],
           "support_documents": 2,
           "frequency": 0.5
         },
         {
           "id": "S8",
-          "label": "总结与观察重点",
+          "label": "\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9",
           "type": "leaf",
           "level": 8,
           "parent": "S0",
           "children": [],
-          "guideline": "说明判断成立的条件与下一步需要观察的宏观数据。",
+          "guideline": "\u8bf4\u660e\u5224\u65ad\u6210\u7acb\u7684\u6761\u4ef6\u4e0e\u4e0b\u4e00\u6b65\u9700\u8981\u89c2\u5bdf\u7684\u5b8f\u89c2\u6570\u636e。",
           "materials": [
-            "说明判断成立的条件与下一步需要观察的宏观数据。"
+            "\u8bf4\u660e\u5224\u65ad\u6210\u7acb\u7684\u6761\u4ef6\u4e0e\u4e0b\u4e00\u6b65\u9700\u8981\u89c2\u5bdf\u7684\u5b8f\u89c2\u6570\u636e。"
           ],
           "support_documents": 4,
           "frequency": 1.0
@@ -2513,7 +2513,7 @@
           "target": "S1",
           "priority": 1,
           "predicate": "TRUE",
-          "condition_label": "转入政策目标与问题",
+          "condition_label": "\u8f6c\u5165\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -2524,7 +2524,7 @@
           "target": "S2",
           "priority": 2,
           "predicate": "TRUE",
-          "condition_label": "转入经济现状",
+          "condition_label": "\u8f6c\u5165\u7ecf\u6d4e\u73b0\u72b6",
           "support_documents": 4,
           "frequency": 1.0,
           "origin": "sample"
@@ -2535,7 +2535,7 @@
           "target": "S7",
           "priority": 3,
           "predicate": "TRUE",
-          "condition_label": "转入历史经验与框架",
+          "condition_label": "\u8f6c\u5165\u5386\u53f2\u7ecf\u9a8c\u4e0e\u6846\u67b6",
           "support_documents": 2,
           "frequency": 0.5,
           "origin": "sample"
@@ -2546,7 +2546,7 @@
           "target": "S8",
           "priority": 4,
           "predicate": "TRUE",
-          "condition_label": "转入总结与观察重点",
+          "condition_label": "\u8f6c\u5165\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9",
           "support_documents": 2,
           "frequency": 0.5,
           "origin": "sample"
@@ -2557,7 +2557,7 @@
           "target": "S3",
           "priority": 5,
           "predicate": "TRUE",
-          "condition_label": "转入劳动力市场",
+          "condition_label": "\u8f6c\u5165\u52b3\u52a8\u529b\u5e02\u573a",
           "support_documents": 2,
           "frequency": 0.5,
           "origin": "sample"
@@ -2568,7 +2568,7 @@
           "target": "S6",
           "priority": 6,
           "predicate": "TRUE",
-          "condition_label": "转入政策取向",
+          "condition_label": "\u8f6c\u5165\u653f\u7b56\u53d6\u5411",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -2579,7 +2579,7 @@
           "target": "S4",
           "priority": 7,
           "predicate": "TRUE",
-          "condition_label": "转入通胀机制",
+          "condition_label": "\u8f6c\u5165\u901a\u80c0\u673a\u5236",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -2590,7 +2590,7 @@
           "target": "S3",
           "priority": 8,
           "predicate": "TRUE",
-          "condition_label": "转入劳动力市场",
+          "condition_label": "\u8f6c\u5165\u52b3\u52a8\u529b\u5e02\u573a",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -2601,7 +2601,7 @@
           "target": "S5",
           "priority": 9,
           "predicate": "TRUE",
-          "condition_label": "转入风险权衡",
+          "condition_label": "\u8f6c\u5165\u98ce\u9669\u6743\u8861",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -2612,7 +2612,7 @@
           "target": "S8",
           "priority": 10,
           "predicate": "TRUE",
-          "condition_label": "转入总结与观察重点",
+          "condition_label": "\u8f6c\u5165\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -2623,7 +2623,7 @@
           "target": "S6",
           "priority": 11,
           "predicate": "TRUE",
-          "condition_label": "转入政策取向",
+          "condition_label": "\u8f6c\u5165\u653f\u7b56\u53d6\u5411",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -2634,7 +2634,7 @@
           "target": "S4",
           "priority": 12,
           "predicate": "TRUE",
-          "condition_label": "转入通胀机制",
+          "condition_label": "\u8f6c\u5165\u901a\u80c0\u673a\u5236",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -2645,7 +2645,7 @@
           "target": "S8",
           "priority": 13,
           "predicate": "TRUE",
-          "condition_label": "转入总结与观察重点",
+          "condition_label": "\u8f6c\u5165\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -2656,7 +2656,7 @@
           "target": "S4",
           "priority": 14,
           "predicate": "TRUE",
-          "condition_label": "转入通胀机制",
+          "condition_label": "\u8f6c\u5165\u901a\u80c0\u673a\u5236",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -2667,7 +2667,7 @@
           "target": "S5",
           "priority": 15,
           "predicate": "TRUE",
-          "condition_label": "转入风险权衡",
+          "condition_label": "\u8f6c\u5165\u98ce\u9669\u6743\u8861",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -2678,7 +2678,7 @@
           "target": "S6",
           "priority": 16,
           "predicate": "TRUE",
-          "condition_label": "转入政策取向",
+          "condition_label": "\u8f6c\u5165\u653f\u7b56\u53d6\u5411",
           "support_documents": 1,
           "frequency": 0.25,
           "origin": "sample"
@@ -2690,11 +2690,11 @@
           "title": "2022 · Speech by Chair Powell on monetary policy and price stability",
           "url": "https://www.federalreserve.gov/newsevents/speech/powell20220826a.htm",
           "path": [
-            "政策目标与问题",
-            "经济现状",
-            "政策取向",
-            "历史经验与框架",
-            "总结与观察重点"
+            "\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898",
+            "\u7ecf\u6d4e\u73b0\u72b6",
+            "\u653f\u7b56\u53d6\u5411",
+            "\u5386\u53f2\u7ecf\u9a8c\u4e0e\u6846\u67b6",
+            "\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9"
           ],
           "anchors": [
             "¶ 3 · The Federal Open Market Committee's (FOM…",
@@ -2709,12 +2709,12 @@
           "title": "2023 · Speech by Chair Powell on the economic outlook",
           "url": "https://www.federalreserve.gov/newsevents/speech/powell20230825a.htm",
           "path": [
-            "政策目标与问题",
-            "经济现状",
-            "通胀机制",
-            "劳动力市场",
-            "风险权衡",
-            "总结与观察重点"
+            "\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898",
+            "\u7ecf\u6d4e\u73b0\u72b6",
+            "\u901a\u80c0\u673a\u5236",
+            "\u52b3\u52a8\u529b\u5e02\u573a",
+            "\u98ce\u9669\u6743\u8861",
+            "\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9"
           ],
           "anchors": [
             "¶ 1 · Good morning. At last year's Jackson Hol…",
@@ -2730,12 +2730,12 @@
           "title": "2024 · Speech by Chair Powell on the economic outlook",
           "url": "https://www.federalreserve.gov/newsevents/speech/powell20240823a.htm",
           "path": [
-            "政策目标与问题",
-            "经济现状",
-            "劳动力市场",
-            "政策取向",
-            "通胀机制",
-            "总结与观察重点"
+            "\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898",
+            "\u7ecf\u6d4e\u73b0\u72b6",
+            "\u52b3\u52a8\u529b\u5e02\u573a",
+            "\u653f\u7b56\u53d6\u5411",
+            "\u901a\u80c0\u673a\u5236",
+            "\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9"
           ],
           "anchors": [
             "¶ 2 · Today, I will begin by addressing the cu…",
@@ -2751,14 +2751,14 @@
           "title": "2025 · Speech by Chair Powell on the economic outlook and framework review",
           "url": "https://www.federalreserve.gov/newsevents/speech/powell20250822a.htm",
           "path": [
-            "政策目标与问题",
-            "经济现状",
-            "劳动力市场",
-            "通胀机制",
-            "风险权衡",
-            "政策取向",
-            "历史经验与框架",
-            "总结与观察重点"
+            "\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898",
+            "\u7ecf\u6d4e\u73b0\u72b6",
+            "\u52b3\u52a8\u529b\u5e02\u573a",
+            "\u901a\u80c0\u673a\u5236",
+            "\u98ce\u9669\u6743\u8861",
+            "\u653f\u7b56\u53d6\u5411",
+            "\u5386\u53f2\u7ecf\u9a8c\u4e0e\u6846\u67b6",
+            "\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9"
           ],
           "anchors": [
             "¶ 2 · In my remarks today, I will first addres…",
@@ -2777,114 +2777,114 @@
   "references": {
     "whohypertension": {
       "date": "2025-09-25",
-      "pattern": "高血压|hypertension",
+      "pattern": "\u9ad8\u8840\u538b|hypertension",
       "notes": {
-        "疾病负担": "2024年，全世界估计有14亿30-79岁成年人患有高血压，占该年龄段总人口的33%。",
-        "疾病概述": "高血压是指血管压力过高（140/90 mmHg或更高）。",
-        "风险因素": "可改变的风险因素包括不健康饮食（盐摄入量过多、食用富含饱和脂肪和反式脂肪的食品、水果和蔬菜摄入量低）、缺乏身体活动、吸烟、饮酒以及超重或肥胖。",
-        "常见表现": "很多高血压患者没有明显症状。判断血压是否偏高需要实际测量，不能以是否头痛作为依据。",
-        "诊疗原则": "饮食和活动方式的改变有助于控制血压，但部分人仍需要药物治疗。具体治疗方案取决于个人健康状况。",
-        "预防与自我管理": "减少钠摄入、保持规律活动和控制体重是长期管理的组成部分。",
-        "并发症": "高血压的并发症可能会对心脏造成严重损害。",
-        "公共卫生措施": "世界卫生组织（世卫组织）支持各国减少作为一个公共卫生问题的高血压。"
+        "\u75be\u75c5\u8d1f\u62c5": "2024\u5e74，\u5168\u4e16\u754c\u4f30\u8ba1\u670914\u4ebf30-79\u5c81\u6210\u5e74\u4eba\u60a3\u6709\u9ad8\u8840\u538b，\u5360\u8be5\u5e74\u9f84\u6bb5\u603b\u4eba\u53e3\u768433%。",
+        "\u75be\u75c5\u6982\u8ff0": "\u9ad8\u8840\u538b\u662f\u6307\u8840\u7ba1\u538b\u529b\u8fc7\u9ad8（140/90 mmHg\u6216\u66f4\u9ad8）。",
+        "\u98ce\u9669\u56e0\u7d20": "\u53ef\u6539\u53d8\u7684\u98ce\u9669\u56e0\u7d20\u5305\u62ec\u4e0d\u5065\u5eb7\u996e\u98df（\u76d0\u6444\u5165\u91cf\u8fc7\u591a、\u98df\u7528\u5bcc\u542b\u9971\u548c\u8102\u80aa\u548c\u53cd\u5f0f\u8102\u80aa\u7684\u98df\u54c1、\u6c34\u679c\u548c\u852c\u83dc\u6444\u5165\u91cf\u4f4e）、\u7f3a\u4e4f\u8eab\u4f53\u6d3b\u52a8、\u5438\u70df、\u996e\u9152\u4ee5\u53ca\u8d85\u91cd\u6216\u80a5\u80d6。",
+        "\u5e38\u89c1\u8868\u73b0": "\u5f88\u591a\u9ad8\u8840\u538b\u60a3\u8005\u6ca1\u6709\u660e\u663e\u75c7\u72b6。\u5224\u65ad\u8840\u538b\u662f\u5426\u504f\u9ad8\u9700\u8981\u5b9e\u9645\u6d4b\u91cf，\u4e0d\u80fd\u4ee5\u662f\u5426\u5934\u75db\u4f5c\u4e3a\u4f9d\u636e。",
+        "\u8bca\u7597\u539f\u5219": "\u996e\u98df\u548c\u6d3b\u52a8\u65b9\u5f0f\u7684\u6539\u53d8\u6709\u52a9\u4e8e\u63a7\u5236\u8840\u538b，\u4f46\u90e8\u5206\u4eba\u4ecd\u9700\u8981\u836f\u7269\u6cbb\u7597。\u5177\u4f53\u6cbb\u7597\u65b9\u6848\u53d6\u51b3\u4e8e\u4e2a\u4eba\u5065\u5eb7\u72b6\u51b5。",
+        "\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406": "\u51cf\u5c11\u94a0\u6444\u5165、\u4fdd\u6301\u89c4\u5f8b\u6d3b\u52a8\u548c\u63a7\u5236\u4f53\u91cd\u662f\u957f\u671f\u7ba1\u7406\u7684\u7ec4\u6210\u90e8\u5206。",
+        "\u5e76\u53d1\u75c7": "\u9ad8\u8840\u538b\u7684\u5e76\u53d1\u75c7\u53ef\u80fd\u4f1a\u5bf9\u5fc3\u810f\u9020\u6210\u4e25\u91cd\u635f\u5bb3。",
+        "\u516c\u5171\u536b\u751f\u63aa\u65bd": "\u4e16\u754c\u536b\u751f\u7ec4\u7ec7（\u4e16\u536b\u7ec4\u7ec7）\u652f\u6301\u5404\u56fd\u51cf\u5c11\u4f5c\u4e3a\u4e00\u4e2a\u516c\u5171\u536b\u751f\u95ee\u9898\u7684\u9ad8\u8840\u538b。"
       }
     },
     "whodiabetes": {
       "date": "2026-11-11",
-      "pattern": "糖尿病|diabetes",
+      "pattern": "\u7cd6\u5c3f\u75c5|diabetes",
       "notes": {
-        "疾病负担": "糖尿病患者人数从1990年的2亿上升至2022年的8.3亿。",
-        "疾病概述": "胰岛素分泌不足或身体不能有效利用胰岛素，都会影响血糖调节。长期高血糖会损伤多个器官。",
-        "常见表现": "糖尿病的症状可能会突然发生。",
-        "疾病分型": "1 型糖尿病主要表现为胰岛素分泌不足，2 型与机体不能有效利用胰岛素有关。妊娠期间也可能出现血糖异常。",
-        "预防与自我管理": "调整生活方式是预防或延缓2型糖尿病发作的最佳方式。",
-        "诊疗原则": "可以通过相对价廉的血糖测试进行早期诊断。",
-        "公共卫生措施": "世卫组织的目标是鼓励和支持采取有效措施，以监测、预防和控制糖尿病及其并发症，尤其是在低收入和中等收入国家。"
+        "\u75be\u75c5\u8d1f\u62c5": "\u7cd6\u5c3f\u75c5\u60a3\u8005\u4eba\u6570\u4ece1990\u5e74\u76842\u4ebf\u4e0a\u5347\u81f32022\u5e74\u76848.3\u4ebf。",
+        "\u75be\u75c5\u6982\u8ff0": "\u80f0\u5c9b\u7d20\u5206\u6ccc\u4e0d\u8db3\u6216\u8eab\u4f53\u4e0d\u80fd\u6709\u6548\u5229\u7528\u80f0\u5c9b\u7d20，\u90fd\u4f1a\u5f71\u54cd\u8840\u7cd6\u8c03\u8282。\u957f\u671f\u9ad8\u8840\u7cd6\u4f1a\u635f\u4f24\u591a\u4e2a\u5668\u5b98。",
+        "\u5e38\u89c1\u8868\u73b0": "\u7cd6\u5c3f\u75c5\u7684\u75c7\u72b6\u53ef\u80fd\u4f1a\u7a81\u7136\u53d1\u751f。",
+        "\u75be\u75c5\u5206\u578b": "1 \u578b\u7cd6\u5c3f\u75c5\u4e3b\u8981\u8868\u73b0\u4e3a\u80f0\u5c9b\u7d20\u5206\u6ccc\u4e0d\u8db3，2 \u578b\u4e0e\u673a\u4f53\u4e0d\u80fd\u6709\u6548\u5229\u7528\u80f0\u5c9b\u7d20\u6709\u5173。\u598a\u5a20\u671f\u95f4\u4e5f\u53ef\u80fd\u51fa\u73b0\u8840\u7cd6\u5f02\u5e38。",
+        "\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406": "\u8c03\u6574\u751f\u6d3b\u65b9\u5f0f\u662f\u9884\u9632\u6216\u5ef6\u7f132\u578b\u7cd6\u5c3f\u75c5\u53d1\u4f5c\u7684\u6700\u4f73\u65b9\u5f0f。",
+        "\u8bca\u7597\u539f\u5219": "\u53ef\u4ee5\u901a\u8fc7\u76f8\u5bf9\u4ef7\u5ec9\u7684\u8840\u7cd6\u6d4b\u8bd5\u8fdb\u884c\u65e9\u671f\u8bca\u65ad。",
+        "\u516c\u5171\u536b\u751f\u63aa\u65bd": "\u4e16\u536b\u7ec4\u7ec7\u7684\u76ee\u6807\u662f\u9f13\u52b1\u548c\u652f\u6301\u91c7\u53d6\u6709\u6548\u63aa\u65bd，\u4ee5\u76d1\u6d4b、\u9884\u9632\u548c\u63a7\u5236\u7cd6\u5c3f\u75c5\u53ca\u5176\u5e76\u53d1\u75c7，\u5c24\u5176\u662f\u5728\u4f4e\u6536\u5165\u548c\u4e2d\u7b49\u6536\u5165\u56fd\u5bb6。"
       }
     },
     "whoasthma": {
       "date": "2026-04-28",
-      "pattern": "哮喘|asthma",
+      "pattern": "\u54ee\u5598|asthma",
       "notes": {
-        "疾病负担": "哮喘是一种影响儿童和成人的主要非传染性疾病，是最常见的儿童慢性病。",
-        "疾病概述": "哮喘是一种慢性肺病，影响所有年龄段的人。",
-        "人群影响": "哮喘往往诊断不足，治疗也不足，特别是在低收入和中等收入国家。",
-        "常见表现": "哮喘症状可能因人而异。",
-        "风险因素": "有很多因素可能会加剧哮喘风险，但通常很难找到单一的直接病因。",
-        "诊疗原则": "哮喘无法治愈，但有几种治疗方法。",
-        "预防与自我管理": "哮喘患者及其家人需要接受教育，以便更多地了解他们的哮喘问题。",
-        "公共卫生措施": "哮喘已被列入《世卫组织预防和控制非传染性疾病全球行动计划》和《联合国2030年可持续发展议程》。"
+        "\u75be\u75c5\u8d1f\u62c5": "\u54ee\u5598\u662f\u4e00\u79cd\u5f71\u54cd\u513f\u7ae5\u548c\u6210\u4eba\u7684\u4e3b\u8981\u975e\u4f20\u67d3\u6027\u75be\u75c5，\u662f\u6700\u5e38\u89c1\u7684\u513f\u7ae5\u6162\u6027\u75c5。",
+        "\u75be\u75c5\u6982\u8ff0": "\u54ee\u5598\u662f\u4e00\u79cd\u6162\u6027\u80ba\u75c5，\u5f71\u54cd\u6240\u6709\u5e74\u9f84\u6bb5\u7684\u4eba。",
+        "\u4eba\u7fa4\u5f71\u54cd": "\u54ee\u5598\u5f80\u5f80\u8bca\u65ad\u4e0d\u8db3，\u6cbb\u7597\u4e5f\u4e0d\u8db3，\u7279\u522b\u662f\u5728\u4f4e\u6536\u5165\u548c\u4e2d\u7b49\u6536\u5165\u56fd\u5bb6。",
+        "\u5e38\u89c1\u8868\u73b0": "\u54ee\u5598\u75c7\u72b6\u53ef\u80fd\u56e0\u4eba\u800c\u5f02。",
+        "\u98ce\u9669\u56e0\u7d20": "\u6709\u5f88\u591a\u56e0\u7d20\u53ef\u80fd\u4f1a\u52a0\u5267\u54ee\u5598\u98ce\u9669，\u4f46\u901a\u5e38\u5f88\u96be\u627e\u5230\u5355\u4e00\u7684\u76f4\u63a5\u75c5\u56e0。",
+        "\u8bca\u7597\u539f\u5219": "\u54ee\u5598\u65e0\u6cd5\u6cbb\u6108，\u4f46\u6709\u51e0\u79cd\u6cbb\u7597\u65b9\u6cd5。",
+        "\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406": "\u54ee\u5598\u60a3\u8005\u53ca\u5176\u5bb6\u4eba\u9700\u8981\u63a5\u53d7\u6559\u80b2，\u4ee5\u4fbf\u66f4\u591a\u5730\u4e86\u89e3\u4ed6\u4eec\u7684\u54ee\u5598\u95ee\u9898。",
+        "\u516c\u5171\u536b\u751f\u63aa\u65bd": "\u54ee\u5598\u5df2\u88ab\u5217\u5165《\u4e16\u536b\u7ec4\u7ec7\u9884\u9632\u548c\u63a7\u5236\u975e\u4f20\u67d3\u6027\u75be\u75c5\u5168\u7403\u884c\u52a8\u8ba1\u5212》\u548c《\u8054\u5408\u56fd2030\u5e74\u53ef\u6301\u7eed\u53d1\u5c55\u8bae\u7a0b》。"
       }
     },
     "whochronic-obstructive-pulmonary-disease-(copd)": {
       "date": "2026-06-10",
-      "pattern": "慢阻肺|慢性阻塞性肺病|COPD",
+      "pattern": "\u6162\u963b\u80ba|\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5|COPD",
       "notes": {
-        "疾病负担": "慢性阻塞性肺病是全球第三大死因，2023年造成400万人死亡，约占全球死亡总数的6%。",
-        "疾病概述": "慢性阻塞性肺病是一种常见的肺部疾病，会导致气流受限和呼吸问题。",
-        "常见表现": "慢性阻塞性肺病最常见的症状是呼吸困难，慢性咳嗽（有时伴有痰）和感到疲倦。",
-        "风险因素": "若干过程可以导致气道变窄并导致慢性阻塞性肺病。",
-        "诊疗原则": "慢性阻塞性肺病是无法治愈的，但可以通过不吸烟，避免空气污染和接种疫苗来改善症状。",
-        "预防与自我管理": "改变生活方式可以帮助改善慢性阻塞性肺病的症状。",
-        "公共卫生措施": "慢性阻塞性肺病已被列入世卫组织《预防和控制非传染性疾病全球行动计划》和联合国《2030年可持续发展议程》。"
+        "\u75be\u75c5\u8d1f\u62c5": "\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5\u662f\u5168\u7403\u7b2c\u4e09\u5927\u6b7b\u56e0，2023\u5e74\u9020\u6210400\u4e07\u4eba\u6b7b\u4ea1，\u7ea6\u5360\u5168\u7403\u6b7b\u4ea1\u603b\u6570\u76846%。",
+        "\u75be\u75c5\u6982\u8ff0": "\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5\u662f\u4e00\u79cd\u5e38\u89c1\u7684\u80ba\u90e8\u75be\u75c5，\u4f1a\u5bfc\u81f4\u6c14\u6d41\u53d7\u9650\u548c\u547c\u5438\u95ee\u9898。",
+        "\u5e38\u89c1\u8868\u73b0": "\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5\u6700\u5e38\u89c1\u7684\u75c7\u72b6\u662f\u547c\u5438\u56f0\u96be，\u6162\u6027\u54b3\u55fd（\u6709\u65f6\u4f34\u6709\u75f0）\u548c\u611f\u5230\u75b2\u5026。",
+        "\u98ce\u9669\u56e0\u7d20": "\u82e5\u5e72\u8fc7\u7a0b\u53ef\u4ee5\u5bfc\u81f4\u6c14\u9053\u53d8\u7a84\u5e76\u5bfc\u81f4\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5。",
+        "\u8bca\u7597\u539f\u5219": "\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5\u662f\u65e0\u6cd5\u6cbb\u6108\u7684，\u4f46\u53ef\u4ee5\u901a\u8fc7\u4e0d\u5438\u70df，\u907f\u514d\u7a7a\u6c14\u6c61\u67d3\u548c\u63a5\u79cd\u75ab\u82d7\u6765\u6539\u5584\u75c7\u72b6。",
+        "\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406": "\u6539\u53d8\u751f\u6d3b\u65b9\u5f0f\u53ef\u4ee5\u5e2e\u52a9\u6539\u5584\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5\u7684\u75c7\u72b6。",
+        "\u516c\u5171\u536b\u751f\u63aa\u65bd": "\u6162\u6027\u963b\u585e\u6027\u80ba\u75c5\u5df2\u88ab\u5217\u5165\u4e16\u536b\u7ec4\u7ec7《\u9884\u9632\u548c\u63a7\u5236\u975e\u4f20\u67d3\u6027\u75be\u75c5\u5168\u7403\u884c\u52a8\u8ba1\u5212》\u548c\u8054\u5408\u56fd《2030\u5e74\u53ef\u6301\u7eed\u53d1\u5c55\u8bae\u7a0b》。"
       }
     },
     "law18-956": {
       "date": "2021-04-05",
-      "pattern": "18[-–]956|(?:Google|谷歌).{0,32}(?:Oracle|甲骨文)|(?:Oracle|甲骨文).{0,32}(?:Google|谷歌)",
+      "pattern": "18[-–]956|(?:Google|\u8c37\u6b4c).{0,32}(?:Oracle|\u7532\u9aa8\u6587)|(?:Oracle|\u7532\u9aa8\u6587).{0,32}(?:Google|\u8c37\u6b4c)",
       "notes": {
-        "案情与程序": "美国最高法院第 18-956 号案涉及 Google 在 Android 中使用部分 Java SE API 声明代码。联邦巡回上诉法院推翻了陪审团关于合理使用的裁决。",
-        "裁判要旨": "最高法院在假设相关代码受到版权保护的前提下认定本案使用构成合理使用，未就 API 能否一概获得版权保护作出结论。",
-        "适用规则": "美国版权法第 107 条列出使用目的和性质、作品性质、使用部分的数量与实质性以及对潜在市场的影响。法院结合软件接口的功能审查这些因素。",
-        "争点与论证": "多数意见考虑到声明代码与程序员已有技能的关系，以及让程序员在新的移动平台运用这些技能所需的复制范围。裁判针对本案的具体使用方式。",
-        "反对意见": "托马斯大法官提出反对意见，阿利托大法官加入。他们尤其关注复制对既有许可市场的影响，并质疑多数意见对声明代码性质的处理。"
+        "\u6848\u60c5\u4e0e\u7a0b\u5e8f": "\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662\u7b2c 18-956 \u53f7\u6848\u6d89\u53ca Google \u5728 Android \u4e2d\u4f7f\u7528\u90e8\u5206 Java SE API \u58f0\u660e\u4ee3\u7801。\u8054\u90a6\u5de1\u56de\u4e0a\u8bc9\u6cd5\u9662\u63a8\u7ffb\u4e86\u966a\u5ba1\u56e2\u5173\u4e8e\u5408\u7406\u4f7f\u7528\u7684\u88c1\u51b3。",
+        "\u88c1\u5224\u8981\u65e8": "\u6700\u9ad8\u6cd5\u9662\u5728\u5047\u8bbe\u76f8\u5173\u4ee3\u7801\u53d7\u5230\u7248\u6743\u4fdd\u62a4\u7684\u524d\u63d0\u4e0b\u8ba4\u5b9a\u672c\u6848\u4f7f\u7528\u6784\u6210\u5408\u7406\u4f7f\u7528，\u672a\u5c31 API \u80fd\u5426\u4e00\u6982\u83b7\u5f97\u7248\u6743\u4fdd\u62a4\u4f5c\u51fa\u7ed3\u8bba。",
+        "\u9002\u7528\u89c4\u5219": "\u7f8e\u56fd\u7248\u6743\u6cd5\u7b2c 107 \u6761\u5217\u51fa\u4f7f\u7528\u76ee\u7684\u548c\u6027\u8d28、\u4f5c\u54c1\u6027\u8d28、\u4f7f\u7528\u90e8\u5206\u7684\u6570\u91cf\u4e0e\u5b9e\u8d28\u6027\u4ee5\u53ca\u5bf9\u6f5c\u5728\u5e02\u573a\u7684\u5f71\u54cd。\u6cd5\u9662\u7ed3\u5408\u8f6f\u4ef6\u63a5\u53e3\u7684\u529f\u80fd\u5ba1\u67e5\u8fd9\u4e9b\u56e0\u7d20。",
+        "\u4e89\u70b9\u4e0e\u8bba\u8bc1": "\u591a\u6570\u610f\u89c1\u8003\u8651\u5230\u58f0\u660e\u4ee3\u7801\u4e0e\u7a0b\u5e8f\u5458\u5df2\u6709\u6280\u80fd\u7684\u5173\u7cfb，\u4ee5\u53ca\u8ba9\u7a0b\u5e8f\u5458\u5728\u65b0\u7684\u79fb\u52a8\u5e73\u53f0\u8fd0\u7528\u8fd9\u4e9b\u6280\u80fd\u6240\u9700\u7684\u590d\u5236\u8303\u56f4。\u88c1\u5224\u9488\u5bf9\u672c\u6848\u7684\u5177\u4f53\u4f7f\u7528\u65b9\u5f0f。",
+        "\u53cd\u5bf9\u610f\u89c1": "\u6258\u9a6c\u65af\u5927\u6cd5\u5b98\u63d0\u51fa\u53cd\u5bf9\u610f\u89c1，\u963f\u5229\u6258\u5927\u6cd5\u5b98\u52a0\u5165。\u4ed6\u4eec\u5c24\u5176\u5173\u6ce8\u590d\u5236\u5bf9\u65e2\u6709\u8bb8\u53ef\u5e02\u573a\u7684\u5f71\u54cd，\u5e76\u8d28\u7591\u591a\u6570\u610f\u89c1\u5bf9\u58f0\u660e\u4ee3\u7801\u6027\u8d28\u7684\u5904\u7406。"
       }
     },
     "case_usa": {
       "date": "2023-05-18",
-      "pattern": "21[-–]869|Warhol|沃霍尔|沃荷|Goldsmith",
+      "pattern": "21[-–]869|Warhol|\u6c83\u970d\u5c14|\u6c83\u8377|Goldsmith",
       "notes": {
-        "案情与程序": "美国最高法院第 21-869 号案涉及基金会向杂志出版商许可使用以 Goldsmith 的 Prince 摄影作品为基础创作的 Orange Prince。",
-        "裁判要旨": "法院认定，就本次商业许可而言，合理使用的第一项因素不利于基金会。这一裁判没有评价系列作品的所有可能用途。",
-        "适用规则": "美国版权法第 107 条第一项因素考察具体使用的目的与性质，包括使用是否具有商业性质。",
-        "争点与论证": "多数意见认为这次许可与原摄影作品用于杂志人物配图的目的相近。新作表达上的区别不足以单独决定该项因素。",
-        "协同意见": "戈萨奇大法官的协同意见关注被诉的具体使用，指出其他使用场景可能需要另作分析。",
-        "反对意见": "卡根大法官的反对意见认为，多数意见没有充分重视沃霍尔对原照片的创造性改变。"
+        "\u6848\u60c5\u4e0e\u7a0b\u5e8f": "\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662\u7b2c 21-869 \u53f7\u6848\u6d89\u53ca\u57fa\u91d1\u4f1a\u5411\u6742\u5fd7\u51fa\u7248\u5546\u8bb8\u53ef\u4f7f\u7528\u4ee5 Goldsmith \u7684 Prince \u6444\u5f71\u4f5c\u54c1\u4e3a\u57fa\u7840\u521b\u4f5c\u7684 Orange Prince。",
+        "\u88c1\u5224\u8981\u65e8": "\u6cd5\u9662\u8ba4\u5b9a，\u5c31\u672c\u6b21\u5546\u4e1a\u8bb8\u53ef\u800c\u8a00，\u5408\u7406\u4f7f\u7528\u7684\u7b2c\u4e00\u9879\u56e0\u7d20\u4e0d\u5229\u4e8e\u57fa\u91d1\u4f1a。\u8fd9\u4e00\u88c1\u5224\u6ca1\u6709\u8bc4\u4ef7\u7cfb\u5217\u4f5c\u54c1\u7684\u6240\u6709\u53ef\u80fd\u7528\u9014。",
+        "\u9002\u7528\u89c4\u5219": "\u7f8e\u56fd\u7248\u6743\u6cd5\u7b2c 107 \u6761\u7b2c\u4e00\u9879\u56e0\u7d20\u8003\u5bdf\u5177\u4f53\u4f7f\u7528\u7684\u76ee\u7684\u4e0e\u6027\u8d28，\u5305\u62ec\u4f7f\u7528\u662f\u5426\u5177\u6709\u5546\u4e1a\u6027\u8d28。",
+        "\u4e89\u70b9\u4e0e\u8bba\u8bc1": "\u591a\u6570\u610f\u89c1\u8ba4\u4e3a\u8fd9\u6b21\u8bb8\u53ef\u4e0e\u539f\u6444\u5f71\u4f5c\u54c1\u7528\u4e8e\u6742\u5fd7\u4eba\u7269\u914d\u56fe\u7684\u76ee\u7684\u76f8\u8fd1。\u65b0\u4f5c\u8868\u8fbe\u4e0a\u7684\u533a\u522b\u4e0d\u8db3\u4ee5\u5355\u72ec\u51b3\u5b9a\u8be5\u9879\u56e0\u7d20。",
+        "\u534f\u540c\u610f\u89c1": "\u6208\u8428\u5947\u5927\u6cd5\u5b98\u7684\u534f\u540c\u610f\u89c1\u5173\u6ce8\u88ab\u8bc9\u7684\u5177\u4f53\u4f7f\u7528，\u6307\u51fa\u5176\u4ed6\u4f7f\u7528\u573a\u666f\u53ef\u80fd\u9700\u8981\u53e6\u4f5c\u5206\u6790。",
+        "\u53cd\u5bf9\u610f\u89c1": "\u5361\u6839\u5927\u6cd5\u5b98\u7684\u53cd\u5bf9\u610f\u89c1\u8ba4\u4e3a，\u591a\u6570\u610f\u89c1\u6ca1\u6709\u5145\u5206\u91cd\u89c6\u6c83\u970d\u5c14\u5bf9\u539f\u7167\u7247\u7684\u521b\u9020\u6027\u6539\u53d8。"
       }
     },
     "law17-571": {
       "date": "2019-03-04",
-      "pattern": "17[-–]571|Fourth Estate|第四产业",
+      "pattern": "17[-–]571|Fourth Estate|\u7b2c\u56db\u4ea7\u4e1a",
       "notes": {
-        "案情与程序": "美国最高法院第 17-571 号案中，新闻机构提交作品登记申请后，在版权局作出决定前即提起了侵权诉讼。",
-        "裁判要旨": "法院认为通常须等待版权局对登记申请作出处理，仅递交申请不足以满足本案的起诉条件。",
-        "适用规则": "美国版权法第 411 条第 a 款规定了相关作品的登记要求，并规定登记遭拒等情况下的程序安排。",
-        "争点与论证": "法院结合条文中申请、登记和拒绝登记的区别解释起诉时点。完成登记后，在法定范围内仍可追究登记前发生的侵权。"
+        "\u6848\u60c5\u4e0e\u7a0b\u5e8f": "\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662\u7b2c 17-571 \u53f7\u6848\u4e2d，\u65b0\u95fb\u673a\u6784\u63d0\u4ea4\u4f5c\u54c1\u767b\u8bb0\u7533\u8bf7\u540e，\u5728\u7248\u6743\u5c40\u4f5c\u51fa\u51b3\u5b9a\u524d\u5373\u63d0\u8d77\u4e86\u4fb5\u6743\u8bc9\u8bbc。",
+        "\u88c1\u5224\u8981\u65e8": "\u6cd5\u9662\u8ba4\u4e3a\u901a\u5e38\u987b\u7b49\u5f85\u7248\u6743\u5c40\u5bf9\u767b\u8bb0\u7533\u8bf7\u4f5c\u51fa\u5904\u7406，\u4ec5\u9012\u4ea4\u7533\u8bf7\u4e0d\u8db3\u4ee5\u6ee1\u8db3\u672c\u6848\u7684\u8d77\u8bc9\u6761\u4ef6。",
+        "\u9002\u7528\u89c4\u5219": "\u7f8e\u56fd\u7248\u6743\u6cd5\u7b2c 411 \u6761\u7b2c a \u6b3e\u89c4\u5b9a\u4e86\u76f8\u5173\u4f5c\u54c1\u7684\u767b\u8bb0\u8981\u6c42，\u5e76\u89c4\u5b9a\u767b\u8bb0\u906d\u62d2\u7b49\u60c5\u51b5\u4e0b\u7684\u7a0b\u5e8f\u5b89\u6392。",
+        "\u4e89\u70b9\u4e0e\u8bba\u8bc1": "\u6cd5\u9662\u7ed3\u5408\u6761\u6587\u4e2d\u7533\u8bf7、\u767b\u8bb0\u548c\u62d2\u7edd\u767b\u8bb0\u7684\u533a\u522b\u89e3\u91ca\u8d77\u8bc9\u65f6\u70b9。\u5b8c\u6210\u767b\u8bb0\u540e，\u5728\u6cd5\u5b9a\u8303\u56f4\u5185\u4ecd\u53ef\u8ffd\u7a76\u767b\u8bb0\u524d\u53d1\u751f\u7684\u4fb5\u6743。"
       }
     },
     "law18-1150": {
       "date": "2020-04-27",
-      "pattern": "18[-–]1150|Public\\.?Resource|佐治亚州法典",
+      "pattern": "18[-–]1150|Public\\.?Resource|\u4f50\u6cbb\u4e9a\u5dde\u6cd5\u5178",
       "notes": {
-        "案情与程序": "美国最高法院第 18-1150 号案涉及佐治亚州官方法典注释的版权归属。公益机构公开了包含注释的法典，引发诉讼。",
-        "裁判要旨": "法院认定涉案官方法典注释不具备版权保护资格。",
-        "适用规则": "政府法令原则关注创作主体及其职责，立法者在履行立法职责时创作的作品不受版权保护。",
-        "争点与论证": "多数意见认为负责编制注释的委员会属于立法机关的延伸。即使注释本身不具有法律约束力，也不能仅据此确定其可受保护。",
-        "反对意见": "反对意见对政府法令原则适用的范围及注释是否属于立法职责提出不同看法。"
+        "\u6848\u60c5\u4e0e\u7a0b\u5e8f": "\u7f8e\u56fd\u6700\u9ad8\u6cd5\u9662\u7b2c 18-1150 \u53f7\u6848\u6d89\u53ca\u4f50\u6cbb\u4e9a\u5dde\u5b98\u65b9\u6cd5\u5178\u6ce8\u91ca\u7684\u7248\u6743\u5f52\u5c5e。\u516c\u76ca\u673a\u6784\u516c\u5f00\u4e86\u5305\u542b\u6ce8\u91ca\u7684\u6cd5\u5178，\u5f15\u53d1\u8bc9\u8bbc。",
+        "\u88c1\u5224\u8981\u65e8": "\u6cd5\u9662\u8ba4\u5b9a\u6d89\u6848\u5b98\u65b9\u6cd5\u5178\u6ce8\u91ca\u4e0d\u5177\u5907\u7248\u6743\u4fdd\u62a4\u8d44\u683c。",
+        "\u9002\u7528\u89c4\u5219": "\u653f\u5e9c\u6cd5\u4ee4\u539f\u5219\u5173\u6ce8\u521b\u4f5c\u4e3b\u4f53\u53ca\u5176\u804c\u8d23，\u7acb\u6cd5\u8005\u5728\u5c65\u884c\u7acb\u6cd5\u804c\u8d23\u65f6\u521b\u4f5c\u7684\u4f5c\u54c1\u4e0d\u53d7\u7248\u6743\u4fdd\u62a4。",
+        "\u4e89\u70b9\u4e0e\u8bba\u8bc1": "\u591a\u6570\u610f\u89c1\u8ba4\u4e3a\u8d1f\u8d23\u7f16\u5236\u6ce8\u91ca\u7684\u59d4\u5458\u4f1a\u5c5e\u4e8e\u7acb\u6cd5\u673a\u5173\u7684\u5ef6\u4f38。\u5373\u4f7f\u6ce8\u91ca\u672c\u8eab\u4e0d\u5177\u6709\u6cd5\u5f8b\u7ea6\u675f\u529b，\u4e5f\u4e0d\u80fd\u4ec5\u636e\u6b64\u786e\u5b9a\u5176\u53ef\u53d7\u4fdd\u62a4。",
+        "\u53cd\u5bf9\u610f\u89c1": "\u53cd\u5bf9\u610f\u89c1\u5bf9\u653f\u5e9c\u6cd5\u4ee4\u539f\u5219\u9002\u7528\u7684\u8303\u56f4\u53ca\u6ce8\u91ca\u662f\u5426\u5c5e\u4e8e\u7acb\u6cd5\u804c\u8d23\u63d0\u51fa\u4e0d\u540c\u770b\u6cd5。"
       }
     },
     "nvda4": {
       "date": "2025-11-19",
-      "pattern": "NVDA|NVIDIA|英伟达",
+      "pattern": "NVDA|NVIDIA|\u82f1\u4f1f\u8fbe",
       "notes": {
-        "季度业绩摘要": "英伟达于 2025 年 11 月 19 日公布截至 2025 年 10 月 26 日的 2026 财年第三季度业绩。季度营收约 570 亿美元，环比增长 22%，同比增长 62%。",
-        "财务指标对照": "本季 GAAP 毛利率为 73.4%，上季为 72.4%。按非 GAAP 口径，本季毛利率为 73.6%，上季为 72.7%。",
-        "业绩指引": "公司当时预计下一财季营收约为 650 亿美元，允许上下浮动 2%。该数字是当期展望，不能视为已实现收入。",
-        "业务进展": "公司在公告中披露与多家云计算企业开展基础设施合作，并披露与 Intel 合作开发数据中心和个人电脑产品的计划。",
-        "数据中心业务": "数据中心季度营收为 512 亿美元，环比增长 25%，同比增长 66%。",
-        "游戏与专业可视化": "游戏业务营收为 43 亿美元，环比下降 1%。专业可视化业务营收为 7.60 亿美元，环比增长 26%。",
-        "汽车与机器人": "汽车业务营收为 5.92 亿美元，环比增长 1%，同比增长 32%。这一口径不能直接代表机器人业务的独立收入。",
-        "财务口径说明": "公司同时披露 GAAP 和调整后财务指标，后者用于补充说明，比较不同期间应使用相同口径。"
+        "\u5b63\u5ea6\u4e1a\u7ee9\u6458\u8981": "\u82f1\u4f1f\u8fbe\u4e8e 2025 \u5e74 11 \u6708 19 \u65e5\u516c\u5e03\u622a\u81f3 2025 \u5e74 10 \u6708 26 \u65e5\u7684 2026 \u8d22\u5e74\u7b2c\u4e09\u5b63\u5ea6\u4e1a\u7ee9。\u5b63\u5ea6\u8425\u6536\u7ea6 570 \u4ebf\u7f8e\u5143，\u73af\u6bd4\u589e\u957f 22%，\u540c\u6bd4\u589e\u957f 62%。",
+        "\u8d22\u52a1\u6307\u6807\u5bf9\u7167": "\u672c\u5b63 GAAP \u6bdb\u5229\u7387\u4e3a 73.4%，\u4e0a\u5b63\u4e3a 72.4%。\u6309\u975e GAAP \u53e3\u5f84，\u672c\u5b63\u6bdb\u5229\u7387\u4e3a 73.6%，\u4e0a\u5b63\u4e3a 72.7%。",
+        "\u4e1a\u7ee9\u6307\u5f15": "\u516c\u53f8\u5f53\u65f6\u9884\u8ba1\u4e0b\u4e00\u8d22\u5b63\u8425\u6536\u7ea6\u4e3a 650 \u4ebf\u7f8e\u5143，\u5141\u8bb8\u4e0a\u4e0b\u6d6e\u52a8 2%。\u8be5\u6570\u5b57\u662f\u5f53\u671f\u5c55\u671b，\u4e0d\u80fd\u89c6\u4e3a\u5df2\u5b9e\u73b0\u6536\u5165。",
+        "\u4e1a\u52a1\u8fdb\u5c55": "\u516c\u53f8\u5728\u516c\u544a\u4e2d\u62ab\u9732\u4e0e\u591a\u5bb6\u4e91\u8ba1\u7b97\u4f01\u4e1a\u5f00\u5c55\u57fa\u7840\u8bbe\u65bd\u5408\u4f5c，\u5e76\u62ab\u9732\u4e0e Intel \u5408\u4f5c\u5f00\u53d1\u6570\u636e\u4e2d\u5fc3\u548c\u4e2a\u4eba\u7535\u8111\u4ea7\u54c1\u7684\u8ba1\u5212。",
+        "\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1": "\u6570\u636e\u4e2d\u5fc3\u5b63\u5ea6\u8425\u6536\u4e3a 512 \u4ebf\u7f8e\u5143，\u73af\u6bd4\u589e\u957f 25%，\u540c\u6bd4\u589e\u957f 66%。",
+        "\u6e38\u620f\u4e0e\u4e13\u4e1a\u53ef\u89c6\u5316": "\u6e38\u620f\u4e1a\u52a1\u8425\u6536\u4e3a 43 \u4ebf\u7f8e\u5143，\u73af\u6bd4\u4e0b\u964d 1%。\u4e13\u4e1a\u53ef\u89c6\u5316\u4e1a\u52a1\u8425\u6536\u4e3a 7.60 \u4ebf\u7f8e\u5143，\u73af\u6bd4\u589e\u957f 26%。",
+        "\u6c7d\u8f66\u4e0e\u673a\u5668\u4eba": "\u6c7d\u8f66\u4e1a\u52a1\u8425\u6536\u4e3a 5.92 \u4ebf\u7f8e\u5143，\u73af\u6bd4\u589e\u957f 1%，\u540c\u6bd4\u589e\u957f 32%。\u8fd9\u4e00\u53e3\u5f84\u4e0d\u80fd\u76f4\u63a5\u4ee3\u8868\u673a\u5668\u4eba\u4e1a\u52a1\u7684\u72ec\u7acb\u6536\u5165。",
+        "\u8d22\u52a1\u53e3\u5f84\u8bf4\u660e": "\u516c\u53f8\u540c\u65f6\u62ab\u9732 GAAP \u548c\u8c03\u6574\u540e\u8d22\u52a1\u6307\u6807，\u540e\u8005\u7528\u4e8e\u8865\u5145\u8bf4\u660e，\u6bd4\u8f83\u4e0d\u540c\u671f\u95f4\u5e94\u4f7f\u7528\u76f8\u540c\u53e3\u5f84。"
       }
     }
   }

@@ -82,16 +82,16 @@ def test_unexpected_context_limit_retry_and_incomplete_batch_never_silently_skip
         return "notes"
     assert read_and_write(payload,"report",sender,.2)[0]=="final"
     assert seen==[f"E{i}" for i in range(6)]
-    with pytest.raises(RuntimeError,match="未返回本批"):
+    with pytest.raises(RuntimeError,match="\u672a\u8fd4\u56de\u672c\u6279"):
         read_and_write(payload,"report",lambda r,p,t:sender(r,p,t) and "",.2)
 
 
 def test_custom_source_full_selected_fields_and_all_matching_rows():
-    data = [{"n":i, "story":"字"*800, "other":"private"} for i in range(132)]
+    data = [{"n":i, "story":"\u5b57"*800, "other":"private"} for i in range(132)]
     with patch("app.services.external_evidence._fetch",return_value=(json.dumps(data).encode(),"example.org")):
         result = fetch_external_snapshot(dict(url="https://example.org",fields="n,story"),"","2026-12-14","2026-12-14")
     assert len(result["records"])==132
-    assert result["records"][-1]==dict(n=131,story="字"*800)
+    assert result["records"][-1]==dict(n=131,story="\u5b57"*800)
 
 
 def test_review_failure_is_advisory():

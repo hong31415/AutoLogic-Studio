@@ -180,7 +180,7 @@ class AKQuote(BaseEvidenceConnector):
             frame = ak.index_hist_sw(symbol="801050",period="day")
         else:
             frame = ak.fund_etf_hist_em(symbol=subject[:6],start_date=start.replace("-",""),end_date=end.replace("-",""))
-        rows = frame.rename(columns={"日期":"date","最高":"high","最低":"low","收盘":"close","成交量":"volume"}).to_dict("records")
+        rows = frame.rename(columns={"\u65e5\u671f":"date","\u6700\u9ad8":"high","\u6700\u4f4e":"low","\u6536\u76d8":"close","\u6210\u4ea4\u91cf":"volume"}).to_dict("records")
         return [{"date":day(i["date"]), "currency":"CNY", **{k:number(i.get(k)) for k in ("close","high","low","volume")}}
                 for i in rows if start <= str(i["date"])[:10] <= end]
 
@@ -189,7 +189,7 @@ def shfe_rows(data, code):
     raw = json.loads(data)
     d = day(raw["o_tradingday"])
     return [{"date":d, "inventory":number(row["WRTWGHTS"]), "url":SHFE+d.replace("-","")+"dailystock.dat"}
-            for row in raw["o_cursor"] if row["VARID"].strip().lower()==code and row["WHABBRNAME"].split("$$")[0]=="总计"]
+            for row in raw["o_cursor"] if row["VARID"].strip().lower()==code and row["WHABBRNAME"].split("$$")[0]=="\u603b\u8ba1"]
 
 
 class SHFEInventory(BaseEvidenceConnector):
@@ -268,7 +268,7 @@ class Payrolls(BaseEvidenceConnector):
     id, label, kind = "jin10", "Jin10", MACRO
     def fetch(self, subject, start, end, deadline):
         # One dated page of the same public calendar used by AkShare. Do not pull its entire history.
-        attr, unit, slug = {"NFP":("33","万人","dc_nonfarm_payrolls"),
+        attr, unit, slug = {"NFP":("33","\u4e07\u4eba","dc_nonfarm_payrolls"),
                             "UNRATE":("47","%","dc_usa_unemployment_rate")}[subject]
         data = json.loads(get("https://datacenter-api.jin10.com/reports/list_v2",
                               params={"category":"ec","attr_id":attr,"max_date":end},
@@ -295,9 +295,9 @@ class BlsUnemployment(BaseEvidenceConnector):
 
 
 def payroll_rows(items):
-    return [{"date":day(i["日期"]), "value":round(float(i["今值"])*10, 2),
+    return [{"date":day(i["\u65e5\u671f"]), "value":round(float(i["\u4eca\u503c"])*10, 2),
              "url":"https://datacenter.jin10.com/reportType/dc_nonfarm_payrolls"}
-            for i in items if number(i.get("今值")) is not None]
+            for i in items if number(i.get("\u4eca\u503c")) is not None]
 
 
 class MacroUS(BaseEvidenceConnector):

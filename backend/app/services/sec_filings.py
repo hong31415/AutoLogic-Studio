@@ -95,15 +95,15 @@ def describe(row,en):
     if form=="8-K":
         if "5.02" in row["items"].split(","):
             return metrics,prefix+(" · Director/officer or compensation disclosure. Verify the persons and actions in the filing." if en
-                                    else " · 涉及董事、高管或薪酬安排，具体人员和事项须核对原文。")
+                                    else " · \u6d89\u53ca\u8463\u4e8b、\u9ad8\u7ba1\u6216\u85aa\u916c\u5b89\u6392，\u5177\u4f53\u4eba\u5458\u548c\u4e8b\u9879\u987b\u6838\u5bf9\u539f\u6587。")
         if "2.02" in row["items"].split(","):
-            return metrics,prefix+(" · Results of operations and financial condition" if en else " · 经营业绩与财务状况披露")
-        return metrics,prefix+(" · Current report" if en else " · 临时公告")
-    scope=("Fiscal quarter" if en else "单季") if form=="10-Q" else ("Fiscal year" if en else "财年")
+            return metrics,prefix+(" · Results of operations and financial condition" if en else " · \u7ecf\u8425\u4e1a\u7ee9\u4e0e\u8d22\u52a1\u72b6\u51b5\u62ab\u9732")
+        return metrics,prefix+(" · Current report" if en else " · \u4e34\u65f6\u516c\u544a")
+    scope=("Fiscal quarter" if en else "\u5355\u5b63") if form=="10-Q" else ("Fiscal year" if en else "\u8d22\u5e74")
     parts=[prefix,scope+" "+(row["period_start"]+" → " if row.get("period_start") else "")+row["period_end"]]
-    for key,zh,english in [("revenue_usd","营收","Revenue"),("net_income_usd","净利润","Net income")]:
+    for key,zh,english in [("revenue_usd","\u8425\u6536","Revenue"),("net_income_usd","\u51c0\u5229\u6da6","Net income")]:
         if key in row:
             amount=row[key]/(1e9 if en else 1e8)
             val=f"{amount:.9f}".rstrip("0").rstrip(".")
-            parts.append(f"{english} USD {val} billion" if en else f"{zh} {val} 亿美元")
+            parts.append(f"{english} USD {val} billion" if en else f"{zh} {val} \u4ebf\u7f8e\u5143")
     return metrics," · ".join(parts)

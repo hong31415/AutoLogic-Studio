@@ -57,7 +57,7 @@ DEFAULT_STOCK_INDICATORS = [
 ]
 
 CONTRACT_SUFFIXES = [
-    "连续",
+    "\u8fde\u7eed",
 ]
 
 MONTH_TO_NUMBER = {
@@ -88,14 +88,14 @@ MONTH_TO_NUMBER = {
 }
 
 INDICATOR_KEYWORDS = {
-    "preSettlement": ["previous settlement", "pre settlement", "pre_settle", "昨结", "前结算"],
-    "settlement": ["settlement", "settle", "closing price", "close price", "price", "收盘", "结算", "价格"],
-    "change_settlement": ["settlement change", "settle change", "结算变动"],
-    "change": ["change", "涨跌", "变动", "涨跌额"],
-    "changeRatio": ["change ratio", "pct", "percentage", "percent", "%", "涨跌幅", "环比", "同比"],
-    "chg_settlement": ["settlement change ratio", "结算涨跌幅"],
-    "volume": ["volume", "trading volume", "成交量"],
-    "openInterest": ["open interest", "持仓", "持仓量"],
+    "preSettlement": ["previous settlement", "pre settlement", "pre_settle", "\u6628\u7ed3", "\u524d\u7ed3\u7b97"],
+    "settlement": ["settlement", "settle", "closing price", "close price", "price", "\u6536\u76d8", "\u7ed3\u7b97", "\u4ef7\u683c"],
+    "change_settlement": ["settlement change", "settle change", "\u7ed3\u7b97\u53d8\u52a8"],
+    "change": ["change", "\u6da8\u8dcc", "\u53d8\u52a8", "\u6da8\u8dcc\u989d"],
+    "changeRatio": ["change ratio", "pct", "percentage", "percent", "%", "\u6da8\u8dcc\u5e45", "\u73af\u6bd4", "\u540c\u6bd4"],
+    "chg_settlement": ["settlement change ratio", "\u7ed3\u7b97\u6da8\u8dcc\u5e45"],
+    "volume": ["volume", "trading volume", "\u6210\u4ea4\u91cf"],
+    "openInterest": ["open interest", "\u6301\u4ed3", "\u6301\u4ed3\u91cf"],
 }
 
 def load_json(path: str | Path) -> Dict[str, Any]:
@@ -162,7 +162,7 @@ def parse_query_date(query: str) -> str:
 
     patterns = [
         (r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", "%Y-%m-%d"),
-        (r"(\d{4})年(\d{1,2})月(\d{1,2})日", "%Y-%m-%d"),
+        ('(\\d{4})\u5e74(\\d{1,2})\u6708(\\d{1,2})\u65e5', "%Y-%m-%d"),
     ]
     for pattern, _ in patterns:
         match = re.search(pattern, text)
@@ -214,6 +214,11 @@ class FuturesDomainDictionary:
         if "Aliases" not in self.df.columns:
             self.df["Aliases"] = ""
         self.df["Aliases"] = self.df["Aliases"].fillna("").astype(str)
+        # Restore multilingual search aliases stored as Unicode escapes in the public CSV.
+        def read_alias(value: str) -> str:
+            return re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m[1], 16)), value)
+        for field in ("Name", "Aliases"):
+            self.df[field] = self.df[field].map(read_alias)
         self.df["_match_terms"] = self.df.apply(
             lambda row: dictionary_terms(str(row["Name"]), row.get("Aliases", "")),
             axis=1,
@@ -255,13 +260,13 @@ class FuturesDomainDictionary:
 
     def _rank_candidates(self, candidates: pd.DataFrame) -> pd.DataFrame:
         def score(name: str) -> int:
-            if "主连" in name:
+            if "\u4e3b\u8fde" in name:
                 return 100
-            if "连续" in name:
+            if "\u8fde\u7eed" in name:
                 return 95
-            if "连一" in name:
+            if "\u8fde\u4e00" in name:
                 return 80
-            if "加权" in name:
+            if "\u52a0\u6743" in name:
                 return 70
             if re.search(r"\d{4}", name):
                 return 50

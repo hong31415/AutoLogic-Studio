@@ -216,8 +216,8 @@ class ApiHandler(BaseHTTPRequestHandler):
                         403,
                         {
                             "error": (
-                                "服务器部署必须设置 SUBDFA_CONFIG_ADMIN_TOKEN，"
-                                "并在 API 配置页面输入相同的管理令牌。"
+                                "\u670d\u52a1\u5668\u90e8\u7f72\u5fc5\u987b\u8bbe\u7f6e SUBDFA_CONFIG_ADMIN_TOKEN，"
+                                "\u5e76\u5728 API \u914d\u7f6e\u9875\u9762\u8f93\u5165\u76f8\u540c\u7684\u7ba1\u7406\u4ee4\u724c。"
                             )
                         },
                     )
@@ -379,7 +379,7 @@ class ApiHandler(BaseHTTPRequestHandler):
                     response(self, 400, {"error": "instruction and sections are required"})
                     return
                 if not generation["api_key"]:
-                    response(self, 503, {"error": "报告微调需要配置当前正文生成模型的 API Key"})
+                    response(self, 503, {"error": "\u62a5\u544a\u5fae\u8c03\u9700\u8981\u914d\u7f6e\u5f53\u524d\u6b63\u6587\u751f\u6210\u6a21\u578b\u7684 API Key"})
                     return
                 refined = refine_sections(
                     settings=settings,

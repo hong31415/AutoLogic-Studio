@@ -26,11 +26,11 @@ DAILY_FIELDS = (
 # City-centre coordinates returned by Open-Meteo geocoding for Anhui, China.
 # Coordinates identify nearby ERA5 grid cells, not weather stations.
 NORTH_ANHUI_CITIES = {
-    "亳州": (33.88, 115.77, "Bozhou"),
-    "阜阳": (32.90, 115.82, "Fuyang"),
-    "淮北": (33.97, 116.79, "Huaibei"),
-    "宿州": (33.64, 116.98, "Suzhou"),
-    "蚌埠": (32.94, 117.36, "Bengbu"),
+    "\u4eb3\u5dde": (33.88, 115.77, "Bozhou"),
+    "\u961c\u9633": (32.90, 115.82, "Fuyang"),
+    "\u6dee\u5317": (33.97, 116.79, "Huaibei"),
+    "\u5bbf\u5dde": (33.64, 116.98, "Suzhou"),
+    "\u868c\u57e0": (32.94, 117.36, "Bengbu"),
 }
 
 
@@ -42,9 +42,9 @@ def select_cities(query: str) -> list[str]:
     ]
     if selected:
         return selected
-    if any(anchor in lowered for anchor in ("皖北", "安徽北部", "north anhui", "northern anhui")):
+    if any(anchor in lowered for anchor in ("\u7696\u5317", "\u5b89\u5fbd\u5317\u90e8", "north anhui", "northern anhui")):
         return list(NORTH_ANHUI_CITIES)
-    raise ValueError("当前历史天气接口仅覆盖皖北五市，请在需求中写明亳州、阜阳、淮北、宿州、蚌埠或‘皖北’")
+    raise ValueError("\u5f53\u524d\u5386\u53f2\u5929\u6c14\u63a5\u53e3\u4ec5\u8986\u76d6\u7696\u5317\u4e94\u5e02，\u8bf7\u5728\u9700\u6c42\u4e2d\u5199\u660e\u4eb3\u5dde、\u961c\u9633、\u6dee\u5317、\u5bbf\u5dde、\u868c\u57e0\u6216‘\u7696\u5317’")
 
 
 def archive_url(city: str, start: date, end: date) -> str:
@@ -83,9 +83,9 @@ def summarize_daily(payload: dict[str, Any], start: date, end: date) -> tuple[li
     times = daily.get("time") or []
     expected = (end - start).days + 1
     if len(times) != expected or times[0] != start.isoformat() or times[-1] != end.isoformat():
-        raise ValueError("历史天气接口未返回完整的请求日期范围")
+        raise ValueError("\u5386\u53f2\u5929\u6c14\u63a5\u53e3\u672a\u8fd4\u56de\u5b8c\u6574\u7684\u8bf7\u6c42\u65e5\u671f\u8303\u56f4")
     if any(len(daily.get(field) or []) != expected for field in DAILY_FIELDS):
-        raise ValueError("历史天气接口缺少必要的逐日字段")
+        raise ValueError("\u5386\u53f2\u5929\u6c14\u63a5\u53e3\u7f3a\u5c11\u5fc5\u8981\u7684\u9010\u65e5\u5b57\u6bb5")
     months: dict[str, list[dict[str, Any]]] = {}
     for index, day in enumerate(times):
         row = {"date": day}
@@ -140,26 +140,26 @@ def weather_summary(label,bindings,language):
         return ""
     en=language=="en"
     cities=" / ".join(b["instrument"] for b in cards)
-    if label in ("区域与时段概览","背景回顾","Background Review"):
+    if label in ("\u533a\u57df\u4e0e\u65f6\u6bb5\u6982\u89c8","\u80cc\u666f\u56de\u987e","Background Review"):
         return f"{cards[0]['start_date']} – {cards[0]['end_date']} · {cities} · ERA5 "+(
-            "monthly aggregates of historical gridded reanalysis." if en else "历史网格再分析，按月汇总逐日温度、降水和降雪。")
-    if label in ("风险提示","Risk Warning","Risk Disclosure"):
+            "monthly aggregates of historical gridded reanalysis." if en else "\u5386\u53f2\u7f51\u683c\u518d\u5206\u6790，\u6309\u6708\u6c47\u603b\u9010\u65e5\u6e29\u5ea6、\u964d\u6c34\u548c\u964d\u96ea。")
+    if label in ("\u98ce\u9669\u63d0\u793a","Risk Warning","Risk Disclosure"):
         return ("Grid estimates can differ from station observations and are not forecasts." if en else
-                "网格数据与具体气象站可能存在差异。月度汇总无法反映单日灾害过程，也不能用来预测未来天气。")
+                "\u7f51\u683c\u6570\u636e\u4e0e\u5177\u4f53\u6c14\u8c61\u7ad9\u53ef\u80fd\u5b58\u5728\u5dee\u5f02。\u6708\u5ea6\u6c47\u603b\u65e0\u6cd5\u53cd\u6620\u5355\u65e5\u707e\u5bb3\u8fc7\u7a0b，\u4e5f\u4e0d\u80fd\u7528\u6765\u9884\u6d4b\u672a\u6765\u5929\u6c14。")
     lines=[]
     for b in cards:
         rows=b["records"]
-        if "降水与降雪" in label or "指标" in label or "indicator" in label.lower():
+        if "\u964d\u6c34\u4e0e\u964d\u96ea" in label or "\u6307\u6807" in label or "indicator" in label.lower():
             fields=[("precipitation_mm","mm"),("snowfall_cm","cm")]
-            title="Precipitation / snowfall" if en else "降水量 / 降雪量"
-        elif "显著天气过程" in label or "结论" in label or "conclusion" in label.lower():
+            title="Precipitation / snowfall" if en else "\u964d\u6c34\u91cf / \u964d\u96ea\u91cf"
+        elif "\u663e\u8457\u5929\u6c14\u8fc7\u7a0b" in label or "\u7ed3\u8bba" in label or "conclusion" in label.lower():
             days=[r for r in rows if r.get("wettest_day_mm") is not None]
             if days:
                 r=max(days,key=lambda r:r["wettest_day_mm"])
-                lines.append(b["instrument"]+(" · wettest day " if en else " · 单日降水最多的是 ")+f"{r['wettest_date']} ({r['wettest_day_mm']} mm)")
+                lines.append(b["instrument"]+(" · wettest day " if en else " · \u5355\u65e5\u964d\u6c34\u6700\u591a\u7684\u662f ")+f"{r['wettest_date']} ({r['wettest_day_mm']} mm)")
             continue
         else:
-            title="Mean temperature" if en else "月平均气温"
+            title="Mean temperature" if en else "\u6708\u5e73\u5747\u6c14\u6e29"
             fields=[("mean_temperature_c","℃")]
         lines.append(b["instrument"]+" · "+title+" · "+", ".join(r["month"]+" "+" / ".join(
             str(r[k])+u if r.get(k) is not None else "—" for k,u in fields) for r in rows))
@@ -178,11 +178,11 @@ def retrieve_weather_materials(
     end = datetime.strptime(query_date, "%Y-%m-%d").date()
     start = datetime.strptime(start_date, "%Y-%m-%d").date() if start_date else end - timedelta(days=29)
     if start > end:
-        raise ValueError("历史天气的开始日期不能晚于结束日期")
+        raise ValueError("\u5386\u53f2\u5929\u6c14\u7684\u5f00\u59cb\u65e5\u671f\u4e0d\u80fd\u665a\u4e8e\u7ed3\u675f\u65e5\u671f")
     if end > date.today() - timedelta(days=5):
-        raise ValueError("Open-Meteo ERA5 历史数据通常有更新延迟，请选择至少五天前结束的日期；未来预报尚未接入")
+        raise ValueError("Open-Meteo ERA5 \u5386\u53f2\u6570\u636e\u901a\u5e38\u6709\u66f4\u65b0\u5ef6\u8fdf，\u8bf7\u9009\u62e9\u81f3\u5c11\u4e94\u5929\u524d\u7ed3\u675f\u7684\u65e5\u671f；\u672a\u6765\u9884\u62a5\u5c1a\u672a\u63a5\u5165")
     if (end - start).days > 366:
-        raise ValueError("单次历史天气报告最多检索 367 天，请缩小时间范围")
+        raise ValueError("\u5355\u6b21\u5386\u53f2\u5929\u6c14\u62a5\u544a\u6700\u591a\u68c0\u7d22 367 \u5929，\u8bf7\u7f29\u5c0f\u65f6\u95f4\u8303\u56f4")
 
     cities = select_cities(query)
     snapshots: list[dict[str, Any]] = []
@@ -192,7 +192,7 @@ def retrieve_weather_materials(
         for city in cities:
             daily = data[city]
             if start.isoformat() not in daily["time"] or end.isoformat() not in daily["time"]:
-                raise ValueError("离线 ERA5 仅覆盖 2023-11-01 至 2024-03-31。其他历史区间请使用自动检索。")
+                raise ValueError("\u79bb\u7ebf ERA5 \u4ec5\u8986\u76d6 2023-11-01 \u81f3 2024-03-31。\u5176\u4ed6\u5386\u53f2\u533a\u95f4\u8bf7\u4f7f\u7528\u81ea\u52a8\u68c0\u7d22。")
             i,j = daily["time"].index(start.isoformat()),daily["time"].index(end.isoformat())+1
             records,days = summarize_daily({"daily":{k:v[i:j] for k,v in daily.items()}},start,end)
             lat,lon,_ = NORTH_ANHUI_CITIES[city]
@@ -233,7 +233,7 @@ def retrieve_weather_materials(
             "records": item["records"],
             "context_records": [],
             "weighting": {"in_range_weight": 1.0, "pre_period_role": "none"},
-            "raw_text": f"{item['city']}附近 ERA5 网格历史天气；{start} 至 {end}；逐日覆盖 {item['days']} 天，以下为逐月汇总；不是气象站实测，也不是未来预报。",
+            "raw_text": f"{item['city']}\u9644\u8fd1 ERA5 \u7f51\u683c\u5386\u53f2\u5929\u6c14；{start} \u81f3 {end}；\u9010\u65e5\u8986\u76d6 {item['days']} \u5929，\u4ee5\u4e0b\u4e3a\u9010\u6708\u6c47\u603b；\u4e0d\u662f\u6c14\u8c61\u7ad9\u5b9e\u6d4b，\u4e5f\u4e0d\u662f\u672a\u6765\u9884\u62a5。",
         } for item in snapshots]
     found = sum(len(items) for items in by_node.values())
     status = "partial" if found and errors else "found" if found else "error" if errors else "no_data"

@@ -6,28 +6,28 @@ function createWritingLibrary() {
   const e = escapeHtml;
   const t = ui;
   const buildSystem = () => Object.entries(DFA_DOMAIN_LABELS).filter(([k])=>!["general","medical","legal","weather"].includes(k)).map(([domain, name])=>({
-    id:"system:"+domain, name, domain, category:t("原有领域","System"), origin:"system",
-    description: domain==="macro" ? t("适合分析经济活动与价格水平。研究宏观变量对单一股票的影响，可试用「宏观因素与个股」。","A broad economic outline. For one stock, try the macro transmission template.")
-      : t("使用系统原有的领域模板，根据问题选择章节。","Use the existing domain structure and match sections to your question.")
+    id:"system:"+domain, name, domain, category:t("\u539f\u6709\u9886\u57df","System"), origin:"system",
+    description: domain==="macro" ? t("\u9002\u5408\u5206\u6790\u7ecf\u6d4e\u6d3b\u52a8\u4e0e\u4ef7\u683c\u6c34\u5e73。\u7814\u7a76\u5b8f\u89c2\u53d8\u91cf\u5bf9\u5355\u4e00\u80a1\u7968\u7684\u5f71\u54cd，\u53ef\u8bd5\u7528「\u5b8f\u89c2\u56e0\u7d20\u4e0e\u4e2a\u80a1」。","A broad economic outline. For one stock, try the macro transmission template.")
+      : t("\u4f7f\u7528\u7cfb\u7edf\u539f\u6709\u7684\u9886\u57df\u6a21\u677f，\u6839\u636e\u95ee\u9898\u9009\u62e9\u7ae0\u8282。","Use the existing domain structure and match sections to your question.")
   }));
-  const buildAuto = () => ({id:"system", name:t("自动识别","Automatic"), category:t("默认","Default"),
-    description:t("根据问题自动选择原有领域。医疗、法律、天气与特定机构或作者结构需在这里手动选择。","Automatically choose an existing domain. Choose specialist, institutional and author templates explicitly.")});
+  const buildAuto = () => ({id:"system", name:t("\u81ea\u52a8\u8bc6\u522b","Automatic"), category:t("\u9ed8\u8ba4","Default"),
+    description:t("\u6839\u636e\u95ee\u9898\u81ea\u52a8\u9009\u62e9\u539f\u6709\u9886\u57df。\u533b\u7597、\u6cd5\u5f8b、\u5929\u6c14\u4e0e\u7279\u5b9a\u673a\u6784\u6216\u4f5c\u8005\u7ed3\u6784\u9700\u5728\u8fd9\u91cc\u624b\u52a8\u9009\u62e9。","Automatically choose an existing domain. Choose specialist, institutional and author templates explicitly.")});
   let system=buildSystem(), auto=buildAuto();
   const templates = new Map();
   let previews=[];
   let previewId="system", filter="", error="", loading=false, sampleIndex=0, view="path";
   function all() {
-    const custom = t("我的 DFA","My DFA");
-    const upload = t("上传归纳","Uploaded");
+    const custom = t("\u6211\u7684 DFA","My DFA");
+    const upload = t("\u4e0a\u4f20\u5f52\u7eb3","Uploaded");
     return [auto, ...previews, ...system,
       ...state.myDfas.map(d=>({...d,name:myDfaText.name(d),category:custom})), ...state.uploadedDfas.map(d=>({...d,
-        category:({author:t("作者","Author"),institution:t("机构","Institution"),domain:t("领域","Field")})[d.subjectKind]||upload,
+        category:({author:t("\u4f5c\u8005","Author"),institution:t("\u673a\u6784","Institution"),domain:t("\u9886\u57df","Field")})[d.subjectKind]||upload,
         description:[d.subjectName,d.category,d.sourceFiles?.join(" · ")].filter(Boolean).join(" · ")}))];
   }
   const find = id=>all().find(d=>d.id===id);
   const systemDomain = ()=>system.find(d=>d.id===state.composerDfaId)?.domain || "";
   const name = d=>d?.subjectName && !d.name?.includes(d.subjectName)
-    ? d.subjectName+" · "+d.name : d?.name || t("未命名结构","Untitled structure");
+    ? d.subjectName+" · "+d.name : d?.name || t("\u672a\u547d\u540d\u7ed3\u6784","Untitled structure");
   function groups(items) {
     const data = new Map();
     for(const item of items) {
@@ -42,7 +42,7 @@ function createWritingLibrary() {
       state.composerDfaId="system";
       active=auto;
     }
-    const label=active?name(active):t("等待载入","Loading");
+    const label=active?name(active):t("\u7b49\u5f85\u8f7d\u5165","Loading");
     const customName=active && active!==auto && !["system","library"].includes(active.origin);
     els.composerDfaSourceMeta.toggleAttribute("data-i18n-skip",Boolean(customName));
     const options = sidebar=>groups(all()).map(([group,items])=>`<optgroup label="${e(group)}">${items.map(item=>
@@ -53,19 +53,19 @@ function createWritingLibrary() {
     els.domain.innerHTML=options(true);
     els.domain.value=active===auto?"":systemDomain()||state.composerDfaId;
     els.composerDfaSourceControl.classList.toggle("is-custom",active!==auto);
-    els.composerDfaSourceLabel.textContent=t("切换 DFA","Switch DFA");
+    els.composerDfaSourceLabel.textContent=t("\u5207\u6362 DFA","Switch DFA");
     els.composerDfaSourceMeta.textContent=label;
     browse.title=active?.description || label;
     choice.innerHTML=`<button type="button" data-library-open="" aria-haspopup="dialog">
-      <span class="wl-sigil" aria-hidden="true">⇄</span><span><small>${t("当前写作 DFA","Writing DFA")}</small>
-      <strong data-i18n-skip>${e(label)}</strong></span><b>${t("切换结构","Change")} ›</b></button>
-      <div>${state.libraryDfas.length ? [["nvda","NVDA","NVDA"],["equity","个股","Equity"],["medical","医疗","Health"],["legal","法律","Law"],["weather","天气","Weather"]].map(([id,zh,en])=>`<button type="button" data-library-open="library:${id}">${t(zh,en)}</button>`).join(""):""}
-      <button type="button" data-library-open="">${t("全部结构","Library")} ↗</button></div>`;
+      <span class="wl-sigil" aria-hidden="true">⇄</span><span><small>${t("\u5f53\u524d\u5199\u4f5c DFA","Writing DFA")}</small>
+      <strong data-i18n-skip>${e(label)}</strong></span><b>${t("\u5207\u6362\u7ed3\u6784","Change")} ›</b></button>
+      <div>${state.libraryDfas.length ? [["nvda","NVDA","NVDA"],["equity","\u4e2a\u80a1","Equity"],["medical","\u533b\u7597","Health"],["legal","\u6cd5\u5f8b","Law"],["weather","\u5929\u6c14","Weather"]].map(([id,zh,en])=>`<button type="button" data-library-open="library:${id}">${t(zh,en)}</button>`).join(""):""}
+      <button type="button" data-library-open="">${t("\u5168\u90e8\u7ed3\u6784","Library")} ↗</button></div>`;
     if(dialog.open) render(keepPreview);
   }
   function ready() {
     if(find(state.composerDfaId)) return true;
-    els.apiStatus.textContent=error || t("请等待结构加载完成，或重新选择写作 DFA。","Wait for the DFA to load or select another one.");
+    els.apiStatus.textContent=error || t("\u8bf7\u7b49\u5f85\u7ed3\u6784\u52a0\u8f7d\u5b8c\u6210，\u6216\u91cd\u65b0\u9009\u62e9\u5199\u4f5c DFA。","Wait for the DFA to load or select another one.");
     return false;
   }
   function choose(id, example=false) {
@@ -73,7 +73,7 @@ function createWritingLibrary() {
     if(!item || state.busy){sync();return;}
     const restart=canRefineCurrentReport() || Boolean(state.analysis && !els.query.value.trim());
     if(canRefineCurrentReport() && els.query.value.trim()){
-      window.alert(t("输入框还有修订内容，请先处理后再切换。","Finish the pending revision before switching."));
+      window.alert(t("\u8f93\u5165\u6846\u8fd8\u6709\u4fee\u8ba2\u5185\u5bb9，\u8bf7\u5148\u5904\u7406\u540e\u518d\u5207\u6362。","Finish the pending revision before switching."));
       sync();return;
     }
     const original=state.activeQuery || state.analysis?.query || "";
@@ -105,7 +105,7 @@ function createWritingLibrary() {
       refreshPreviews();
       if (els.myDfaModal.open && IS_ENGLISH) renderMyDfaStudio(true);
     } catch {
-      error=t("未能加载扩展结构，请检查本地服务。","Cannot load the library. Check your local service.");
+      error=t("\u672a\u80fd\u52a0\u8f7d\u6269\u5c55\u7ed3\u6784，\u8bf7\u68c0\u67e5\u672c\u5730\u670d\u52a1。","Cannot load the library. Check your local service.");
     } finally {
       loading=false;
       renderComposerDfaOptions();
@@ -114,7 +114,7 @@ function createWritingLibrary() {
   function refreshPreviews() {
     const graphs=state.libraryDfas;
     previews=IS_ENGLISH ? graphs.map(englishWritingPreview).map(d=>({...d,
-      category:({"领域":"Field","作者":"Author","机构":"Institution"})[d.category]||d.category,
+      category:({"\u9886\u57df":"Field","\u4f5c\u8005":"Author","\u673a\u6784":"Institution"})[d.category]||d.category,
       name:d.nameEn||d.name,description:d.descriptionEn||d.description,method:d.methodEn||d.method})) : graphs;
   }
   function localize() {
@@ -163,7 +163,7 @@ function createWritingLibrary() {
     const left=dialog.querySelector(".wl-rows");
     left.innerHTML=(error?`<button type="button" data-act="retry">${e(error)} ↻</button>`:"")+
       (groups(items).map(([group,ds])=>`<h4>${e(group)} <small>${ds.length}</small></h4>${ds.map(d=>
-        `<button type="button" data-i18n-skip aria-current="${previewId===d.id}" data-preview="${e(d.id)}">${e(name(d))}${d.id===state.composerDfaId?"<b>✓</b>":""}</button>`).join("")}`).join("")||`<p>${t("没有匹配的结构","No matches")}</p>`);
+        `<button type="button" data-i18n-skip aria-current="${previewId===d.id}" data-preview="${e(d.id)}">${e(name(d))}${d.id===state.composerDfaId?"<b>✓</b>":""}</button>`).join("")}`).join("")||`<p>${t("\u6ca1\u6709\u5339\u914d\u7684\u7ed3\u6784","No matches")}</p>`);
     details();
   }
   function details() {
@@ -171,7 +171,7 @@ function createWritingLibrary() {
     const main=dialog.querySelector(".wl-main");
     const foot=dialog.querySelector(".wl-actions");
     if(!row) {
-      main.textContent=error||t("正在载入…","Loading…"); foot.innerHTML="";return;
+      main.textContent=error||t("\u6b63\u5728\u8f7d\u5165…","Loading…"); foot.innerHTML="";return;
     }
     const graph=row.origin==="system"?templates.get(templateKey(row.id)):row;
     const nodes=graph?.nodes || [], edges=graph?.edges || [];
@@ -180,7 +180,7 @@ function createWritingLibrary() {
     const labels=new Map(nodes.map(n=>[n.id,n.label]));
     const count=nodes.filter(n=>n.type!=="root").length;
     const hasSamples=samples.length>0;
-    const source=sample ? `<div class="wl-docs">${samples.map((s,i)=>`<button type="button" data-doc="${i}" aria-pressed="${i===sampleIndex}" title="${e(s.title)}">${t("样本","Doc")} ${i+1}</button>`).join("")}</div>
+    const source=sample ? `<div class="wl-docs">${samples.map((s,i)=>`<button type="button" data-doc="${i}" aria-pressed="${i===sampleIndex}" title="${e(s.title)}">${t("\u6837\u672c","Doc")} ${i+1}</button>`).join("")}</div>
       ${row.origin==="library"?`<a class="wl-url" href="${e(sample.url)}" target="_blank" rel="noopener noreferrer">${e(sample.title)} ↗</a>`:`<p class="wl-method">${e(sample.title)}</p>`}`:"";
     const sequence=path.map((label,i)=>{
       const n=nodes.find(n=>n.label===label);
@@ -189,38 +189,38 @@ function createWritingLibrary() {
     }).join("");
     const transitions=edges.map(edge=>`<div class="wl-transition"><span>${e(labels.get(edge.source)||edge.source)}</span><b>→</b>
       <span>${e(labels.get(edge.target)||edge.target)}</span><small>${hasSamples?Number(edge.support_documents||0)+" / "+samples.length:e(edge.condition_label||edge.label||"")}</small></div>`).join("");
-    main.innerHTML=`<div class="wl-type">${e(row.category)} · ${hasSamples?samples.length+t(" 份原文"," documents"):row.origin==="library"?t("人工设计","Editorial"):t("写作结构","Writing structure")}</div>
+    main.innerHTML=`<div class="wl-type">${e(row.category)} · ${hasSamples?samples.length+t(" \u4efd\u539f\u6587"," documents"):row.origin==="library"?t("\u4eba\u5de5\u8bbe\u8ba1","Editorial"):t("\u5199\u4f5c\u7ed3\u6784","Writing structure")}</div>
       <h2 data-i18n-skip>${e(name(row))}</h2><p class="wl-description">${e(row.description||"")}</p>
-      ${row===auto?`<div class="wl-guide">${t("选择研究角度","Select a research lens")}</div>
+      ${row===auto?`<div class="wl-guide">${t("\u9009\u62e9\u7814\u7a76\u89d2\u5ea6","Select a research lens")}</div>
         ${previews.slice(0,2).map(d=>`<button class="wl-lens" type="button" data-preview="${e(d.id)}"><b>${e(d.name)} →</b>${e(d.description)}</button>`).join("")}`:""}
-      ${row.example?`<div class="wl-example"><b>${t("示例问题","Example")}</b> ${e(row.example)}</div>`:""}
-      ${nodes.length?`<nav class="wl-tabs"><button type="button" data-view="path" aria-pressed="${view==="path"}">${hasSamples?t("原文结构","Sources"):t("写作章节","Sections")}</button>
-      <button type="button" data-view="edges" aria-pressed="${view==="edges"}">${t("全部转移","Transitions")}</button>
-      <small>${count} ${t("章","sections")} · ${edges.length} ${t("条转移","edges")}</small></nav>
+      ${row.example?`<div class="wl-example"><b>${t("\u793a\u4f8b\u95ee\u9898","Example")}</b> ${e(row.example)}</div>`:""}
+      ${nodes.length?`<nav class="wl-tabs"><button type="button" data-view="path" aria-pressed="${view==="path"}">${hasSamples?t("\u539f\u6587\u7ed3\u6784","Sources"):t("\u5199\u4f5c\u7ae0\u8282","Sections")}</button>
+      <button type="button" data-view="edges" aria-pressed="${view==="edges"}">${t("\u5168\u90e8\u8f6c\u79fb","Transitions")}</button>
+      <small>${count} ${t("\u7ae0","sections")} · ${edges.length} ${t("\u6761\u8f6c\u79fb","edges")}</small></nav>
       ${row.method?`<p class="wl-method">${e(row.method)}</p>`:""}
-      ${view==="path"?source+`<ol>${sequence}</ol>`:(hasSamples?`<p class="wl-method">${t("右侧为出现该相邻转移的文档数 / 样本总数。","Supporting documents / total samples.")}</p>`:"")+transitions}`
-        :row.origin==="system"?`<p>${graph?.error?t("此模板暂无缓存预览。","No cached preview."):t("读取原有结构…","Loading…")}</p>`:""}`;
+      ${view==="path"?source+`<ol>${sequence}</ol>`:(hasSamples?`<p class="wl-method">${t("\u53f3\u4fa7\u4e3a\u51fa\u73b0\u8be5\u76f8\u90bb\u8f6c\u79fb\u7684\u6587\u6863\u6570 / \u6837\u672c\u603b\u6570。","Supporting documents / total samples.")}</p>`:"")+transitions}`
+        :row.origin==="system"?`<p>${graph?.error?t("\u6b64\u6a21\u677f\u6682\u65e0\u7f13\u5b58\u9884\u89c8。","No cached preview."):t("\u8bfb\u53d6\u539f\u6709\u7ed3\u6784…","Loading…")}</p>`:""}`;
     main.scrollTop=0;
-    foot.innerHTML=`${row.origin==="library"||row.origin==="uploaded-template"?`<button type="button" data-act="copy">${t("复制到我的 DFA","Copy to My DFA")}</button>`:""}
-        <span></span>${row.id==="library:nvda"?`<button type="button" data-act="offline" title="${t("只使用本地快照，跳过外部补充接口和远程模型","Use only the local snapshot. Skip supplemental APIs and remote models.")}">${t("填入示例并切换离线","Use offline example")}</button>`:""}${row.example?`<button type="button" data-act="example">${t("使用并填入示例","Use with example")}</button>`:""}
-        <button type="button" data-act="apply" class="wl-apply">${canRefineCurrentReport()?t("用原问题新建任务","Reuse question"):t("使用此结构","Use structure")} →</button>`;
+    foot.innerHTML=`${row.origin==="library"||row.origin==="uploaded-template"?`<button type="button" data-act="copy">${t("\u590d\u5236\u5230\u6211\u7684 DFA","Copy to My DFA")}</button>`:""}
+        <span></span>${row.id==="library:nvda"?`<button type="button" data-act="offline" title="${t("\u53ea\u4f7f\u7528\u672c\u5730\u5feb\u7167，\u8df3\u8fc7\u5916\u90e8\u8865\u5145\u63a5\u53e3\u548c\u8fdc\u7a0b\u6a21\u578b","Use only the local snapshot. Skip supplemental APIs and remote models.")}">${t("\u586b\u5165\u793a\u4f8b\u5e76\u5207\u6362\u79bb\u7ebf","Use offline example")}</button>`:""}${row.example?`<button type="button" data-act="example">${t("\u4f7f\u7528\u5e76\u586b\u5165\u793a\u4f8b","Use with example")}</button>`:""}
+        <button type="button" data-act="apply" class="wl-apply">${canRefineCurrentReport()?t("\u7528\u539f\u95ee\u9898\u65b0\u5efa\u4efb\u52a1","Reuse question"):t("\u4f7f\u7528\u6b64\u7ed3\u6784","Use structure")} →</button>`;
     foot.querySelectorAll("button").forEach(btn=>btn.disabled=state.busy);
   }
   function bind() {
-    launch.innerHTML=`<span aria-hidden="true">⇄</span> ${t("切换写作 DFA","Switch writing DFA")}`;
+    launch.innerHTML=`<span aria-hidden="true">⇄</span> ${t("\u5207\u6362\u5199\u4f5c DFA","Switch writing DFA")}`;
     const shortcuts=document.getElementById("writingShortcuts");
-    shortcuts.querySelector("span").textContent=t("快速切换","Quick switch");
-    dialog.innerHTML=`<header><div><strong id="wlTitle">${t("选择写作 DFA","Choose a writing DFA")}</strong>
-      <small>${t("选择章节组织方式，事实由证据接口提供。","Structure guides the report. Evidence supplies its facts.")}</small></div>
+    shortcuts.querySelector("span").textContent=t("\u5feb\u901f\u5207\u6362","Quick switch");
+    dialog.innerHTML=`<header><div><strong id="wlTitle">${t("\u9009\u62e9\u5199\u4f5c DFA","Choose a writing DFA")}</strong>
+      <small>${t("\u9009\u62e9\u7ae0\u8282\u7ec4\u7ec7\u65b9\u5f0f，\u4e8b\u5b9e\u7531\u8bc1\u636e\u63a5\u53e3\u63d0\u4f9b。","Structure guides the report. Evidence supplies its facts.")}</small></div>
       <button type="button" class="lang-compact" data-language-toggle></button>
-      <button type="button" data-act="close" aria-label="${t("关闭","Close")}">×</button></header>
-      <div class="wl-body"><aside><input type="search" aria-label="${t("搜索结构","Search")}" placeholder="${t("搜索领域、机构或作者","Search templates")}" />
+      <button type="button" data-act="close" aria-label="${t("\u5173\u95ed","Close")}">×</button></header>
+      <div class="wl-body"><aside><input type="search" aria-label="${t("\u641c\u7d22\u7ed3\u6784","Search")}" placeholder="${t("\u641c\u7d22\u9886\u57df、\u673a\u6784\u6216\u4f5c\u8005","Search templates")}" />
       <div class="wl-rows"></div></aside><section class="wl-main" tabindex="0"></section></div>
       <footer class="wl-actions"></footer>`;
     dialog.querySelector(".wl-body > aside").append(shortcuts);
-    launch.title=t("切换写作 DFA","Switch writing DFA");
+    launch.title=t("\u5207\u6362\u5199\u4f5c DFA","Switch writing DFA");
     const revision=document.getElementById("revisionDfaSwitch");
-    revision.textContent=t("⇄ 换结构再试","⇄ Reuse question");
+    revision.textContent=t("⇄ \u6362\u7ed3\u6784\u518d\u8bd5","⇄ Reuse question");
     revision.onclick=launch.onclick=browse.onclick=()=>open();
     choice.onclick=event=>{
       const btn=event.target.closest("[data-library-open]");
@@ -274,68 +274,68 @@ function englishWritingPreview(row) {
   if(!profile) return row;
   const [nameEn,descriptionEn,example,methodEn]=profile;
   const section={
-    "政策目标与问题":["Policy objectives","Introduce the employment and price stability goals."],
-    "经济现状":["Economic conditions","Describe activity using released data."],
-    "劳动力市场":["Labor market","Compare payroll growth and unemployment."],
-    "通胀机制":["Inflation drivers","Compare headline and core inflation to identify price pressures."],
-    "风险权衡":["Balance of risks","Consider the risks of acting too soon or too late."],
-    "政策取向":["Policy stance","Separate announced decisions from possible next steps."],
-    "历史经验与框架":["Historical perspective","Check whether historical comparisons fit the current evidence."],
-    "总结与观察重点":["Conclusions and indicators","Identify what to monitor and what might change the assessment."],
-    "行情回顾":["Stock performance","Check dates, currency, volume and price changes."],
-    "经营与业务驱动":["Business drivers","Review product demand and competitive conditions."],
-    "财报与盈利质量":["Earnings quality","Check the fiscal period, release date, revenue and net income."],
-    "事件与催化因素":["Events","Check the sequence of news and filings against the price series."],
-    "估值与利率敏感性":["Valuation","Check rates and earnings inputs before computing multiples."],
-    "风险与跟踪指标":["Risks and indicators","Identify developments that could change the assessment."],
-    "宏观环境":["Economic backdrop","Distinguish the reference period from the release date."],
-    "通胀与利率":["Inflation and rates","Compare CPI, employment and Treasury yields."],
-    "政策事件":["Policy events","Check source dates and distinguish decisions from expectations."],
-    "个股行情对照":["Stock comparison","Align observations by trading date."],
-    "传导机制与风险":["Transmission and risks","Consider discount rates, demand and company news."],
-    "结论与观察条件":["Assessment","State what the evidence supports and what to check next."],
-    "疾病负担":["Disease burden","Specify year and population."],
-    "疾病概述":["Overview","Explain the condition in general terms."],
-    "人群影响":["Population impact","Describe effects on daily life and access to care."],
-    "风险因素":["Risk factors","Distinguish associations from causes."],
-    "常见表现":["Symptoms","Explain the limits of symptom-based assessment."],
-    "疾病分型":["Types","Distinguish the main forms of the condition."],
-    "诊疗原则":["Management principles","Summarize public health guidance without individual prescriptions."],
-    "预防与自我管理":["Prevention and self-care","Describe modifiable factors and long-term management."],
-    "并发症":["Complications","Identify organs that may be affected."],
-    "公共卫生措施":["Public health measures","Identify agency actions and their intended population."],
-    "案情与程序":["Facts and procedure","Identify jurisdiction, docket and procedural posture."],
-    "裁判要旨":["Holding","Clarify the scope of the decision."],
-    "适用规则":["Applicable law","Identify the copyright rules applied by the court."],
-    "争点与论证":["Issues and reasoning","Connect material facts to the majority’s analysis."],
-    "协同意见":["Concurrence","Identify any distinct reasoning in support of the outcome."],
-    "反对意见":["Dissent","Explain why dissenting justices disagreed."],
-    "区域与时段概览":["Area and period","Define geographic coverage, dates and data type."],
-    "气温变化":["Temperature","Compare monthly mean temperatures by city in Celsius."],
-    "降水与降雪":["Precipitation and snow","Report precipitation in mm and snowfall in cm."],
-    "灾害损失":["Disaster impacts","Require independent loss data."],
-    "显著天气过程":["Notable events","Compare peak daily precipitation and dates."],
-    "干旱状况":["Drought","Use independent drought monitoring data."],
-    "后期展望":["Outlook","Require a dated forecast and validity period."],
-    "形势概览":["Overview","Set out the economic context and assessment date."],
-    "经济活动":["Economic activity","Review growth, employment and demand."],
-    "通胀走势":["Inflation","Compare headline and core indicators by month."],
-    "风险评估":["Risk assessment","Assess risks to growth and inflation separately."],
-    "金融与货币条件":["Financial conditions","Review credit and financing costs."],
-    "货币政策决定":["Policy decisions","Separate announced policy from market expectations."],
-    "综合结论":["Assessment","Summarize the data and risks independently."],
-    "季度业绩摘要":["Quarterly results","Identify revenue and net income for the fiscal quarter."],
-    "财务指标对照":["Financial measures","Separate GAAP and non-GAAP figures."],
-    "业绩指引":["Guidance","Identify the period covered by management guidance."],
-    "业务进展":["Business highlights","Review product and partnership announcements."],
-    "数据中心业务":["Data center","Check segment results in the release."],
-    "游戏与专业可视化":["Gaming and visualization","Report each business separately."],
-    "汽车与机器人":["Automotive and robotics","Check company updates."],
-    "财务口径说明":["Accounting notes","Explain adjustments and comparability."]
+    "\u653f\u7b56\u76ee\u6807\u4e0e\u95ee\u9898":["Policy objectives","Introduce the employment and price stability goals."],
+    "\u7ecf\u6d4e\u73b0\u72b6":["Economic conditions","Describe activity using released data."],
+    "\u52b3\u52a8\u529b\u5e02\u573a":["Labor market","Compare payroll growth and unemployment."],
+    "\u901a\u80c0\u673a\u5236":["Inflation drivers","Compare headline and core inflation to identify price pressures."],
+    "\u98ce\u9669\u6743\u8861":["Balance of risks","Consider the risks of acting too soon or too late."],
+    "\u653f\u7b56\u53d6\u5411":["Policy stance","Separate announced decisions from possible next steps."],
+    "\u5386\u53f2\u7ecf\u9a8c\u4e0e\u6846\u67b6":["Historical perspective","Check whether historical comparisons fit the current evidence."],
+    "\u603b\u7ed3\u4e0e\u89c2\u5bdf\u91cd\u70b9":["Conclusions and indicators","Identify what to monitor and what might change the assessment."],
+    "\u884c\u60c5\u56de\u987e":["Stock performance","Check dates, currency, volume and price changes."],
+    "\u7ecf\u8425\u4e0e\u4e1a\u52a1\u9a71\u52a8":["Business drivers","Review product demand and competitive conditions."],
+    "\u8d22\u62a5\u4e0e\u76c8\u5229\u8d28\u91cf":["Earnings quality","Check the fiscal period, release date, revenue and net income."],
+    "\u4e8b\u4ef6\u4e0e\u50ac\u5316\u56e0\u7d20":["Events","Check the sequence of news and filings against the price series."],
+    "\u4f30\u503c\u4e0e\u5229\u7387\u654f\u611f\u6027":["Valuation","Check rates and earnings inputs before computing multiples."],
+    "\u98ce\u9669\u4e0e\u8ddf\u8e2a\u6307\u6807":["Risks and indicators","Identify developments that could change the assessment."],
+    "\u5b8f\u89c2\u73af\u5883":["Economic backdrop","Distinguish the reference period from the release date."],
+    "\u901a\u80c0\u4e0e\u5229\u7387":["Inflation and rates","Compare CPI, employment and Treasury yields."],
+    "\u653f\u7b56\u4e8b\u4ef6":["Policy events","Check source dates and distinguish decisions from expectations."],
+    "\u4e2a\u80a1\u884c\u60c5\u5bf9\u7167":["Stock comparison","Align observations by trading date."],
+    "\u4f20\u5bfc\u673a\u5236\u4e0e\u98ce\u9669":["Transmission and risks","Consider discount rates, demand and company news."],
+    "\u7ed3\u8bba\u4e0e\u89c2\u5bdf\u6761\u4ef6":["Assessment","State what the evidence supports and what to check next."],
+    "\u75be\u75c5\u8d1f\u62c5":["Disease burden","Specify year and population."],
+    "\u75be\u75c5\u6982\u8ff0":["Overview","Explain the condition in general terms."],
+    "\u4eba\u7fa4\u5f71\u54cd":["Population impact","Describe effects on daily life and access to care."],
+    "\u98ce\u9669\u56e0\u7d20":["Risk factors","Distinguish associations from causes."],
+    "\u5e38\u89c1\u8868\u73b0":["Symptoms","Explain the limits of symptom-based assessment."],
+    "\u75be\u75c5\u5206\u578b":["Types","Distinguish the main forms of the condition."],
+    "\u8bca\u7597\u539f\u5219":["Management principles","Summarize public health guidance without individual prescriptions."],
+    "\u9884\u9632\u4e0e\u81ea\u6211\u7ba1\u7406":["Prevention and self-care","Describe modifiable factors and long-term management."],
+    "\u5e76\u53d1\u75c7":["Complications","Identify organs that may be affected."],
+    "\u516c\u5171\u536b\u751f\u63aa\u65bd":["Public health measures","Identify agency actions and their intended population."],
+    "\u6848\u60c5\u4e0e\u7a0b\u5e8f":["Facts and procedure","Identify jurisdiction, docket and procedural posture."],
+    "\u88c1\u5224\u8981\u65e8":["Holding","Clarify the scope of the decision."],
+    "\u9002\u7528\u89c4\u5219":["Applicable law","Identify the copyright rules applied by the court."],
+    "\u4e89\u70b9\u4e0e\u8bba\u8bc1":["Issues and reasoning","Connect material facts to the majority’s analysis."],
+    "\u534f\u540c\u610f\u89c1":["Concurrence","Identify any distinct reasoning in support of the outcome."],
+    "\u53cd\u5bf9\u610f\u89c1":["Dissent","Explain why dissenting justices disagreed."],
+    "\u533a\u57df\u4e0e\u65f6\u6bb5\u6982\u89c8":["Area and period","Define geographic coverage, dates and data type."],
+    "\u6c14\u6e29\u53d8\u5316":["Temperature","Compare monthly mean temperatures by city in Celsius."],
+    "\u964d\u6c34\u4e0e\u964d\u96ea":["Precipitation and snow","Report precipitation in mm and snowfall in cm."],
+    "\u707e\u5bb3\u635f\u5931":["Disaster impacts","Require independent loss data."],
+    "\u663e\u8457\u5929\u6c14\u8fc7\u7a0b":["Notable events","Compare peak daily precipitation and dates."],
+    "\u5e72\u65f1\u72b6\u51b5":["Drought","Use independent drought monitoring data."],
+    "\u540e\u671f\u5c55\u671b":["Outlook","Require a dated forecast and validity period."],
+    "\u5f62\u52bf\u6982\u89c8":["Overview","Set out the economic context and assessment date."],
+    "\u7ecf\u6d4e\u6d3b\u52a8":["Economic activity","Review growth, employment and demand."],
+    "\u901a\u80c0\u8d70\u52bf":["Inflation","Compare headline and core indicators by month."],
+    "\u98ce\u9669\u8bc4\u4f30":["Risk assessment","Assess risks to growth and inflation separately."],
+    "\u91d1\u878d\u4e0e\u8d27\u5e01\u6761\u4ef6":["Financial conditions","Review credit and financing costs."],
+    "\u8d27\u5e01\u653f\u7b56\u51b3\u5b9a":["Policy decisions","Separate announced policy from market expectations."],
+    "\u7efc\u5408\u7ed3\u8bba":["Assessment","Summarize the data and risks independently."],
+    "\u5b63\u5ea6\u4e1a\u7ee9\u6458\u8981":["Quarterly results","Identify revenue and net income for the fiscal quarter."],
+    "\u8d22\u52a1\u6307\u6807\u5bf9\u7167":["Financial measures","Separate GAAP and non-GAAP figures."],
+    "\u4e1a\u7ee9\u6307\u5f15":["Guidance","Identify the period covered by management guidance."],
+    "\u4e1a\u52a1\u8fdb\u5c55":["Business highlights","Review product and partnership announcements."],
+    "\u6570\u636e\u4e2d\u5fc3\u4e1a\u52a1":["Data center","Check segment results in the release."],
+    "\u6e38\u620f\u4e0e\u4e13\u4e1a\u53ef\u89c6\u5316":["Gaming and visualization","Report each business separately."],
+    "\u6c7d\u8f66\u4e0e\u673a\u5668\u4eba":["Automotive and robotics","Check company updates."],
+    "\u8d22\u52a1\u53e3\u5f84\u8bf4\u660e":["Accounting notes","Explain adjustments and comparability."]
   };
   const label=s=>section[s]?.[0] || s;
   return {...row,nameEn,descriptionEn,methodEn,example,
     nodes:row.nodes.map((n,i)=>({...n,label:i?label(n.label):"Start",guideline:section[n.label]?.[1]||""})),
-    edges:row.edges.map(edge=>({...edge,condition_label:edge.condition_label?.startsWith("转入")?"Next":edge.condition_label})),
+    edges:row.edges.map(edge=>({...edge,condition_label:edge.condition_label?.startsWith("\u8f6c\u5165")?"Next":edge.condition_label})),
     samples:row.samples.map(s=>({...s,path:s.path.map(label)}))};
 }

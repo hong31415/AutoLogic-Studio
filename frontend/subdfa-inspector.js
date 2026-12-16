@@ -7,16 +7,16 @@ const subDfaInspector = (() => {
   const unique=xs=>[...new Set(xs)];
   const set=xs=>"{"+unique(xs).join(", ")+"}";
   const stageNames={
-    entry:["入口","Entry"],material:["材料要求","Materials"],evidence:["证据汇合","Evidence"],
-    event:["事件","Event"],condition:["转移条件","Condition"],generation:["生成","Draft"],
-    validation:["复核","Review"],output:["输出","Output"]
+    entry:["\u5165\u53e3","Entry"],material:["\u6750\u6599\u8981\u6c42","Materials"],evidence:["\u8bc1\u636e\u6c47\u5408","Evidence"],
+    event:["\u4e8b\u4ef6","Event"],condition:["\u8f6c\u79fb\u6761\u4ef6","Condition"],generation:["\u751f\u6210","Draft"],
+    validation:["\u590d\u6838","Review"],output:["\u8f93\u51fa","Output"]
   };
   function stage(s) {return stageNames[s.stage]?t(...stageNames[s.stage]):s.stage;}
   function available(n) {return !!n?.def?.internal_dfa?.states?.length;}
   function outerEdge(graph,n,s) {
     // Only an unambiguous, direction-specific predicate can link the two layers.
     if(s.stage!=="condition" || !s.detail) return;
-    const incoming=/^进入条件/.test(s.label), outgoing=/^离开条件/.test(s.label);
+    const incoming=/^\u8fdb\u5165\u6761\u4ef6/.test(s.label), outgoing=/^\u79bb\u5f00\u6761\u4ef6/.test(s.label);
     if(!incoming && !outgoing) return;
     const matches=[...graph.edges.values()].filter(e=>e.predicate===s.detail &&
       (incoming?e.target===n.id:e.source===n.id) && graph.nodes.has(e.source));
@@ -76,8 +76,8 @@ const subDfaInspector = (() => {
       h=72+Math.max(7,groups[1].length,groups[3].length,groups[4].length*2)*pitch;
       const narrow=width<875;
       const sizes=narrow?[92,128,100,225,120]:[112,156,126,274,156];
-      const names=[t("输入","Input"),t("材料要求","Requirements"),t("证据汇合","Merge"),
-        t("事件与条件","Events & guards"),t("生成与复核","Draft & review")];
+      const names=[t("\u8f93\u5165","Input"),t("\u6750\u6599\u8981\u6c42","Requirements"),t("\u8bc1\u636e\u6c47\u5408","Merge"),
+        t("\u4e8b\u4ef6\u4e0e\u6761\u4ef6","Events & guards"),t("\u751f\u6210\u4e0e\u590d\u6838","Draft & review")];
       const gap=Math.max(narrow?35:48,Math.min(84,(width-42-sizes.reduce((a,b)=>a+b,0))/4));
       let x=20;
       groups.forEach((group,i)=>{
@@ -122,18 +122,18 @@ const subDfaInspector = (() => {
       const big=h>45;
       let name=n.label;
       if(n.stage==="condition") {
-        if(/^进入条件/.test(name)) name=name.replace(/^进入条件\s*·\s*/,t("入 · ","In · ")).replace(/，转入“.+”$/,"");
-        else name=name.replace(/^离开条件\s*·\s*/,t("出 · ","Out · ")).replace(/，转入“(.+)”$/,"→$1");
+        if(/^\u8fdb\u5165\u6761\u4ef6/.test(name)) name=name.replace(/^\u8fdb\u5165\u6761\u4ef6\s*·\s*/,t("\u5165 · ","In · ")).replace(/，\u8f6c\u5165“.+”$/,"");
+        else name=name.replace(/^\u79bb\u5f00\u6761\u4ef6\s*·\s*/,t("\u51fa · ","Out · ")).replace(/，\u8f6c\u5165“(.+)”$/,"→$1");
       }
       if(IS_ENGLISH) {
         const fixed={entry:"Entry",evidence:"Merge & check",validation:"Citation review",generation:"Draft",output:"Output"};
         const material=n.stage==="material" && /\(([^()]+)\)$/.exec(n.detail)?.[1];
         if(n.stage==="condition" && n.detail && n.detail!=="historical condition") {
-          name=(/^进入条件/.test(n.label)?"In · ":"Out · ")+n.detail+(n.outer?" → "+n.outer.target:"");
+          name=(/^\u8fdb\u5165\u6761\u4ef6/.test(n.label)?"In · ":"Out · ")+n.detail+(n.outer?" → "+n.outer.target:"");
         } else name=fixed[n.stage] || material || (n.stage==="event"?n.detail:name);
       }
-      if(big && n.stage==="evidence") name=t("汇合与校验","Merge & check");
-      if(big && n.stage==="output") name=t("输出与传递","Output");
+      if(big && n.stage==="evidence") name=t("\u6c47\u5408\u4e0e\u6821\u9a8c","Merge & check");
+      if(big && n.stage==="output") name=t("\u8f93\u51fa\u4e0e\u4f20\u9012","Output");
       const label=shorten(name,(w-(big?15:54))/13);
       return `<g class="si-node si-${esc(n.stage)}" transform="translate(${x},${y})" role="button" tabindex="0" data-inside="${esc(n.id)}" aria-label="${esc(full)}">
         <title>${esc(full)}</title><rect width="${w}" height="${h}" rx="8"/>
@@ -177,13 +177,13 @@ const subDfaInspector = (() => {
   }
   function matchInfo(n) {
     const score=n.match?.score ?? n.match?.similarity;
-    return exists(score)?t("匹配分 ","Match ")+Number(score).toFixed(3):"";
+    return exists(score)?t("\u5339\u914d\u5206 ","Match ")+Number(score).toFixed(3):"";
   }
   function evidence(n) {
     if(!n.row?.cards.length) return "";
     const info=new Map();
     for(const card of n.row.cards) info.set(card.type,(info.get(card.type)||0)+1);
-    return `<div class="si-bound"><span>${t("所在状态的证据","Parent evidence")} · ${esc(n.label)}</span>
+    return `<div class="si-bound"><span>${t("\u6240\u5728\u72b6\u6001\u7684\u8bc1\u636e","Parent evidence")} · ${esc(n.label)}</span>
       ${[...info].map(([type,num])=>`<button type="button" data-bind-open="${n.row.i}" data-bind-type="${esc(type)}">${esc(bindingView.typeLabel(type))} ${num} ↗</button>`).join("")}</div>`;
   }
   function innerDetail(m,graph,kind) {
@@ -194,30 +194,30 @@ const subDfaInspector = (() => {
     const condition=e?e.condition:stage(s);
     const note=e?e.from.label+" → "+e.to.label:s.detail;
     const support=(e||s).support_documents;
-    const related=ext?`<button type="button" data-outer="${esc(ext.id)}">${t("外层同一条件","Same outer predicate")} · ${esc(ext.id)}　${esc(graph.nodes.get(ext.source).label)} → ${esc(ext.name)}　${kind(ext)} ↗</button>`:"";
+    const related=ext?`<button type="button" data-outer="${esc(ext.id)}">${t("\u5916\u5c42\u540c\u4e00\u6761\u4ef6","Same outer predicate")} · ${esc(ext.id)}　${esc(graph.nodes.get(ext.source).label)} → ${esc(ext.name)}　${kind(ext)} ↗</button>`:"";
     const labels={
-      "required binding":["要求绑定这类材料","This material is required"],
-      "binding ready":["材料绑定就绪后进入汇合","Merge once the binding is ready"],
-      "context ready":["上下文就绪","Context ready"],
-      "evidence ready":["证据准备完成","Evidence ready"],
-      "branch accepted":["分支通过后交给生成状态","Pass the accepted branch to drafting"],
-      "draft ready":["草稿完成后进入复核","Review the completed draft"],
-      "validation passed":["复核通过后输出","Output after a successful review"]
+      "required binding":["\u8981\u6c42\u7ed1\u5b9a\u8fd9\u7c7b\u6750\u6599","This material is required"],
+      "binding ready":["\u6750\u6599\u7ed1\u5b9a\u5c31\u7eea\u540e\u8fdb\u5165\u6c47\u5408","Merge once the binding is ready"],
+      "context ready":["\u4e0a\u4e0b\u6587\u5c31\u7eea","Context ready"],
+      "evidence ready":["\u8bc1\u636e\u51c6\u5907\u5b8c\u6210","Evidence ready"],
+      "branch accepted":["\u5206\u652f\u901a\u8fc7\u540e\u4ea4\u7ed9\u751f\u6210\u72b6\u6001","Pass the accepted branch to drafting"],
+      "draft ready":["\u8349\u7a3f\u5b8c\u6210\u540e\u8fdb\u5165\u590d\u6838","Review the completed draft"],
+      "validation passed":["\u590d\u6838\u901a\u8fc7\u540e\u8f93\u51fa","Output after a successful review"]
     };
     const link=edge=>`<button type="button" data-inner-edge="${edge.id}" aria-pressed="${edge===e}">
       <b>${esc(edge.source)} → ${esc(edge.target)}</b><span>${esc(edge.condition || "—")}</span></button>`;
     const neighbors=e?[e.from,e.to].map(v=>`<button type="button" data-inside="${esc(v.id)}"><b>${esc(v.id)}</b><span>${esc(v.label)}</span></button>`).join(""):
       [...s.ins,...s.outs].map(link).join("");
     return `<div class="sd-detail">
-      <div class="si-kicker">${e?t("转移逻辑解析","Transition details"):t("内部状态","Internal state")} · ${t("模板定义","Template")}</div>
+      <div class="si-kicker">${e?t("\u8f6c\u79fb\u903b\u8f91\u89e3\u6790","Transition details"):t("\u5185\u90e8\u72b6\u6001","Internal state")} · ${t("\u6a21\u677f\u5b9a\u4e49","Template")}</div>
       <div class="sd-line"><strong>${esc(title)}</strong></div>
       <div class="sd-reason"><b>${esc(condition||"—")}</b><span>${esc(note)}</span></div>
       ${e && Object.hasOwn(labels,condition)?`<p class="si-explain">${t(...labels[condition])}</p>`:""}
-      <div class="sd-metrics">${exists(support)?`<span>${t("历史支持文档","Historical support")} <b>${count(support)}</b></span>`:""}
-        ${!e?`<span>${t("入边","Incoming")} <b>${s.ins.length}</b></span><span>${t("出边","Outgoing")} <b>${s.outs.length}</b></span>`:""}
+      <div class="sd-metrics">${exists(support)?`<span>${t("\u5386\u53f2\u652f\u6301\u6587\u6863","Historical support")} <b>${count(support)}</b></span>`:""}
+        ${!e?`<span>${t("\u5165\u8fb9","Incoming")} <b>${s.ins.length}</b></span><span>${t("\u51fa\u8fb9","Outgoing")} <b>${s.outs.length}</b></span>`:""}
         ${matchInfo(n)?`<span>${esc(n.label)} · ${matchInfo(n)}</span>`:""}</div>
       ${related?`<div class="si-map">${related}</div>`:""}${evidence(n)}
-      </div><div class="sd-adj"><div class="sd-adj-title"><strong>${e?t("关联状态","Connected states"):t("相邻转移","Adjacent transitions")}</strong></div>
+      </div><div class="sd-adj"><div class="sd-adj-title"><strong>${e?t("\u5173\u8054\u72b6\u6001","Connected states"):t("\u76f8\u90bb\u8f6c\u79fb","Adjacent transitions")}</strong></div>
       <div class="si-adjacent">${neighbors || "—"}</div></div>`;
   }
   function outerDetail(n,edge,graph,rule) {
@@ -226,10 +226,10 @@ const subDfaInspector = (() => {
     const check=n.step?.decision?.checks?.find(c=>String(c.edge_id)===edge.id);
     const fields=check?.metric?[check.ticker,check.metric].filter(Boolean).join(" · "):(edge.evidence_schema||[]).join(" · ");
     const props=[
-      [t("条件要求的字段","Condition inputs"),fields],
-      [t("模板常见事件","Template events"),(edge.top_normalized_events||[]).join(" · ")],
-      [t("目标状态","Destination"),target && matchInfo(target)?target.label+" · "+matchInfo(target):""],
-      [t("本次观测","Recorded value"),rule(edge).recorded && n.step?.reason || ""]
+      [t("\u6761\u4ef6\u8981\u6c42\u7684\u5b57\u6bb5","Condition inputs"),fields],
+      [t("\u6a21\u677f\u5e38\u89c1\u4e8b\u4ef6","Template events"),(edge.top_normalized_events||[]).join(" · ")],
+      [t("\u76ee\u6807\u72b6\u6001","Destination"),target && matchInfo(target)?target.label+" · "+matchInfo(target):""],
+      [t("\u672c\u6b21\u89c2\u6d4b","Recorded value"),rule(edge).recorded && n.step?.reason || ""]
     ];
     const rows=props.filter(([,v])=>v).map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("");
     return rows?`<dl class="si-context">${rows}</dl>`:"";
@@ -240,9 +240,9 @@ const subDfaInspector = (() => {
     if(!items.length) return "";
     const docs=m.def.source_documents;
     const max=Math.max(1,...items.map(v=>v.documents||0));
-    return `<details class="si-panel si-history"><summary>${t("历史写作模式","Historical patterns")} <small>${items.length}</small></summary>
-      <p>${t("历史样本中包含当前状态的章节组合，条形长度按支持文档数比较。","Section patterns containing this state. Bars compare document counts.")}
-      ${docs?t("样本文档共 ","Source documents ")+count(docs):""}</p>
+    return `<details class="si-panel si-history"><summary>${t("\u5386\u53f2\u5199\u4f5c\u6a21\u5f0f","Historical patterns")} <small>${items.length}</small></summary>
+      <p>${t("\u5386\u53f2\u6837\u672c\u4e2d\u5305\u542b\u5f53\u524d\u72b6\u6001\u7684\u7ae0\u8282\u7ec4\u5408，\u6761\u5f62\u957f\u5ea6\u6309\u652f\u6301\u6587\u6863\u6570\u6bd4\u8f83。","Section patterns containing this state. Bars compare document counts.")}
+      ${docs?t("\u6837\u672c\u6587\u6863\u5171 ","Source documents ")+count(docs):""}</p>
       <ol>${items.map(item=>{
         const freq=exists(item.frequency)?(Number(item.frequency)*100).toFixed(2)+"%":"";
         return `<li><div>${(item.states||[]).map(v=>v===m.parent.label?`<mark>${esc(v)}</mark>`:esc(v)).join(" <i>→</i> ")}</div>
@@ -277,19 +277,19 @@ const subDfaInspector = (() => {
     const equations=[...groups.values()].map(g=>det?`δ(${g.id}, ${g.label}) = ${g.targets[0]}`:
       `(${g.id}, ${g.label}) → ${set(g.targets)}`);
     const row=(a,b)=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`;
-    const missing=t("未单独记录","Not separately recorded");
+    const missing=t("\u672a\u5355\u72ec\u8bb0\u5f55","Not separately recorded");
     const explicitF=conf && Array.isArray(conf.final_states) && !graph.pending && graph.a.report_status!=="blocked" &&
       ![...graph.nodes.values()].some(n=>n.stop);
-    return `<details class="si-panel si-formal"><summary>${t("形式化定义","Formal definition")}　<small>M = (Q, Σ, δ, q₀, F)</small></summary>
-      <p>${m?t("内部模板只记录条件标签。同一标签可连接多个目标，以下按转移关系列出。","The template records labels only. A label can connect several targets, shown as a relation."):
-        graph.pending?t("候选结构，等待本次子图确认。","Provisional structure."):
-        t("只列本次子图的状态和转移。备选分支可在转移矩阵中对照。","Only selected states and edges. Compare alternatives in the matrix.")}</p>
-      <dl>${row("Q · "+t("状态集","States"),set(ids))}
-        ${row("Σ · "+t("输入符号","Alphabet"),encoded?set(symbols):missing)}
-        ${row("q₀ · "+t("入口","Initial"),entry??missing)}
-        ${row("F · "+t("接受状态","Accepting"),explicitF?set(end):missing)}
-        ${m?row(t("模板输出","Template output"),set(end)):""}
-        ${row(det?"δ · "+t("转移函数","Transition function"):t("转移关系","Transition relation"),equations.join("\n") || "∅")}</dl></details>`;
+    return `<details class="si-panel si-formal"><summary>${t("\u5f62\u5f0f\u5316\u5b9a\u4e49","Formal definition")}　<small>M = (Q, Σ, δ, q₀, F)</small></summary>
+      <p>${m?t("\u5185\u90e8\u6a21\u677f\u53ea\u8bb0\u5f55\u6761\u4ef6\u6807\u7b7e。\u540c\u4e00\u6807\u7b7e\u53ef\u8fde\u63a5\u591a\u4e2a\u76ee\u6807，\u4ee5\u4e0b\u6309\u8f6c\u79fb\u5173\u7cfb\u5217\u51fa。","The template records labels only. A label can connect several targets, shown as a relation."):
+        graph.pending?t("\u5019\u9009\u7ed3\u6784，\u7b49\u5f85\u672c\u6b21\u5b50\u56fe\u786e\u8ba4。","Provisional structure."):
+        t("\u53ea\u5217\u672c\u6b21\u5b50\u56fe\u7684\u72b6\u6001\u548c\u8f6c\u79fb。\u5907\u9009\u5206\u652f\u53ef\u5728\u8f6c\u79fb\u77e9\u9635\u4e2d\u5bf9\u7167。","Only selected states and edges. Compare alternatives in the matrix.")}</p>
+      <dl>${row("Q · "+t("\u72b6\u6001\u96c6","States"),set(ids))}
+        ${row("Σ · "+t("\u8f93\u5165\u7b26\u53f7","Alphabet"),encoded?set(symbols):missing)}
+        ${row("q₀ · "+t("\u5165\u53e3","Initial"),entry??missing)}
+        ${row("F · "+t("\u63a5\u53d7\u72b6\u6001","Accepting"),explicitF?set(end):missing)}
+        ${m?row(t("\u6a21\u677f\u8f93\u51fa","Template output"),set(end)):""}
+        ${row(det?"δ · "+t("\u8f6c\u79fb\u51fd\u6570","Transition function"):t("\u8f6c\u79fb\u5173\u7cfb","Transition relation"),equations.join("\n") || "∅")}</dl></details>`;
   }
 
   function matrix(graph,m,rule) {
@@ -311,10 +311,10 @@ const subDfaInspector = (() => {
       return `<button type="button" data-${m?"inner-edge":"edge"}="${esc(e.id)}" title="${esc(title)}" aria-label="${esc(title)}"
         class="${m?"si-struct":e.selected&&!graph.pending?"si-picked":"si-alt"}">${esc(text)}</button>`;
     };
-    return `<details class="si-panel si-matrix"><summary>${t("状态转移矩阵","Transition matrix")} <small>${ids.length} × ${columns.length}</small></summary>
-      <p>${t("行是起点，列是目标。点击有连线的格子查看转移条件。","Rows are sources, columns are targets. Select a populated cell to inspect the guard.")}
-      ${!m && !graph.pending?t("绿色为已选，灰色为其他分支。","Green marks selected edges. Gray marks alternatives."):""}</p>
-      <div class="si-grid"><table><thead><tr><th>${t("起点 ↓　目标 →","From ↓　To →")}</th>
+    return `<details class="si-panel si-matrix"><summary>${t("\u72b6\u6001\u8f6c\u79fb\u77e9\u9635","Transition matrix")} <small>${ids.length} × ${columns.length}</small></summary>
+      <p>${t("\u884c\u662f\u8d77\u70b9，\u5217\u662f\u76ee\u6807。\u70b9\u51fb\u6709\u8fde\u7ebf\u7684\u683c\u5b50\u67e5\u770b\u8f6c\u79fb\u6761\u4ef6。","Rows are sources, columns are targets. Select a populated cell to inspect the guard.")}
+      ${!m && !graph.pending?t("\u7eff\u8272\u4e3a\u5df2\u9009，\u7070\u8272\u4e3a\u5176\u4ed6\u5206\u652f。","Green marks selected edges. Gray marks alternatives."):""}</p>
+      <div class="si-grid"><table><thead><tr><th>${t("\u8d77\u70b9 ↓　\u76ee\u6807 →","From ↓　To →")}</th>
         ${columns.map(id=>`<th title="${esc(label(id))}">${esc(id)}</th>`).join("")}</tr></thead>
         <tbody>${ids.map(id=>`<tr><th title="${esc(label(id))}">${esc(id)}　${esc(label(id))}</th>
           ${columns.map(target=>`<td>${(cells.get(JSON.stringify([id,target]))||[]).map(cell).join("")||"·"}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
