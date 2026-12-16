@@ -1,0 +1,215 @@
+/* All four DFA workspaces share the browser viewport, including on short screens. */
+dialog:is(.my-dfa-modal,.upload-dfa-modal,.global-dfa,.wl-dialog) {
+  position:fixed; inset:0; width:100%; height:100vh; height:100dvh; max-width:none; max-height:none;
+  margin:0; padding:0; border:0; border-radius:0; box-shadow:none; overscroll-behavior:contain;
+}
+body:has(dialog[open]) { overflow:hidden }
+.my-dfa-modal,.upload-dfa-modal { color:var(--ink); font-size:14px; }
+:is(.my-dfa-modal,.upload-dfa-modal) > header {
+  padding:14px 22px; align-items:center; gap:12px; background:#fff;
+}
+:is(.my-dfa-modal,.upload-dfa-modal) > header > div {
+  display:flex; gap:10px 20px; flex-wrap:wrap; align-items:baseline; min-width:0;
+}
+:is(.my-dfa-modal,.upload-dfa-modal) > header .pane-kicker { display:none }
+:is(.my-dfa-modal,.upload-dfa-modal) > header h2 { margin:0; font-size:23px; }
+:is(.my-dfa-modal,.upload-dfa-modal) > header p { margin:0; font-size:14px; overflow-wrap:anywhere }
+:is(.my-dfa-modal,.upload-dfa-modal) > header .icon-button { flex:none; width:38px; height:38px; font-size:22px }
+.my-dfa-library, .my-dfa-inspector, .upload-library-panel, .upload-builder-panel {
+  scrollbar-width:thin; scrollbar-color:#c4d2cc transparent; overscroll-behavior:contain;
+}
+.my-dfa-layout,.my-dfa-workspace,.upload-dfa-layout { grid-template-rows:minmax(0,1fr) }
+.my-dfa-empty { min-height:0; height:100%; overflow:auto }
+.my-dfa-empty p { max-width:540px }
+.my-dfa-editor-toolbar { gap:12px; align-items:center; }
+.my-dfa-editor-toolbar label { display:flex; align-items:center; gap:12px }
+.my-dfa-editor-toolbar label span { flex:none }
+.my-dfa-editor-toolbar input { min-width:0; font-size:15px }
+.my-dfa-editor-toolbar > div { flex:none; flex-wrap:wrap }
+.my-dfa-editor-toolbar button { padding-inline:15px }
+.my-dfa-metrics > div { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline; background:#f9fbfa }
+.my-dfa-metrics strong { margin:0; overflow-wrap:anywhere; font-size:14px }
+.my-dfa-metrics span { font-size:13px }
+.my-dfa-list button,.my-dfa-list,.my-dfa-library,.my-dfa-inspector,.my-dfa-node-editor label,
+.my-dfa-edge-editor,.my-dfa-edge-list article,.my-dfa-node-editor > header > div,
+.upload-builder-fields label,.upload-library-toolbar label,.upload-dfa-library,.upload-library-group,
+.upload-library-card,.upload-dfa-modal :is(select,input),.my-dfa-modal :is(select,input) { min-width:0 }
+.my-dfa-list button { padding:13px 12px; gap:6px }
+.my-dfa-list button strong,.my-dfa-list button span,.upload-library-card > header strong,
+.upload-dfa-preview > header strong { white-space:normal; overflow-wrap:anywhere }
+.my-dfa-note { padding:8px 18px; line-height:1.45 }
+.my-dfa-inspector { scroll-padding-top:64px; overflow-wrap:anywhere }
+.my-dfa-inspector [hidden] { display:none }
+.dfa-inspector-nav { position:sticky; top:0; z-index:1; display:flex; gap:20px; padding:0 18px; background:white; border-bottom:1px solid var(--line) }
+.dfa-inspector-nav button { padding:14px 2px 11px; font:inherit; font-weight:650; border:0; border-bottom:3px solid transparent; background:none; color:#62736e }
+.dfa-inspector-nav button[aria-pressed=true] { color:#05695f; border-color:var(--teal) }
+.my-dfa-node-editor,.my-dfa-edge-editor { padding:18px; gap:16px; border:0 }
+.my-dfa-node-editor > header small,.my-dfa-edge-editor > header small { flex:none }
+.my-dfa-node-editor label { gap:8px }
+.my-dfa-node-editor label > span, .my-dfa-node-editor label small { font-size:13px }
+.my-dfa-node-editor :is(input,textarea),.my-dfa-add-edge :is(input,select) { padding:9px 10px; line-height:1.6; border-radius:7px }
+.my-dfa-section-source select {
+  width:100%; min-width:0; min-height:38px; padding:7px 9px; border-radius:7px;
+  font:inherit; color:#075f59; background:#f2faf8; border:1px solid #a7c8c0;
+}
+.my-dfa-section-source select:focus-visible { outline:2px solid var(--teal); outline-offset:1px }
+.my-dfa-node-editor textarea { min-height:clamp(128px,18vh,260px) }
+.my-dfa-node-editor > button,.my-dfa-add-edge > button { min-height:36px }
+.my-dfa-edge-editor .dfa-priority, .my-dfa-edge-editor .dfa-guard-help { font-size:13px }
+.my-dfa-edge-editor .dfa-guard-help { margin:0 }
+.my-dfa-edge-list article > div { flex-wrap:wrap; justify-content:flex-start; }
+.my-dfa-edge-list article span { white-space:normal; overflow-wrap:anywhere }
+.my-dfa-edge-list article p,.my-dfa-edge-list article strong { font-size:14px }
+.my-dfa-edge-list article:focus-within { border-color:var(--teal); background:var(--teal-soft) }
+.my-dfa-add-edge { padding:0; border:0; gap:9px }
+.my-dfa-add-edge select { font-size:13px }
+.upload-builder-panel,.upload-library-panel { padding:clamp(16px,1.6vw,36px) }
+.upload-dropzone { min-height:clamp(160px,20vh,290px) }
+.upload-card-actions,.upload-builder-heading { flex-wrap:wrap }
+.upload-card-actions button { min-height:34px; font-size:13px }
+.upload-file-list article > span { width:40px; height:32px; font-size:10px }
+.upload-preview-files span,.upload-library-card p,.upload-dfa-modal label { overflow-wrap:anywhere }
+.upload-library-card > header strong { font-size:16px }
+.upload-dfa-preview > header button { flex:none; min-height:32px }
+.upload-card-metrics strong,.upload-preview-metrics strong { font-size:15px }
+.upload-dfa-preview .dfa-board { height:clamp(360px,55dvh,880px) }
+.dfa-board { display:flex; flex-direction:column; min-width:0; min-height:0; background:white; }
+.dfa-board.is-expanded { position:fixed; inset:0; z-index:10; height:auto; width:auto; }
+.dfa-board-controls {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:8px 14px; border-bottom:1px solid var(--line);
+  background:white; flex:none; font-size:13px; color:#455d57;
+}
+.dfa-board-controls strong { margin-right:auto; font-size:14px; color:var(--ink); }
+.dfa-board-controls button { display:inline-grid; place-items:center; padding:5px 10px; min-height:32px;
+  border:1px solid #cddbd7; border-radius:6px; color:#37554d; background:white; font:inherit; font-weight:600; }
+.dfa-board-controls button:is(:hover,:focus-visible) { background:#eaf5f2; color:#05665e; border-color:#8fbdb5 }
+.dfa-board-controls button[data-zoom] { font-size:19px; line-height:1; min-width:32px; padding:3px }
+.dfa-board-controls button[data-expand] { color:#086960; background:#f0f8f5 }
+.dfa-board-controls output { min-width:48px; font-variant-numeric:tabular-nums; text-align:center; }
+.dfa-board :is(.my-dfa-canvas,.upload-preview-canvas) {
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr);
+  min-height:0; min-width:0; flex:1; overflow:auto; padding:0; position:relative;
+  background-color:#f6f9f8; background-image:radial-gradient(#c9d6d2 .9px,transparent .9px); background-size:20px 20px;
+  scrollbar-width:thin; scrollbar-color:#b6cbc4 transparent;
+}
+.dfa-board svg { display:block; max-width:none; min-width:0; min-height:0; margin:auto; user-select:none }
+.dfa-board svg text { pointer-events:none }
+.dfa-board .my-dfa-node-label,.dfa-board .upload-preview-node text.label { font-size:16px; font-weight:700 }
+.dfa-board .my-dfa-node-id,.dfa-board .upload-preview-node text.id { font-size:13px }
+.dfa-board .my-dfa-node-meta { font-size:12px; fill:#4d645e }
+.dfa-board .my-dfa-node.root:not(.active) rect { fill:#ecf5f1 }
+.dfa-board .dfa-connector { fill:none; stroke:#9bb3ab; stroke-width:1.9; }
+.dfa-board .dfa-connector.active,.dfa-board .dfa-connector:hover { stroke:#087d74; stroke-width:2.6 }
+.dfa-board .dfa-connector:hover { stroke-width:4 }
+.dfa-board .dfa-board-help { flex:none; padding:9px 14px; color:#557069; font-size:13px; line-height:1.45; border-top:1px solid var(--line); overflow-wrap:anywhere; max-height:25%; overflow:auto }
+.dfa-board .dfa-board-help:empty { display:none }
+.wl-actions { gap:10px; flex-wrap:wrap }
+.wl-body,.wl-main { min-width:0; }
+@media(min-width:1000px){
+  .wl-dialog button,.wl-dialog input { font-size:15px }
+  .wl-main { padding:clamp(22px,2vw,42px); font-size:16px }
+  .wl-main h2 { font-size:26px }
+  .wl-main :is(.wl-example,.wl-method,.wl-url,.wl-transition,li p) { font-size:15px }
+  .wl-main :is(li small,.wl-type,.wl-tabs small),.wl-rows h4,.wl-dialog > header small { font-size:14px }
+  .wl-dialog > header strong { font-size:21px }
+  .wl-dialog .wl-rows button { padding-block:11px }
+  .wl-main li { padding-bottom:20px }
+  .wl-transition { grid-template-columns:1fr 44px 1fr minmax(150px,.85fr) }
+  .global-dfa-reading { width:100%; }
+  .global-dfa-workspace { grid-template-columns:clamp(235px,18vw,390px) minmax(0,1fr) }
+  .global-dfa-index-list strong,.global-dfa-switch button,.global-dfa-quick-state { font-size:14px }
+  .global-dfa-index-list small,.global-dfa-quick > span { font-size:13px }
+}
+@media(max-width:1120px) {
+  .my-dfa-editor-toolbar { flex-wrap:wrap }
+  .my-dfa-editor-toolbar button { padding-inline:9px; font-size:13px }
+  .my-dfa-layout { grid-template-columns:205px minmax(0,1fr) }
+  .my-dfa-workspace { grid-template-columns:minmax(0,1fr) 315px }
+  .my-dfa-editor-toolbar label { flex-basis:220px }
+  .my-dfa-import,.my-dfa-node-editor,.my-dfa-edge-editor { padding:12px }
+  .dfa-board-controls { padding-inline:10px }
+}
+@media(max-width:940px) {
+  .my-dfa-layout,.upload-dfa-layout { display:block; overflow:auto; }
+  .my-dfa-library { display:flex; align-items:center; max-height:none; border:0; border-bottom:1px solid var(--line); overflow:visible; }
+  .my-dfa-import { display:flex; align-items:center; flex:none; border:0; flex-wrap:wrap; }
+  .my-dfa-import small,.my-dfa-saved > div:first-child { display:none }
+  .my-dfa-saved { min-width:0; padding:6px 10px; flex:1 }
+  .my-dfa-list { display:flex; overflow-x:auto; padding-bottom:3px }
+  .my-dfa-list button { min-width:175px; width:auto; flex:none; max-width:235px }
+  .my-dfa-editor { height:auto }
+  .my-dfa-editor-toolbar label { flex-basis:auto; }
+  .my-dfa-main { overflow:visible }
+  .my-dfa-empty { min-height:260px }
+  .my-dfa-workspace { overflow:visible; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto }
+  .my-dfa-workspace .dfa-board:not(.is-expanded) { height:clamp(350px,58dvh,740px) }
+  .my-dfa-inspector { overflow:visible; border-left:0; border-top:1px solid var(--line) }
+  .my-dfa-note { display:none }
+  .upload-builder-panel,.upload-library-panel { overflow:visible; border:0 }
+  .upload-builder-panel { border-bottom:1px solid var(--line) }
+}
+@media(max-width:700px) {
+  :is(.my-dfa-modal,.upload-dfa-modal)>header { padding:10px 14px; }
+  :is(.my-dfa-modal,.upload-dfa-modal)>header h2 { font-size:19px }
+  :is(.my-dfa-modal,.upload-dfa-modal)>header p { font-size:12px }
+  :is(.my-dfa-modal,.upload-dfa-modal)>header>div { gap:4px }
+  .my-dfa-library { display:block }
+  .my-dfa-import { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; padding-bottom:4px }
+  .my-dfa-import > span { grid-column:1/-1 }
+  .my-dfa-editor-toolbar { padding:12px; gap:10px }
+  .my-dfa-editor-toolbar label { width:100%; flex:0 0 auto }
+  .my-dfa-editor-toolbar > div { gap:5px }
+  .my-dfa-metrics > div { padding:7px 12px; gap:6px }
+  .upload-builder-fields { grid-template-columns:minmax(0,1fr); }
+  .upload-library-toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .upload-library-toolbar button { grid-column:1/-1 }
+  .upload-card-metrics,.upload-preview-metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .dfa-board-controls strong { display:none }
+  .dfa-board-controls { justify-content:center; gap:4px; font-size:12px; padding-inline:4px }
+  .dfa-board-controls button { padding-inline:7px }
+  .wl-main .wl-tabs { flex-wrap:wrap; gap:6px 10px }
+}
+@media(max-height:600px) {
+  :is(.my-dfa-modal,.upload-dfa-modal)>header { padding-block:6px }
+  .my-dfa-note { display:none }
+  .my-dfa-editor-toolbar { padding-block:7px }
+  .my-dfa-metrics { display:none }
+}
+
+/* The composer, sidebar and result shortcuts now use the same full-size picker. */
+.wl-body .wl-rows { flex:1; min-height:0 }
+.wl-shortcuts {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); flex:none;
+  gap:8px; padding:14px; border-top:1px solid var(--line); background:white;
+}
+.wl-shortcuts label { grid-column:1/-1; min-width:0; display:grid; gap:6px; color:#46625b; font-size:13px }
+.wl-shortcuts select { width:100%; min-width:0; padding:8px; border:1px solid var(--line-strong); border-radius:6px; background:white; }
+.wl-shortcuts button { border-color:#9acbc3; background:#f1f9f6; color:#07645a; font-size:13px; padding-inline:6px; }
+.wl-shortcuts button:last-child { border-color:#e2c79d; background:#fff8ec; color:#80581f }
+.global-dfa-index-list { grid-auto-rows:max-content }
+.my-dfa-canvas [data-link] { cursor:pointer }
+.dfa-board .dfa-hit-area { stroke:transparent; stroke-width:10; fill:none; pointer-events:stroke }
+.dfa-board [data-link]:hover .dfa-connector { stroke:#087d74; stroke-width:3.5 }
+.dfa-board .dfa-board-help { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.dfa-board .dfa-board-help:hover { white-space:normal; overflow:auto }
+.dfa-board .is-panning { cursor:grabbing }
+@media(min-width:1500px) {
+  .upload-library-group { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+  .upload-library-group > header { grid-column:1/-1 }
+  .upload-library-card { display:flex; flex-direction:column; padding:17px }
+  .upload-library-card .upload-card-metrics { margin-top:auto; padding-top:12px }
+  .service-pages .ac-workspace { grid-template-columns:clamp(395px,25vw,610px) minmax(0,1fr) }
+  #externalEvidenceSettings .sources-layout { grid-template-columns:minmax(0,1fr) clamp(350px,22vw,530px) }
+}
+@media(max-width:700px) {
+  .wl-body .wl-rows { flex:none }
+  .wl-shortcuts { padding:6px 10px; display:flex; gap:6px; align-items:center }
+  .wl-shortcuts label { flex:1; min-width:0; }
+  .wl-shortcuts label span { display:none }
+  .wl-shortcuts button { flex:none; font-size:12px }
+}
+@media(max-height:525px) {
+  .wl-shortcuts label,.wl-body aside input,.wl-dialog>header small { display:none }
+  .wl-shortcuts { padding-block:5px }
+  .wl-main { padding-top:10px }
+}

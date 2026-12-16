@@ -1,0 +1,99 @@
+.er-receipt {display:flex;align-items:center;flex-wrap:wrap;gap:6px 17px;font-size:12px;color:#415e59;margin:10px 20px 2px}
+.er-receipt>b {color:#0b6c60}
+.er-receipt details {color:#1b6158}
+.er-receipt details[open] {width:100%}
+.er-receipt summary {cursor:pointer}
+.er-receipt p {line-height:1.7;color:#4c635e;max-width:900px;margin:6px 0}
+.er-ranked .bv-receipt {font-size:12px;color:#5d726e;padding-top:1px}
+.er-tier {font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;line-height:1.4}
+.er-tier.er-core {color:#086354;background:#d9f4e9}
+.er-tier.er-support {color:#3658a1;background:#ebf0fc}
+.er-tier.er-background {color:#625780;background:#f0eef8}
+.er-ranked .et-filters {gap:4px;margin-top:7px}
+.er-ranked .et-filters button {padding:4px 6px;font-size:12px;gap:4px}
+.er-ranked .et-filters button[data-et-filter=core][aria-pressed=true] {background:#d9f4e9}
+.er-ranked .et-filters button[data-et-filter=support][aria-pressed=true] {color:#3658a1;background:#ebf0fc;border-color:#c3ceec}
+.er-ranked .et-filters button[data-et-filter=background][aria-pressed=true] {color:#625780;background:#f0eef8;border-color:#d2c7ec}
+.er-ranked .bv-line time {margin-left:auto}
+.er-why {display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;padding:11px 12px;margin:14px 0;border:1px solid #dce9e6;background:#f8fbfa;border-radius:9px;font-size:13px}
+.er-why>span:last-child {width:100%;font-size:12px;line-height:1.6;color:#506864}
+.er-gap {margin:6px 0 0;line-height:1.6;color:#92521a;font-size:12px}
+.er-related {margin:12px 0;font-size:13px;color:#315999}
+.er-related summary {cursor:pointer}
+.er-related button {background:#f5f8fc;border-radius:8px;display:grid;width:100%;gap:4px;line-height:1.6;padding:8px 12px;margin-top:7px;color:#25425b}
+.er-related button:hover {background:#e6effa}
+.er-related button b {font-size:12px;color:#345681}
+.er-ranked .bv-master header {padding:11px 12px;max-height:63%}
+.er-ranked .bv-body {height:clamp(510px,calc(100dvh - 441px),1180px)}
+@container result (max-width:950px) {
+  .er-ranked .bv-body {height:clamp(560px,calc(100dvh - 425px),1050px)}
+  .er-receipt {margin:9px 12px 2px}
+}
+@container result (max-width:665px) {
+  .er-receipt {gap:3px 10px;line-height:1.5}
+  .er-ranked .bv-master header {max-height:64%}
+  .er-ranked .bv-body {height:clamp(545px,calc(100dvh - 452px),920px)}
+}
+
+.er-gap [data-bv-supply] {font-weight:600;color:#00665d;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
+.embedded-browser .bv-header [data-er-wide] {display:inline-flex;color:#096356;border-color:#bfdbd4}
+.bv-header [data-er-wide][aria-pressed=false] span:last-child,
+.bv-header [data-er-wide][aria-pressed=true] span:first-child,
+#currentTurn:not(.er-expanded) [data-er-lang] {display:none}
+#currentTurn.er-expanded .assistant-response {
+  position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;width:100%;max-width:none;
+  height:100dvh;border:0;border-radius:0;overflow:hidden;background:white;
+}
+#currentTurn.er-expanded .assistant-response > :is(.run-header,#stageTiming,#bindingProgress) {display:none}
+#currentTurn.er-expanded .result-tabs {flex:none}
+#currentTurn.er-expanded .result-views {flex:1;min-height:0;overflow:auto;background:#f6f9f8;overscroll-behavior:contain}
+#currentTurn.er-expanded :is(#evidencePanel,#evidenceBrowser,.embedded-browser) {height:100%;display:flex;flex-direction:column}
+#currentTurn.er-expanded :is(#evidenceBrowser,.embedded-browser) {flex:1 0 auto;height:auto}
+#currentTurn.er-expanded #evidencePanel>:not(#evidenceBrowser) {flex:none}
+#currentTurn.er-expanded .embedded-browser .bv-body {flex:1 0 420px;min-height:420px;height:0}
+#currentTurn.er-expanded .embedded-browser>:not(.bv-body) {flex-shrink:0}
+#currentTurn.er-expanded .bv-header {flex-wrap:wrap}
+@container result (max-width:950px) {
+  #currentTurn.er-expanded .embedded-browser .bv-body {min-height:538px}
+}
+
+.er-missing {display:inline-block;padding:2px 5px;font-size:11px;font-style:normal;white-space:nowrap;background:#fff0dc;color:#90501b;border-radius:5px}
+@media (max-height:810px) {
+  @container result (min-width:951px) {
+    #currentTurn.er-expanded .bv-scopes button {padding-block:4px;margin-block:0 2px;gap:6px}
+    #currentTurn.er-expanded .bv-scopes {padding-bottom:3px}
+    #currentTurn.er-expanded .bv-nav h2 {padding:10px 14px 6px}
+    #currentTurn.er-expanded .bv-nav footer {padding:7px 0}
+    #currentTurn.er-expanded .bv-nav footer div {margin-block:5px}
+    #currentTurn.er-expanded .bv-nav footer small {display:none}
+  }
+}
+@container result (min-width:951px) and (max-width:1210px) {
+  .bv-scopes button:has(.er-missing) {flex-wrap:wrap;gap:3px 6px}
+  .bv-scopes .er-missing {order:1}
+}
+
+.bv-header [data-bv-audit] {gap:7px;align-items:center}
+.bv-warning:has([data-bind-open]) {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 14px;padding-block:9px;margin:7px 0}
+.bv-warning [data-bind-open] {color:#80490c;font-weight:650}
+.bv-warning [data-bind-open]:hover {text-decoration:underline}
+.bv-warning:has([data-bind-open]) p {margin:0}
+@container result (max-width:490px) {
+  .bv-header [data-bv-audit] b {display:none}
+}
+
+.bv-scopes button[data-bv-row=rest] {border-top:1px solid #e1eae6;margin-top:7px}
+.et-separator {padding:8px 16px;color:#526962;background:#f3f6f6;border-block:1px solid #e2eae8;font-size:12px;font-weight:600}
+.bv-dialog .et-filters [data-et-filter=cited],.bv-dialog .et-filters [data-et-filter=matched] {color:#4d4397;background:#f3f2fc}
+.bv-dialog .et-filters :is([data-et-filter=cited],[data-et-filter=matched])[aria-pressed=true] {border-color:#b7b0df}
+.bv-dialog .et-mark {padding:2px 5px;background:#f1eefc;border-radius:4px}
+.bv-dialog .bv-related+.bv-related {margin-top:8px}
+.bv-master header .er-gap {margin-top:5px}
+@media (max-height:810px) {
+  @container result (min-width:951px) {
+    #currentTurn.er-expanded .bv-scopes button {padding-block:3px;margin-bottom:1px}
+    #currentTurn.er-expanded .bv-master header {padding-block:8px}
+    #currentTurn.er-expanded .et-filters {margin-top:5px}
+    #currentTurn.er-expanded .bv-filters,#currentTurn.er-expanded .bv-master label {margin-top:6px}
+  }
+}
