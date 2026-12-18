@@ -461,9 +461,8 @@
       const params = new URLSearchParams(path.split("?")[1]);
       const domain = params.get("domain");
       if (domain === "macro" && params.get("language") === "en") {
-        const sample = await loadExample(true);
-        return { domain, template: JSON.parse(JSON.stringify(sample.template)), source: "demo",
-          automaton: {initial_state:"S0"}, training: sample.runtime.induction };
+        if (!window.macroGraph?.template?.nodes?.length) throw new Error("Macro graph unavailable. Reload the page to retry.");
+        return JSON.parse(JSON.stringify(window.macroGraph));
       }
       const template = buildTemplate({ domain, language: params.get("language") });
       return { domain, template, source: "demo", automaton: { initial_state: template.nodes[0]?.id }, training: {} };
