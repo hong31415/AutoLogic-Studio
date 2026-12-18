@@ -1,16 +1,22 @@
 # AutoLogic Studio
 
-[**Explore the interactive demo**](https://hong31415.github.io/AutoLogic-Studio/) &nbsp; · &nbsp; [**Watch the two-minute video**](https://www.youtube.com/watch?v=7jqls7QMEUM) &nbsp; · &nbsp; [Local installation](#quick-start-on-windows) &nbsp; · &nbsp; [MIT License](LICENSE)
+[**Run the Macro DFA**](https://hong31415.github.io/AutoLogic-Studio/execute.html) · [Global graph](https://hong31415.github.io/AutoLogic-Studio/?graph=macro) · [Video](https://www.youtube.com/watch?v=7jqls7QMEUM) · [Installation](#quick-start-on-windows) · [MIT License](LICENSE)
 
-AutoLogic Studio learns how writers organize professional reports. A writing DFA represents recurring sections and the conditions for moving between them. The query narrows the candidate graph. At configured forks, retrieved measurements select the next state. Other transitions follow the chosen structure. The model drafts the resulting sections after routing.
+AutoLogic Studio turns recurring report structures into writing DFAs. The online executor retrieves evidence and writes the current section before checking alternative transitions against the evidence, new text and prior summary. If none is supported, the run stops.
 
-## Open a report in one click
+## Run a decision
 
-Each link opens the original question and its saved result. Select **Evidence links** to inspect the source records, **Sub-DFA** to follow the writing decisions, or **Report** to read the sections. Select **Examples** to return to the gallery. No installation or API key is required.
+[Run NVIDIA vs. Nasdaq](https://hong31415.github.io/AutoLogic-Studio/?example=nvda). Select S5, inspect the two conditions and change the dates to [Nov 23 through Dec 2](https://hong31415.github.io/AutoLogic-Studio/execute.html?window=rise). You can also [remove the evidence](https://hong31415.github.io/AutoLogic-Studio/execute.html?window=missing). Download the trace to check which states were visited.
+
+Pages recomputes the run from four published series. The default local rules require no key. Select an installed on-device model or your own compatible endpoint for LLM writing and selection. The Python backend supports live connectors and model execution. See [execution modes and reproducible tests](ONLINE.md).
+
+## Saved examples
+
+These links inspect archived requests, paths and reports. They are separate from online execution.
 
 | Open example | What to inspect |
 | --- | --- |
-| [**NVIDIA vs. Nasdaq · video example →**](https://hong31415.github.io/AutoLogic-Studio/?example=nvda) | Follow the revised Macro route through seven states and six sections. Compare the [25% cutoff](https://hong31415.github.io/AutoLogic-Studio/?example=nvda&cutoff=25). |
+| [NVIDIA archive](https://hong31415.github.io/AutoLogic-Studio/?example=nvda&mode=replay) | Compare two historical threshold runs using the [25% cutoff](https://hong31415.github.io/AutoLogic-Studio/?example=nvda&cutoff=25). |
 | [ETF holdings →](https://hong31415.github.io/AutoLogic-Studio/?example=etf) | Match a fund's NVIDIA weight to its disclosure date. |
 | [US employment and inflation →](https://hong31415.github.io/AutoLogic-Studio/?example=jobs) | Compare nonfarm payrolls, ADP and CPI release dates. |
 | [Oil and shipping →](https://hong31415.github.io/AutoLogic-Studio/?example=oil) | Compare Brent and WTI with news about the Strait of Hormuz. |
@@ -26,9 +32,7 @@ The report compares the first trading close on November 2 with December 11. NVID
 
 [Watch the request and results](https://www.youtube.com/watch?v=7jqls7QMEUM&t=73s) or [jump to the report](https://www.youtube.com/watch?v=7jqls7QMEUM&t=106s). The recording shows **409 unique evidence items**, **8 states** and **7 sections**. A candidate item can appear in multiple sections. Its presence alone does not establish a citation or a causal link.
 
-**Update to the recorded example.** The earlier video shows a structural transition and an inherited property heading. The current [public rerun](https://hong31415.github.io/AutoLogic-Studio/?example=nvda) uses 143 distinct seed items. For single-stock queries, the built-in Macro template omits the property state before matching. The remaining states use equity-specific instructions.
-
-**Try the decision.** Open Sub-DFA and select External Demand. The two saved backend runs use the same prices and different thresholds. WTI fell 19.97% over the observation window. At 5%, the absolute change opens Prices and Inflation. Choose **Try 25% cutoff** to go directly to Risk Factors. The cutoff is an explicit application rule. It is not learned from historical reports. Pages displays the saved decisions and an edited, source-linked example without calling a live model. See the [evidence guide](EVIDENCE.md) for reproduction steps.
+**Recording and version history.** The video shows an older structural run. A later archive used 143 items and manually configured 5% and 25% thresholds. Neither is a trace of the current model executor. The [current demonstration](ONLINE.md) uses the published transition predicates and shows the writer and selector mode for each run.
 
 ## Running this source release
 
@@ -77,7 +81,7 @@ Personal queries, custom user DFAs, raw corpora, retrieved market data, logs, pe
 
 For the global evidence feeds, example queries, snapshot dates and limitations, see the [evidence guide](EVIDENCE.md).
 
-The static frontend can show an offline demonstration, but live market data and model-generated conclusions require the Python backend. Follow the Windows quick start below to run the complete application. The frontend is served at `http://127.0.0.1:8790/` by default.
+The browser example supports model execution on published data. Install the Python service to use live data sources and custom DFAs. The frontend is served at `http://127.0.0.1:8790/` by default.
 
 ## Quick start on Windows
 

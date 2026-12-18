@@ -4,18 +4,13 @@
 
 ## Follow the NVIDIA example
 
-Open [NVIDIA vs. Nasdaq](https://hong31415.github.io/AutoLogic-Studio/?example=nvda) to see the exact request from the recording. The original recording used a structural path. The public rerun applies the built-in Macro template to a single equity. The property state is excluded before matching, so it cannot return as a connector. Historical templates, custom DFAs and past runs are unchanged.
+[Run the Macro DFA](https://hong31415.github.io/AutoLogic-Studio/execute.html) to recompute the sequence from source observations. The [execution guide](ONLINE.md) explains how to reproduce both price directions, inspect a stopped run and enable the language model. Start with **External Demand** and open the prior summary. A falling oil price alone does not support the price-increase predicate.
 
-1. Open **Evidence links** and compare the stock and benchmark over matching sessions. A record can support several sections but counts only once.
-2. In **Sub-DFA**, open **External Demand**. Both successors are checked against E4, the WTI futures series (CL=F). Its first and last closes are $96.46 and $77.20. The signed return rounds to −19.97%. The comparison uses its magnitude.
-3. At the default **5%** threshold, the absolute return passes the expansion test. The route includes **Prices and Inflation**, then **Risk Factors**. Choose [Try 25% cutoff](https://hong31415.github.io/AutoLogic-Studio/?example=nvda&cutoff=25) to examine the complementary route. The price section drops out and the report has five sections. Each trace contains both checks, the value and source IDs.
-4. In **Report**, follow sentence references to the underlying records. The text is an edited reading example that uses the sections selected by each run. The browser does not generate fresh narrative.
+The online Python path uses the current paragraph, the bounded prior summary and the evidence at a fork. Single-successor states move directly. It does not apply the legacy equity adapter or the hand-set absolute-return thresholds. The default browser example uses transparent local rules. It also supports model-backed execution.
 
-### Rule and scope
+### Legacy comparison only
 
-The single-equity Macro adapter uses WTI when requested, otherwise Brent if requested, otherwise the equity itself. It compares the absolute first-to-last percentage move, rounded to two decimals, against a positive cutoff. Equality includes the price section. The example uses a hand-set 5% attention threshold, not a statistical test, inflation estimate or causal claim. A missing, ambiguous or conflicting measurement stops this decision. Structural edges remain structural. The backend completes routing before batch drafting and does not evaluate every free-text template condition against generated prose.
-
-Set the backend environment variable `AUTOLOGIC_EQUITY_MOVE_PCT` to change the cutoff for new requests. From the repository root, run `python scripts/build_equity_demo.py` to rebuild both browser snapshots using only the public seed and a temporary cache. It requires the backend dependencies. The exported catalog uses an explicit field list.
+[The 5% archive](https://hong31415.github.io/AutoLogic-Studio/?example=nvda&mode=replay) and [the 25% archive](https://hong31415.github.io/AutoLogic-Studio/?example=nvda&cutoff=25) show a previous application policy. That version excluded the property state and routed before batch drafting. Its manually chosen cutoff compared the magnitude of WTI changes and was never a learned condition. Run `python scripts/build_equity_demo.py` to rebuild those archives. Do not use their text or timings as evidence for the new executor.
 
 ### Recording and public snapshot
 

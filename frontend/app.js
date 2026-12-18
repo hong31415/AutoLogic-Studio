@@ -1963,6 +1963,16 @@ function renderReport() {
     els.primaryKicker.textContent = "Macro DFA · Edited example";
   }
   const links = bindingView.model(analysis);
+  if (analysis.report_status === "blocked" && analysis.runtime?.execution_mode==="online") {
+    const halt=analysis.routing?.stop || analysis.evidence_steps?.at(-1)?.stop_reason;
+    const trace=evidenceTrace.build(links);
+    els.reportProgress.textContent = sections.length ? "Partial draft · stopped" : "Stopped";
+    els.reportPreview.className = "report-preview";
+    els.reportPreview.innerHTML='<aside class="record-note" role="alert"><b>'+escapeHtml(halt?.label||"Stopped")+
+      '</b> · '+escapeHtml(halt?.detail||"No supported continuation.")+'</aside>'+
+      sections.map((section,index)=>reportSectionHtml(section,index,"v1",links,trace)).join("");
+    return;
+  }
   if (analysis.report_status === "blocked") {
     const labels = sections.map((section) => section.label).filter(Boolean);
     els.reportProgress.textContent = "\u672a\u751f\u6210";
@@ -2581,7 +2591,8 @@ async function generateReport(savedQuery = "", sample = false) {
     : requestPayload(query);
   try {
     const stream = !IS_GITHUB_PAGES && window.ReadableStream ? globalEvidence.start(payload,token) : null;
-    const preview = await (stream ? stream.preview : apiPost("/pipeline/preview", { ...payload, use_ai: false, use_ifind: false }));
+    const oneShot=!IS_GITHUB_PAGES && !stream ? apiPost("/reports/generate",payload) : null;
+    const preview = await (stream ? stream.preview : oneShot || apiPost("/pipeline/preview", { ...payload, use_ai: false, use_ifind: false }));
     if (token !== state.playToken) return;
     stopPendingClock();
     state.analysis = preview.analysis;
@@ -2589,7 +2600,7 @@ async function generateReport(savedQuery = "", sample = false) {
     renderRuntimeDetail();
     resultViews.sync(false);
 
-    const reportPromise = stream ? stream.result : apiPost("/reports/generate", payload).then(
+    const reportPromise = stream ? stream.result : (oneShot || apiPost("/reports/generate", payload)).then(
       (data) => ({ data, error: null }),
       (error) => ({ data: null, error })
     );

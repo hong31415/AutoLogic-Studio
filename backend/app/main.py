@@ -268,17 +268,31 @@ class ApiHandler(BaseHTTPRequestHandler):
                     self.end_headers()
                     self.close_connection = True
                     threading.Thread(target=keep_alive,daemon=True).start()
-                analysis = build_analysis(query, tau, payload,emit=emit)
+                from app.services.online_execution import Execution, Model
+                # Saved offline examples stay offline unless the caller explicitly
+                # opts into using a model with the published evidence seed.
+                mode = payload.get("execution_mode", "auto")
+                if mode not in ("auto", "online", "legacy"):
+                    raise ValueError("Unknown execution_mode")
+                online = None
+                if mode == "online" or (mode == "auto" and payload.get("use_ai", True)
+                                         and payload.get("data_source") != "demo"):
+                    if not generation["api_key"]:
+                        raise ValueError("Online execution requires a report model. Configure API Settings or select an offline example.")
+                    online = Execution(Model(settings), emit)
+                analysis = build_analysis(query, tau, payload, emit=emit, online=online)
                 emit("analysis_ready",{"analysis":analysis})
                 sections = analysis["report_sections"]
                 ai_used = False
                 ai_error = ""
                 has_evidence = any(section.get("evidence_verified") for section in sections)
                 blocked = analysis.get("report_status")=="blocked"
-                attempted = bool(payload.get("use_ai", True) and has_evidence and not blocked and generation["api_key"]
+                attempted = bool(online.calls) if online else bool(payload.get("use_ai", True) and has_evidence and not blocked and generation["api_key"]
                                  and not analysis.get("query_context",{}).get("offline"))
                 model_started = time.perf_counter()
-                if attempted:
+                if online and online.stop and online.stop["code"] in ("write_failed", "check_failed"):
+                    ai_error = online.stop["detail"]
+                if attempted and not online:
                     try:
                         sections = generate_sections(
                             settings=settings,
@@ -294,7 +308,7 @@ class ApiHandler(BaseHTTPRequestHandler):
                         ai_error = str(exc)
 
                 timing = analysis.get("timing")
-                if timing and attempted:
+                if timing and attempted and not online:
                     timing["stages_ms"]["model"] = round(1000*(time.perf_counter()-model_started),3)
                     timing["total_ms"] = round(sum(timing["stages_ms"].values()),3)
                 quality = generation_summary(sections,attempted,bool(ai_error))
@@ -364,7 +378,7 @@ class ApiHandler(BaseHTTPRequestHandler):
                         "run_id": run_id or trace_id,
                     }
                 if streaming:
-                    if not blocked:
+                    if not blocked and not online:
                         for section in sections:
                             emit("state_writing_chunk",{"state_id":section["node_id"],"delta_text":section["content"]})
                     emit("run_stopped_unsupported" if blocked else "run_completed", result)

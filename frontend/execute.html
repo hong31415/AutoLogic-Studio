@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Run the Macro DFA · AutoLogic Studio</title>
+  <link rel="stylesheet" href="./execute.css?v=32">
+</head>
+<body>
+<header><div><a class="brand" href="./"><img alt="" src="./assets/autologic-studio-mark-light.png">AutoLogic Studio</a>
+  <nav><a href="./?graph=macro">Global Macro DFA</a><a href="./?example=nvda&amp;mode=replay">Archived report</a><a href="https://github.com/hong31415/AutoLogic-Studio/blob/main/ONLINE.md">Method ↗</a></nav>
+</div></header>
+<main>
+  <div class="intro"><div><small>MACRO &nbsp; / &nbsp; ONLINE EXECUTION &nbsp; · &nbsp; §3.2</small>
+  <h1>NVIDIA vs. Nasdaq</h1>
+  <p>Change the observation window and follow the decision at External Demand. Every run starts from the source series.</p></div>
+  <button id="export" disabled>Download trace ↓</button></div>
+  <div class="layout">
+    <aside>
+      <h2>Run settings</h2>
+      <fieldset id="settings">
+      <label for="engine">Writer and selector</label>
+      <select id="engine"><option value="rules">Local rules · no key</option><option value="native">On-device LLM · browser AI</option><option value="api">LLM · my HTTPS endpoint</option></select>
+      <p id="engineNote"></p>
+      <div id="credentials" hidden>
+        <label for="endpoint">API base URL</label><input type="url" id="endpoint" autocomplete="off" placeholder="https://…/v1">
+        <label for="model">Model ID</label><input id="model" autocomplete="off">
+        <label for="token">Temporary API key</label><input type="password" id="token" autocomplete="off">
+        <p>Use a restricted key and a trusted CORS-enabled provider. Each state sends the request, its records and prior summary. Branches also send the section. Calls may incur fees. No key is saved or included in the trace.</p>
+      </div>
+      <label for="query">Research request</label>
+      <textarea id="query" rows="5" maxlength="1700">Compare NVDA and the Nasdaq Composite. Review volume, industrial activity, domestic and external demand, WTI prices, 10-year Treasury yields and market risk.</textarea>
+      <div class="dates"><label>From<input type="date" id="from" min="2026-11-01" max="2026-12-11" value="2026-11-01"></label>
+      <label>Through<input type="date" id="to" min="2026-11-01" max="2026-12-11" value="2026-12-11"></label></div>
+      <div class="presets"><button id="full">Full period</button><button id="rise">Nov 23 – Dec 2</button></div>
+      <label class="tick"><input type="checkbox" id="omit">Withhold External Demand evidence</label>
+      <button id="run">Run analysis &nbsp; →</button>
+      <p>Fixed public data · Nov 1 – Dec 11, 2026. Four market series, no live news. The Macro graph and its original predicates come from the published template.</p>
+      </fieldset>
+    </aside>
+    <section>
+      <div id="status" role="status"></div>
+      <div class="board">
+        <div class="heading"><h2>Execution trace</h2><span id="counter"></span></div>
+        <div id="path"></div>
+        <div id="detail"></div>
+      </div>
+      <div class="board">
+        <div class="heading"><h2>Report</h2><span id="mode"></span></div>
+        <div id="report"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="./macro-graph.js?v=loop1"></script>
+<script src="./market-series.js?v=32"></script>
+<script src="./execute.js?v=32"></script>
+</body></html>

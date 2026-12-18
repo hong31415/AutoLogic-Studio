@@ -74,6 +74,13 @@ const subDfaReading = (() => {
     const actual=n.out[0];
     const test=e && branchTest(n,e);
     const next=actual?.name;
+    if(d?.mode==="selector" && test) {
+      const check=test.c;
+      if(check.status!=="true") return check.reason || "No validated support for this condition.";
+      return [check.reason,check.quote && "“"+check.quote+"”",(check.evidence_ids||[]).join(", "),
+        e.selected?"Selected":"A supported alternative had higher historical frequency or won the ID tie-break."].filter(Boolean).join(" · ");
+    }
+    if(d?.mode==="direct" && e?.selected) return "Only successor in this query graph. No selector call.";
     if(test?.c.would_repeat) return t("\u8fd9\u6761\u8fb9\u8fd4\u56de\u5df2\u8bbf\u95ee\u7684\u72b6\u6001，\u672c\u6b21\u8df3\u8fc7。","This edge would revisit a state and was skipped.");
     if(test) {
       const {c,metric,measured,subject}=test;

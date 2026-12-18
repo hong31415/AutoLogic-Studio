@@ -95,7 +95,7 @@ def save_trace(run_id, analysis, sections, elapsed):
     if not steps or not run_id:
         return
     content = {s["node_id"]: s["content"] for s in sections}
-    if analysis.get("report_status")=="blocked":
+    if analysis.get("report_status")=="blocked" and runtime.get("execution_mode")!="online":
         content = {}
         sections = []
     with database() as db:

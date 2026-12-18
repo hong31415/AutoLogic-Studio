@@ -311,6 +311,8 @@ def plans(materials,template,steps,ctx,query,*,historical=False):
 
 def reanalyse(analysis):
     """Project older raw retrieval records into a new view; never invent historical citations."""
+    if analysis.get("runtime", {}).get("execution_mode") == "online":
+        return
     materials=analysis.get("materials") or {}
     if not analysis.get("query_context") or not materials or any(m.get("evidence_plan") for m in materials.values()):
         return

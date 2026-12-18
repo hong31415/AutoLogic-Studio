@@ -1,4 +1,4 @@
-// The browser showcase only opens published snapshots. It never sends a prompt to a provider.
+// Keep archived examples separate from the browser executor.
 const studioExamples = (() => {
   const nvda = "Please prepare a stock analysis report on NVIDIA (NVDA) covering November 1 to December 11, 2026. Compare NVIDIA’s market performance with the Nasdaq Composite and examine the potential impact of changes in US 10-year Treasury yields and WTI crude oil prices on technology stock valuations. Focus on stock price movements and trading volume, incorporating major corporate news, developments in the artificial intelligence industry, US policy changes, and macroeconomic conditions. Identify the key drivers of unusual price fluctuations and assess market risks for the coming quarter.";
   const examples = [
@@ -38,12 +38,15 @@ const studioExamples = (() => {
     document.getElementById("sampleNote").textContent = example?.[0] === "nvda"
       ? "Public rerun · 143 items · WTI −19.97% · " + threshold + "% cutoff. Original video used 409 items."
       : example ? "Historical snapshot. Open a tab to inspect evidence, transitions or text."
-      : "Open a saved result in one click. Live generation requires the Python backend.";
+      : "Run the Macro DFA from evidence or inspect an archived report.";
   }
   function url(id) {
     const link = new URL(location.href);
     if (id) link.searchParams.set("example",id);
     else link.searchParams.delete("example");
+    if(id==="nvda") link.searchParams.set("mode","replay");
+    else link.searchParams.delete("mode");
+    link.searchParams.delete("graph");
     if (id === "nvda" && threshold === 25) link.searchParams.set("cutoff","25");
     else link.searchParams.delete("cutoff");
     if (link.href !== location.href) history.replaceState(null,"",link);
@@ -74,12 +77,14 @@ const studioExamples = (() => {
     els.pagesDemoBanner.hidden=false;
     const gallery=document.createElement("div");
     gallery.id="exampleGallery";
-    gallery.innerHTML='<div class="case-intro"><h2>Explore a report</h2><span>Choose an example to see the question, evidence and full output.</span></div>'+
-      '<button class="case-lead" type="button" data-replay="nvda"><span class="case-lead-copy"><small>Video request &nbsp; / &nbsp; Updated Macro DFA</small>'+
-      '<strong>NVIDIA vs. Nasdaq</strong><span>Nov 1 – Dec 11, 2026 &nbsp; · &nbsp; 7 states &nbsp; · &nbsp; 6 sections</span><b>Open the report &nbsp; →</b></span>'+chart()+'</button>'+
+    gallery.innerHTML='<div class="case-intro"><h2>Run the Macro DFA</h2><span>Local rules by default · Optional model execution</span></div>'+
+      '<button class="case-lead" type="button" data-execute><span class="case-lead-copy"><small>Interactive execution &nbsp; / &nbsp; Published market data</small>'+
+      '<strong>NVIDIA vs. Nasdaq</strong><span>Change the dates and inspect which condition holds.</span><b>Run from evidence &nbsp; →</b></span>'+chart()+'</button>'+
+      '<div class="case-archive"><span>Saved examples</span><button type="button" data-replay="nvda">Open archived NVDA report →</button></div>'+
       '<div class="case-grid">'+examples.slice(1).map(([key,title,,detail,d])=>
       '<button type="button" data-replay="'+key+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg><span><strong>'+title+'</strong><small>'+detail+'</small></span><b aria-hidden="true">→</b></button>').join("")+'</div>';
     gallery.addEventListener("click", event=>{
+      if(event.target.closest("[data-execute]")) return location.assign("./execute.html");
       const button=event.target.closest("[data-replay]");
       if(button) open(button.dataset.replay);
     });
@@ -93,7 +98,13 @@ const studioExamples = (() => {
     const params = new URLSearchParams(location.search);
     const id=params.get("example");
     document.getElementById("compareEquity").onclick=()=>open("nvda",threshold===5?25:5,true);
-    if(examples.some(x=>x[0]===id)) open(id,params.get("cutoff")==="25"?25:5, id==="nvda" && params.has("cutoff"));
+    if(id==="nvda" && !params.has("cutoff") && params.get("mode")!=="replay") return location.replace("./execute.html");
+    if(params.get("graph")==="macro"){
+      update(null);
+      els.offlineDfa.click();
+      document.querySelector('[data-dfa-domain="macro"]')?.click();
+    }
+    else if(examples.some(x=>x[0]===id)) open(id,params.get("cutoff")==="25"?25:5, id==="nvda" && params.has("cutoff"));
     else update(null);
   }
   return {init,match,update,reset,cutoff:()=>threshold};

@@ -1,4 +1,4 @@
-"""Run-local adaptation of the built-in Macro graph for single-stock research."""
+"""Legacy preview / archival adapter only. Online execution never calls this module."""
 from copy import deepcopy
 import math
 import os

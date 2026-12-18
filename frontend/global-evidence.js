@@ -255,8 +255,9 @@ const globalEvidence = (() => {
     async function run() {
       const response = await fetch(API_BASE+"/runs/stream",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream"},body:JSON.stringify(payload)});
       if ([404,405].includes(response.status)) {
-        resolve(await apiPost("/pipeline/preview",{...payload,use_ai:false}));
-        return apiPost("/reports/generate",payload);
+        const result=await apiPost("/reports/generate",payload);
+        resolve(result);
+        return result;
       }
       if (!response.ok) throw new Error((await response.json()).error || "HTTP "+response.status);
       const reader = response.body.getReader();
@@ -293,6 +294,14 @@ const globalEvidence = (() => {
             state.analysis.evidence_steps.push({state_id:data.state_id,feeds:data.feeds});
             resultViews.live();
             resultViews.progress("bound",data);
+          }
+          if(event==="state_writing" || event==="state_checking") {
+            els.runTitle.textContent=(event==="state_writing"?"Writing · ":"Checking transitions · ")+data.state_label;
+            els.runSubtitle.textContent=event==="state_writing"?"Current evidence and prior summary":"Current section, evidence and prior summary";
+          }
+          if(event==="state_writing_chunk" && state.analysis?.retrieving) {
+            const step=state.analysis.evidence_steps.find(s=>s.state_id===data.state_id);
+            if(step) step.generated_section_md=data.delta_text;
           }
           if(event==="state_transition_checked") {
             const step=state.analysis?.evidence_steps?.find(s=>s.state_id===data.from_state);

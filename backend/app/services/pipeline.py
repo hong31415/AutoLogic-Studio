@@ -2473,7 +2473,7 @@ def build_steps(analysis: dict[str, Any], report_sections: list[dict[str, Any]])
     return steps
 
 
-def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None = None, emit=None) -> dict[str, Any]:
+def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None = None, emit=None, *, online=None) -> dict[str, Any]:
     from app.services.stage_clock import StageClock
     clock = StageClock()
     from app.services import evidence_hub, hub_context, writing_library as library
@@ -2567,12 +2567,20 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
                     item["match_reason"] = "template-prior"
     elif ctx:
         intents = evidence_hub.intent_scores(ctx,query) if not custom_dfa else {}
-        if not custom_dfa:
+        if online and domain_key == "macro" and not custom_dfa:
+            from app.services.online_execution import macro_intents
+            intents = macro_intents(query, ctx)
+        if not online and not custom_dfa:
             template = equity_macro.prepare(template, ctx)
         subtree = run_query_stage(query,tau,output_dir,options,template=template,intents=intents)
     else:
         subtree = run_query_stage(query,tau,output_dir,options)
     frontend_template = localize_frontend_template(template_to_frontend(template,induction_summary),options.language)
+    if online:
+        original = {n["node_id"]: n.get("content_guideline", "") for n in template["node_template"]["nodes"]}
+        user_actions = {n["id"]: n.get("guideline", "") for n in (custom_dfa or {}).get("nodes", [])}
+        for n in frontend_template["nodes"]:
+            n["action"] = user_actions.get(n["id"]) or original.get(n["id"]) or n["guideline"]
     if ctx and ctx.get("equity_route"):
         equity_macro.specialize(frontend_template, ctx)
         equity_macro.refresh_internal(frontend_template, build_internal_dfa, localize_frontend_template,
@@ -2582,7 +2590,7 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
     metadata = subtree.get("query_processing_metadata", {})
     ranked = ranked_to_frontend(metadata.get("top_ranked_preview", []))
     matched = ranked_to_frontend(metadata.get("matched_states", []))
-    if ctx and ctx.get("equity_route"):
+    if online or ctx and ctx.get("equity_route"):
         for row in ranked + matched:
             row["label"] = frontend_node_by_id[row["id"]]["label"]
     routing = dfa_decisions.route_info(metadata,frontend_template,domain_key,custom_dfa,ctx,query,options)
@@ -2617,7 +2625,7 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         routing["issues"].append(dict(code="illustration",label="\u4ec5\u4f9b\u67e5\u770b\u5199\u4f5c\u7ed3\u6784",detail="\u5f53\u524d\u662f\u5386\u53f2\u793a\u4f8b，\u672a\u6838\u9a8c\u672c\u6b21\u95ee\u9898\u7684\u4e8b\u5b9e。"))
     evidence_steps,hub_gaps,run_status=[],[],"COMPLETED"
     batch_edges=None
-    if custom_dfa and not built_in and not ctx and not routing["stop"]:
+    if not online and custom_dfa and not built_in and not ctx and not routing["stop"]:
         active,expanded=dfa_decisions.expand(frontend_template,visual_node_ids,visual_edge_ids)
         if any(dfa_decisions.expression(e) for e in expanded) or len(expanded)>len(visual_edge_ids):
             batch_edges=expanded
@@ -2684,6 +2692,31 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         evidence_result = dict(mode="not-run",requested=False,enabled=False,status="not_run",
                                summary={"found":0,"total":0},bindings_by_node={})
         run_status="STOPPED_ROUTING"
+    elif online:
+        from app.services.online_execution import candidates, execute_with_sources
+        root = str(metadata.get("subtree_root") or visual_node_ids[0])
+        candidate = candidates(frontend_template, root, matched, bool(custom_dfa), ranked)
+        raw_node_ids = [n["id"] for n in candidate["nodes"]]
+        raw_edge_ids = [e["id"] for e in candidate["edges"]]
+        if ctx:
+            start_date, date = ctx["start"], ctx["end"]
+            runtime["query_context"] = ctx
+        evidence_result = execute_with_sources(
+            online, candidate, root, query, start_date, date, options, ctx, bool(custom_dfa),
+            length_config, payload.get("disabled_connectors", []),
+            custom_evidence if has_custom_evidence else None, ref, graph, archive, custom_dfa,
+            domain_key, template)
+        evidence_steps, visual_edge_ids = online.steps, online.path
+        visual_node_ids = [s["state_id"] for s in evidence_steps]
+        order = [s["node_id"] for s in online.sections]
+        run_status = evidence_hub.STOP if online.stop else "COMPLETED"
+        if online.stop:
+            hub_gaps.append(online.stop)
+        # Never export a heuristic preview order as if it were the actual run.
+        subtree = {"query_processing_metadata": {**metadata,
+                    "candidate_node_ids":raw_node_ids, "candidate_edge_ids":raw_edge_ids,
+                    "selected_node_ids":visual_node_ids, "selected_edge_ids":visual_edge_ids,
+                    "execution_order":order}}
     elif ctx:
         backend = metadata["embedding_backend"]
         runtime["embedding"].update(mode="local-hash" if backend=="local-hash" else "semantic-api",
@@ -2759,7 +2792,7 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
             "source": options.data_source, "providers_used": [], "bindings_by_node": {},
             "summary": {"total": 0, "found": 0, "status_counts": {}},
         }
-    if has_custom_evidence and not routing["stop"] and "supplement_error" not in evidence_result:
+    if not online and has_custom_evidence and not routing["stop"] and "supplement_error" not in evidence_result:
         if evidence_result.get("mode") == "demo-snapshot":
             evidence_result = {
                 "enabled": True, "requested": True, "mode": "external-evidence", "status": "no_data",
@@ -2790,7 +2823,7 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
     runtime["evidence"] = {key: value for key, value in evidence_result.items() if key != "bindings_by_node"}
     runtime["ifind"] = runtime["evidence"]
     evidence_by_node = evidence_result.get("bindings_by_node", {})
-    if not ctx and evidence_result.get("mode")=="market-data":
+    if not online and not ctx and evidence_result.get("mode")=="market-data":
         # A price series by itself cannot fill a supply, consumption or property chapter.
         for node_id,items in list(evidence_by_node.items()):
             label = frontend_node_by_id[node_id]["label"]
@@ -2803,7 +2836,9 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         if node_id in frontend_node_by_id
     }
     index_sources(materials, evidence_steps)
-    preferred = plan_sources(materials,frontend_template,evidence_steps,ctx,query)
+    if online:
+        materials = online.materials
+    preferred = {} if online else plan_sources(materials,frontend_template,evidence_steps,ctx,query)
     if ctx and ctx.get("equity_route"):
         for mid, material in materials.items():
             node = frontend_node_by_id[mid]
@@ -2813,12 +2848,12 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
     writing_materials = {mid: ({**m, "evidence_bindings":preferred[mid]} if mid in preferred else m)
                          for mid,m in materials.items()}
     clock.mark("evidence")
-    report_sections = [
+    report_sections = online.sections if online else [
         draft_section(node_id, index + 1, date, frontend_node_by_id[node_id], writing_materials[node_id], options.language)
         for index, node_id in enumerate(order)
         if node_id in frontend_node_by_id
     ]
-    if evidence_result.get("mode")=="historical-weather":
+    if not online and evidence_result.get("mode")=="historical-weather":
         from app.services.weather_data import weather_summary
         for section in report_sections:
             mid=section["node_id"]
@@ -2826,7 +2861,7 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
             if content:
                 section["content"]=content
                 materials[mid]["writing_focus"]="Historical weather reanalysis only. Describe the named cities, period and meteorological units. No market commentary or forecasts."
-    if ctx:
+    if ctx and not online:
         for section in report_sections:
             node_id = section["node_id"]
             node = frontend_node_by_id[node_id]
@@ -2843,9 +2878,9 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
                 section["content"] = text
         if evidence_result.get("supplement_error"):
             hub_gaps.append({"code":"custom_source","label":"\u81ea\u5b9a\u4e49\u63a5\u53e3\u672a\u8fd4\u56de\u53ef\u7528\u8bb0\u5f55","detail":evidence_result["supplement_error"]})
-    if built_in and profile=="nvda" and ctx:
+    if not online and built_in and profile=="nvda" and ctx:
         library.market_summary(report_sections, materials, options.language)
-    if graph:
+    if graph and not online:
         for section in report_sections:
             mid = section["node_id"]
             material = materials[mid]
@@ -2857,7 +2892,8 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
                 facts = [b.get("canonical_fact_text") or binding_to_fact(b)
                          for b in material["evidence_bindings"] if b.get("status")=="found"]
                 section["content"] = "\n\n".join(facts) or ("No matching source." if options.language=="en" else "\u6b64\u8282\u6682\u7f3a\u53ef\u6838\u5bf9\u7684\u8d44\u6599。")
-    link_verbatim(report_sections, materials)
+    if not online:
+        link_verbatim(report_sections, materials)
     verified_sections = sum(1 for section in report_sections if section.get("evidence_verified"))
     gaps = hub_gaps if ctx else ([] if routing["stop"] else check_coverage(query, start_date, date, today, materials, evidence_result))
     if routing["stop"] and not any(g["code"]==routing["stop"]["code"] for g in gaps):
@@ -2937,6 +2973,14 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
     analysis["steps"] = build_steps(analysis, report_sections)
     clock.mark("draft")
     analysis["timing"] = clock.snapshot()
+    runtime["execution_mode"] = "online" if online else "preview-or-legacy"
+    if online:
+        analysis["logicrag_source"]["algorithm"] = "Retrieve -> Write -> Check -> Move"
+        runtime["state_model_calls"] = online.calls
+        timing = analysis["timing"]["stages_ms"]
+        timing["model"] = round(online.model_ms, 3)
+        timing["evidence"] = max(0, round(timing["evidence"] - timing["model"], 3))
+        analysis["timing"]["total_ms"] = round(sum(timing.values()), 3)
     return analysis
 
 
