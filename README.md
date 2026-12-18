@@ -1,6 +1,6 @@
 # AutoLogic Studio
 
-[**Run the Macro DFA**](https://hong31415.github.io/AutoLogic-Studio/execute.html) · [Global graph](https://hong31415.github.io/AutoLogic-Studio/?graph=macro) · [Video](https://www.youtube.com/watch?v=7jqls7QMEUM) · [Installation](#quick-start-on-windows) · [MIT License](LICENSE)
+[**Run the Macro DFA**](https://hong31415.github.io/AutoLogic-Studio/execute.html) · [Global graph](https://hong31415.github.io/AutoLogic-Studio/?graph=macro) · [Video](https://www.youtube.com/watch?v=7jqls7QMEUM) · [Installation](#installation) · [MIT License](LICENSE)
 
 AutoLogic Studio turns recurring report structures into writing DFAs. The online executor retrieves evidence and writes the current section before checking alternative transitions against the evidence, new text and prior summary. If none is supported, the run stops.
 
@@ -72,7 +72,10 @@ AutoLogic-Studio/
     security_audit.py          # Scans tracked files before publishing
   vendor/README.md             # Optional proprietary SDK installation guidance
   configure_keys.ps1           # Safe local credential setup helper
-  start_all.ps1                # Starts frontend and backend together
+  start_all.ps1                # Windows launcher
+  start.sh                     # Linux and macOS launcher
+  start.py                     # Combined Python server for native and Docker use
+  Dockerfile, compose.yaml     # Local container deployment
 ```
 
 Personal queries, custom user DFAs, raw corpora, retrieved market data, logs, personal databases, `.env`, and proprietary vendor binaries are intentionally excluded from Git.
@@ -83,7 +86,54 @@ For the global evidence feeds, example queries, snapshot dates and limitations, 
 
 The browser example supports model execution on published data. Install the Python service to use live data sources and custom DFAs. The frontend is served at `http://127.0.0.1:8790/` by default.
 
-## Quick start on Windows
+## Installation
+
+Choose [Docker Compose](#docker-compose), [Linux or macOS](#linux-and-macos), or [Windows](#quick-start-on-windows). The offline examples run without an API key or MySQL. The first installation needs internet access for dependencies.
+
+```sh
+git clone https://github.com/hong31415/AutoLogic-Studio.git
+cd AutoLogic-Studio
+```
+
+### Docker Compose
+
+Install Docker with Compose v2 and run the following command from the repository root. No host Python installation is needed.
+
+```sh
+docker compose up --build -d
+docker compose ps
+```
+
+When the service is healthy, open <http://127.0.0.1:8790/>. Only the frontend is published on the host loopback interface. To use a different host port, run `AUTOLOGIC_PORT=8890 docker compose up --build -d` in a POSIX shell.
+
+Use **API Settings** to configure providers inside the container. The build excludes local credentials and private data. The `studio-data` volume keeps settings in `/app/backend/data/.env` alongside uploads and local databases. The `user-dfas` volume keeps the user DFA cache. Treat both volumes as private.
+
+```sh
+docker compose logs --tail=50 studio
+docker compose down
+```
+
+Stopping with `docker compose down` preserves both volumes. Adding `-v` deletes them.
+
+### Linux and macOS
+
+Install Python 3.10 or later with `venv` and pip. On Debian or Ubuntu, install `python3-venv` if the virtual environment module is missing. On macOS, use a current Python 3 installation.
+
+```sh
+./start.sh
+```
+
+The script creates `.venv` and installs dependencies on the first run or when `backend/requirements.txt` changes. To choose Python before the first run, use `PYTHON=python3.12 ./start.sh`. If your download lost the executable bit, run `sh start.sh`.
+
+Open <http://127.0.0.1:8790/>. Press **Ctrl+C** in the terminal to stop both servers. If either port is busy, choose two free ports together:
+
+```sh
+SUBDFA_FRONTEND_PORT=8890 SUBDFA_BACKEND_PORT=8887 ./start.sh
+```
+
+To verify a running installation from another terminal, run `python3 scripts/check_startup.py` (add `--port 8890` for the example above). This checks the frontend, API proxy, offline evidence and Macro DFA without contacting a model provider.
+
+### Quick start on Windows
 
 Requirements:
 
@@ -96,7 +146,7 @@ Install dependencies:
 python -m pip install -r backend/requirements.txt
 ```
 
-Create your private configuration file:
+Optionally create your private configuration file:
 
 ```powershell
 .\configure_keys.ps1
@@ -119,7 +169,7 @@ Open <http://127.0.0.1:8790/>. Use `stop_all.ps1` to stop both services.
 
 ## Configure APIs
 
-Open **API Settings** in the running web interface to save and switch report-model, embedding, and market-data profiles. Secrets are masked when existing settings are displayed. They are sent to the backend when saved and stored in `backend/.env`, which is ignored by Git. Do not commit this file or put keys in frontend source code. On a server exposed to other users, configure `SUBDFA_CONFIG_ADMIN_TOKEN` and use HTTPS before allowing anyone to enter credentials.
+Open **API Settings** to save and switch report-model, embedding, and market-data profiles. The interface masks saved secrets. Native installations store them in the Git-ignored `backend/.env` file. Compose stores them in its private data volume. Do not commit these files or put keys in frontend code. For a shared deployment, configure `SUBDFA_CONFIG_ADMIN_TOKEN` and HTTPS before allowing credential entry.
 
 Open [Evidence sources](http://127.0.0.1:8790/#/evidence) to see which built-in providers are configured, disabled or missing dependencies. Each provider has a detail page with supported data, access requirements, limits and a sample request. Selecting a source changes the runtime selection only. Configuration status does not verify provider connectivity, permissions or data coverage.
 
@@ -127,7 +177,7 @@ Use **Manage settings** to open [API Settings](http://127.0.0.1:8790/#/api/evide
 
 You can also select one supplemental HTTPS endpoint for JSON or CSV data. **Save and use** stores its address and field mapping in this browser. **Use temporarily** keeps it only on the current page. Keep secrets out of URLs and enter keys in the separate API key field. Supplemental keys stay in memory for the current selection and are sent to the backend with report requests. After refreshing, select the saved endpoint again and re-enter its key if required.
 
-You may also edit `backend/.env` directly, as shown below.
+On a native installation you can also edit `backend/.env` directly and restart. For Docker, configure server-only variables under `services.studio.environment` in a private Compose override or edit the environment file in the volume.
 
 ### Report model
 
@@ -238,7 +288,7 @@ Content-Type: application/json
 
 ## Privacy checklist before publishing
 
-1. Keep all real credentials only in `backend/.env`.
+1. Keep credentials in the private environment file or Docker volume.
 2. Run the runtime sanitizer after rebuilding Global Writing DFA artifacts:
 
    ```powershell

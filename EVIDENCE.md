@@ -1,6 +1,6 @@
 # Using the market evidence examples
 
-[Open the gallery](https://hong31415.github.io/AutoLogic-Studio/) · [Watch the recording](https://www.youtube.com/watch?v=7jqls7QMEUM) · [Install the application](README.md#quick-start-on-windows)
+[Open the gallery](https://hong31415.github.io/AutoLogic-Studio/) · [Watch the recording](https://www.youtube.com/watch?v=7jqls7QMEUM) · [Install the application](README.md#installation)
 
 ## Follow the NVIDIA example
 

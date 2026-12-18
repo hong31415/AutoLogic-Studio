@@ -2,14 +2,14 @@
 
 ## Credentials
 
-- Store personal credentials only in `backend/.env`.
+- Keep personal credentials in `backend/.env` for native installations or the private `studio-data` volume for Compose.
 - Never commit `.env`, access tokens, passwords, SDK login files, private databases, runtime logs, or personal market searches.
 - Use `backend/.env.example` as the public template.
 - If a key is ever committed, revoke it at the provider immediately and remove it from Git history before publishing.
 
 ## Local-only configuration
 
-The backend reads credentials from environment variables or `backend/.env`. The API Settings page can send credentials to the backend for saving; saved values are masked when displayed and are not placed in frontend source code. Do not expose credential entry over plain HTTP. Set `SUBDFA_CONFIG_ADMIN_TOKEN` before enabling remote configuration.
+The backend reads credentials from environment variables or its local settings file. Compose sets `SUBDFA_ENV_FILE=/app/backend/data/.env` and publishes only the frontend on the host loopback address. The API Settings page masks saved values. The settings file contains plaintext secrets, so protect access to the Docker daemon, volumes and backups. Set `SUBDFA_CONFIG_ADMIN_TOKEN` and require HTTPS before enabling remote configuration.
 
 ## Data and DFA caches
 

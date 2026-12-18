@@ -9,7 +9,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {
     ".bat", ".cfg", ".conf", ".csv", ".css", ".env", ".example", ".html",
-    ".ini", ".js", ".json", ".md", ".ps1", ".py", ".toml", ".txt", ".yaml", ".yml",
+    ".ini", ".js", ".json", ".md", ".ps1", ".py", ".sh", ".toml", ".txt", ".yaml", ".yml",
 }
 PATTERNS = {
     "private local path": re.compile(r"(?i)(?:[a-z]:\\Users\\|/(?:Users|home)/[^/\s]+/)"),
@@ -42,7 +42,7 @@ def tracked_files() -> list[Path]:
 def main() -> int:
     findings: list[tuple[str, str, int]] = []
     for path in tracked_files():
-        if path.suffix.lower() not in TEXT_SUFFIXES or not path.is_file():
+        if not path.is_file() or (path.suffix.lower() not in TEXT_SUFFIXES and path.name != "Dockerfile"):
             continue
         try:
             text = path.read_text(encoding="utf-8")

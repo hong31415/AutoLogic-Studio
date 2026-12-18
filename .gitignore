@@ -1,5 +1,7 @@
 # Credentials and local configuration
 .env
+compose.override.yaml
+compose.override.yml
 .env.*
 !.env.example
 **/.env

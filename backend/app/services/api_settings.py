@@ -7,11 +7,9 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from app.config import BACKEND_ROOT, Settings
+from app.config import ENV_PATH, Settings
 from app.services.report_gateway import MODEL_GROUPS, endpoint_for, gateway_target
 
-
-ENV_PATH = BACKEND_ROOT / ".env"
 
 GENERATION_PROVIDERS: dict[str, dict[str, Any]] = {
     "deepseek": {

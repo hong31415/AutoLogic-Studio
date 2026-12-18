@@ -1,0 +1,12 @@
+services:
+  studio:
+    build: .
+    ports:
+      - "127.0.0.1:${AUTOLOGIC_PORT:-8790}:8790"
+    volumes:
+      - studio-data:/app/backend/data
+      - user-dfas:/app/backend/logicrag_runtime/user_dfa
+
+volumes:
+  studio-data:
+  user-dfas:

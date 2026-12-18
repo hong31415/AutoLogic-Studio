@@ -7,6 +7,7 @@ from pathlib import Path
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = BACKEND_ROOT.parent
+ENV_PATH = BACKEND_ROOT / (os.environ.get("SUBDFA_ENV_FILE") or ".env")
 
 
 def first_env(*names: str, default: str = "") -> str:
@@ -28,7 +29,7 @@ def load_env(path: Path) -> None:
         os.environ.setdefault(key.strip().lstrip("\ufeff"), value.strip().strip('"').strip("'"))
 
 
-for candidate in (BACKEND_ROOT / ".env", PROJECT_ROOT / ".env"):
+for candidate in (ENV_PATH, PROJECT_ROOT / ".env"):
     load_env(candidate)
 
 
