@@ -571,13 +571,27 @@ def match_query(args, template, index, query_vector, intent_scores=None):
             f"Top candidates are:\n{preview}"
         )
 
-    subtree = extract_query_subtree(
-        template=template,
-        matched_states=matched,
-        query=args.query,
-        tau=args.tau,
-        ranked_preview=ranked[: args.preview_top_k],
-    )
+    if getattr(args, "rank_only", False):
+        # Online execution needs ranked goals and the original entry, never a planned path.
+        nodes = get_template_nodes(template)
+        root = (template.get("dfa") or {}).get("initial_state") or next(
+            (n["node_id"] for n in nodes if n.get("node_type") == "root"), nodes[0]["node_id"])
+        def brief(item):
+            return {k: item[k] for k in ("node_id", "label", "similarity") if k in item}
+        subtree = {"node_template":{"nodes":[]}, "structure_pattern":{"transitions":[]},
+                   "query_processing_metadata":{
+                       "method":"online-query-match", "query":args.query, "tau":args.tau,
+                       "subtree_root":str(root), "matched_state_count":len(matched),
+                       "matched_states":[brief(s) for s in matched],
+                       "top_ranked_preview":[brief(s) for s in ranked[:args.preview_top_k]]}}
+    else:
+        subtree = extract_query_subtree(
+            template=template,
+            matched_states=matched,
+            query=args.query,
+            tau=args.tau,
+            ranked_preview=ranked[: args.preview_top_k],
+        )
     subtree["query_processing_metadata"]["match_mode"] = "fallback" if fallback else "matched"
     reasons = {str(s["node_id"]):s.get("match_reason","semantic") for s in ranked}
     for key in ("matched_states","top_ranked_preview"):

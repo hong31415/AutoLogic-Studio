@@ -1263,10 +1263,11 @@ def query_for_language(query: str, options: RuntimeOptions) -> str:
     return query if not matched_labels else f"{query}\nSemantic state aliases: {'、'.join(matched_labels)}"
 
 
-def run_query_stage(query: str, tau: float, output_dir: Path, options: RuntimeOptions, *, template=None, intents=None) -> dict[str, Any]:
+def run_query_stage(query: str, tau: float, output_dir: Path, options: RuntimeOptions, *, template=None, intents=None, rank_only=False) -> dict[str, Any]:
     output_path = output_dir / f"{safe_query_id(query)}_query_subtree.json"
     embedding = embedding_runtime_config()
     stage_args = SimpleNamespace(
+        rank_only=rank_only,
         query=query_for_language(query, options),
         tau=tau,
         template=str(output_dir / "global_template.json"),
@@ -2560,7 +2561,7 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
             match_template = template
             intents = {} if re.search("\u53ef\u9009\u5199\u4f5c\u72b6\u6001\u7ea6\u675f|Optional writing-state constraints",query) else {
                 n["template_description"]:.44 for n in template["node_template"]["nodes"] if n["node_type"]!="root"}
-        subtree = run_query_stage(query,tau,output_dir,options,template=match_template,intents=intents)
+        subtree = run_query_stage(query,tau,output_dir,options,template=match_template,intents=intents,rank_only=bool(online))
         for group in ("top_ranked_preview","matched_states"):
             for item in subtree["query_processing_metadata"].get(group,[]):
                 if item.get("match_reason") == "evidence-intent":
@@ -2572,7 +2573,9 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
             intents = macro_intents(query, ctx)
         if not online and not custom_dfa:
             template = equity_macro.prepare(template, ctx)
-        subtree = run_query_stage(query,tau,output_dir,options,template=template,intents=intents)
+        subtree = run_query_stage(query,tau,output_dir,options,template=template,intents=intents,rank_only=bool(online))
+    elif online:
+        subtree = run_query_stage(query,tau,output_dir,options,template=template,rank_only=True)
     else:
         subtree = run_query_stage(query,tau,output_dir,options)
     frontend_template = localize_frontend_template(template_to_frontend(template,induction_summary),options.language)
@@ -2594,19 +2597,19 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         for row in ranked + matched:
             row["label"] = frontend_node_by_id[row["id"]]["label"]
     routing = dfa_decisions.route_info(metadata,frontend_template,domain_key,custom_dfa,ctx,query,options)
-    selected_node_ids = (metadata.get("selected_node_ids") or subtree_node_ids(subtree)) if matched else []
-    selected_edge_ids = metadata.get("selected_edge_ids") or raw_subtree_edge_ids(template, subtree)
+    selected_node_ids = (metadata.get("selected_node_ids") or subtree_node_ids(subtree)) if matched and not online else []
+    selected_edge_ids = [] if online else metadata.get("selected_edge_ids") or raw_subtree_edge_ids(template, subtree)
     raw_node_ids = list(metadata.get("candidate_node_ids") or selected_node_ids)
     raw_edge_ids = list(metadata.get("candidate_edge_ids") or selected_edge_ids)
     visual_node_ids = [str(node_id) for node_id in selected_node_ids]
     visual_edge_ids = [str(edge_id_value) for edge_id_value in selected_edge_ids]
-    order = execution_order(subtree) if matched and not routing["stop"] else []
+    order = execution_order(subtree) if not online and matched and not routing["stop"] else []
     if custom_dfa and matched and not routing["stop"] and metadata.get("execution_order"):
         # Editor children are graph successors, not subheadings. A writing state
         # can have outgoing transitions and still contribute its own paragraph.
         order = [str(i) for i in metadata["execution_order"] if str(i) in frontend_node_by_id]
     order = [i for i in order if frontend_node_by_id[i]["type"]!="root"]
-    if not routing["stop"] and not order:
+    if not online and not routing["stop"] and not order:
         routing["stop"]=dict(code="empty_route",label="\u5b50\u56fe\u4e2d\u6ca1\u6709\u53ef\u5199\u72b6\u6001",
                              detail="\u8bf7\u68c0\u67e5\u5165\u53e3\u4e0e\u5199\u4f5c\u72b6\u6001\u4e4b\u95f4\u7684\u8fde\u7ebf。",action="edit" if custom_dfa else "template")
     recognized_market=select_market_domains(query,"general") or select_domain(query)[0]!="general"
@@ -2694,7 +2697,7 @@ def build_analysis(query: str, tau: float = 0.5, payload: dict[str, Any] | None 
         run_status="STOPPED_ROUTING"
     elif online:
         from app.services.online_execution import candidates, execute_with_sources
-        root = str(metadata.get("subtree_root") or visual_node_ids[0])
+        root = str(metadata["subtree_root"])
         candidate = candidates(frontend_template, root, matched, bool(custom_dfa), ranked)
         raw_node_ids = [n["id"] for n in candidate["nodes"]]
         raw_edge_ids = [e["id"] for e in candidate["edges"]]

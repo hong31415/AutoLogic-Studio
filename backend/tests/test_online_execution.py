@@ -74,7 +74,8 @@ class OnlineExecutionTests(unittest.TestCase):
         run = oe.Execution(example_model(chosen), lambda event, data: events.append(
             (event, data.get("state_id", data.get("from_state")))))
         with tempfile.TemporaryDirectory() as tmp, patch.object(hub_store, "DB", Path(tmp)/"store.db"), \
-                patch("app.services.equity_macro.prepare", side_effect=AssertionError("legacy adapter")):
+                patch("app.services.equity_macro.prepare", side_effect=AssertionError("legacy adapter")), \
+                patch("query_processing.select_execution_path", side_effect=AssertionError("preselected path")):
             result = build_analysis(query, .2, {"domain":"macro","data_source":"demo",
                                     "remote_embedding":False,"language":"en"}, online=run)
         return result, events
