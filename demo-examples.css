@@ -1,4 +1,6 @@
 .public-demo { --case-green:#126656; }
+.case-archive{display:flex;align-items:center;justify-content:space-between;margin-top:16px;color:#355653;font-size:14px;font-weight:650}
+.case-archive button{background:transparent;color:#086556;padding:5px 9px;border:1px solid #b4d0c6;border-radius:7px}
 .public-demo [data-language-toggle],.public-demo .empty-state > .empty-mark,.public-demo .empty-state > .empty-kicker,
 .public-demo .empty-state > h2,.public-demo .empty-state > .method-flow,.public-demo .empty-state > .example-grid,
 .public-demo #sampleBack[hidden], .public-demo #landingCover[hidden] { display:none !important; }
