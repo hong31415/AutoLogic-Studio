@@ -1,0 +1,82 @@
+name: Cross-platform startup
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      SUBDFA_EVIDENCE_OFFLINE: '1'
+      SUBDFA_FRONTEND_PORT: '18790'
+      SUBDFA_BACKEND_PORT: '18787'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install, launch, stop and restart without package downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pass in 1 2; do
+            if [ "$pass" = 2 ]; then
+              export PIP_NO_INDEX=1
+            fi
+            ./start.sh > "$RUNNER_TEMP/studio.log" 2>&1 &
+            server=$!
+            trap 'cat "$RUNNER_TEMP/studio.log"; kill -TERM "$server" 2>/dev/null || true' EXIT
+            until grep -q "AutoLogic Studio listening" "$RUNNER_TEMP/studio.log"; do
+              kill -0 "$server" || exit 1
+              sleep 1
+            done
+            python scripts/check_startup.py --port "$SUBDFA_FRONTEND_PORT"
+            kill -TERM "$server"
+            wait "$server"
+            trap - EXIT
+          done
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AUTOLOGIC_PORT: '18890'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build with a local configuration that must stay outside the image
+        run: |
+          echo 'DEEPSEEK_MODEL=excluded-from-build' > backend/.env
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 90
+          docker compose exec -T studio sh -ec 'test "$(id -u)" != 0 && test ! -e backend/.env && test -w backend/logicrag_runtime/user_dfa'
+          python3 scripts/check_startup.py --port "$AUTOLOGIC_PORT"
+      - name: Save a non-secret setting and recreate the container
+        run: |
+          curl -fsS -H 'Content-Type: application/json' -d '{"deepseek":{"model":"startup-test"}}' \
+            "http://127.0.0.1:$AUTOLOGIC_PORT/api/v1/settings/api" -o /dev/null
+          docker compose down
+          docker compose up --wait --wait-timeout 90
+          curl -fsS "http://127.0.0.1:$AUTOLOGIC_PORT/api/v1/health" | \
+            python3 -c 'import json,sys; assert json.load(sys.stdin)["model"]=="startup-test"'
+      - name: Show logs and stop
+        if: always()
+        run: |
+          docker compose logs --tail=80
+          docker compose down
